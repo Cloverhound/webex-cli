@@ -4214,6 +4214,7 @@ var CcGetOrganizationByOrgidV2User = &Operation{
 	ID: "CcGetOrganizationByOrgidV2User", Area: "cc", Group: "users", Command: "list",
 	Summary:     "List Users",
 	Description: "Retrieve a list of Users in a given organization. Note: Returning array fields in the List (Get All) API response is deprecated. To retrieve the complete resource with all fields, please use the Get-by-ID API instead.",
+	Notes:       "A user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`.",
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/user",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -4338,6 +4339,7 @@ var CcGetOrganizationByOrgidUserById = &Operation{
 	Aliases:     []string{"get-id"},
 	Summary:     "Get specific User by ID",
 	Description: "Retrieve an existing Users by ID in a given organization.",
+	Notes:       "The record has no `organizationId` field, unlike most Contact Center objects.",
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/user/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -4358,6 +4360,7 @@ var CcPutOrganizationByOrgidUserById = &Operation{
 	Aliases:     []string{"update-id"},
 	Summary:     "Update specific User by ID",
 	Description: "Update an existing User by ID in a given organization.",
+	Notes:       "Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills`, a list of `{\"skillId\", \"proficiencyValue\"}`, replaces all of the user's dynamic skills.",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/user/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},

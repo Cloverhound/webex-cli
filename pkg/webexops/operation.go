@@ -136,7 +136,13 @@ type Operation struct {
 	Area, Group, Command string
 	Aliases              []string
 
+	// Summary and Description come from the Postman collection.
 	Summary, Description string
+
+	// Notes are API behaviour seen on live calls that the collection leaves out
+	// or gets wrong, such as a field that another field needs. They come from
+	// codegen/operation_notes.py.
+	Notes string
 
 	Method string
 	Host   Host

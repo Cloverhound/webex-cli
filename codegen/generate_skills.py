@@ -12,6 +12,7 @@ import re
 import sys
 
 from generate_cli import AGENT_TOKEN_HEADER
+from operation_notes import note_for
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CLI_DIR = os.path.dirname(SCRIPT_DIR)
@@ -127,7 +128,8 @@ def generate_command_reference(area_cmd, groups, collection_name):
     lines = [
         "## Command Reference",
         "",
-        "> Auto-generated from Postman collections. Run `make codegen` to update.",
+        "> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. "
+        "Run `make codegen` to update.",
         "> Organization defaults to the authenticated account; use `--organization` to override.",
     ]
     if area_cmd == 'cc':
@@ -163,6 +165,10 @@ def generate_command_reference(area_cmd, groups, collection_name):
             if ep.get('aliases'):
                 name += ' (aliases: ' + ', '.join(f'`{a}`' for a in ep['aliases']) + ')'
             lines.append(f"| {name} | {format_flags(ep)} |")
+        notes = [f"- `{ep['command']}`: {note}" for ep in visible
+                 if (note := note_for(collection_name, ep['method'], ep['path']))]
+        if notes:
+            lines += ["", *notes]
 
     return "\n".join(lines) + "\n"
 

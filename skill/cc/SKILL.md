@@ -121,6 +121,8 @@ webex cc users bulk-export
 webex cc users bulk-partial-update --body '[{...}]'
 ```
 
+**Making a user an agent.** Assign a Contact Center agent license with `webex admin licenses assign-users`. About 30 seconds later the user appears in `cc users list`, not yet enabled. Get the record with `cc users get`, set `contactCenterEnabled` and `agentCapabilitiesEnabled` to true, add the `siteId`, `teamIds`, `agentProfileId` and `multimediaProfileId`, and send the whole record with `cc users update`. The notes under `users` in the Command Reference give the details.
+
 ## Agents (Live Session Control)
 
 These operate on active agent desktop sessions — not config data.
@@ -306,7 +308,7 @@ webex cc address-book delete-entry-id --id <entryId>
 <!-- codegen:start -->
 ## Command Reference
 
-> Auto-generated from Postman collections. Run `make codegen` to update.
+> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. Run `make codegen` to update.
 > Organization defaults to the authenticated account; use `--organization` to override.
 > The flow project ID is fixed internally; no project flag is needed.
 
@@ -677,6 +679,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--value-type`, `--body`, `--body-file` |
 | `bulk-partial-update-dynamic-skills` (aliases: `bulk-update-dynamic-skills`) | `--skill-id` *(required)*, `--body`, `--body-file` |
 | `reskill-agents` | `--id` *(required)*, `--body`, `--body-file` |
+
+- `list`: A user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`.
+- `get`: The record has no `organizationId` field, unlike most Contact Center objects.
+- `update`: Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills`, a list of `{"skillId", "proficiencyValue"}`, replaces all of the user's dynamic skills.
 
 ### work-types
 

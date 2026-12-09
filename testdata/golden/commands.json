@@ -1637,7 +1637,7 @@
   "path": "webex admin licenses assign-users",
   "use": "assign-users",
   "short": "Assign Licenses to Users",
-  "long": "Assign licenses and attendee `siteUrls` to existing users. Only an admin can assign licenses. Only existing users can be assigned a license. Assign meeting licenses to users outside your organization (Status will be pending until the user accepts the invite)\n\nAt least one of the following body parameters is required to assign license to the user: `email`, `personId`. For Calling license assignment, properties `phoneNumber` or `extension` are required. If `phoneNumber` is not provided then `locationId` is mandatory.\n\nWhen assigning licenses and attendee siteUrls to a user who does not belong to the organization, the licenses and siteUrls remain in pending state until the user accepts them. The `pendingLicenses` and `pendingSiteUrls` are part of the response.",
+  "long": "Assign licenses and attendee `siteUrls` to existing users. Only an admin can assign licenses. Only existing users can be assigned a license. Assign meeting licenses to users outside your organization (Status will be pending until the user accepts the invite)\n\nAt least one of the following body parameters is required to assign license to the user: `email`, `personId`. For Calling license assignment, properties `phoneNumber` or `extension` are required. If `phoneNumber` is not provided then `locationId` is mandatory.\n\nWhen assigning licenses and attendee siteUrls to a user who does not belong to the organization, the licenses and siteUrls remain in pending state until the user accepts them. The `pendingLicenses` and `pendingSiteUrls` are part of the response.\n\nEach license is given by its ID: `{\"email\": \"<email>\", \"licenses\": [{\"id\": \"<license ID>\", \"operation\": \"add\"}]}`. `admin licenses list` gives each license's ID, name and subscription. An organization can have more than one subscription of a license, each with its own ID; to use the one other users have, read their license IDs with `admin people list --email`. The response can still list the user's old licenses, so read the person back to confirm the change.",
   "flags": [
    {
     "name": "body",
@@ -68929,7 +68929,7 @@
    "get-id"
   ],
   "short": "Get specific User by ID",
-  "long": "Retrieve an existing Users by ID in a given organization.",
+  "long": "Retrieve an existing Users by ID in a given organization.\n\nThe record has no `organizationId` field, unlike most Contact Center objects.",
   "flags": [
    {
     "name": "check-if-user-has-dynamic-skill",
@@ -69148,7 +69148,7 @@
   "path": "webex cc users list",
   "use": "list",
   "short": "List Users",
-  "long": "Retrieve a list of Users in a given organization. Note: Returning array fields in the List (Get All) API response is deprecated. To retrieve the complete resource with all fields, please use the Get-by-ID API instead.",
+  "long": "Retrieve a list of Users in a given organization. Note: Returning array fields in the List (Get All) API response is deprecated. To retrieve the complete resource with all fields, please use the Get-by-ID API instead.\n\nA user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`.",
   "flags": [
    {
     "name": "attributes",
@@ -69473,7 +69473,7 @@
    "update-id"
   ],
   "short": "Update specific User by ID",
-  "long": "Update an existing User by ID in a given organization.",
+  "long": "Update an existing User by ID in a given organization.\n\nSend the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills`, a list of `{\"skillId\", \"proficiencyValue\"}`, replaces all of the user's dynamic skills.",
   "flags": [
    {
     "name": "body",
