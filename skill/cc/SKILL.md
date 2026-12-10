@@ -22,7 +22,7 @@ Alias: `webex contact-center <resource> <action>`
 | `team` | list, create, get, update, delete |
 | `users` | list, get, get-along-profile-id, patch, update |
 | `agents` | login, logout, state-change, get-activities, get-statistics |
-| `flow` | list, export, import, publish |
+| `flow` | list, get, export, validate, import, patch-draft, publish, delete |
 | `audio-files` | list, get, create, update, delete |
 | `global-variables` | list, create, get, update, delete |
 | `business-hour` | list, create, get, update, delete |
@@ -33,7 +33,7 @@ Alias: `webex contact-center <resource> <action>`
 | `skill-profile` | list, create, get, update, delete |
 | `multimedia-profile` | list, create, get, update, delete |
 | `dial-plan` | list, create, get, update, delete |
-| `dial-number` | list, list-dialed-mapping, get |
+| `dial-number` | list-dialed-mapping, get-dialed-mapping-id, create-dialed-mapping, update-dialed-mapping-id, delete-dialed-mapping-id |
 | `outdial-ani` | list, create, get, update, delete |
 | `address-book` | list, create, get, update, delete |
 | `holiday-list` | list, create, get, update, delete |
@@ -89,8 +89,10 @@ webex cc site list-references --id <id>
 
 # Bulk operations
 webex cc site bulk-export
-webex cc site bulk-save --body '[{...},{...}]'
+webex cc site bulk-save --body '{"items":[{"itemIdentifier":1,"requestAction":"SAVE","item":{...}}]}'
 ```
+
+Bulk save and bulk partial update take an object, not an array: each entry of `items` has an `itemIdentifier` you choose, a `requestAction`, and the object as `item`.
 
 **`update` replaces the whole object.** This applies to every configuration object, such as a site, team, queue or user. Fields left out of the body are cleared. Get the object first and send it back whole with the changes. `ai-agent update` is the exception: it keeps fields that are left out.
 
@@ -110,7 +112,7 @@ webex cc users list [flags]
 # Get user with profile
 webex cc users get --id <id>
 webex cc users get-along-profile-id --id <id>
-webex cc users get-ci-id --ci-id <ciUserId>
+webex cc users get-ci-id --id <ciUserId>
 
 # Update user (agent settings, team, profile)
 webex cc users patch --id <id> --body '{...}'
@@ -118,7 +120,7 @@ webex cc users update --id <id> --body '{...}'
 
 # Bulk
 webex cc users bulk-export
-webex cc users bulk-partial-update --body '[{...}]'
+webex cc users bulk-partial-update --body '{"items":[{"itemIdentifier":1,"requestAction":"SAVE","item":{...}}]}'
 ```
 
 ## Agents (Live Session Control)
@@ -170,6 +172,29 @@ webex cc flow import-legacy --file legacy-flow.json --flow-type FLOW --overwrite
 webex cc functions export --id <id> > function.json
 webex cc functions import --file function.json --overwrite false
 ```
+
+## Custom functions
+
+`functions get` returns a function's code as `fnCode`, but `functions create` and `functions update` read it only from `sourceCode`. An update body copied from `get` output fails with "Invalid source code. Wrapper code is missing or tampered with": rename `fnCode` to `sourceCode`. The code must keep the wrapper that `functions list-options` shows for its runtime.
+
+`functions test` takes the input values as an object. It publishes the latest draft before it runs it:
+
+```bash
+webex cc functions list-options
+webex cc functions get --id <id>
+webex cc functions update --id <id> --body-file function.json
+webex cc functions test --id <id> --body '{"inputs":{"lookup_number":"+15550100"}}'
+```
+
+## Dynamic skills
+
+`users bulk-update-dynamic-skills` assigns a dynamic skill to several users at once. Its example body lists every field of a user's skill record, but the server sets most of them. This body assigns a proficiency skill:
+
+```bash
+webex cc users bulk-update-dynamic-skills --skill-id <skill-id> --body '{"items":[{"itemIdentifier":0,"item":{"userId":"<user-id>","proficiencyValue":10},"requestAction":"SAVE"}]}'
+```
+
+`itemIdentifier` is a number you choose for each item; the response reports each item's result under it. The value goes in the field for the skill's type, such as `proficiencyValue`. If `itemIdentifier` is missing or the value field has the wrong name, Webex returns a 500 with no explanation.
 
 ## AI Agent Studio (unsupported private API)
 
@@ -257,6 +282,26 @@ webex cc channel update --id <id> --body-file channel.json --logo-file logo.png
 
 For task controls, `unhold` (alias `resume`) resumes a held voice call; `pause-digital` and `resume-digital` handle paused non-real-time digital tasks. `append-message` retains `update-2` as an alias. Queue lookups use `list-agent-based`, `list-skill-based`, `list-team-based`, `list-by-skill-profile`, `list-by-dynamic-skills`, and `list-by-user-skill-profile`; pass IDs as flags. Whisper coaching is beta. The refresh also adds conference-participant removal, campaign-time lookup, and contact closure across a campaign chain.
 
+## Search (GraphQL)
+
+`webex cc search` queries completed tasks, agent sessions and flow executions. Each command needs a time window (`--last`, or `--from` and `--to`); `--help` lists its fields.
+
+```bash
+# Every task in the last day
+webex cc search tasks --last 24h --paginate
+
+# Which flows an interaction ran, then each activity they executed
+webex cc search flow-interactions --last 24h --filter '{"interactionId":{"equals":"<task-id>"}}'
+webex cc search flow-trace --last 24h --filter '{"interactionId":{"equals":"<task-id>"}}' --paginate
+
+# Only some fields; --paginate also needs the paging fields
+webex cc search flow-trace --last 24h --paginate \
+  --fields 'traces { activityName outcome } pageInfo { totalRecords }'
+```
+
+- Flow queries return their records under `traces` (flow-trace) or `interactions` (flow-interactions). `--filter` matches only `interactionId`, `flowId` and `flowVersionId` (and `flowStartTime` and `tagId` for interactions); `--channel`, `--direction`, `--status`, `--agent-id` and `--queue-id` do not apply to them.
+- With `--paginate`, `--fields` must include the paging fields: `pageInfo { totalRecords }` for flow queries, `pageInfo { hasNextPage endCursor }` for the others.
+
 ## Audio Files
 
 ```bash
@@ -301,17 +346,23 @@ webex cc <resource> update --id <id> --body '{...}'
 webex cc <resource> delete --id <id>
 webex cc <resource> list-references --id <id>
 webex cc <resource> bulk-export
-webex cc <resource> bulk-save --body '[{...}]'
+webex cc <resource> bulk-save --body '{"items":[{"itemIdentifier":1,"requestAction":"SAVE","item":{...}}]}'
 webex cc <resource> purge-inactive     # removes soft-deleted records (most resources)
 ```
 
-### Dial Numbers (exception — no CRUD)
+### Dial Numbers (dialed number to entry point mappings)
+
+Dial numbers use their own command names, ending in `-dialed-mapping`:
 
 ```bash
-# List DN→EP mappings
-webex cc dial-number list-dialed-mapping [--filter <rsql>]
-webex cc dial-number list [--filter <rsql>]
-webex cc dial-number get --id <id>
+webex cc dial-number list-dialed-mapping [--filter <rsql>] [--include-entry-point-name true]
+webex cc dial-number get-dialed-mapping-id --id <id>
+webex cc dial-number create-dialed-mapping --dialled-number <number> --entry-point-id <id>
+webex cc dial-number update-dialed-mapping-id --id <id> --body '{...}'
+webex cc dial-number delete-dialed-mapping-id --id <id>
+webex cc dial-number list-references-dialed-mapping --id <id>
+webex cc dial-number bulk-export-dialed-mapping
+webex cc dial-number bulk-save-dialed-mapping --body '{"items":[{"itemIdentifier":1,"requestAction":"SAVE","item":{...}}]}'
 ```
 
 ### Outdial ANI (has entries sub-resource)
@@ -319,9 +370,10 @@ webex cc dial-number get --id <id>
 ```bash
 webex cc outdial-ani list
 webex cc outdial-ani get --id <id>
-webex cc outdial-ani list-entry --id <id>          # list ANI entries under an outdial ANI
-webex cc outdial-ani create-entry --body '{...}'
-webex cc outdial-ani delete-entry-id --id <entryId>
+webex cc outdial-ani list-entries-for-ani --out-dial-ani-id <id>   # entries of one outdial ANI
+webex cc outdial-ani list-entries                                  # entries of every outdial ANI
+webex cc outdial-ani create-entry --out-dial-ani-id <id> --body '{...}'
+webex cc outdial-ani delete-entry-id --out-dial-ani-id <id> --id <entryId>
 ```
 
 ### Address Book (has entries sub-resource)
@@ -329,11 +381,11 @@ webex cc outdial-ani delete-entry-id --id <entryId>
 ```bash
 webex cc address-book list
 webex cc address-book get --id <id>
-webex cc address-book list-entry --id <id>         # list contacts
-webex cc address-book create-entry --body '{...}'
-webex cc address-book bulk-save-entry --body '[{...}]'
-webex cc address-book update-entry-id --id <entryId> --body '{...}'
-webex cc address-book delete-entry-id --id <entryId>
+webex cc address-book list-entry --address-book-id <id>         # list contacts
+webex cc address-book create-entry --address-book-id <id> --body '{...}'
+webex cc address-book bulk-save-entry --address-book-id <id> --body '{"items":[{"itemIdentifier":1,"requestAction":"SAVE","item":{...}}]}'
+webex cc address-book update-entry-id --address-book-id <id> --id <entryId> --body '{...}'
+webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 ```
 
 ## Key Gotchas
@@ -344,7 +396,7 @@ webex cc address-book delete-entry-id --id <entryId>
 
 3. **`get` not `get`** — most CC resources use `get --id <id>` (not `get --<resource>-id`). The `agents` resource is an exception: it has no `list` or `get` commands, only session control operations.
 
-4. **`flow` has no CRUD** — `flow` only has `list`, `export`, `import`, `publish`. To create or edit flows, use Webex Contact Center Flow Designer in Control Hub.
+4. **Flows are edited as whole documents** — there is no `flow create` or `flow update`. Export a flow, change the JSON, then `validate` and `import` it, or change a draft with `save-draft` or `patch-draft`, and `publish` it. See Flow authoring and migration above.
 
 5. **Agent statistics time window** — `agents get-activities` and `get-statistics` enforce a **24-hour** max window per request. Use multiple calls to cover longer periods.
 
@@ -364,7 +416,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get-burnout-id` | `--id` *(required)* |
 | `list-burnout` | `--filter`, `--attributes`, `--page`, `--page-size` |
 | `subscribe-realtime-burnout-events` | `--destination-url`, `--event-types`, `--name`, `--description`, `--secret`, `--org-id`, `--body`, `--body-file` |
-| `record-realtime-burnout-events` | `--body`, `--body-file` |
+| `record-realtime-burnout-events` | `--body` *(example in `--help`)*, `--body-file` |
 | `update-burnout-id` | `--id` *(required)*, `--agent-inclusion-type`, `--enabled`, `--organization-id`, `--version`, `--wellness-break-reminders`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
 
 ### auto-csat
@@ -376,7 +428,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list` | `--filter`, `--attributes`, `--page`, `--page-size` |
 | `list-mapped-question` | `--auto-csat-id` *(required)*, `--filter`, `--attributes`, `--page`, `--page-size` |
 | `create-mapped-question` | `--auto-csat-id` *(required)*, `--question-id`, `--questionnaire-id`, `--organization-id`, `--id`, `--version`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save-mapped-question` | `--auto-csat-id` *(required)*, `--body`, `--body-file` |
+| `bulk-save-mapped-question` | `--auto-csat-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--agent-inclusion-type`, `--enabled`, `--selected-global-variable-id`, `--survey-data-source`, `--organization-id`, `--version`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
 | `delete-mapped-question-id` | `--auto-csat-id` *(required)*, `--id` *(required)* |
 
@@ -396,9 +448,9 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### holiday-list
@@ -409,9 +461,9 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### overrides
@@ -422,9 +474,9 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### address-book
@@ -439,7 +491,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-entry` | `--address-book-id` *(required)*, `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
 | `create` | `--name`, `--parent-type`, `--organization-id`, `--id`, `--version`, `--description`, `--site-id`, `--body`, `--body-file` |
 | `create-entry` | `--address-book-id` *(required)*, `--name`, `--number`, `--organization-id`, `--id`, `--version`, `--body`, `--body-file` |
-| `bulk-save-entry` | `--address-book-id` *(required)*, `--body`, `--body-file` |
+| `bulk-save-entry` | `--address-book-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-entry-id` | `--address-book-id` *(required)*, `--id` *(required)*, `--name`, `--number`, `--organization-id`, `--version`, `--body`, `--body-file` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--name`, `--parent-type`, `--organization-id`, `--version`, `--description`, `--site-id`, `--body`, `--body-file` |
 | `delete-entry-id` | `--address-book-id` *(required)*, `--id` *(required)* |
@@ -452,8 +504,8 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)*, `--include-url` |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--description`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
@@ -466,10 +518,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `create` | `--active`, `--default-code`, `--name`, `--work-type-code`, `--work-type-id`, `--organization-id`, `--id`, `--version`, `--description`, `--is-system-code`, `--burnout-inclusion`, `--system-default`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--default-code`, `--name`, `--work-type-code`, `--work-type-id`, `--organization-id`, `--version`, `--description`, `--is-system-code`, `--burnout-inclusion`, `--system-default`, `--body`, `--body-file` |
-| `bulk-partial-update` | `--body`, `--body-file` |
+| `bulk-partial-update` | `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### contact-number
@@ -481,7 +533,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
 | `create` | `--number`, `--organization-id`, `--id`, `--version`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--number`, `--organization-id`, `--version`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
@@ -501,17 +553,17 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-team-csqs-team-id` | `--id` *(required)* |
 | `list-agent-csqs-ci-user-id` | `--ci-user-id` *(required)* |
 | `list-skill-csqs-ci-user-id` | `--id` *(required)* |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
-| `delete-references` (aliases: `delete-csq-references`) | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
+| `delete-references` (aliases: `delete-csq-references`) | `--body` *(example in `--help`)*, `--body-file` |
 | `list-manually-assignable` (aliases: `list-manually-assignable-csqs`) | `--agent-id`, `--team-id`, `--body`, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `create-remove-agents-users-agent` | `--id` *(required)*, `--add`, `--remove`, `--body`, `--body-file` |
 | `list-mapping-summary-grouped-assistant-skill` | `--page`, `--page-size`, `--assistant-skill-ids`, `--body`, `--body-file` |
-| `list-by-dynamic-skills` (aliases: `list-csqs-skills-profile`) | `--body`, `--body-file` |
-| `list-by-user-skill-profile` (aliases: `list-csqs-user-profile`) | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
-| `bulk-partial-update` | `--body`, `--body-file` |
+| `list-by-dynamic-skills` (aliases: `list-csqs-skills-profile`) | `--body` *(example in `--help`)*, `--body-file` |
+| `list-by-user-skill-profile` (aliases: `list-csqs-user-profile`) | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-partial-update` | `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### desktop-layout
@@ -523,7 +575,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size`, `--single-object-response`, `--provisioning-view` |
 | `create` | `--default-json-modified`, `--edited-by`, `--global`, `--json-file-content`, `--json-file-name`, `--name`, `--status`, `--validated`, `--organization-id`, `--id`, `--version`, `--description`, `--validated-time`, `--default-json-modified-time`, `--modified-time`, `--team-ids`, `--system-default`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--default-json-modified`, `--edited-by`, `--global`, `--json-file-content`, `--json-file-name`, `--name`, `--status`, `--validated`, `--organization-id`, `--version`, `--description`, `--validated-time`, `--default-json-modified-time`, `--modified-time`, `--team-ids`, `--system-default`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
@@ -536,10 +588,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--access-buddy-team`, `--access-entry-point`, `--access-idle-code`, `--access-queue`, `--access-wrap-up-code`, `--active`, `--agent-dnvalidation`, `--name`, `--parent-type`, `--viewable-statistics`, `--organization-id`, `--id`, `--version`, `--description`, `--site-id`, `--screen-popup`, `--last-agent-routing`, `--schedule-and-manage-call-back`, `--auto-wrap-up`, `--auto-answer`, `--agent-personal-greeting`, `--auto-wrap-after-seconds`, `--agent-available-after-outdial`, `--allow-auto-wrap-up-extension`, `--wrap-up-codes`, `--idle-codes`, `--queues`, `--entry-points`, `--buddy-teams`, `--consult-to-queue`, `--outdial-enabled`, `--outdial-entry-point-id`, `--outdial-aniid`, `--address-book-id`, `--dial-plan-enabled`, `--dial-plans`, `--agent-dnvalidation-criteria`, `--agent-dnvalidation-criterions`, `--login-voice-options`, `--threshold-rules`, `--timeout-desktop-inactivity-custom-enabled`, `--show-user-details-ms`, `--state-synchronization-ms`, `--show-user-details-webex`, `--state-synchronization-webex`, `--manage-channel-availability`, `--timeout-desktop-inactivity-mins`, `--system-default`, `--created-time`, `--last-updated-time`, `--auto-accept-digital-interactions`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `create` | `--access-buddy-team`, `--access-entry-point`, `--access-idle-code`, `--access-queue`, `--access-wrap-up-code`, `--active`, `--agent-dnvalidation`, `--name`, `--parent-type`, `--viewable-statistics`, `--organization-id`, `--id`, `--version`, `--description`, `--site-id`, `--screen-popup`, `--last-agent-routing`, `--schedule-and-manage-call-back`, `--auto-wrap-up`, `--auto-answer`, `--agent-personal-greeting`, `--auto-wrap-after-seconds`, `--agent-available-after-outdial`, `--allow-auto-wrap-up-extension`, `--wrap-up-codes`, `--idle-codes`, `--queues`, `--entry-points`, `--buddy-teams`, `--consult-to-queue`, `--outdial-enabled`, `--outdial-entry-point-id`, `--outdial-aniid`, `--address-book-id`, `--dial-plan-enabled`, `--dial-plans`, `--agent-dnvalidation-criteria`, `--agent-dnvalidation-criterions`, `--login-voice-options`, `--threshold-rules`, `--timeout-desktop-inactivity-custom-enabled`, `--show-user-details-ms`, `--state-synchronization-ms`, `--show-user-details-webex`, `--state-synchronization-webex`, `--manage-channel-availability`, `--timeout-desktop-inactivity-mins`, `--system-default`, `--created-time`, `--last-updated-time`, `--auto-accept-digital-interactions`, `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--access-buddy-team`, `--access-entry-point`, `--access-idle-code`, `--access-queue`, `--access-wrap-up-code`, `--active`, `--agent-dnvalidation`, `--name`, `--parent-type`, `--viewable-statistics`, `--organization-id`, `--version`, `--description`, `--site-id`, `--screen-popup`, `--last-agent-routing`, `--schedule-and-manage-call-back`, `--auto-wrap-up`, `--auto-answer`, `--agent-personal-greeting`, `--auto-wrap-after-seconds`, `--agent-available-after-outdial`, `--allow-auto-wrap-up-extension`, `--wrap-up-codes`, `--idle-codes`, `--queues`, `--entry-points`, `--buddy-teams`, `--consult-to-queue`, `--outdial-enabled`, `--outdial-entry-point-id`, `--outdial-aniid`, `--address-book-id`, `--dial-plan-enabled`, `--dial-plans`, `--agent-dnvalidation-criteria`, `--agent-dnvalidation-criterions`, `--login-voice-options`, `--threshold-rules`, `--timeout-desktop-inactivity-custom-enabled`, `--show-user-details-ms`, `--state-synchronization-ms`, `--show-user-details-webex`, `--state-synchronization-webex`, `--manage-channel-availability`, `--timeout-desktop-inactivity-mins`, `--system-default`, `--created-time`, `--last-updated-time`, `--auto-accept-digital-interactions`, `--body`, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--access-buddy-team`, `--access-entry-point`, `--access-idle-code`, `--access-queue`, `--access-wrap-up-code`, `--active`, `--agent-dnvalidation`, `--name`, `--parent-type`, `--viewable-statistics`, `--organization-id`, `--version`, `--description`, `--site-id`, `--screen-popup`, `--last-agent-routing`, `--schedule-and-manage-call-back`, `--auto-wrap-up`, `--auto-answer`, `--agent-personal-greeting`, `--auto-wrap-after-seconds`, `--agent-available-after-outdial`, `--allow-auto-wrap-up-extension`, `--wrap-up-codes`, `--idle-codes`, `--queues`, `--entry-points`, `--buddy-teams`, `--consult-to-queue`, `--outdial-enabled`, `--outdial-entry-point-id`, `--outdial-aniid`, `--address-book-id`, `--dial-plan-enabled`, `--dial-plans`, `--agent-dnvalidation-criteria`, `--agent-dnvalidation-criterions`, `--login-voice-options`, `--threshold-rules`, `--timeout-desktop-inactivity-custom-enabled`, `--show-user-details-ms`, `--state-synchronization-ms`, `--show-user-details-webex`, `--state-synchronization-webex`, `--manage-channel-availability`, `--timeout-desktop-inactivity-mins`, `--system-default`, `--created-time`, `--last-updated-time`, `--auto-accept-digital-interactions`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### dial-number
@@ -552,7 +604,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get-dialed-mapping-id` | `--id` *(required)* |
 | `list-references-dialed-mapping` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `create-dialed-mapping` | `--entry-point-id`, `--entry-point-name`, `--organization-id`, `--id`, `--version`, `--dialled-number`, `--extension`, `--routing-prefix`, `--esn`, `--route-point-id`, `--default-ani`, `--location`, `--region-id`, `--created-time`, `--last-updated-time`, `--dialled-number-digits`, `--body`, `--body-file` |
-| `bulk-save-dialed-mapping` | `--body`, `--body-file` |
+| `bulk-save-dialed-mapping` | `--body` *(example in `--help`)*, `--body-file` |
 | `update-dialed-mapping-id` | `--id` *(required)*, `--entry-point-id`, `--entry-point-name`, `--organization-id`, `--version`, `--dialled-number`, `--extension`, `--routing-prefix`, `--esn`, `--route-point-id`, `--default-ani`, `--location`, `--region-id`, `--created-time`, `--last-updated-time`, `--dialled-number-digits`, `--body`, `--body-file` |
 | `delete-all-dialed-mapping` | — |
 | `delete-dialed-mapping-id` | `--id` *(required)* |
@@ -566,7 +618,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `create` | `--active`, `--name`, `--regular-expression`, `--organization-id`, `--id`, `--version`, `--description`, `--prefix`, `--stripped-chars`, `--system-default`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--name`, `--regular-expression`, `--organization-id`, `--version`, `--description`, `--prefix`, `--stripped-chars`, `--system-default`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
@@ -578,10 +630,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--type`, `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)*, `--include-names` |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### global-variables
@@ -594,7 +646,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
 | `create` | `--active`, `--agent-editable`, `--agent-viewable`, `--default-value`, `--name`, `--reportable`, `--variable-type`, `--organization-id`, `--id`, `--version`, `--description`, `--sensitive`, `--desktop-label`, `--system-default`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--agent-editable`, `--agent-viewable`, `--default-value`, `--name`, `--reportable`, `--variable-type`, `--organization-id`, `--version`, `--description`, `--sensitive`, `--desktop-label`, `--system-default`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
@@ -607,10 +659,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### outdial-ani
@@ -624,11 +676,11 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `get-entry-id` | `--out-dial-ani-id` *(required)*, `--id` *(required)* |
 | `list-entries-for-ani` (aliases: `list-entry-2`) | `--out-dial-ani-id` *(required)*, `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `create-entry` | `--out-dial-ani-id` *(required)*, `--name`, `--number`, `--organization-id`, `--id`, `--version`, `--default-anientry`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save-entries` (aliases: `bulk-save-entry`) | `--out-dial-ani-id` *(required)*, `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `bulk-save-entries` (aliases: `bulk-save-entry`) | `--out-dial-ani-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-entry-id` | `--out-dial-ani-id` *(required)*, `--id` *(required)*, `--name`, `--number`, `--organization-id`, `--version`, `--default-anientry`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 | `delete-entry-id` | `--out-dial-ani-id` *(required)*, `--id` *(required)* |
@@ -642,7 +694,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `create` | `--active`, `--multimedia-profile-id`, `--name`, `--organization-id`, `--id`, `--version`, `--description`, `--system-default`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--multimedia-profile-id`, `--name`, `--organization-id`, `--version`, `--description`, `--system-default`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
@@ -655,11 +707,11 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `populate-json-attributes-field-skill-id-org` | `--id` *(required)* |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### skill-profile
@@ -670,9 +722,9 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)*, `--include-skill-details` |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--active-skills`, `--name`, `--organization-id`, `--id`, `--version`, `--description`, `--active-enum-skills`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--active-skills`, `--name`, `--organization-id`, `--version`, `--description`, `--active-enum-skills`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
+| `create` | `--active-skills`, `--name`, `--organization-id`, `--id`, `--version`, `--description`, `--active-enum-skills`, `--created-time`, `--last-updated-time`, `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--active-skills`, `--name`, `--organization-id`, `--version`, `--description`, `--active-enum-skills`, `--created-time`, `--last-updated-time`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### team
@@ -683,10 +735,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `bulk-export` | `--page`, `--page-size` |
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
-| `create` | `--active`, `--name`, `--rank-queues-for-team`, `--site-id`, `--team-status`, `--team-type`, `--organization-id`, `--id`, `--version`, `--dialed-number`, `--capacity`, `--desktop-layout-id`, `--skill-profile-id`, `--multi-media-profile-id`, `--user-ids`, `--description`, `--system-default`, `--queue-rankings`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `create` | `--active`, `--name`, `--rank-queues-for-team`, `--site-id`, `--team-status`, `--team-type`, `--organization-id`, `--id`, `--version`, `--dialed-number`, `--capacity`, `--desktop-layout-id`, `--skill-profile-id`, `--multi-media-profile-id`, `--user-ids`, `--description`, `--system-default`, `--queue-rankings`, `--created-time`, `--last-updated-time`, `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--name`, `--rank-queues-for-team`, `--site-id`, `--team-status`, `--team-type`, `--organization-id`, `--version`, `--dialed-number`, `--capacity`, `--desktop-layout-id`, `--skill-profile-id`, `--multi-media-profile-id`, `--user-ids`, `--description`, `--system-default`, `--queue-rankings`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--name`, `--rank-queues-for-team`, `--site-id`, `--team-status`, `--team-type`, `--organization-id`, `--version`, `--dialed-number`, `--capacity`, `--desktop-layout-id`, `--skill-profile-id`, `--multi-media-profile-id`, `--user-ids`, `--description`, `--system-default`, `--queue-rankings`, `--created-time`, `--last-updated-time`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### user-profiles
@@ -698,10 +750,10 @@ webex cc address-book delete-entry-id --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)*, `--include-names` |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `get-acl-id` | `--id` *(required)*, `--names` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
-| `create` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### users
@@ -717,13 +769,13 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `get-dynamic-skill-id` | `--skill-id` *(required)*, `--search`, `--page`, `--page-size` |
 | `list-by-call-monitoring-config` (aliases: `list-call-monitoring-id`) | `--id` *(required)*, `--page`, `--page-size` |
-| `get-agents-matching-skill-requirements` | `--search`, `--page`, `--page-size`, `--body`, `--body-file` |
+| `get-agents-matching-skill-requirements` | `--search`, `--page`, `--page-size`, `--body` *(example in `--help`)*, `--body-file` |
 | `list-by-ids` (aliases: `get-ids`) | `--page`, `--page-size`, `--user-ids`, `--search`, `--queue-id`, `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
-| `bulk-partial-update` | `--body`, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-partial-update` | `--body` *(example in `--help`)*, `--body-file` |
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--value-type`, `--body`, `--body-file` |
-| `bulk-partial-update-dynamic-skills` (aliases: `bulk-update-dynamic-skills`) | `--skill-id` *(required)*, `--body`, `--body-file` |
-| `reskill-agents` | `--id` *(required)*, `--body`, `--body-file` |
+| `bulk-partial-update-dynamic-skills` (aliases: `bulk-update-dynamic-skills`) | `--skill-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `reskill-agents` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 
 ### work-types
 
@@ -734,7 +786,7 @@ webex cc address-book delete-entry-id --id <entryId>
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
 | `create` | `--active`, `--name`, `--work-type-code`, `--organization-id`, `--id`, `--version`, `--description`, `--system-default`, `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--active`, `--name`, `--work-type-code`, `--organization-id`, `--version`, `--description`, `--system-default`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
@@ -824,7 +876,7 @@ Group aliases: `call-monitoring`.
 | Command | Flags |
 |---|---|
 | `get` | `--channel-types`, `--from`, `--to`, `--page-size`, `--org-id`, `--last` |
-| `create` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `accept` | `--task-id` *(required)* |
 | `end` | `--task-id` *(required)* |
 | `wrap-up` | `--task-id` *(required)*, `--wrap-up-reason`, `--aux-code-id`, `--body`, `--body-file` |
@@ -844,11 +896,11 @@ Group aliases: `call-monitoring`.
 | `accept-preview` | `--campaign-id` *(required)*, `--task-id` *(required)* |
 | `skip-preview` | `--campaign-id` *(required)*, `--task-id` *(required)* |
 | `delete-preview` | `--campaign-id` *(required)*, `--task-id` *(required)* |
-| `append-message` (aliases: `update-2`) | `--task-id` *(required)*, `--body`, `--body-file` |
+| `append-message` (aliases: `update-2`) | `--task-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `drop-participant-conference` | `--task-id` *(required)*, `--participant-id` *(required)* |
 | `pause-digital` | `--task-id` *(required)* |
 | `resume-digital` | `--task-id` *(required)* |
-| `update` | `--task-id` *(required)*, `--body`, `--body-file` |
+| `update` | `--task-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 
 ### journey
 
@@ -876,18 +928,18 @@ Group aliases: `call-monitoring`.
 | `stream-events-identity` | `--workspace-id` *(required)*, `--identity` *(required)*, `--filter`, `--data` |
 | `create-wxcc-subscription` | `--workspace-id` *(required)* |
 | `create-workspace` | `--organization-id`, `--description`, `--name`, `--body`, `--body-file` |
-| `create-template` | `--workspace-id` *(required)*, `--body`, `--body-file` |
+| `create-template` | `--workspace-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-person` | `--workspace-id` *(required)*, `--first-name`, `--last-name`, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--body`, `--body-file` |
 | `merges-identities-primary-identity` | `--workspace-id` *(required)*, `--primary-person-id` *(required)*, `--person-ids-to-merge`, `--body`, `--body-file` |
 | `creates-merges-aliases-individual-jds` | `--workspace-id` *(required)*, `--first-name`, `--last-name`, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--body`, `--body-file` |
-| `create-action` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body`, `--body-file` |
-| `event-posting` | `--workspace-id`, `--body`, `--body-file` |
+| `create-action` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `event-posting` | `--workspace-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-workspace` | `--workspace-id` *(required)*, `--description`, `--name`, `--body`, `--body-file` |
-| `update-profileviewtemplate` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body`, `--body-file` |
-| `update-action` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)*, `--body`, `--body-file` |
-| `create-remove-replace-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body`, `--body-file` |
+| `update-profileviewtemplate` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `update-action` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `create-remove-replace-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--body`, `--body-file` |
-| `delete-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body`, `--body-file` |
+| `delete-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-workspace` | `--workspace-id` *(required)* |
 | `delete-template-template-id` | `--workspace-id` *(required)*, `--template-id` *(required)* |
 | `delete-person-id` | `--workspace-id` *(required)*, `--person-id` *(required)* |
@@ -899,15 +951,15 @@ Group aliases: `call-monitoring`.
 | Command | Flags |
 |---|---|
 | `get-valid-times` | `--campaign-id`, `--interaction-id`, `--agent-id`, `--tracking-id` |
-| `start-request` | `--body`, `--body-file` |
-| `update-request` | `--campaign-id` *(required)*, `--body`, `--body-file` |
+| `start-request` | `--body` *(example in `--help`)*, `--body-file` |
+| `update-request` | `--campaign-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `stop-request` | `--campaign-id` *(required)* |
 
 ### captures
 
 | Command | Flags |
 |---|---|
-| `list` | `--body`, `--body-file` |
+| `list` | `--body` *(example in `--help`)*, `--body-file` |
 
 ### flow
 
@@ -925,10 +977,10 @@ Group aliases: `flows`.
 | `publish` | `--flow-id` *(required)*, `--skip-validation`, `--flow-type`, `--comment`, `--tag-ids`, `--body`, `--body-file` |
 | `lock` | `--flow-id` *(required)*, `--flow-type` |
 | `unlock` | `--flow-id` *(required)*, `--flow-type` |
-| `validate` | `--body`, `--body-file` |
-| `import` | `--overwrite`, `--flow-type`, `--body`, `--body-file` |
-| `save-draft` | `--flow-id` *(required)*, `--expected-version`, `--flow-type`, `--body`, `--body-file` |
-| `patch-draft` | `--flow-id` *(required)*, `--expected-version`, `--flow-type`, `--body`, `--body-file` |
+| `validate` | `--body` *(example in `--help`)*, `--body-file` |
+| `import` | `--overwrite`, `--flow-type`, `--body` *(example in `--help`)*, `--body-file` |
+| `save-draft` | `--flow-id` *(required)*, `--expected-version`, `--flow-type`, `--body` *(example in `--help`)*, `--body-file` |
+| `patch-draft` | `--flow-id` *(required)*, `--expected-version`, `--flow-type`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--flow-id` *(required)*, `--force`, `--skip-rs-epcheck`, `--flow-type` |
 
 ### callbacks
@@ -950,8 +1002,8 @@ Group aliases: `flows`.
 | `get-question-mapped-autocsat-id` | `--id` *(required)* |
 | `list-question-mapped-autocsat` | `--filter`, `--attributes`, `--page`, `--page-size` |
 | `create-question-mapped-autocsat` | `--question-id`, `--questionnaire-id`, `--organization-id`, `--id`, `--version`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
-| `bulk-save-question-mapped-autocsat` | `--body`, `--body-file` |
-| `patch` (aliases: `patch-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `bulk-save-question-mapped-autocsat` | `--body` *(example in `--help`)*, `--body-file` |
+| `patch` (aliases: `patch-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-question-mapped-autocsat-id` | `--id` *(required)* |
 
 ### agent-personal-greeting-files
@@ -960,9 +1012,9 @@ Group aliases: `flows`.
 |---|---|
 | `get` (aliases: `get-id`, `get-id-v2-api`) | `--id` *(required)*, `--include-url` |
 | `list` | `--filter`, `--search`, `--attributes`, `--page`, `--page-size`, `--include-agent-details` |
-| `create` (aliases: `create-v2-api`) | `--body`, `--body-file` |
-| `delete-references` (aliases: `delete-references-1`) | `--body`, `--body-file` |
-| `update` (aliases: `update-id`, `update-id-v2-api`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` (aliases: `create-v2-api`) | `--body` *(example in `--help`)*, `--body-file` |
+| `delete-references` (aliases: `delete-references-1`) | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`, `update-id-v2-api`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `patch` (aliases: `patch-id`, `patch-id-v2-api`) | `--id` *(required)*, `--attribute-tag`, `--greeting-purpose-id`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`, `delete-id-v2-api`) | `--id` *(required)* |
 
@@ -975,16 +1027,16 @@ Group aliases: `flows`.
 | `create-person` | `--workspace-id` *(required)*, `--first-name`, `--last-name`, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--body`, `--body-file` |
 | `merges-identities-primary-identity` | `--workspace-id` *(required)*, `--primary-person-id` *(required)*, `--person-ids-to-merge`, `--body`, `--body-file` |
 | `creates-merges-aliases-individual-jds` | `--workspace-id` *(required)*, `--override`, `--first-name`, `--last-name`, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--social-id`, `--body`, `--body-file` |
-| `create-remove-replace-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body`, `--body-file` |
+| `create-remove-replace-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--body`, `--body-file` |
-| `delete-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body`, `--body-file` |
+| `delete-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-person-id` | `--workspace-id` *(required)*, `--person-id` *(required)* |
 
 ### journey-data-ingestion
 
 | Command | Flags |
 |---|---|
-| `event-posting` | `--workspace-id`, `--body`, `--body-file` |
+| `event-posting` | `--workspace-id`, `--body` *(example in `--help`)*, `--body-file` |
 
 ### journey-profile-creation-insights
 
@@ -1001,8 +1053,8 @@ Group aliases: `flows`.
 | `stream-views-template-id` | `--workspace-id` *(required)*, `--identity` *(required)*, `--template-id` *(required)* |
 | `get-historic-events` | `--workspace-id` *(required)*, `--identity`, `--sort-by`, `--sort`, `--filter`, `--data`, `--page`, `--page-size` |
 | `stream-events-identity` | `--workspace-id` *(required)*, `--identity` *(required)*, `--filter`, `--data` |
-| `create-template` | `--workspace-id` *(required)*, `--body`, `--body-file` |
-| `update-profileviewtemplate` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body`, `--body-file` |
+| `create-template` | `--workspace-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `update-profileviewtemplate` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-template-template-id` | `--workspace-id` *(required)*, `--template-id` *(required)* |
 
 ### journey-subscription
@@ -1021,8 +1073,8 @@ Group aliases: `flows`.
 | `get-all-template` | `--workspace-id` *(required)*, `--template-id` *(required)* |
 | `get-name` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-name` *(required)* |
 | `get-actionid` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)* |
-| `create` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body`, `--body-file` |
-| `update` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)*, `--body`, `--body-file` |
+| `create` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `update` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-configuration-actionid` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)* |
 
 ### journey-workspace-management
@@ -1050,10 +1102,10 @@ Group aliases: `flows`.
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
-| `create` | `--body`, `--body-file` |
-| `update-default` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
-| `bulk-partial-update` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `update-default` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-partial-update` | `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### contact-list-management
@@ -1062,7 +1114,7 @@ Group aliases: `flows`.
 |---|---|
 | `get-within-campaign` | `--campaign-id` *(required)*, `--status`, `--source` |
 | `create` | `--campaign-id` *(required)*, `--supported-channels`, `--activation-time-lag-minutes`, `--activation-date-time`, `--body`, `--body-file` |
-| `create-within` | `--campaign-id` *(required)*, `--contact-list-id` *(required)*, `--body`, `--body-file` |
+| `create-within` | `--campaign-id` *(required)*, `--contact-list-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-status-within` | `--campaign-id` *(required)*, `--contact-list-id` *(required)*, `--contact-id` *(required)*, `--contact-status`, `--body`, `--body-file` |
 | `update-status` | `--campaign-id` *(required)*, `--contact-list-id` *(required)*, `--contact-list-status`, `--body`, `--body-file` |
 | `update-status-across-campaign-chain` | `--campaign-id` *(required)*, `--contact-id` *(required)*, `--contact-list-id`, `--fields`, `--contact-status`, `--search-across-the-campaign-chain`, `--body`, `--body-file` |
@@ -1078,7 +1130,7 @@ Group aliases: `flows`.
 
 | Command | Flags |
 |---|---|
-| `get-suggestions` | `--body`, `--body-file` |
+| `get-suggestions` | `--body` *(example in `--help`)*, `--body-file` |
 
 ### activities
 
@@ -1101,14 +1153,14 @@ Group aliases: `flows`.
 | `list` | `--is-partial-match`, `--is-case-sensitive`, `--name`, `--language`, `--status`, `--sort-by`, `--page`, `--size`, `--ids`, `--fields`, `--is-validation` |
 | `get` | `--id` *(required)*, `--version-or-tag`, `--meta-data-only` |
 | `list-options` | `--language`, `--runtime` |
-| `create` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `import` | `--overwrite`, `--associated-rcs`, `--file` *(required)* |
 | `unlock` | `--id` *(required)* |
 | `lock` | `--id` *(required)* |
-| `test` | `--id` *(required)*, `--body`, `--body-file` |
+| `test` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `publish` | `--id` *(required)*, `--tags`, `--comment`, `--body`, `--body-file` |
 | `export` | `--id` *(required)*, `--version-or-tag` |
-| `update` | `--id` *(required)*, `--body`, `--body-file` |
+| `update` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--id` *(required)*, `--is-force-deletion` |
 
 ### templates
@@ -1137,9 +1189,9 @@ Group aliases: `flows`.
 | `get` (aliases: `get-id`) | `--id` *(required)*, `--include-channel-name` |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size`, `--sort`, `--include-count`, `--single-object-response`, `--include-channel-name`, `--exclude-epassociated` |
-| `create` | `--body`, `--body-file` |
-| `bulk-save` | `--body`, `--body-file` |
-| `update` (aliases: `update-id`) | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--value-type`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
@@ -1151,7 +1203,7 @@ Group aliases: `flows`.
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size`, `--sort`, `--include-count`, `--single-object-response`, `--include-logo-url-versioned` |
 | `create` | `--body` or `--body-file` *(required)*, `--logo-file` |
-| `bulk-save` | `--body`, `--body-file` |
+| `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--body` or `--body-file` *(required)*, `--logo-file` |
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--description`, `--logo-type`, `--logo-icon-name`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
@@ -1171,7 +1223,7 @@ Group aliases: `flows`.
 
 | Command | Flags |
 |---|---|
-| `update-task-global-variables` | `--body`, `--body-file` |
+| `update-task-global-variables` | `--body` *(example in `--help`)*, `--body-file` |
 
 ### call-monitoring-config
 
@@ -1179,10 +1231,10 @@ Group aliases: `flows`.
 |---|---|
 | `get` | `--id` *(required)*, `--include-filter-details` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size`, `--include-user-details`, `--include-filters-count`, `--include-total-call-monitoring-count-in-org` |
-| `create` | `--body`, `--body-file` |
-| `delete-references` | `--body`, `--body-file` |
-| `update` | `--id` *(required)*, `--body`, `--body-file` |
-| `patch` | `--id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `delete-references` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `patch` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--id` *(required)* |
 
 ### organization-setting
@@ -1191,8 +1243,8 @@ Group aliases: `flows`.
 |---|---|
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
 | `get` | `--id` *(required)* |
-| `update` | `--id` *(required)*, `--body`, `--body-file` |
-| `patch` | `--id` *(required)*, `--body`, `--body-file` |
+| `update` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `patch` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 
 ### tenant-configuration
 
@@ -1211,12 +1263,12 @@ Group aliases: `flows`.
 | `get-configuration` | `--agent-id` *(required)* |
 | `list-versions` | `--agent-id` *(required)*, `--order_by`, `--limit`, `--offset` |
 | `export` | `--agent-id` *(required)* |
-| `create` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `publish` | `--agent-id` *(required)*, `--description`, `--body`, `--body-file` |
-| `create-tool` | `--agent-id` *(required)*, `--body`, `--body-file` |
-| `update-tool` | `--agent-id` *(required)*, `--body`, `--body-file` |
+| `create-tool` | `--agent-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `update-tool` | `--agent-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-tool` | `--agent-id` *(required)*, `--tool_id`, `--body`, `--body-file` |
-| `update` | `--agent-id` *(required)*, `--body`, `--body-file` |
+| `update` | `--agent-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--agent-id` *(required)* |
 
 ### ai-agent-session
@@ -1243,7 +1295,7 @@ Group aliases: `flows`.
 | `list-categories` | `--kb_id`, `--limit`, `--offset` |
 | `list-documents` | `--kb_id`, `--limit`, `--offset` |
 | `get-document` | `--document-id` *(required)* |
-| `create` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `create-category` | `--name`, `--kb_id`, `--body`, `--body-file` |
 | `upload` | `--file` *(required)*, `--kb-id` *(required)* |
 | `approve-ingestion` | `--document-id` *(required)*, `--action`, `--body`, `--body-file` |
