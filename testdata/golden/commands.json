@@ -24736,6 +24736,17 @@
     "required": true
    },
    {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the image: a .jpeg or .png file of at most 625 KB",
+    "required": true
+   },
+   {
+    "name": "file-name",
+    "type": "string",
+    "usage": "Name of the image in Webex (default: the file's name)"
+   },
+   {
     "name": "help",
     "shorthand": "h",
     "type": "bool",
@@ -52521,17 +52532,17 @@
   "path": "webex cc channel create",
   "use": "create",
   "short": "Create a new Channel",
-  "long": "Create a new Channel in a given organization. Supports custom channels for work items.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"logoFileInfo\": {\n      \"channelType\": \"CUSTOM_MESSAGING\",\n      \"logoType\": \"MOMENTUM\",\n      \"name\": \"B\\f\\f ᠎\",\n      \"organizationId\": \"719Ba941CDCE-D3fE-13bb-14CFEAc97b31\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"logoIconName\": \"<string>\",\n      \"numberOfAsset\": \"<long>\",\n      \"messagingPolicy\": {\n        \"allowFileAttachments\": \"<boolean>\",\n        \"maxMessageCharacters\": \"<integer>\",\n        \"maxNumberOfAttachments\": \"<integer>\",\n        \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n        \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n        \"allowedFileTypes\": {\n          \"key_0\": [\n            \"dotx\",\n            \"rtf\"\n          ],\n          \"key_1\": [\n            \"webp\",\n            \"ppam\"\n          ]\n        }\n      },\n      \"createdTime\": \"<long>\",\n      \"lastUpdatedTime\": \"<long>\"\n    },\n    \"logoFile\": \"<binary>\"\n  }",
+  "long": "Create a new Channel in a given organization. Supports custom channels for work items.",
   "flags": [
    {
     "name": "body",
     "type": "string",
-    "usage": "Raw JSON body"
+    "usage": "The channel as JSON, sent as the form part logoFileInfo"
    },
    {
     "name": "body-file",
     "type": "string",
-    "usage": "Path to JSON body file"
+    "usage": "Path to a file that holds the value of --body"
    },
    {
     "name": "help",
@@ -52539,6 +52550,11 @@
     "type": "bool",
     "default": "false",
     "usage": "help for create"
+   },
+   {
+    "name": "logo-file",
+    "type": "string",
+    "usage": "Path to the logo, a 20x20 pixel image, for a channel whose logoType is LOGO_URL"
    },
    {
     "name": "orgid",
@@ -52783,6 +52799,16 @@
   "long": "Update an existing Channel by ID in a given organization.",
   "flags": [
    {
+    "name": "body",
+    "type": "string",
+    "usage": "The channel as JSON, sent as the form part logoFileInfo"
+   },
+   {
+    "name": "body-file",
+    "type": "string",
+    "usage": "Path to a file that holds the value of --body"
+   },
+   {
     "name": "help",
     "shorthand": "h",
     "type": "bool",
@@ -52794,6 +52820,11 @@
     "type": "string",
     "usage": "Resource ID of the Channel",
     "required": true
+   },
+   {
+    "name": "logo-file",
+    "type": "string",
+    "usage": "Path to the logo, a 20x20 pixel image, for a channel whose logoType is LOGO_URL"
    },
    {
     "name": "orgid",
@@ -57488,9 +57519,10 @@
   "long": "Returns the imported flow/subflow in response.\n\nScope: `cjp:config_write`. Roles: [`Organizational Full Admin`, `Supervisor`, `Contact Center Service Admin`, `User Admin`]",
   "flags": [
    {
-    "name": "content-length",
+    "name": "file",
     "type": "string",
-    "usage": "Content length value in number of bytes."
+    "usage": "Path to the flow in the legacy format, as flow export-legacy writes it",
+    "required": true
    },
    {
     "name": "flow-type",
@@ -58062,6 +58094,12 @@
     "name": "associated-rcs",
     "type": "string",
     "usage": "Optional list of associated routing-context IDs."
+   },
+   {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the function, as functions export writes it",
+    "required": true
    },
    {
     "name": "help",
@@ -72264,6 +72302,17 @@
     "type": "string",
     "usage": "Unique identifier for the device.",
     "required": true
+   },
+   {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the image: a .jpeg or .png file of at most 625 KB",
+    "required": true
+   },
+   {
+    "name": "file-name",
+    "type": "string",
+    "usage": "Name of the image in Webex (default: the file's name)"
    },
    {
     "name": "help",
