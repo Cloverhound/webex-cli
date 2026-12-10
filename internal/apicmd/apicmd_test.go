@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Cloverhound/webex-cli/internal/aiagent"
 	"github.com/Cloverhound/webex-cli/pkg/webexops"
 )
 
@@ -21,7 +22,7 @@ func TestLongHelp(t *testing.T) {
 			Notes: "Send it whole.", Body: &webexops.Body{Example: "{}"}},
 			"Creates a thing.\n\nSend it whole.\n\n" + bodyExampleHeading + "\n\n  {}"},
 		{"caution comes last", webexops.Operation{Summary: "List agents", Description: "Lists agents.", Notes: "Paged.", Private: true},
-			"Lists agents.\n\nPaged.\n\n" + privateAPINote},
+			"Lists agents.\n\nPaged.\n\n" + aiagent.HelpCaution},
 		{"summary leads when there is no description", webexops.Operation{Summary: "Get a user", Notes: "Has no org."},
 			"Get a user\n\nHas no org."},
 		{"nothing to add", webexops.Operation{Summary: "Get a user"}, ""},
@@ -64,7 +65,7 @@ func TestHelpOfAPrivateOperationEndsWithItsNotice(t *testing.T) {
 		Body: &webexops.Body{Example: "{}"},
 	}
 	long := NewCommand(op).Long
-	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, privateAPINote) {
+	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, aiagent.HelpCaution) {
 		t.Fatalf("help:\n%s", long)
 	}
 }
