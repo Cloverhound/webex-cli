@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Cloverhound/webex-cli/internal/aiagent"
 	"github.com/Cloverhound/webex-cli/pkg/webexops"
 )
 
@@ -37,7 +38,7 @@ func TestHelpOfAPrivateOperationEndsWithItsNotice(t *testing.T) {
 		Body: &webexops.Body{Example: "{}"},
 	}
 	long := NewCommand(op).Long
-	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, privateAPINote) {
+	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, aiagent.HelpCaution) {
 		t.Fatalf("help:\n%s", long)
 	}
 }

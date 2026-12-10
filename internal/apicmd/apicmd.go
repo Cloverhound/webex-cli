@@ -23,11 +23,6 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// privateAPINote ends the help of commands on an API Cisco does not support.
-const privateAPINote = "Caution: this command uses Webex AI Agent Studio's private API, which is not " +
-	"documented or supported by Cisco and can change or stop working without notice. " +
-	"Do not build production automation on it."
-
 // bodyExampleHeading introduces the example body in the help of commands that
 // take their body only from --body or --body-file.
 const bodyExampleHeading = "Example request body, sent with --body or --body-file " +
@@ -80,7 +75,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		sections = append(sections, bodyExampleHeading, "  "+strings.ReplaceAll(op.Body.Example, "\n", "\n  "))
 	}
 	if op.Private {
-		sections = append(sections, privateAPINote)
+		sections = append(sections, aiagent.HelpCaution)
 	}
 	// Help shows Long in place of Short, so Long carries the summary when there is no description.
 	if op.Description == "" && op.Body != nil && op.Body.Example != "" && op.Summary != "" {
@@ -236,8 +231,8 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 }
 
 // uploadForm is an upload's multipart form: each file part from the path its flag
-// gives, and its JSON part from --body or --body-file. A part that is not
-// required and not given is left out.
+// gives, each text part from its flag, and its JSON part from --body or
+// --body-file. A part that is not required and not given is left out.
 func uploadForm(upload *webexops.Upload, values *flagValues, bodyRaw, bodyFile string) (webexapi.Multipart, error) {
 	var file string
 	for _, part := range upload.Parts {
@@ -272,6 +267,15 @@ func uploadForm(upload *webexops.Upload, values *flagValues, bodyRaw, bodyFile s
 			if name != "" {
 				parts = append(parts, webexapi.MultipartPart{FieldName: part.Name, Data: []byte(name)})
 			}
+		case webexops.PartText:
+			value := values.text(part.Flag)
+			if value == "" {
+				if part.Required {
+					return webexapi.Multipart{}, fmt.Errorf("--%s needs a value", part.Flag)
+				}
+				continue
+			}
+			parts = append(parts, webexapi.MultipartPart{FieldName: part.Name, Data: []byte(value)})
 		case webexops.PartJSON:
 			data := []byte(bodyRaw)
 			if bodyFile != "" {
