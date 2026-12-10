@@ -193,12 +193,14 @@ func listResponse(items, total int, bareArray bool) string {
 }
 
 // searchResponse is a Contact Center search result page for every query type.
+// Each page holds one item, and a list has two: flow queries count records, and
+// the others follow a cursor.
 func searchResponse(hasNextPage bool) string {
 	data := map[string]any{}
 	for queryType, resultsKey := range search.ResultsKey {
 		data[string(queryType)] = map[string]any{
 			resultsKey: []any{map[string]any{"id": "golden-1"}},
-			"pageInfo": map[string]any{"hasNextPage": hasNextPage, "endCursor": "golden-cursor"},
+			"pageInfo": map[string]any{"hasNextPage": hasNextPage, "endCursor": "golden-cursor", "totalRecords": 2},
 		}
 	}
 	body, err := json.Marshal(map[string]any{"data": data})
@@ -248,6 +250,11 @@ func goldenEnv(t *testing.T) *recorder {
 	work := t.TempDir()
 	t.Chdir(work)
 	if err := os.WriteFile(filepath.Join(work, goldenAudioFile), []byte("RIFF golden audio"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// Go's own table has no .wav, so without this the host's MIME files would
+	// give the sample file's content type.
+	if err := mime.AddExtensionType(".wav", "audio/wav"); err != nil {
 		t.Fatal(err)
 	}
 
@@ -305,7 +312,7 @@ func sampleValue(f *pflag.Flag) string {
 		return "2026-01-01T00:00:00.000Z"
 	case "to":
 		return "2026-01-02T00:00:00.000Z"
-	case "file":
+	case "file", "logo-file":
 		return goldenAudioFile
 	// The Contact Center search commands parse these before building a request.
 	case "filter":
@@ -356,13 +363,17 @@ func resetFlags(c *cobra.Command) {
 }
 
 // run executes c with args. A list whose response is a JSON array refuses the
-// usual object response, and is run again with an array.
+// usual object response, and is run again with an array. An upload whose form
+// needs JSON is run again with a body, so its other parts are recorded too.
 func run(rec *recorder, c *cobra.Command, variant string, args []string) goldenRun {
 	out := runOnce(rec, c, variant, args)
 	if strings.Contains(out.Error, "is not an array") {
 		rec.bareArray = true
 		out = runOnce(rec, c, variant, args)
 		rec.bareArray = false
+	}
+	if variant == "all-flags" && strings.Contains(out.Error, "--body or --body-file is required") {
+		out = runOnce(rec, c, variant, append(append([]string{}, args...), `--body={"golden":true}`))
 	}
 	return out
 }
@@ -489,7 +500,7 @@ func TestGoldenFilesExerciseEachKindOfRequest(t *testing.T) {
 			return false
 		}
 		switch {
-		case r.Variant == "all-flags" && hasArg("--file="):
+		case r.Variant == "all-flags" && (hasArg("--file=") || hasArg("--logo-file=")):
 			uploads++
 			if !sentMultipart(r) {
 				t.Errorf("%s: upload sent no multipart request (error %q)", r.Command, r.Error)

@@ -7,8 +7,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"mime"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/Cloverhound/webex-cli/internal/aiagent"
@@ -16,6 +18,7 @@ import (
 	"github.com/Cloverhound/webex-cli/internal/config"
 	"github.com/Cloverhound/webex-cli/internal/output"
 	"github.com/Cloverhound/webex-cli/internal/timeutil"
+	"github.com/Cloverhound/webex-cli/pkg/webexapi"
 	"github.com/Cloverhound/webex-cli/pkg/webexops"
 	"github.com/spf13/cobra"
 )
@@ -24,6 +27,11 @@ import (
 const privateAPINote = "Caution: this command uses Webex AI Agent Studio's private API, which is not " +
 	"documented or supported by Cisco and can change or stop working without notice. " +
 	"Do not build production automation on it."
+
+// bodyExampleHeading introduces the example body in the help of commands that
+// take their body only from --body or --body-file.
+const bodyExampleHeading = "Example request body, sent with --body or --body-file " +
+	"(a value in angle brackets, such as <string>, gives a field's type; other values are samples):"
 
 // Register adds an area's groups and commands under parent and returns the group
 // commands by name, for handwritten commands to join.
@@ -40,8 +48,8 @@ func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
 	return groups
 }
 
-// longHelp is an operation's help text: its description, its notes, then the
-// private-API caution, each as a paragraph.
+// longHelp is an operation's help text: its description, its notes, its
+// example body, then the private-API caution, each as a paragraph.
 func longHelp(op *webexops.Operation) string {
 	var sections []string
 	for _, s := range []string{op.Description, op.Notes} {
@@ -49,15 +57,23 @@ func longHelp(op *webexops.Operation) string {
 			sections = append(sections, s)
 		}
 	}
-	if op.Private {
-		sections = append(sections, privateAPINote)
+	if op.Body != nil && op.Body.Example != "" {
+		sections = append(sections, bodyExampleHeading, indentExample(op.Body.Example))
 	}
 	// Help shows Long in place of Short, so Long leads with the summary when the
 	// collection gives no description.
 	if op.Description == "" && len(sections) > 0 && op.Summary != "" {
 		sections = append([]string{op.Summary}, sections...)
 	}
+	if op.Private {
+		sections = append(sections, privateAPINote)
+	}
 	return strings.Join(sections, "\n\n")
+}
+
+// indentExample sets an example off from the help text around it.
+func indentExample(example string) string {
+	return "  " + strings.ReplaceAll(example, "\n", "\n  ")
 }
 
 // flagValues holds a command's flag values by flag name.
@@ -124,7 +140,16 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					call.Params[p.Name] = values.text(p.Flag)
 				}
 			}
-			if op.Body != nil {
+			var logBody string
+			switch {
+			case op.Upload != nil:
+				form, err := uploadForm(op.Upload, values, bodyRaw, bodyFile)
+				if err != nil {
+					return err
+				}
+				// Diagnostics show a form's summary, not the files in it.
+				call.Body, call.ContentType, logBody = form.Body, form.ContentType, form.Summary
+			case op.Body != nil:
 				switch {
 				case bodyFile != "":
 					data, err := os.ReadFile(bodyFile)
@@ -141,9 +166,10 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					}
 					call.Body = body
 				}
+				logBody = string(call.Body)
 			}
 
-			api := client.API(op.Path, string(call.Body))
+			api := client.API(op.Path, logBody)
 			ctx := context.Background()
 			if op.Paging != nil && config.Paginate() {
 				items, err := webexops.All(ctx, api, config.Hosts(), op, call)
@@ -170,7 +196,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 			continue
 		}
 		values.strings[p.Flag] = new(string)
-		flags.StringVar(values.strings[p.Flag], p.Flag, "", strings.ReplaceAll(p.Usage, "\n", " "))
+		flags.StringVar(values.strings[p.Flag], p.Flag, "", flagUsage(p.Usage))
 		if p.Required {
 			c.MarkFlagRequired(p.Flag)
 		}
@@ -201,11 +227,101 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		flags.StringVar(&bodyRaw, "body", "", "Raw JSON body")
 		flags.StringVar(&bodyFile, "body-file", "", "Path to JSON body file")
 	}
+	if op.Upload != nil {
+		for _, part := range op.Upload.Parts {
+			if part.Kind == webexops.PartJSON {
+				flags.StringVar(&bodyRaw, "body", "", part.Usage)
+				flags.StringVar(&bodyFile, "body-file", "", "Path to a file that holds the value of --body")
+				continue
+			}
+			values.strings[part.Flag] = new(string)
+			flags.StringVar(values.strings[part.Flag], part.Flag, "", part.Usage)
+			if part.Required {
+				c.MarkFlagRequired(part.Flag)
+			}
+		}
+	}
 	if op.TimeRange != "" {
 		flags.StringVar(&last, "last", "", "Time range shorthand (e.g. 1h, 30m, 24h). Sets --from automatically.")
 	}
 	return c
 }
+
+// uploadForm is an upload's multipart form: each file part from the path its flag
+// gives, and its JSON part from --body or --body-file. A part that is not
+// required and not given is left out.
+func uploadForm(upload *webexops.Upload, values *flagValues, bodyRaw, bodyFile string) (webexapi.Multipart, error) {
+	var file string
+	for _, part := range upload.Parts {
+		if part.Kind == webexops.PartFile {
+			file = values.text(part.Flag)
+		}
+	}
+	var parts []webexapi.MultipartPart
+	for _, part := range upload.Parts {
+		switch part.Kind {
+		case webexops.PartFile:
+			path := values.text(part.Flag)
+			if path == "" {
+				// Cobra counts --file= as given, so a required flag can still be empty.
+				if part.Required {
+					return webexapi.Multipart{}, fmt.Errorf("--%s needs a path", part.Flag)
+				}
+				continue
+			}
+			data, err := os.ReadFile(path)
+			if err != nil {
+				return webexapi.Multipart{}, fmt.Errorf("reading --%s: %w", part.Flag, err)
+			}
+			parts = append(parts, webexapi.MultipartPart{
+				FieldName: part.Name, FileName: filepath.Base(path), ContentType: fileType(path, data), Data: data,
+			})
+		case webexops.PartFileName:
+			name := values.text(part.Flag)
+			if name == "" && file != "" {
+				name = filepath.Base(file)
+			}
+			if name != "" {
+				parts = append(parts, webexapi.MultipartPart{FieldName: part.Name, Data: []byte(name)})
+			}
+		case webexops.PartJSON:
+			data := []byte(bodyRaw)
+			if bodyFile != "" {
+				var err error
+				if data, err = os.ReadFile(bodyFile); err != nil {
+					return webexapi.Multipart{}, fmt.Errorf("reading body file: %w", err)
+				}
+			}
+			if len(data) == 0 {
+				if part.Required {
+					return webexapi.Multipart{}, fmt.Errorf("--body or --body-file is required")
+				}
+				continue
+			}
+			parts = append(parts, webexapi.MultipartPart{FieldName: part.Name, ContentType: "application/json", Data: data})
+		}
+	}
+	return webexapi.EncodeMultipart(parts)
+}
+
+// fileType is a file's content type, from its extension or else its content.
+func fileType(path string, data []byte) string {
+	if t := mime.TypeByExtension(filepath.Ext(path)); t != "" {
+		return t
+	}
+	return http.DetectContentType(data)
+}
+
+// flagUsage is a parameter's description as one line of flag help. Help takes
+// the first `word` in a usage as the flag's value name, and Cisco's descriptions
+// use backticks only to mark code, so they are dropped.
+func flagUsage(description string) string {
+	return usageReplacer.Replace(description)
+}
+
+// usageReplacer is built once: its table is large, and every API command's
+// flags are registered at startup.
+var usageReplacer = strings.NewReplacer("\n", " ", "`", "")
 
 // bodyFromFlags is the JSON body of the fields given by flags, or none when no
 // field is given. A string or list field is sent when it is not empty, and any

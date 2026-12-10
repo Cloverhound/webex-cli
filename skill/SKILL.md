@@ -207,7 +207,7 @@ webex admin organizations list
 # Calling — locations, devices, queues, recordings
 webex calling locations list
 webex calling devices list
-webex calling call-queue list
+webex calling call-queue list-customer-assist
 webex calling converged-recordings list --last 720h
 webex calling converged-recordings download --recording-id <id> --output call.mp3
 
@@ -222,14 +222,14 @@ webex cc audio-files upload --file prompt.wav --name "Main Greeting"
 # Device — devices, workspaces, xAPI
 webex device devices list
 webex device workspaces list
-webex device xapi execute-command --device-id <id> --body '{"command":"..."}'
+webex device xapi execute-command --command-name "Standby.Deactivate" --body '{"deviceId":"<id>"}'
 
 # Meetings — schedule, recordings, transcripts
 webex meetings meetings list
 webex meetings recordings list
 webex meetings recordings download --recording-id <id> --output meeting.mp4 --type recording
 webex meetings recordings download --recording-id <id> --output meeting.vtt --type transcript
-webex meetings transcripts list
+webex meetings transcripts list-meeting
 
 # Messaging — see sub-skill for full reference
 webex messaging rooms list --type group --last 24h
@@ -260,7 +260,12 @@ Bodies must be supplied with `--body` or `--body-file`; these generated commands
 
 Current flow, activity, and event commands use unprefixed routes. Template discovery uses `/templates`. Legacy flow import/export retain their separate FDL contract.
 
-**Import limitations:** `flow import-legacy` and `functions import` are exposed but their generated commands do not implement the required upload body. Do not use them for migration until upload handling is implemented.
+**Imports from a file:** `flow import-legacy` and `functions import` upload the file that `--file` names, as `flow export-legacy` and `functions export` write it. The name comes from the file, so change it there to import a copy.
+
+```bash
+webex cc flow import-legacy --file legacy-flow.json --flow-type FLOW --overwrite no
+webex cc functions import --file function.json --overwrite false
+```
 
 
 ## Filtering and Pagination

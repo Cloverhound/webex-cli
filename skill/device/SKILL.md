@@ -18,8 +18,8 @@ Alias: `webex devices <resource> <action>`
 | `xapi` | execute-command, query-status |
 | `workspace-locations` | list, get, create, update, delete, list-floors, get-floor, create-floor, update-floor, delete-floor |
 | `hot-desk` | list-sessions, delete-session |
-| `workspace-metrics` | get |
-| `workspace-personalization` | get, update |
+| `workspace-metrics` | workspace-metrics, duration |
+| `workspace-personalization` | personalize, get-task |
 | `device-call` | (calling settings for device-registered lines) |
 
 ## Devices
@@ -134,16 +134,15 @@ webex device device-configurations update --device-id <id> --body '{
 Execute RoomOS commands and query device status remotely.
 
 ```bash
-# Execute a command
+# Execute a command (the device ID and the command's arguments go in the body)
 webex device xapi execute-command \
-  --device-id <id> \
   --command-name "Dial" \
-  --body '{"Dial":{"Number":"12345@example.com","Protocol":"SIP"}}'
+  --body '{"deviceId":"<id>","arguments":{"Number":"12345@example.com","Protocol":"SIP"}}'
 
 # Common commands
-webex device xapi execute-command --device-id <id> --command-name "Standby.Deactivate" --body '{}'
-webex device xapi execute-command --device-id <id> --command-name "SystemUnit.Boot" --body '{"Action":"Restart"}'
-webex device xapi execute-command --device-id <id> --command-name "Audio.Volume.Set" --body '{"Audio":{"Volume":{"Level":50}}}'
+webex device xapi execute-command --command-name "Standby.Deactivate" --body '{"deviceId":"<id>"}'
+webex device xapi execute-command --command-name "SystemUnit.Boot" --body '{"deviceId":"<id>","arguments":{"Action":"Restart"}}'
+webex device xapi execute-command --command-name "Audio.Volume.Set" --body '{"deviceId":"<id>","arguments":{"Level":50}}'
 
 # Query status
 webex device xapi query-status --device-id <id>
@@ -159,16 +158,16 @@ Workspace locations are a legacy concept (superseded by `/locations` for Calling
 
 ```bash
 webex device workspace-locations list [--display-name <name>] [--address <text>]
-webex device workspace-locations get --workspace-location-id <id>
+webex device workspace-locations get --location-id <id>
 webex device workspace-locations create --body '{"displayName":"HQ Floor 2","address":"123 Main St"}'
-webex device workspace-locations update --workspace-location-id <id> --body '{...}'
-webex device workspace-locations delete --workspace-location-id <id>
+webex device workspace-locations update --location-id <id> --body '{...}'
+webex device workspace-locations delete --location-id <id>
 
 # Floors
-webex device workspace-locations list-floors --workspace-location-id <id>
-webex device workspace-locations create-floor --workspace-location-id <id> --body '{"floorNumber":1,"displayName":"Lobby"}'
-webex device workspace-locations update-floor --workspace-location-id <id> --floor-id <id> --body '{...}'
-webex device workspace-locations delete-floor --workspace-location-id <id> --floor-id <id>
+webex device workspace-locations list-floors --location-id <id>
+webex device workspace-locations create-floor --location-id <id> --floor-number 1 --display-name "Lobby"
+webex device workspace-locations update-floor --location-id <id> --floor-id <id> --body '{...}'
+webex device workspace-locations delete-floor --location-id <id> --floor-id <id>
 ```
 
 ## Hot Desking
@@ -244,34 +243,34 @@ webex device hot-desk delete-session --session-id <id>
 | `get-dynamic-settings-job-status-2` | `--job-id` *(required)* |
 | `list-dynamic-settings-job-errors-2` | `--job-id` *(required)*, `--org-id`, `--start`, `--max` |
 | `apply-changes` | `--device-id` *(required)*, `--org-id` |
-| `create-line-key-template` | `--org-id`, `--body`, `--body-file` |
-| `preview-apply-line-key-template` | `--org-id`, `--body`, `--body-file` |
-| `apply-line-key-template` | `--org-id`, `--body`, `--body-file` |
+| `create-line-key-template` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `preview-apply-line-key-template` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `apply-line-key-template` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `validate-list-mac-address` | `--org-id`, `--macs`, `--body`, `--body-file` |
-| `update-settings-across-org-location-job` | `--org-id`, `--body`, `--body-file` |
+| `update-settings-across-org-location-job` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `rebuild-phones-configuration` | `--org-id`, `--location-id`, `--body`, `--body-file` |
-| `upload-background-image` | `--device-id` *(required)*, `--org-id` |
+| `upload-background-image` | `--device-id` *(required)*, `--org-id`, `--file` *(required)*, `--file-name` |
 | `get-customer-dynamic-settings` | `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
 | `get-location-dynamic-settings` | `--location-id` *(required)*, `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
 | `get-dynamic-settings` | `--device-id` *(required)*, `--org-id`, `--tags`, `--body`, `--body-file` |
-| `updates-dynamic-settings-across-org-location` | `--org-id`, `--body`, `--body-file` |
+| `updates-dynamic-settings-across-org-location` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `get-customer-dynamic-settings-2` | `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
 | `get-location-dynamic-settings-2` | `--location-id` *(required)*, `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
 | `get-dynamic-settings-2` | `--device-id` *(required)*, `--org-id`, `--tags`, `--body`, `--body-file` |
-| `update-dynamic-settings-across-org-location` | `--org-id`, `--body`, `--body-file` |
-| `update-members` | `--device-id` *(required)*, `--org-id`, `--body`, `--body-file` |
-| `update-settings` | `--device-id` *(required)*, `--org-id`, `--device-model`, `--body`, `--body-file` |
+| `update-dynamic-settings-across-org-location` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-members` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-settings` | `--device-id` *(required)*, `--org-id`, `--device-model`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-third-party` | `--device-id` *(required)*, `--org-id`, `--sip-password`, `--body`, `--body-file` |
-| `update-hoteling-settings-person-primary` | `--person-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `update-hoteling-settings-person-primary` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-workspace` | `--workspace-id` *(required)*, `--org-id`, `--enabled`, `--limit-guest-use`, `--guest-hours-limit`, `--body`, `--body-file` |
-| `update-line-key-template` | `--template-id` *(required)*, `--org-id`, `--body`, `--body-file` |
-| `update-layout-id` | `--device-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `update-line-key-template` | `--template-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-layout-id` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-settings-person` | `--person-id` *(required)*, `--org-id`, `--compression`, `--body`, `--body-file` |
 | `update-settings-workspace` | `--workspace-id` *(required)*, `--org-id`, `--compression`, `--body`, `--body-file` |
-| `update-specified-settings` | `--device-id` *(required)*, `--org-id`, `--body`, `--body-file` |
-| `update-dynamic-settings` | `--device-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `update-specified-settings` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-dynamic-settings` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-line-key-template` | `--template-id` *(required)*, `--org-id` |
-| `delete-background-images` | `--org-id`, `--body`, `--body-file` |
+| `delete-background-images` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 
 ### device-configurations
 
@@ -335,8 +334,8 @@ webex device hot-desk delete-session --session-id <id>
 | `get` | `--workspace-id` *(required)*, `--include-devices` |
 | `get-capabilities` | `--workspace-id` *(required)* |
 | `get-2` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
-| `create` | `--body`, `--body-file` |
-| `update` | `--workspace-id` *(required)*, `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `update` | `--workspace-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--workspace-id` *(required)* |
 
 ### xapi
@@ -345,7 +344,7 @@ webex device hot-desk delete-session --session-id <id>
 |---|---|
 | `query-status` | `--device-id`, `--name` |
 | `query-schema` | `--device-id`, `--status`, `--command` |
-| `execute-command` | `--command-name` *(required)*, `--body`, `--body-file` |
+| `execute-command` | `--command-name` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 
 ### locations
 
@@ -355,9 +354,9 @@ webex device hot-desk delete-session --session-id <id>
 | `get` | `--location-id` *(required)*, `--org-id` |
 | `list-floors` | `--location-id` *(required)* |
 | `get-floor` | `--location-id` *(required)*, `--floor-id` *(required)* |
-| `create` | `--org-id`, `--body`, `--body-file` |
+| `create` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-floor` | `--location-id` *(required)*, `--floor-number`, `--display-name`, `--body`, `--body-file` |
-| `update` | `--location-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `update` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-floor` | `--location-id` *(required)*, `--floor-id` *(required)*, `--floor-number`, `--display-name`, `--body`, `--body-file` |
 | `delete` | `--location-id` *(required)*, `--org-id` |
 | `delete-floor` | `--location-id` *(required)*, `--floor-id` *(required)* |

@@ -5,7 +5,13 @@ import re
 import tempfile
 import unittest
 
-from generate_cli import generate_area_file, load_names, operation, resolve_base_url
+from generate_cli import generate_area_file, go_string, load_names, operation, resolve_base_url
+
+
+class GoStringTest(unittest.TestCase):
+    def test_a_byte_order_mark_is_escaped(self):
+        # Go refuses a byte order mark anywhere in a source file but its start.
+        self.assertEqual(go_string('a﻿b é'), '"a\\ufeffb é"')
 
 
 class OperationNamesFileTest(unittest.TestCase):
@@ -50,6 +56,41 @@ class GroupDescriptionTest(unittest.TestCase):
     def test_other_groups_keep_the_generated_description(self):
         code = area_file('cc', 'Webex Contact Center', 'cc', False, 'site', self.endpoints)
         self.assertIn('Summary: "Site commands"}', code)
+
+
+class UploadTest(unittest.TestCase):
+    channel = {'command': 'create', 'method': 'POST', 'path': '/organization/{orgid}/channel', 'has_body': True,
+               'path_params': [{'name': 'orgid'}], 'body_fields': [{'name': 'logoFileInfo', 'type': 'string'}]}
+
+    def test_an_upload_route_sends_its_form_in_place_of_the_collection_body(self):
+        op = operation(dict(self.channel), 'Webex Contact Center', 'cc', False)
+        self.assertIsNone(op['body'])
+        self.assertEqual([(p['name'], p['kind'], p.get('flag')) for p in op['upload']],
+                         [('logoFileInfo', 'PartJSON', None), ('logoFile', 'PartFile', 'logo-file')])
+
+    def test_the_table_declares_the_form(self):
+        code = area_file('cc', 'Webex Contact Center', 'cc', False, 'channel', [dict(self.channel)])
+        self.assertIn('Upload: &Upload{Parts: []Part{', code)
+        self.assertIn('{Name: "logoFile", Kind: PartFile, Flag: "logo-file", Usage: ', code)
+        self.assertNotIn('Body: &Body', code)
+
+    def test_other_routes_send_no_form(self):
+        op = operation({'command': 'create', 'method': 'POST', 'path': '/organization/{orgid}/site', 'has_body': True,
+                        'path_params': [{'name': 'orgid'}]}, 'Webex Contact Center', 'cc', False)
+        self.assertIsNone(op['upload'])
+        self.assertEqual(op['body'], [])
+
+    def test_a_content_length_header_gets_no_flag(self):
+        op = operation({'command': 'import-legacy', 'method': 'POST', 'path': '/flow-store/{orgId}/project/{projectId}/flows:import',
+                        'path_params': [{'name': 'orgId'}, {'name': 'projectId'}],
+                        'extra_headers': [{'name': 'Content-Length'}]}, 'Webex Contact Center', 'cc', False)
+        self.assertEqual([p['name'] for p in op['params']], ['orgId', 'projectId'])
+
+    def test_a_part_flag_another_flag_uses_stops_codegen(self):
+        ep = {'command': 'upload', 'method': 'POST', 'path': '/v1/{orgId}/functions:import',
+              'path_params': [{'name': 'orgId'}], 'query_params': [{'name': 'file'}]}
+        with self.assertRaises(SystemExit):
+            operation(ep, 'Webex Contact Center', 'cc', False)
 
 
 class UsageReportNegotiationTest(unittest.TestCase):
@@ -150,6 +191,17 @@ class OperationIDTest(unittest.TestCase):
         operations = source.split('var callingOperations = []*Operation{')[1].split('}')[0]
         self.assertNotIn('CallingGetWorkspacesByWorkspaceId,', operations)
 
+    def test_a_combined_operation_keeps_a_body_example_only_when_its_listings_agree(self):
+        def listing(command, query, example):
+            return {'command': command, 'method': 'POST', 'path': '/workspaces', 'query_params': [{'name': query}],
+                    'has_body': True, 'complex_body': True, 'body_example': example}
+        for second, expected in (('{"a": []}', 'Body: &Body{Example: "{\\"a\\": []}"}'), ('{"b": []}', 'Body: &Body{}')):
+            with self.subTest(second=second):
+                source = area_file('calling', 'Webex Cloud Calling', 'webex', True, 'workspaces',
+                                   [listing('create', 'max', '{"a": []}'), listing('create-2', 'force', second)])
+                combined = source.split('var CallingPostWorkspaces = ')[1].split('\n}\n')[0]
+                self.assertIn(expected, combined)
+
     def test_a_route_that_puts_one_parameter_in_two_places_is_not_named(self):
         query = {'command': 'get', 'method': 'GET', 'path': '/workspaces', 'query_params': [{'name': 'max'}]}
         header = {'command': 'get-2', 'method': 'GET', 'path': '/workspaces', 'extra_headers': [{'name': 'max'}]}
@@ -195,6 +247,16 @@ class FlagTest(unittest.TestCase):
                                         {'name': 'count', 'type': 'int64'}]}, 'Webex Test', 'webex', True)
         self.assertEqual(op['body'], [{'name': 'id', 'flag': 'id', 'type': 'string'},
                                       {'name': 'count', 'flag': 'count', 'type': 'int64'}])
+
+    def test_a_nested_body_has_its_example_and_no_flags(self):
+        example = '{\n  "settings": [\n    "<string>"\n  ]\n}'
+        endpoint = {'command': 'create', 'method': 'POST', 'path': '/things', 'has_body': True,
+                    'complex_body': True, 'body_fields': [{'name': 'name', 'type': 'string'}],
+                    'body_example': example}
+        op = operation(endpoint, 'Webex Test', 'webex', True)
+        self.assertEqual((op['body'], op['bodyExample']), ([], example))
+        code = area_file('admin', 'Webex Test', 'webex', True, 'things', [endpoint])
+        self.assertIn('\tBody: &Body{Example: ' + json.dumps(example) + '},', code)
 
     def test_a_fixed_path_parameter_has_no_flag(self):
         op = operation({'command': 'get', 'method': 'GET', 'path': '/projects/{projectId}',
