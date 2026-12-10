@@ -22,7 +22,7 @@ Alias: `webex msg <resource> <action> [flags]`
 | `attachment-actions` | get, create |
 | `room-tabs` | list, get, create, update, delete |
 | `events` | list |
-| `ecm-folder-linking` | list, get, create, delete |
+| `ecm-folder-linking` | list, get, create-configuration, update-linked, unlink-linked |
 | `hds` | (status/settings commands) |
 
 ## Messages
@@ -162,8 +162,8 @@ webex messaging teams delete --team-id <id>
 webex messaging team-memberships list --team-id <teamId>
 webex messaging team-memberships create --body '{"teamId":"<id>","personEmail":"user@example.com"}'
 webex messaging team-memberships create --body '{"teamId":"<id>","personId":"<id>","isModerator":true}'
-webex messaging team-memberships update --team-membership-id <id> --body '{"isModerator":true}'
-webex messaging team-memberships delete --team-membership-id <id>
+webex messaging team-memberships update --membership-id <id> --is-moderator
+webex messaging team-memberships delete --membership-id <id>
 ```
 
 ## Webhooks
@@ -220,7 +220,7 @@ webex messaging people get-my-own
 webex messaging people get-person --person-id <id>
 
 # Adaptive Card actions (from card button clicks)
-webex messaging attachment-actions get --attachment-action-id <id>
+webex messaging attachment-actions get --id <id>
 
 # Room tabs
 webex messaging room-tabs list --room-id <roomId>
@@ -268,7 +268,7 @@ Distinct older routes remain separate: `get-database-org` versus `get-database-c
 | Command | Flags |
 |---|---|
 | `get` | `--id` *(required)* |
-| `create` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
 
 ### ecm-folder-linking
 
@@ -304,7 +304,7 @@ Distinct older routes remain separate: `get-database-org` versus `get-database-c
 | `list` | `--room-id`, `--parent-id`, `--mentioned-people`, `--before`, `--before-message`, `--max` |
 | `list-direct` | `--parent-id`, `--person-id`, `--person-email` |
 | `get` | `--message-id` *(required)* |
-| `create` | `--body`, `--body-file` |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `edit` | `--message-id` *(required)*, `--room-id`, `--text`, `--markdown`, `--body`, `--body-file` |
 | `delete` | `--message-id` *(required)* |
 
@@ -315,8 +315,8 @@ Distinct older routes remain separate: `get-database-org` versus `get-database-c
 | `list` | `--email`, `--display-name`, `--id`, `--org-id`, `--roles`, `--calling-data`, `--location-id`, `--max`, `--exclude-status` |
 | `get-person` | `--person-id` *(required)*, `--calling-data` |
 | `get-my-own` | `--calling-data` |
-| `create-person` | `--calling-data`, `--min-response`, `--body`, `--body-file` |
-| `update-person` | `--person-id` *(required)*, `--calling-data`, `--show-all-types`, `--min-response`, `--body`, `--body-file` |
+| `create-person` | `--calling-data`, `--min-response`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-person` | `--person-id` *(required)*, `--calling-data`, `--show-all-types`, `--min-response`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-person` | `--person-id` *(required)* |
 
 ### room-tabs

@@ -28,6 +28,11 @@ const privateAPINote = "Caution: this command uses Webex AI Agent Studio's priva
 	"documented or supported by Cisco and can change or stop working without notice. " +
 	"Do not build production automation on it."
 
+// bodyExampleHeading introduces the example body in the help of commands that
+// take their body only from --body or --body-file.
+const bodyExampleHeading = "Example request body, sent with --body or --body-file " +
+	"(a value in angle brackets, such as <string>, gives a field's type; other values are samples):"
+
 // Register adds an area's groups and commands under parent and returns the group
 // commands by name, for handwritten commands to join.
 func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
@@ -67,14 +72,21 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 	}
 	var last, bodyRaw, bodyFile string
 
-	description := op.Description
-	if op.Private {
-		if description != "" {
-			description += "\n\n" + privateAPINote
-		} else {
-			description = privateAPINote
-		}
+	var sections []string
+	if op.Description != "" {
+		sections = append(sections, op.Description)
 	}
+	if op.Body != nil && op.Body.Example != "" {
+		sections = append(sections, bodyExampleHeading, "  "+strings.ReplaceAll(op.Body.Example, "\n", "\n  "))
+	}
+	if op.Private {
+		sections = append(sections, privateAPINote)
+	}
+	// Help shows Long in place of Short, so Long carries the summary when there is no description.
+	if op.Description == "" && op.Body != nil && op.Body.Example != "" && op.Summary != "" {
+		sections = append([]string{op.Summary}, sections...)
+	}
+	description := strings.Join(sections, "\n\n")
 
 	c := &cobra.Command{
 		Use:     op.Command,
@@ -172,7 +184,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 			continue
 		}
 		values.strings[p.Flag] = new(string)
-		flags.StringVar(values.strings[p.Flag], p.Flag, "", strings.ReplaceAll(p.Usage, "\n", " "))
+		flags.StringVar(values.strings[p.Flag], p.Flag, "", flagUsage(p.Usage))
 		if p.Required {
 			c.MarkFlagRequired(p.Flag)
 		}
@@ -287,6 +299,17 @@ func fileType(path string, data []byte) string {
 	}
 	return http.DetectContentType(data)
 }
+
+// flagUsage is a parameter's description as one line of flag help. Help takes
+// the first `word` in a usage as the flag's value name, and Cisco's descriptions
+// use backticks only to mark code, so they are dropped.
+func flagUsage(description string) string {
+	return usageReplacer.Replace(description)
+}
+
+// usageReplacer is built once: its table is large, and every API command's
+// flags are registered at startup.
+var usageReplacer = strings.NewReplacer("\n", " ", "`", "")
 
 // bodyFromFlags is the JSON body of the fields given by flags, or none when no
 // field is given. A string or list field is sent when it is not empty, and any
