@@ -5,8 +5,36 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Cloverhound/webex-cli/internal/aiagent"
 	"github.com/Cloverhound/webex-cli/pkg/webexops"
 )
+
+func TestLongHelp(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		op   webexops.Operation
+		want string
+	}{
+		{"description only", webexops.Operation{Summary: "Get a user", Description: "Gets a user."},
+			"Gets a user."},
+		{"notes follow the description", webexops.Operation{Summary: "Get a user", Description: "Gets a user.", Notes: "Has no org."},
+			"Gets a user.\n\nHas no org."},
+		{"notes come before the example body", webexops.Operation{Summary: "Create a thing", Description: "Creates a thing.",
+			Notes: "Send it whole.", Body: &webexops.Body{Example: "{}"}},
+			"Creates a thing.\n\nSend it whole.\n\n" + bodyExampleHeading + "\n\n  {}"},
+		{"caution comes last", webexops.Operation{Summary: "List agents", Description: "Lists agents.", Notes: "Paged.", Private: true},
+			"Lists agents.\n\nPaged.\n\n" + aiagent.HelpCaution},
+		{"summary leads when there is no description", webexops.Operation{Summary: "Get a user", Notes: "Has no org."},
+			"Get a user\n\nHas no org."},
+		{"nothing to add", webexops.Operation{Summary: "Get a user"}, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := longHelp(&tc.op); got != tc.want {
+				t.Errorf("longHelp() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
 
 func TestHelpShowsTheExampleOfABodyFlagsCannotGive(t *testing.T) {
 	op := &webexops.Operation{
@@ -38,7 +66,7 @@ func TestHelpOfAPrivateOperationEndsWithItsNotice(t *testing.T) {
 		Body: &webexops.Body{Example: "{}"},
 	}
 	long := NewCommand(op).Long
-	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, privateAPINote) {
+	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, aiagent.HelpCaution) {
 		t.Fatalf("help:\n%s", long)
 	}
 }

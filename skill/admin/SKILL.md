@@ -80,10 +80,10 @@ webex admin licenses list
 # Get details of a specific license
 webex admin licenses get-license --license-id <id>
 
-# Assign licenses to users
+# Assign a license to a user, by the license ID from licenses list
 webex admin licenses assign-users --body '{
   "email": "user@example.com",
-  "skuAssignments": [{"skuName": "Webex Calling Professional", "quantity": 1}]
+  "licenses": [{"id": "<license id>", "operation": "add"}]
 }'
 ```
 
@@ -253,7 +253,7 @@ webex admin service-apps create-access-token --application-id <id> \
 
 4. **`events list` vs `admin-audit list`** — `webex admin events list` returns admin/compliance events. `webex admin admin-audit list` (if present) is a separate endpoint. Always verify the `--resource` and `--type` values against the actual event types in your org.
 
-5. **License assignment** — `licenses assign-users` uses SKU names (not license IDs). Get the exact SKU name from `licenses list`.
+5. **License assignment** — `licenses assign-users` takes license IDs, not SKU names. A license ID is the base64 of a URI such as `ciscospark://us/LICENSE/<org UUID>:<SKU>_<subscription ID>`; Contact Center Standard Agent is SKU `CJPSTD` and Premium Agent `CJPPRM`. `licenses list` gives each license's ID, name and subscription. When an organization has more than one subscription of a license, read the license IDs of a user who already has it (`admin people list --email <email>`) to find which subscription to use. The response can show the old licenses, so read the person back.
 
 6. **Partner admins** — use `--organization <orgId>` global flag to manage a customer org. The org ID can be base64 or UUID format; the CLI auto-decodes.
 
@@ -266,7 +266,7 @@ webex admin service-apps create-access-token --application-id <id> \
 <!-- codegen:start -->
 ## Command Reference
 
-> Auto-generated from Postman collections. Run `make codegen` to update.
+> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. Run `make codegen` to update.
 > Organization defaults to the authenticated account; use `--organization` to override.
 
 ### admin-audit
@@ -377,6 +377,8 @@ webex admin service-apps create-access-token --application-id <id> \
 | `list` | `--org-id` |
 | `get-license` | `--license-id` *(required)*, `--include-assigned-to`, `--next`, `--limit` |
 | `assign-users` | `--body` *(example in `--help`)*, `--body-file` |
+
+- `assign-users`: Each license is given by its ID: `{"email": "<email>", "licenses": [{"id": "<license ID>", "operation": "add"}]}`. An organization can have more than one subscription of a license, each with its own license ID. The response can still list the user's old licenses, so read the person back to confirm the change.
 
 ### meeting-qualities
 

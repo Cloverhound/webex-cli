@@ -79,6 +79,7 @@ func TestDocumentCheckFindsStaleExamples(t *testing.T) {
 		"```bash\nwebex auth switch user@example.com\n```",
 		"```bash\nwebex cc site list --help\n```",
 		"```bash\nwebex cc search tasks --from -24h\n```",
+		"```bash\nwebex cc ai-agent list-versions --order_by -updated_at\n```",
 	} {
 		if problems := documentProblems(root, "skill/cc/SKILL.md", ok); len(problems) > 0 {
 			t.Errorf("%q: unexpected problems %q", ok, problems)
@@ -277,7 +278,9 @@ func shellWords(line string) []string {
 	return words
 }
 
-var longFlag = regexp.MustCompile(`^--[a-z0-9][a-z0-9-]*$`)
+// longFlag allows underscores: query and body flags keep the API's snake_case
+// names, such as --order_by.
+var longFlag = regexp.MustCompile(`^--[a-z0-9][a-z0-9_-]*$`)
 
 // checkExample reports a word that names no command, and a flag the command
 // does not take. Words after a command with no subcommands are its arguments.

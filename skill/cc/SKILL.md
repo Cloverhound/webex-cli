@@ -123,6 +123,8 @@ webex cc users bulk-export
 webex cc users bulk-partial-update --body '{"items":[{"itemIdentifier":1,"requestAction":"SAVE","item":{...}}]}'
 ```
 
+**Making a user an agent.** Assign a Contact Center agent license with `webex admin licenses assign-users`. About 30 seconds later the user appears in `cc users list`, not yet enabled. Get the record with `cc users get`, set `contactCenterEnabled` and `agentCapabilitiesEnabled` to true, add the `siteId`, `teamIds`, `agentProfileId` and `multimediaProfileId`, and send the whole record with `cc users update`. The notes under `users` in the Command Reference give the details.
+
 ## Agents (Live Session Control)
 
 These operate on active agent desktop sessions — not config data.
@@ -198,11 +200,11 @@ webex cc users bulk-update-dynamic-skills --skill-id <skill-id> --body '{"items"
 
 ## AI Agent Studio (unsupported private API)
 
-> **Caution:** `ai-agent`, `ai-agent-session` and `ai-agent-transcript` call AI Agent Studio's private API with the regular Webex login. Cisco does not document or support this API, and it can change, break or be blocked at any time without notice. Use these commands for interactive administration and investigation. Do not build production automation, integrations or scheduled jobs on them, and tell the user about this limit when they ask for any of those. Re-check behavior after Studio updates.
+> **Caution:** `ai-agent`, `ai-agent-session`, `ai-agent-transcript`, `ai-agent-kb` and `ai-agent-preview` call AI Agent Studio's private API with the regular Webex login. Cisco does not document or support this API, and it can change, break or be blocked at any time without notice. Use these commands for interactive administration and investigation. Do not build production automation, integrations or scheduled jobs on them, and tell the user about this limit when they ask for any of those. Re-check behavior after Studio updates.
 
 ```bash
 webex cc ai-agent list --paginate                       # ids for --agent-id
-webex cc ai-agent get-configuration --agent-id <id>     # draft prompt, tools, state
+webex cc ai-agent get-configuration --agent-id <id>     # draft goal and instructions, tools, state
 webex cc ai-agent export --agent-id <id>                # configuration + tools snapshot
 webex cc ai-agent update --agent-id <id> --body-file changes.json
 webex cc ai-agent publish --agent-id <id> --description "<what changed>"
@@ -212,10 +214,44 @@ webex cc ai-agent-session list --agent-id <id> --paginate
 - Pass the agent's `id` as `--agent-id`; the CLI looks up the agent's runtime token itself and redacts tokens from output. Never try to print or reuse them.
 - Edits change the draft (`state: saved`); live calls use them only after `publish`. Publishing changes production behavior, so publish only when the user asks.
 - `update` keeps top-level fields that are left out. `get` reports `bot_metadata.ai_engine` as the family (`PRO`); send `engine_identifier` (`PRO_2_0_0`) as `ai_engine`, or the agent's engine changes.
-- `create` needs a unique `bot_unique_name`, and `transparency_configuration.disable_reason` when transparency is off. Tools need `input_entities` in JSON Schema form; copy one from `get-configuration`.
+- The prompt is `description`: goal and instructions in one string, `<goal>\n\n### INSTRUCTIONS:\n<instructions>`, at most 5120 characters (400 "The agent goal cannot exceed 5120 characters" beyond). Studio accepts and echoes `instruction`, but the model never reads it. `get-configuration` shows the prompt as `configuration.llm_agent_description`.
+- `create` needs a unique `bot_unique_name`, and `transparency_configuration.disable_reason` when transparency is off. Tools need `input_entities` in JSON Schema form; copy one from `get-configuration`. `create-tool` also needs `slots_view`, `system_tool` and `fulfillment` (`{}` for a tool that only collects input).
+- An agent whose only tool is the built-in Agent handover answers every message with "No action tools configured in the agent". Give a test agent one tool of its own.
 - To test writes, create a `zz-` agent, work only on it, and delete it afterwards.
 - `ai-agent-transcript create-audit-record` writes a permanent compliance entry under the user's name. Run it only for a reason the user gives, never in a loop. With a Webex login, messages of encrypted (Advanced Data Protection) sessions stay encrypted after the audit; preview sessions are never encrypted.
 - A voice session's `interaction_id` is the task ID for `webex cc captures list`.
+
+### Knowledge bases
+
+```bash
+webex cc ai-agent-kb list --paginate                                      # mapped_bots = agents using each
+webex cc ai-agent-kb create --body '{"name":"<name>","description":"<text>","is_public":true,"chunk_size":800,"metadata":{"rag_version":"v2"},"supported_bot_types":[],"use_for_agent_answers":false}'
+webex cc ai-agent-kb upload --kb-id <kb-id> --file facts.txt               # status pending, processing, success
+webex cc ai-agent-kb get-document --document-id <document-id>
+webex cc ai-agent-kb list-documents --kb_id <kb-id>                         # query flags keep Studio's snake_case
+```
+
+- `create` needs every field shown; with only `name` and `description` Studio returns a bare 500.
+- Upload fails with 400 `AI_STUDIO_400_000028` until the user has accepted Studio's "general sources" terms once in the Studio UI. That is the user's decision; tell them, don't work around it.
+- Wait for the document's `status` to be `success` (under a minute for a small text file) before testing answers from it.
+- To connect a knowledge base to an agent, `ai-agent update` with `bot_metadata.kb_ids`, sending the agent's whole `bot_metadata` back with `ai_engine` set to `engine_identifier`. Top-level `kb_ids` is silently ignored. Preview uses it at once; callers after `publish`.
+- `approve-ingestion` (`{"action":"approve"}` or `"decline"`) applies to website documents only.
+- Test with a `zz-` knowledge base, and `delete` it afterwards.
+
+### Text preview
+
+```bash
+webex cc ai-agent-preview start --agent-id <id>              # new conversation, agent's first message
+webex cc ai-agent-preview send "Where is my order?"          # continue it
+webex cc ai-agent-preview run --agent-id <id> --message "Hello" --message "Where is my order?" --brief
+```
+
+- Preview uses the agent's draft, so test edits before `publish`. It needs only the regular Webex login.
+- `start` and `run` begin a new conversation, which appears in Studio as a test session; keep test matrices small. `send` continues the saved conversation (per user, organization and agent), and `--agent-id` defaults to the last agent used. `send` takes the message as an argument or as `--message`; through MCP, use `--message`, since the command string is split at spaces. `run` takes one `--message` per turn and checks them all before it starts.
+- Preview runs the agent's actions, and fulfillment can be real. Get the user's authorization before testing a write-like action, use fictional data, and stop before the agent's confirmation step unless the user asks for the action to run.
+- `--brief` shows only `{in, out}` text. It hides `messageStore.tools` (actions, with `state`, `input`, `output`, `errorCode`) and `sendtoagent`, so never conclude from it that no action or transfer happened. `state: SUCCESS` means the action ran, not that the business operation succeeded; read `output`.
+- A handover sets `sendtoagent: true` and an `exit_session` classification. Custom-event actions fail in text with errorCode 67405002 (voice only), while the text may still promise a transfer.
+- `--dry-run` prints each request without sending it. Read-only mode refuses preview.
 
 ## Other refreshed Contact Center APIs
 
@@ -371,7 +407,7 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 <!-- codegen:start -->
 ## Command Reference
 
-> Auto-generated from Postman collections. Run `make codegen` to update.
+> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. Run `make codegen` to update.
 > Organization defaults to the authenticated account; use `--organization` to override.
 > The flow project ID is fixed internally; no project flag is needed.
 
@@ -742,6 +778,10 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--value-type`, `--body`, `--body-file` |
 | `bulk-partial-update-dynamic-skills` (aliases: `bulk-update-dynamic-skills`) | `--skill-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `reskill-agents` | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+
+- `list`: A user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`.
+- `get`: The record has no `organizationId` field, unlike most Contact Center objects.
+- `update`: Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills` replaces all of the user's dynamic skills. Each entry is a `skillId` with the value field of its skill's type: `proficiencyValue`, `booleanValue`, `textValue` or `enumSkillValues`.
 
 ### work-types
 
@@ -1252,5 +1292,22 @@ Group aliases: `flows`.
 | `get-session` | `--agent-id` *(required)*, `--id` |
 | `list-messages` | `--agent-id` *(required)*, `--room_id`, `--order_by`, `--limit`, `--offset` |
 | `create-audit-record` | `--agent-id` *(required)*, `--room_id`, `--decrypt_audit_type`, `--message`, `--body`, `--body-file` |
+
+### ai-agent-kb
+
+| Command | Flags |
+|---|---|
+| `list` | `--id`, `--limit`, `--offset` |
+| `list-categories` | `--kb_id`, `--limit`, `--offset` |
+| `list-documents` | `--kb_id`, `--limit`, `--offset` |
+| `get-document` | `--document-id` *(required)* |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `create-category` | `--name`, `--kb_id`, `--body`, `--body-file` |
+| `upload` | `--file` *(required)*, `--kb-id` *(required)* |
+| `approve-ingestion` | `--document-id` *(required)*, `--action`, `--body`, `--body-file` |
+| `update` | `--kb-id` *(required)*, `--name`, `--description`, `--body`, `--body-file` |
+| `delete` | `--kb-id` *(required)* |
+| `delete-category` | `--category-id` *(required)* |
+| `delete-document` | `--document-id` *(required)* |
 
 <!-- codegen:end -->
