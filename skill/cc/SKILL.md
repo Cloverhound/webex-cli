@@ -245,7 +245,7 @@ webex cc ai-agent-preview run --agent-id <id> --message "Hello" --message "Where
 ```
 
 - Preview uses the agent's draft, so test edits before `publish`. It needs only the regular Webex login.
-- `start` and `run` begin a new conversation, which appears in Studio as a test session; keep test matrices small. `send` continues the saved conversation (per user, organization and agent), and `--agent-id` defaults to the last agent used. `send` takes the message as an argument; `--message` belongs to `run`.
+- `start` and `run` begin a new conversation, which appears in Studio as a test session; keep test matrices small. `send` continues the saved conversation (per user, organization and agent), and `--agent-id` defaults to the last agent used. `send` takes the message as an argument or as `--message`; through MCP, use `--message`, since the command string is split at spaces. `run` takes one `--message` per turn and checks them all before it starts.
 - Preview runs the agent's actions, and fulfillment can be real. Get the user's authorization before testing a write-like action, use fictional data, and stop before the agent's confirmation step unless the user asks for the action to run.
 - `--brief` shows only `{in, out}` text. It hides `messageStore.tools` (actions, with `state`, `input`, `output`, `errorCode`) and `sendtoagent`, so never conclude from it that no action or transfer happened. `state: SUCCESS` means the action ran, not that the business operation succeeded; read `output`.
 - A handover sets `sendtoagent: true` and an `exit_session` classification. Custom-event actions fail in text with errorCode 67405002 (voice only), while the text may still promise a transfer.

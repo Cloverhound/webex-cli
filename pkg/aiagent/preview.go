@@ -77,8 +77,8 @@ type Turn struct {
 }
 
 // Preview sends text preview requests to one agent. The runtime authenticates the
-// agent's runtime token (BotToken), not a Webex login, so Client should have no
-// Token.
+// agent's runtime token (BotToken), not a Webex login, so the Client's Token and
+// Refresh are never used.
 type Preview struct {
 	Client          *webexapi.Client
 	Runtime, Origin string
@@ -121,7 +121,9 @@ func (p *Preview) turn(ctx context.Context, c *Conversation, kind, message strin
 	if p.Origin != "" {
 		header.Set("Origin", p.Origin)
 	}
-	resp, err := p.Client.Send(ctx, webexapi.Request{
+	client := *p.Client
+	client.Token, client.Refresh = nil, nil
+	resp, err := client.Send(ctx, webexapi.Request{
 		Method: http.MethodPost,
 		URL:    strings.TrimSuffix(p.Runtime, "/") + previewPath,
 		Body:   body,

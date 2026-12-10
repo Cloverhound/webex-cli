@@ -111,6 +111,23 @@ func TestPreviewStartAndSendKeepTheConversation(t *testing.T) {
 	}
 }
 
+func TestPreviewNeverSendsTheClientsWebexLogin(t *testing.T) {
+	url, _ := previewServer(t, func(int) string { return `{"status":"success"}` })
+	refreshed := false
+	client := &webexapi.Client{
+		Token:   func(context.Context) (string, error) { return "webex-secret", nil },
+		Refresh: func(context.Context) error { refreshed = true; return nil },
+	}
+	p := &Preview{Client: client, Runtime: url, Origin: "https://preview.example", BotToken: "bot-secret"}
+	conv, _ := NewConversation("agent-1")
+	if _, err := p.Start(context.Background(), &conv); err != nil {
+		t.Fatal(err)
+	}
+	if refreshed || client.Token == nil {
+		t.Fatal("changed or used the caller's client")
+	}
+}
+
 func TestPreviewSendRefusesAnEmptyMessage(t *testing.T) {
 	p := &Preview{Client: &webexapi.Client{}, Runtime: "https://runtime.invalid", BotToken: "bot-secret"}
 	conv, _ := NewConversation("agent-1")

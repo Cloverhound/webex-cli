@@ -4,14 +4,23 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/Cloverhound/webex-cli/pkg/aiagent"
 )
 
+// useTempHome points the config folder at a temporary one. Windows finds the
+// home folder from USERPROFILE, not HOME.
+func useTempHome(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+}
+
 func TestPreviewConversationsAreKeptPerUserOrgAndAgent(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	useTempHome(t)
 	a := aiagent.Conversation{AgentID: "a1", ConsumerUID: "u1", SocketKey: "k1", RoomID: "r1"}
 	b := aiagent.Conversation{AgentID: "a2", ConsumerUID: "u2", SocketKey: "k2"}
 	if err := SavePreview("User@Example.com", "org-1", a); err != nil {
@@ -41,13 +50,14 @@ func TestPreviewConversationsAreKeptPerUserOrgAndAgent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if info.Mode().Perm() != 0o600 {
+	// Windows reports synthesized permission bits, not the mode the file was written with.
+	if runtime.GOOS != "windows" && info.Mode().Perm() != 0o600 {
 		t.Errorf("store mode %o", info.Mode().Perm())
 	}
 }
 
 func TestPreviewStoreRefusesAnUnknownFormat(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	useTempHome(t)
 	path := previewStorePath()
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		t.Fatal(err)

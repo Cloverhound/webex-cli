@@ -49428,9 +49428,9 @@
  },
  {
   "path": "webex cc ai-agent-preview send",
-  "use": "send <message>",
+  "use": "send [message]",
   "short": "Send a message in the saved conversation",
-  "long": "Talks to an AI agent through AI Agent Studio's text preview, as the Preview\npanel in Studio does. It uses the agent's draft and needs only the regular\nWebex login.\n\nThe conversation is saved per user, organization and agent, so 'send' continues\nit. After the first use, --agent-id defaults to the last agent used.\n\nPreview can run the agent's actions, and their fulfillment can be real: a\nconfirmed order or transfer in preview may reach real systems. The output is\nthe runtime's full response: actions are in messageStore.tools, and a handover\nsets sendtoagent. --brief shows only the text sent and received, so it hides\nboth. Custom-event actions fail in text preview (errorCode 67405002), since\nStudio runs them only on voice.\n\nCaution: this command uses Webex AI Agent Studio's private API, which is not documented or supported by Cisco and can change or stop working without notice. Do not build production automation on it.\n\nExamples:\n  webex cc ai-agent-preview send \"Where is my order?\"\n  webex cc ai-agent-preview send --agent-id <agent-id> \"Talk to a person\" --brief",
+  "long": "Talks to an AI agent through AI Agent Studio's text preview, as the Preview\npanel in Studio does. It uses the agent's draft and needs only the regular\nWebex login.\n\nThe conversation is saved per user, organization and agent, so 'send' continues\nit. After the first use, --agent-id defaults to the last agent used.\n\nPreview can run the agent's actions, and their fulfillment can be real: a\nconfirmed order or transfer in preview may reach real systems. The output is\nthe runtime's full response: actions are in messageStore.tools, and a handover\nsets sendtoagent. --brief shows only the text sent and received, so it hides\nboth. Custom-event actions fail in text preview (errorCode 67405002), since\nStudio runs them only on voice.\n\nCaution: this command uses Webex AI Agent Studio's private API, which is not documented or supported by Cisco and can change or stop working without notice. Do not build production automation on it.\n\nExamples:\n  webex cc ai-agent-preview send \"Where is my order?\"\n  webex cc ai-agent-preview send --agent-id <agent-id> --message \"Talk to a person\" --brief",
   "flags": [
    {
     "name": "agent-id",
@@ -49449,6 +49449,11 @@
     "type": "bool",
     "default": "false",
     "usage": "help for send"
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "usage": "Message to send, in place of the argument"
    }
   ]
  },

@@ -4,7 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
+	"strings"
 
 	cmd "github.com/Cloverhound/webex-cli/cmd"
 	"github.com/Cloverhound/webex-cli/internal/aiagent"
@@ -76,10 +78,7 @@ func previewTurn(p *studio.Preview, c *studio.Conversation, kind, message string
 	if err != nil {
 		return studio.Turn{}, err
 	}
-	api := client.API(previewTemplate, string(body))
-	// The runtime takes the agent's token; the Webex login is not sent to it.
-	api.Token, api.Refresh = nil, nil
-	p.Client = api
+	p.Client = client.API(previewTemplate, string(body))
 	var turn studio.Turn
 	if kind == "bot" {
 		turn, err = p.Start(context.Background(), c)
@@ -87,6 +86,38 @@ func previewTurn(p *studio.Preview, c *studio.Conversation, kind, message string
 		turn, err = p.Send(context.Background(), c, message)
 	}
 	return turn, client.CLIError(err)
+}
+
+// sendMessage is send's message, from its argument or --message. MCP clients
+// split a command into words at each space, so only the flag can carry a
+// message with spaces from them.
+func sendMessage(args []string, flag string) (string, error) {
+	var message string
+	switch {
+	case len(args) == 1 && flag != "":
+		return "", fmt.Errorf("give the message as an argument or with --message, not both")
+	case len(args) == 1:
+		message = args[0]
+	case flag != "":
+		message = flag
+	default:
+		return "", fmt.Errorf("give the message as an argument or with --message")
+	}
+	if strings.TrimSpace(message) == "" {
+		return "", fmt.Errorf("the message is empty")
+	}
+	return message, nil
+}
+
+// checkMessages refuses a blank message before any turn runs, since earlier
+// turns can run the agent's actions.
+func checkMessages(messages []string) error {
+	for i, m := range messages {
+		if strings.TrimSpace(m) == "" {
+			return fmt.Errorf("message %d is empty", i+1)
+		}
+	}
+	return nil
 }
 
 func printPreview(c studio.Conversation, turns []studio.Turn, brief bool) error {
@@ -142,18 +173,22 @@ Examples:
 }
 
 func registerPreviewSend() {
-	var agentID string
+	var agentID, flagMessage string
 	var brief bool
 	c := &cobra.Command{
-		Use:   "send <message>",
+		Use:   "send [message]",
 		Short: "Send a message in the saved conversation",
 		Long: previewHelp + `
 
 Examples:
   webex cc ai-agent-preview send "Where is my order?"
-  webex cc ai-agent-preview send --agent-id <agent-id> "Talk to a person" --brief`,
-		Args: cobra.ExactArgs(1),
+  webex cc ai-agent-preview send --agent-id <agent-id> --message "Talk to a person" --brief`,
+		Args: cobra.MaximumNArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
+			message, err := sendMessage(args, flagMessage)
+			if err != nil {
+				return err
+			}
 			conv, err := aiagent.SavedPreview(config.User(), config.OrgID(), agentID)
 			if err != nil {
 				return err
@@ -162,7 +197,7 @@ Examples:
 			if err != nil {
 				return err
 			}
-			turn, err := previewTurn(p, &conv, "human", args[0])
+			turn, err := previewTurn(p, &conv, "human", message)
 			if err != nil {
 				return err
 			}
@@ -173,6 +208,7 @@ Examples:
 		},
 	}
 	c.Flags().StringVar(&agentID, "agent-id", "", "AI agent ID (default: the last agent used)")
+	c.Flags().StringVar(&flagMessage, "message", "", "Message to send, in place of the argument")
 	c.Flags().BoolVar(&brief, "brief", false, "Show only the text sent and received")
 	aiAgentPreviewCmd.AddCommand(c)
 }
@@ -190,6 +226,9 @@ Examples:
   webex cc ai-agent-preview run --agent-id <agent-id> --message "Hello" --message "Where is my order?" --brief`,
 		Args: cobra.NoArgs,
 		RunE: func(*cobra.Command, []string) error {
+			if err := checkMessages(messages); err != nil {
+				return err
+			}
 			p, agent, err := newPreview(agentID)
 			if err != nil {
 				return err
