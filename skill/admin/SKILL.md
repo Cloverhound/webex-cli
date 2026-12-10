@@ -253,7 +253,7 @@ webex admin service-apps create-access-token --application-id <id> \
 
 4. **`events list` vs `admin-audit list`** — `webex admin events list` returns admin/compliance events. `webex admin admin-audit list` (if present) is a separate endpoint. Always verify the `--resource` and `--type` values against the actual event types in your org.
 
-5. **License assignment** — `licenses assign-users` takes license IDs, not SKU names. A license ID is the base64 of a URI such as `ciscospark://us/LICENSE/<org UUID>:<SKU>_<subscription ID>`; Contact Center Standard Agent is SKU `CJPSTD` and Premium Agent `CJPPRM`. When an organization has more than one subscription of a license, decode the IDs on a user who already has it to find which subscription to use. The response can show the old licenses, so read the person back.
+5. **License assignment** — `licenses assign-users` takes license IDs, not SKU names. A license ID is the base64 of a URI such as `ciscospark://us/LICENSE/<org UUID>:<SKU>_<subscription ID>`; Contact Center Standard Agent is SKU `CJPSTD` and Premium Agent `CJPPRM`. `licenses list` gives each license's ID, name and subscription. When an organization has more than one subscription of a license, read the license IDs of a user who already has it (`admin people list --email <email>`) to find which subscription to use. The response can show the old licenses, so read the person back.
 
 6. **Partner admins** — use `--organization <orgId>` global flag to manage a customer org. The org ID can be base64 or UUID format; the CLI auto-decodes.
 
@@ -378,7 +378,7 @@ webex admin service-apps create-access-token --application-id <id> \
 | `get-license` | `--license-id` *(required)*, `--include-assigned-to`, `--next`, `--limit` |
 | `assign-users` | `--body` *(example in `--help`)*, `--body-file` |
 
-- `assign-users`: Each license is given by its ID: `{"email": "<email>", "licenses": [{"id": "<license ID>", "operation": "add"}]}`. `admin licenses list` gives each license's ID, name and subscription. An organization can have more than one subscription of a license, each with its own ID; to use the one other users have, read their license IDs with `admin people list --email`. The response can still list the user's old licenses, so read the person back to confirm the change.
+- `assign-users`: Each license is given by its ID: `{"email": "<email>", "licenses": [{"id": "<license ID>", "operation": "add"}]}`. An organization can have more than one subscription of a license, each with its own license ID. The response can still list the user's old licenses, so read the person back to confirm the change.
 
 ### meeting-qualities
 

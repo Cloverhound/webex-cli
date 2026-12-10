@@ -16,11 +16,9 @@ OPERATION_NOTES = {
         ('PATCH', '/licenses/users'): (
             'Each license is given by its ID: '
             '`{"email": "<email>", "licenses": [{"id": "<license ID>", "operation": "add"}]}`. '
-            '`admin licenses list` gives each license\'s ID, name and subscription. An organization '
-            'can have more than one subscription of a license, each with its own ID; to use the one '
-            'other users have, read their license IDs with `admin people list --email`. '
-            'The response can still list the user\'s old licenses, so read the person back to '
-            'confirm the change.'
+            'An organization can have more than one subscription of a license, each with its own '
+            'license ID. The response can still list the user\'s old licenses, so read the person '
+            'back to confirm the change.'
         ),
     },
     'Webex Contact Center': {
@@ -35,8 +33,9 @@ OPERATION_NOTES = {
         ('PUT', '/organization/{orgid}/user/{id}'): (
             'Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` '
             'to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to '
-            'true in the same body, or the request fails with 400. `dynamicSkills`, a list of '
-            '`{"skillId", "proficiencyValue"}`, replaces all of the user\'s dynamic skills.'
+            'true in the same body, or the request fails with 400. `dynamicSkills` replaces all of '
+            'the user\'s dynamic skills. Each entry is a `skillId` with the value field of its '
+            'skill\'s type: `proficiencyValue`, `booleanValue`, `textValue` or `enumSkillValues`.'
         ),
     },
 }

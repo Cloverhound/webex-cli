@@ -4373,7 +4373,7 @@ var CcPutOrganizationByOrgidUserById = &Operation{
 	Aliases:     []string{"update-id"},
 	Summary:     "Update specific User by ID",
 	Description: "Update an existing User by ID in a given organization.",
-	Notes:       "Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills`, a list of `{\"skillId\", \"proficiencyValue\"}`, replaces all of the user's dynamic skills.",
+	Notes:       "Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills` replaces all of the user's dynamic skills. Each entry is a `skillId` with the value field of its skill's type: `proficiencyValue`, `booleanValue`, `textValue` or `enumSkillValues`.",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/user/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},

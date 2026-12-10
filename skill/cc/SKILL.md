@@ -781,7 +781,7 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 
 - `list`: A user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`.
 - `get`: The record has no `organizationId` field, unlike most Contact Center objects.
-- `update`: Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills`, a list of `{"skillId", "proficiencyValue"}`, replaces all of the user's dynamic skills.
+- `update`: Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills` replaces all of the user's dynamic skills. Each entry is a `skillId` with the value field of its skill's type: `proficiencyValue`, `booleanValue`, `textValue` or `enumSkillValues`.
 
 ### work-types
 
