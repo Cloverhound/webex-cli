@@ -256,7 +256,7 @@ webex calling metrics get-call-quality-stats --help
 <!-- codegen:start -->
 ## Command Reference
 
-> Auto-generated from Postman collections. Run `make codegen` to update.
+> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. Run `make codegen` to update.
 > Organization defaults to the authenticated account; use `--organization` to override.
 
 ### dect-devices

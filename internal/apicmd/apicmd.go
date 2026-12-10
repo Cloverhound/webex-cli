@@ -43,6 +43,34 @@ func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
 	return groups
 }
 
+// longHelp is an operation's help text: its description, its notes, its
+// example body, then the private-API caution, each as a paragraph.
+func longHelp(op *webexops.Operation) string {
+	var sections []string
+	for _, s := range []string{op.Description, op.Notes} {
+		if s != "" {
+			sections = append(sections, s)
+		}
+	}
+	if op.Body != nil && op.Body.Example != "" {
+		sections = append(sections, bodyExampleHeading, indentExample(op.Body.Example))
+	}
+	// Help shows Long in place of Short, so Long leads with the summary when the
+	// collection gives no description.
+	if op.Description == "" && len(sections) > 0 && op.Summary != "" {
+		sections = append([]string{op.Summary}, sections...)
+	}
+	if op.Private {
+		sections = append(sections, aiagent.HelpCaution)
+	}
+	return strings.Join(sections, "\n\n")
+}
+
+// indentExample sets an example off from the help text around it.
+func indentExample(example string) string {
+	return "  " + strings.ReplaceAll(example, "\n", "\n  ")
+}
+
 // flagValues holds a command's flag values by flag name.
 type flagValues struct {
 	strings map[string]*string
@@ -67,27 +95,11 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 	}
 	var last, bodyRaw, bodyFile string
 
-	var sections []string
-	if op.Description != "" {
-		sections = append(sections, op.Description)
-	}
-	if op.Body != nil && op.Body.Example != "" {
-		sections = append(sections, bodyExampleHeading, "  "+strings.ReplaceAll(op.Body.Example, "\n", "\n  "))
-	}
-	if op.Private {
-		sections = append(sections, aiagent.HelpCaution)
-	}
-	// Help shows Long in place of Short, so Long carries the summary when there is no description.
-	if op.Description == "" && op.Body != nil && op.Body.Example != "" && op.Summary != "" {
-		sections = append([]string{op.Summary}, sections...)
-	}
-	description := strings.Join(sections, "\n\n")
-
 	c := &cobra.Command{
 		Use:     op.Command,
 		Aliases: op.Aliases,
 		Short:   op.Summary,
-		Long:    description,
+		Long:    longHelp(op),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if op.Private {
 				aiagent.PrivateAPINotice()

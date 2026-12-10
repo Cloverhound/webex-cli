@@ -14,4 +14,8 @@ Define route-specific group names, command names, and compatibility aliases in `
 
 Preserve aliases when a name changes without changing the operation. Do not reuse an alias for a different operation or request format. Keep legacy FDL import/export distinct from current typed flow documents. Duplicate route exclusions must identify a replacement; extraction fails if that replacement disappears.
 
+## Operation notes
+
+`operation_notes.py` holds API behaviour seen on live calls that a collection leaves out or gets wrong, keyed by collection, HTTP method, and route. Each note goes into the operation table, the command's `--help`, and the skill's Command Reference. A note's route must be in a collection; the tests and `make codegen` report one that is not.
+
 After changes, run `make codegen`, `make check`, and `python3 -m unittest discover -s codegen -p 'test_*.py'`. Update the [command migration reference](../docs/command-migration.md), [command inventory](../docs/command-inventory.md), and affected documentation/skills when public commands change.

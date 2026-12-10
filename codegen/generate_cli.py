@@ -12,6 +12,7 @@ import re
 import subprocess
 import paging
 from naming_overrides import GROUP_ALIASES, GROUP_DESCRIPTIONS
+from operation_notes import note_for, unused_notes
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CLI_DIR = os.path.dirname(SCRIPT_DIR)  # repo root (parent of codegen/)
@@ -413,6 +414,7 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
     return {
         'command': ep['command'], 'aliases': ep.get('aliases') or [],
         'summary': ep.get('original_name', ep['command']), 'description': ep.get('description', ''),
+        'notes': note_for(collection_name, method, path),
         'method': method, 'host': host, 'path': path, 'params': params, 'body': body, 'upload': upload,
         'bodyExample': ep.get('body_example', '') if body is not None else '',
         'paging': paging_literal(ep, host, paging_overrides), 'timeRange': time_range,
@@ -539,6 +541,8 @@ def operation_literal(op_id, area, group, op):
     lines.append(f'\tSummary: {go_string(op["summary"])},')
     if op['description']:
         lines.append(f'\tDescription: {go_string(op["description"])},')
+    if op['notes']:
+        lines.append(f'\tNotes: {go_string(op["notes"])},')
     lines.append(f'\tMethod: {go_string(op["method"])}, Host: {HOSTS_GO[op["host"]]}, Path: {go_string(op["path"])},')
     if op['params']:
         lines.append('\tParams: []Param{')
@@ -723,6 +727,12 @@ def main():
         print("\nWARNING: no collection lists these UPLOADS routes in codegen/generate_cli.py. Remove them:")
         for collection_name, method, path in unused:
             print(f"  {collection_name}: {method} {path}")
+    orphaned = unused_notes(spec)
+    if orphaned:
+        print("\nWARNING: no endpoint has the route of these codegen/operation_notes.py notes. Move each")
+        print("to its route's new path, or remove it:")
+        for route in orphaned:
+            print(f"  {route}")
 
     print("\nDone. Run 'go build ./...' to verify.")
 

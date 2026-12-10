@@ -57,6 +57,8 @@ For command naming exceptions, edit `codegen/naming_overrides.py`; see
 overrides feed both generated commands and skill references. Use `custom_*.go`
 and the generator skip lists when the request itself needs handwritten handling.
 
+When a live call shows API behaviour the collection leaves out or gets wrong, such as a field another field needs or a body its example does not show, add a note to `codegen/operation_notes.py`. Notes are keyed by route; `make codegen` adds each one to the operation's `Notes`, its `--help` and the skill's Command Reference, and warns about a note whose route is gone. Keep a note to one command; workflows that join commands go in the skill's handwritten guidance.
+
 No API key is required — collections are fetched from the Webex Public Workspace via Postman's public gateway (`codegen/download_collections.py`).
 
 `--paginate` reads each list as `codegen/paging.py` says: each API family's paging, derived from the endpoint's parameters and example response. `codegen/paging_overrides.json` holds only endpoints whose live paging differs from that derivation, each measured against a live organization. `make codegen` warns about a list whose item field is unknown and about an override that matches its derivation or that no command uses. Measure a new list before overriding it, and keep the override file to corrections.
