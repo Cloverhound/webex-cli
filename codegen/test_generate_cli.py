@@ -74,6 +74,18 @@ class UploadTest(unittest.TestCase):
         self.assertIn('{Name: "logoFile", Kind: PartFile, Flag: "logo-file", Usage: ', code)
         self.assertNotIn('Body: &Body', code)
 
+    def test_a_json_part_takes_its_example_from_the_example_body(self):
+        channel = dict(self.channel, body_example='{\n  "logoFileInfo": {\n    "name": "<string>"\n  },\n  "logoFile": "<binary>"\n}')
+        op = operation(channel, 'Webex Contact Center', 'cc', False)
+        self.assertEqual([p['example'] for p in op['upload']], ['{\n  "name": "<string>"\n}', ''])
+        code = area_file('cc', 'Webex Contact Center', 'cc', False, 'channel', [channel])
+        self.assertIn('Example: "{\\n  \\"name\\": \\"<string>\\"\\n}"}', code)
+
+    def test_a_json_part_the_example_body_leaves_out_has_no_example(self):
+        for body_example in ('', '{"logoFile": "<binary>"}', 'not json'):
+            op = operation(dict(self.channel, body_example=body_example), 'Webex Contact Center', 'cc', False)
+            self.assertEqual(op['upload'][0]['example'], '')
+
     def test_other_routes_send_no_form(self):
         op = operation({'command': 'create', 'method': 'POST', 'path': '/organization/{orgid}/site', 'has_body': True,
                         'path_params': [{'name': 'orgid'}]}, 'Webex Contact Center', 'cc', False)

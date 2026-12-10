@@ -33,6 +33,11 @@ const privateAPINote = "Caution: this command uses Webex AI Agent Studio's priva
 const bodyExampleHeading = "Example request body, sent with --body or --body-file " +
 	"(a value in angle brackets, such as <string>, gives a field's type; other values are samples):"
 
+// partExampleHeading introduces the example of an upload's JSON form part, whose
+// value --body or --body-file gives.
+const partExampleHeading = "Example of the form part %s, sent with --body or --body-file " +
+	"(a value in angle brackets, such as <string>, gives a field's type; other values are samples):"
+
 // Register adds an area's groups and commands under parent and returns the group
 // commands by name, for handwritten commands to join.
 func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
@@ -46,6 +51,11 @@ func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
 		groups[op.Group].AddCommand(NewCommand(op))
 	}
 	return groups
+}
+
+// indentExample sets an example off from the help text around it.
+func indentExample(example string) string {
+	return "  " + strings.ReplaceAll(example, "\n", "\n  ")
 }
 
 // flagValues holds a command's flag values by flag name.
@@ -77,14 +87,21 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		sections = append(sections, op.Description)
 	}
 	if op.Body != nil && op.Body.Example != "" {
-		sections = append(sections, bodyExampleHeading, "  "+strings.ReplaceAll(op.Body.Example, "\n", "\n  "))
+		sections = append(sections, bodyExampleHeading, indentExample(op.Body.Example))
+	}
+	if op.Upload != nil {
+		for _, part := range op.Upload.Parts {
+			if part.Example != "" {
+				sections = append(sections, fmt.Sprintf(partExampleHeading, part.Name), indentExample(part.Example))
+			}
+		}
+	}
+	// Help shows Long in place of Short, so Long carries the summary when there is no description.
+	if op.Description == "" && len(sections) > 0 && op.Summary != "" {
+		sections = append([]string{op.Summary}, sections...)
 	}
 	if op.Private {
 		sections = append(sections, privateAPINote)
-	}
-	// Help shows Long in place of Short, so Long carries the summary when there is no description.
-	if op.Description == "" && op.Body != nil && op.Body.Example != "" && op.Summary != "" {
-		sections = append([]string{op.Summary}, sections...)
 	}
 	description := strings.Join(sections, "\n\n")
 
