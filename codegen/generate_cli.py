@@ -234,6 +234,21 @@ UPLOADS = {
 UPLOADS_USED = set()
 
 
+def part_example(ep, part):
+    """A JSON form part's value in the endpoint's example body, indented as
+    body_example is; '' when the example does not give it. The collections show
+    a form as one JSON object with a field per part."""
+    if part['kind'] != 'PartJSON' or not ep.get('body_example'):
+        return ''
+    try:
+        example = json.loads(ep['body_example'])
+    except json.JSONDecodeError:
+        return ''
+    if not isinstance(example, dict) or part['name'] not in example:
+        return ''
+    return json.dumps(example[part['name']], indent=2, ensure_ascii=False)
+
+
 def camel_to_kebab(name):
     """Convert camelCase to kebab-case."""
     s = re.sub(r'([a-z0-9])([A-Z])', r'\1-\2', name)
@@ -389,6 +404,7 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
             if part.get('flag') in taken:
                 raise SystemExit(f"{method} {path}: the form part {part['name']} has the flag "
                                  f"--{part['flag']}, which another flag already uses")
+        upload = [dict(part, example=part_example(ep, part)) for part in upload]
 
     body = None
     if ep.get('has_body', False) and not upload:
@@ -579,6 +595,8 @@ def operation_literal(op_id, area, group, op):
             if part.get('required'):
                 fields.append('Required: true')
             fields.append(f'Usage: {go_string(part["usage"])}')
+            if part.get('example'):
+                fields.append(f'Example: {go_string(part["example"])}')
             lines.append('\t\t{' + ', '.join(fields) + '},')
         lines.append('\t}},')
     if op['paging']:

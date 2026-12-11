@@ -1,6 +1,7 @@
 package apicmd
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -67,6 +68,21 @@ func TestHelpOfAPrivateOperationEndsWithItsNotice(t *testing.T) {
 	long := NewCommand(op).Long
 	if !strings.HasPrefix(long, bodyExampleHeading) || !strings.HasSuffix(long, aiagent.HelpCaution) {
 		t.Fatalf("help:\n%s", long)
+	}
+}
+
+func TestHelpShowsTheExampleOfAnUploadsJSONPart(t *testing.T) {
+	op := &webexops.Operation{
+		Command: "create", Summary: "Create a channel", Method: "POST", Path: "/channel",
+		Upload: &webexops.Upload{Parts: []webexops.Part{
+			{Name: "logoFileInfo", Kind: webexops.PartJSON, Example: "{\n  \"name\": \"<string>\"\n}"},
+			{Name: "logoFile", Kind: webexops.PartFile, Flag: "logo-file"},
+		}},
+	}
+	want := "Create a channel\n\n" + fmt.Sprintf(partExampleHeading, "logoFileInfo") + "\n\n" +
+		"  {\n    \"name\": \"<string>\"\n  }"
+	if got := NewCommand(op).Long; got != want {
+		t.Fatalf("help:\n%s\nwant:\n%s", got, want)
 	}
 }
 

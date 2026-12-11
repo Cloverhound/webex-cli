@@ -23,6 +23,13 @@ class UploadFlagTest(unittest.TestCase):
         self.assertEqual(format_flags(ep, upload),
                          '`--id` *(required)*, `--body` or `--body-file` *(required)*, `--logo-file`')
 
+    def test_a_json_part_with_an_example_points_to_help(self):
+        ep = {'path_params': [{'name': 'orgid'}], 'has_body': True,
+              'body_example': '{"logoFileInfo": {"name": "<string>"}, "logoFile": "<binary>"}'}
+        upload = UPLOADS[('Webex Contact Center', 'POST', '/organization/{orgid}/channel')]
+        self.assertEqual(format_flags(ep, upload),
+                         '`--body` *(example in `--help`)* or `--body-file` *(required)*, `--logo-file`')
+
 
 class BodyFlagTest(unittest.TestCase):
     def test_a_nested_body_points_to_the_example_in_help(self):

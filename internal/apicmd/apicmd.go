@@ -28,6 +28,11 @@ import (
 const bodyExampleHeading = "Example request body, sent with --body or --body-file " +
 	"(a value in angle brackets, such as <string>, gives a field's type; other values are samples):"
 
+// partExampleHeading introduces the example of an upload's JSON form part, whose
+// value --body or --body-file gives.
+const partExampleHeading = "Example of the form part %s, sent with --body or --body-file " +
+	"(a value in angle brackets, such as <string>, gives a field's type; other values are samples):"
+
 // Register adds an area's groups and commands under parent and returns the group
 // commands by name, for handwritten commands to join.
 func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
@@ -44,7 +49,8 @@ func Register(parent *cobra.Command, area string) map[string]*cobra.Command {
 }
 
 // longHelp is an operation's help text: its description, its notes, its
-// example body, then the private-API caution, each as a paragraph.
+// example body or upload part examples, then the private-API caution, each as a
+// paragraph.
 func longHelp(op *webexops.Operation) string {
 	var sections []string
 	for _, s := range []string{op.Description, op.Notes} {
@@ -54,6 +60,13 @@ func longHelp(op *webexops.Operation) string {
 	}
 	if op.Body != nil && op.Body.Example != "" {
 		sections = append(sections, bodyExampleHeading, indentExample(op.Body.Example))
+	}
+	if op.Upload != nil {
+		for _, part := range op.Upload.Parts {
+			if part.Example != "" {
+				sections = append(sections, fmt.Sprintf(partExampleHeading, part.Name), indentExample(part.Example))
+			}
+		}
 	}
 	// Help shows Long in place of Short, so Long leads with the summary when the
 	// collection gives no description.

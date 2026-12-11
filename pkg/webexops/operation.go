@@ -156,6 +156,10 @@ type Part struct {
 	Flag     string
 	Usage    string
 	Required bool
+
+	// Example is a JSON part's value in the collection's example body, as
+	// indented JSON with values like Body.Example's; empty when it gives none.
+	Example string
 }
 
 // Group is a set of operations published under one CLI command.

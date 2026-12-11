@@ -1208,7 +1208,7 @@ Group aliases: `flows`.
 | `get` (aliases: `get-id`) | `--id` *(required)*, `--include-logo-url-versioned` |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `list` | `--filter`, `--attributes`, `--search`, `--page`, `--page-size`, `--sort`, `--include-count`, `--single-object-response`, `--include-logo-url-versioned` |
-| `create` | `--body` or `--body-file` *(required)*, `--logo-file` |
+| `create` | `--body` *(example in `--help`)* or `--body-file` *(required)*, `--logo-file` |
 | `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--body` or `--body-file` *(required)*, `--logo-file` |
 | `patch` (aliases: `patch-id`) | `--id` *(required)*, `--description`, `--logo-type`, `--logo-icon-name`, `--body`, `--body-file` |

@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-from generate_cli import AGENT_TOKEN_HEADER, UPLOADS
+from generate_cli import AGENT_TOKEN_HEADER, UPLOADS, part_example
 from operation_notes import note_for
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -111,7 +111,8 @@ def format_flags(ep, upload=None):
     if upload:
         for part in upload:
             if part['kind'] == 'PartJSON':
-                parts.append("`--body` or `--body-file`" + (" *(required)*" if part.get('required') else ""))
+                body = "`--body` *(example in `--help`)*" if part_example(ep, part) else "`--body`"
+                parts.append(f"{body} or `--body-file`" + (" *(required)*" if part.get('required') else ""))
             else:
                 parts.append(f"`--{part['flag']}`" + (" *(required)*" if part.get('required') else ""))
     elif ep.get('has_body'):

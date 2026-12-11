@@ -7906,7 +7906,7 @@ var CcPostOrganizationByOrgidChannel = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Upload: &Upload{Parts: []Part{
-		{Name: "logoFileInfo", Kind: PartJSON, Required: true, Usage: "The channel as JSON, sent as the form part logoFileInfo"},
+		{Name: "logoFileInfo", Kind: PartJSON, Required: true, Usage: "The channel as JSON, sent as the form part logoFileInfo", Example: "{\n  \"channelType\": \"CUSTOM_MESSAGING\",\n  \"logoType\": \"MOMENTUM\",\n  \"name\": \"B\\f\\f ᠎\",\n  \"organizationId\": \"719Ba941CDCE-D3fE-13bb-14CFEAc97b31\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"logoIconName\": \"<string>\",\n  \"numberOfAsset\": \"<long>\",\n  \"messagingPolicy\": {\n    \"allowFileAttachments\": \"<boolean>\",\n    \"maxMessageCharacters\": \"<integer>\",\n    \"maxNumberOfAttachments\": \"<integer>\",\n    \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n    \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n    \"allowedFileTypes\": {\n      \"key_0\": [\n        \"dotx\",\n        \"rtf\"\n      ],\n      \"key_1\": [\n        \"webp\",\n        \"ppam\"\n      ]\n    }\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 		{Name: "logoFile", Kind: PartFile, Flag: "logo-file", Usage: "Path to the logo, a 20x20 pixel image, for a channel whose logoType is LOGO_URL"},
 	}},
 }

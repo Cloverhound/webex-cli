@@ -52984,7 +52984,7 @@
   "path": "webex cc channel create",
   "use": "create",
   "short": "Create a new Channel",
-  "long": "Create a new Channel in a given organization. Supports custom channels for work items.",
+  "long": "Create a new Channel in a given organization. Supports custom channels for work items.\n\nExample of the form part logoFileInfo, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"channelType\": \"CUSTOM_MESSAGING\",\n    \"logoType\": \"MOMENTUM\",\n    \"name\": \"B\\f\\f ᠎\",\n    \"organizationId\": \"719Ba941CDCE-D3fE-13bb-14CFEAc97b31\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"description\": \"<string>\",\n    \"logoIconName\": \"<string>\",\n    \"numberOfAsset\": \"<long>\",\n    \"messagingPolicy\": {\n      \"allowFileAttachments\": \"<boolean>\",\n      \"maxMessageCharacters\": \"<integer>\",\n      \"maxNumberOfAttachments\": \"<integer>\",\n      \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n      \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n      \"allowedFileTypes\": {\n        \"key_0\": [\n          \"dotx\",\n          \"rtf\"\n        ],\n        \"key_1\": [\n          \"webp\",\n          \"ppam\"\n        ]\n      }\n    },\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  }",
   "flags": [
    {
     "name": "body",
