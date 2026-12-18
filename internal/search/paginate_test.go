@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/Cloverhound/webex-cli/internal/config"
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 // searchServer answers search queries with handle, given the GraphQL query.

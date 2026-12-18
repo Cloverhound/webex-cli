@@ -2,7 +2,7 @@
 
 package webexops
 
-import "github.com/Cloverhound/webex-cli/pkg/webexapi"
+import "github.com/Cloverhound/webex-cli/sdk/webexapi"
 
 var _ = webexapi.Single
 

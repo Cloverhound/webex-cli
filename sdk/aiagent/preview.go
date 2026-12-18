@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 // previewPath is the text preview runtime's endpoint for web chat.

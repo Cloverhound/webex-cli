@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 func studio(t *testing.T) string {

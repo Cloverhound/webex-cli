@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 func TestPreviewHosts(t *testing.T) {

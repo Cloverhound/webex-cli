@@ -3,7 +3,7 @@ package config
 import (
 	"strings"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 var (

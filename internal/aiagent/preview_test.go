@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cloverhound/webex-cli/pkg/aiagent"
+	"github.com/Cloverhound/webex-cli/sdk/aiagent"
 )
 
 // useTempHome points the config folder at a temporary one. Windows finds the

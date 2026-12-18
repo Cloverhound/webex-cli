@@ -13,7 +13,7 @@ import (
 	"github.com/Cloverhound/webex-cli/internal/client"
 	"github.com/Cloverhound/webex-cli/internal/config"
 	"github.com/Cloverhound/webex-cli/internal/output"
-	studio "github.com/Cloverhound/webex-cli/pkg/aiagent"
+	studio "github.com/Cloverhound/webex-cli/sdk/aiagent"
 	"github.com/spf13/cobra"
 )
 

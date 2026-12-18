@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/Cloverhound/webex-cli/internal/appconfig"
-	"github.com/Cloverhound/webex-cli/pkg/aiagent"
+	"github.com/Cloverhound/webex-cli/sdk/aiagent"
 )
 
 const previewStoreVersion = 1

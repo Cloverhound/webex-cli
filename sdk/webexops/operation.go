@@ -17,8 +17,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Cloverhound/webex-cli/pkg/aiagent"
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/aiagent"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 // Host names the API host an operation is served from.

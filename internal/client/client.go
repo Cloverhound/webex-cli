@@ -11,7 +11,7 @@ import (
 
 	"github.com/Cloverhound/webex-cli/internal/config"
 	"github.com/Cloverhound/webex-cli/internal/readonly"
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 // ErrDryRun is returned when a write operation is intercepted by --dry-run mode.

@@ -21,11 +21,17 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # go install and programs that import this module build without go.work,
+      # from the sdk version go.mod requires; it must be tagged and match.
+      - run: GOWORK=off go build ./...
+
       - uses: goreleaser/goreleaser-action@v6
         with:
           version: latest
           args: release --clean
         env:
+          # The sdk/ and config/ module tags can share this commit; git describe could pick one.
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WEBEX_CLIENT_ID: ${{ secrets.WEBEX_CLIENT_ID }}
           WEBEX_CLIENT_SECRET: ${{ secrets.WEBEX_CLIENT_SECRET }}
