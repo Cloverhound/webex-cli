@@ -115,8 +115,9 @@ its last tag, release it first:
    `go.work` replace that named the previous version. Merge it.
 3. Tag that merge commit for the CLI.
 
-The release workflow runs `GOWORK=off go build ./...` first and fails when the
-required SDK version is missing or does not match the CLI's code.
+Before publishing, the release workflow fails when `sdk/` differs from the tag of
+the SDK version `go.mod` requires, or that tag is missing, so the binaries and
+`go install` build the same SDK. It then runs `GOWORK=off go build ./...`.
 
 ```bash
 git tag v0.X.0

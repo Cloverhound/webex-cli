@@ -21,8 +21,17 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # go install and programs that import this module build without go.work,
-      # from the sdk version go.mod requires; it must be tagged and match.
+      # Goreleaser builds against ./sdk through go.work, while go install and
+      # programs that import this module use the sdk tag go.mod requires. Both
+      # must be the same SDK, or one version would send different requests.
+      - name: Check that sdk/ is the SDK version go.mod requires
+        run: |
+          version=$(go mod edit -json | jq -r '.Require[] | select(.Path == "github.com/Cloverhound/webex-cli/sdk") | .Version')
+          git diff --quiet "sdk/$version" -- sdk/ || {
+            echo "sdk/ is not the same as the tag sdk/$version, or that tag is missing. Tag the SDK and require it first."
+            exit 1
+          }
+
       - run: GOWORK=off go build ./...
 
       - uses: goreleaser/goreleaser-action@v6
