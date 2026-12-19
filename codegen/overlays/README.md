@@ -39,7 +39,7 @@ Each file is an [OpenAPI Overlay 1.0](https://spec.openapis.org/overlay/v1.0.0.h
 - `org`: for a probe, the test organization, by label: `dev` or `partner`. Organizations are never named or identified here.
 - `observed`: briefly, the statuses and error text seen, without IDs, names or other tenant data.
 
-A probe runs the `webex` CLI with `--user "$WEBEX_PROBE_USER"`, writes only to objects it creates, named `zz-probe-…`, and deletes them when it exits, even when it fails.
+A probe sources `probes/common.sh` and runs the CLI through its `wx`, which names `--user "$WEBEX_PROBE_USER"` and `--organization "$WEBEX_PROBE_ORG"` on every call and refuses to run with `WEBEX_TOKEN` or `WEBEX_REFRESH_TOKEN` set, so a probe writes only to the organization given. It writes only to objects it creates, named `zz-probe-…`, deletes them when it exits, even when it fails, and reports a delete that fails. Every check fails the probe unless Webex answers as the fact says, error text included.
 
 ## Facts about sending a request
 
@@ -58,7 +58,7 @@ A probe runs the `webex` CLI with `--user "$WEBEX_PROBE_USER"`, writes only to o
 
 ## Facts about bodies
 
-These are recorded on `Operation` for callers that build bodies, such as Studio; nothing in the SDK acts on them. Codegen reads them from the JSON body schema of each write, with the spec's own `required` and `readOnly`, into `Operation.BodyFacts`. A field's path is its names separated by `/`, with `[]` for each item of a list, such as `overrides[]/type`.
+These are recorded on `Operation` for callers that build bodies, such as Studio; nothing in the SDK acts on them. Codegen reads them from the JSON body schema of each write, with the spec's own `required` and `readOnly`, into `Operation.BodyFacts`. A field's path is its names separated by `/`, with `[]` for each item of a list, such as `overrides[]/type`; the paths of a body that is itself a list start with `[]/`.
 
 | Fact | On | Meaning | Go |
 |---|---|---|---|

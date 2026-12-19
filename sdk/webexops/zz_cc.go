@@ -6085,6 +6085,9 @@ var CcPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operati
 	},
 	Body:        &Body{Example: "[\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
 	ContentType: "application/json-patch+json",
+	BodyFacts: &BodyFacts{
+		Required: []string{"[]/op", "[]/path"},
+	},
 }
 
 // CcPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId is "Add one/more Identities to a person": PATCH /admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}.
@@ -7206,6 +7209,9 @@ var ccPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId_2 = &Opera
 	},
 	Body:        &Body{Example: "[\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
 	ContentType: "application/json-patch+json",
+	BodyFacts: &BodyFacts{
+		Required: []string{"[]/op", "[]/path"},
+	},
 }
 
 // ccPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId_2 is "Add one/more Identities to a person": PATCH /admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}.
@@ -7939,6 +7945,9 @@ var CcPostV3CampaignManagementCampaignsByCampaignIdContactListByContactListIdCon
 		{Name: "contactListId", In: InPath, Flag: "contact-list-id", Required: true, Usage: "Contact List ID (as a number string)."},
 	},
 	Body: &Body{Example: "{\n  \"contacts\": [\n    {\n      \"contactAttributes\": [\n        {\n          \"fieldName\": \"<string>\",\n          \"value\": \"<string>\"\n        },\n        {\n          \"fieldName\": \"<string>\",\n          \"value\": \"<string>\"\n        }\n      ]\n    },\n    {\n      \"contactAttributes\": [\n        {\n          \"fieldName\": \"<string>\",\n          \"value\": \"<string>\"\n        },\n        {\n          \"fieldName\": \"<string>\",\n          \"value\": \"<string>\"\n        }\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"contacts[]/contactAttributes"},
+	},
 }
 
 // CcPatchV3CampaignManagementCampaignsByCampaignIdContactListByContactListIdContactsByContactId is "Update a contact's status within a contact list": PATCH /v3/campaign-management/campaigns/{campaignId}/contact-list/{contactListId}/contacts/{contactId}.

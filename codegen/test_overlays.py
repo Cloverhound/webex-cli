@@ -192,7 +192,20 @@ class BodyFactsTest(unittest.TestCase):
         self.assertEqual(ep['query_params'], [])
         self.assertEqual(ep['body_facts'], {'required': ['name'], 'fields': []})
 
-    def test_a_list_body_has_no_facts(self):
+    def test_inline_list_items_and_their_inline_fields_are_walked(self):
+        schema = {'type': 'object', 'properties': {'operations': {'type': 'array', 'items': {
+            'type': 'object', 'required': ['method', 'data'], 'properties': {
+                'method': {'type': 'string'},
+                'data': {'type': 'object', 'required': ['op'], 'properties': {'op': {'type': 'string'}}}}}}}}
+        self.assertEqual(openapi_spec.body_facts(self.DOC, schema)['required'],
+                         ['operations[]/method', 'operations[]/data', 'operations[]/data/op'])
+
+    def test_a_body_that_is_a_list_of_objects_has_its_items_facts(self):
+        facts = openapi_spec.body_facts(self.DOC, {'type': 'array', 'items': {'$ref': '#/components/schemas/Override'}})
+        self.assertEqual(facts['required'], ['[]/name', '[]/type'])
+        self.assertIn({'path': '[]/type', 'writeEnum': ['A', 'B']}, facts['fields'])
+
+    def test_a_body_that_is_a_list_of_plain_values_has_no_facts(self):
         self.assertEqual(openapi_spec.body_facts(self.DOC, {'type': 'array', 'items': {'type': 'string'}}),
                          {'required': [], 'fields': []})
 

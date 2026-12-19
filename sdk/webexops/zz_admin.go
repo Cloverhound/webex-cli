@@ -617,7 +617,7 @@ var AdminPatchGroupsByGroupId = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"remove\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"op\": \"replace\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "Operations"},
+		Required: []string{"schemas", "Operations", "Operations[]/op"},
 	},
 }
 
@@ -834,7 +834,7 @@ var AdminPostContactsOrganizationsByOrgIdContacts = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": \"<string>\",\n  \"source\": \"CH\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"companyName\": \"<string>\",\n  \"title\": \"<string>\",\n  \"address\": \"<string>\",\n  \"avatarURL\": \"<string>\",\n  \"primaryContactMethod\": \"PHONE\",\n  \"emails\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"other\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"home\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"phoneNumbers\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"fax\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"mobile\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"sipAddresses\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"personal-room\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"personal-room\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"ims\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"xmpp-fed-jid\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"microsoft-sip-uri\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"groupIds\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "source"},
+		Required: []string{"schemas", "source", "sipAddresses[]/value"},
 	},
 }
 
@@ -862,7 +862,7 @@ var AdminPatchContactsOrganizationsByOrgIdContactsByContactId = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": \"<string>\",\n  \"source\": \"Webex4Broadworks\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"companyName\": \"<string>\",\n  \"title\": \"<string>\",\n  \"address\": \"<string>\",\n  \"avatarURL\": \"<string>\",\n  \"primaryContactMethod\": \"SIPADDRESS\",\n  \"emails\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"work\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"room\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"phoneNumbers\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"mobile\",\n      \"primary\": \"<boolean>\",\n      \"operation\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"fax\",\n      \"primary\": \"<boolean>\",\n      \"operation\": \"<string>\"\n    }\n  ],\n  \"sipAddresses\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"enterprise\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"personal-room\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"ims\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"gtalk\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"yahoo\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"groupIds\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "source"},
+		Required: []string{"schemas", "source", "sipAddresses[]/value"},
 	},
 }
 
@@ -906,7 +906,7 @@ var AdminPostContactsOrganizationsByOrgIdContactsBulk = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": \"<string>\",\n  \"contacts\": [\n    {\n      \"source\": \"CH\",\n      \"contactId\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"firstName\": \"<string>\",\n      \"lastName\": \"<string>\",\n      \"companyName\": \"<string>\",\n      \"title\": \"<string>\",\n      \"address\": \"<string>\",\n      \"avatarURL\": \"<string>\",\n      \"primaryContactMethod\": \"SIPADDRESS\",\n      \"emails\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"room\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"home\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"phoneNumbers\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"pager\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"other\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"sipAddresses\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"personal-room\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"personal-room\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"ims\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"msn\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"microsoft-sip-uri\",\n          \"primary\": \"<boolean>\"\n        }\n      ]\n    },\n    {\n      \"source\": \"Webex4Broadworks\",\n      \"contactId\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"firstName\": \"<string>\",\n      \"lastName\": \"<string>\",\n      \"companyName\": \"<string>\",\n      \"title\": \"<string>\",\n      \"address\": \"<string>\",\n      \"avatarURL\": \"<string>\",\n      \"primaryContactMethod\": \"SIPADDRESS\",\n      \"emails\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"work\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"home\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"phoneNumbers\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"work\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"mobile\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"sipAddresses\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"cloud-calling\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"cloud-calling\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"ims\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"xmpp-fed-jid\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"aim\",\n          \"primary\": \"<boolean>\"\n        }\n      ]\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "contacts"},
+		Required: []string{"schemas", "contacts", "contacts[]/source", "contacts[]/sipAddresses[]/value"},
 	},
 }
 
@@ -1686,7 +1686,7 @@ var AdminPostIdentityScimByOrgIdV2Bulk = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"failOnErrors\": \"<number>\",\n  \"operations\": [\n    {\n      \"method\": \"POST\",\n      \"path\": \"<string>\",\n      \"data\": \"<string>\",\n      \"bulkId\": \"<string>\"\n    },\n    {\n      \"method\": \"PATCH\",\n      \"path\": \"<string>\",\n      \"data\": \"<string>\",\n      \"bulkId\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "failOnErrors", "operations"},
+		Required: []string{"schemas", "failOnErrors", "operations", "operations[]/method", "operations[]/path"},
 	},
 }
 
@@ -1769,7 +1769,7 @@ var AdminPatchIdentityScimByOrgIdV2GroupsByGroupId = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"remove\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"op\": \"replace\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "Operations"},
+		Required: []string{"schemas", "Operations", "Operations[]/op"},
 	},
 }
 
@@ -1880,7 +1880,7 @@ var AdminPatchIdentityScimByOrgIdV2UsersByUserId = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"replace\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"op\": \"remove\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"schemas", "Operations"},
+		Required: []string{"schemas", "Operations", "Operations[]/op"},
 	},
 }
 

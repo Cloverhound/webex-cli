@@ -187,7 +187,8 @@ const (
 
 // BodyFacts are facts about the fields of an operation's JSON body. A field is
 // given by its path: names separated by /, with [] for each item of a list, as
-// in overrides[]/type.
+// in overrides[]/type. The paths of a body that is itself a list start with
+// []/.
 type BodyFacts struct {
 	// Required are the fields a write needs. A field inside an object or a
 	// list item is needed when that object or item is sent.

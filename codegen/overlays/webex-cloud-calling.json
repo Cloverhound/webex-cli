@@ -51,10 +51,10 @@
     },
     {
       "target": "$.components.schemas.ModifyHuntGroupObject.properties.name",
-      "description": "A hunt group's name cannot be cleared.",
+      "description": "A hunt group's name cannot be cleared: \"\" is refused and null keeps it.",
       "update": {"x-webex-clear": "never"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-hunt-group-put.sh",
-                           "observed": "\"\": 400 \"string length (0) is less than minLength facet (1) for ServiceInstanceProfileName\""}
+                           "observed": "\"\": 400 \"string length (0) is less than minLength facet (1) for ServiceInstanceProfileName\"; null: 204, unchanged"}
     },
     {
       "target": "$.paths['/partner/reports'].get",

@@ -207,8 +207,9 @@ def body_facts(doc, schema):
 
     def walk(node, prefix, depth, seen):
         ref = node.get('$ref') if isinstance(node, dict) else None
-        if depth > 8 or ref in seen:
+        if depth > 8 or (ref is not None and ref in seen):
             return
+        seen = seen | {ref} if ref is not None else seen
         node = resolve(doc, node)
         members = [node] + [resolve(doc, m) for m in node.get('allOf', [])]
         names = [n for m in members for n in m.get('required', [])]
@@ -226,14 +227,16 @@ def body_facts(doc, schema):
                         facts[out] = prop.get(key, target.get(key))
                 if facts:
                     fields.append(dict(path=prefix + name, **facts))
-                inner = seen | {ref} if ref else seen
                 if target.get('type') == 'array':
-                    walk(target.get('items', {}), f'{prefix}{name}[]/', depth + 1, inner | {prop.get('$ref')})
+                    walk(target.get('items', {}), f'{prefix}{name}[]/', depth + 1, seen)
                 elif object_properties(doc, target) or target.get('allOf'):
-                    walk(prop, f'{prefix}{name}/', depth + 1, inner)
+                    walk(prop, f'{prefix}{name}/', depth + 1, seen)
 
-    if schema is not None and resolve(doc, schema).get('type') != 'array':
-        walk(schema, '', 0, frozenset())
+    if schema is not None:
+        if resolve(doc, schema).get('type') == 'array':
+            walk(resolve(doc, schema).get('items', {}), '[]/', 0, frozenset())
+        else:
+            walk(schema, '', 0, frozenset())
     return {'required': required, 'fields': fields}
 
 
