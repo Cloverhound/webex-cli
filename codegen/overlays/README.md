@@ -36,7 +36,7 @@ Each file is an [OpenAPI Overlay 1.0](https://spec.openapis.org/overlay/v1.0.0.h
 - `kind`: `live-probe` (a live test), `docs` (Cisco documentation; `source` is its URL) or `production` (seen in real use).
 - `date`: when the fact was last confirmed.
 - `source` or `probe`: where it was found, such as the PR that measured it, or the script in `probes/` that tests it.
-- `org`: for a probe, the test organization, by label: `dev` or `partner`. Organizations are never named or identified here.
+- `org`: for a probe, the test organization it was run in, by label, or a list of them: `dev` or `partner`. Organizations are never named or identified here. When organizations disagree, `observed` says what each answered.
 - `observed`: briefly, the statuses and error text seen, without IDs, names or other tenant data.
 
 A probe sources `probes/common.sh` and runs the CLI through its `wx`, which names `--user "$WEBEX_PROBE_USER"` and `--organization "$WEBEX_PROBE_ORG"` on every call and refuses to run with `WEBEX_TOKEN` or `WEBEX_REFRESH_TOKEN` set, so a probe writes only to the organization given. It writes only to objects it creates, named `zz-probe-…`, deletes them when it exits, even when it fails, and reports a delete that fails. Every check fails the probe unless Webex answers as the fact says, error text included.

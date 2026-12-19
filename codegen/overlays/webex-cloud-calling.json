@@ -25,36 +25,43 @@
       "target": "$.paths['/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}'].put",
       "description": "A hunt group PUT keeps the fields its body leaves out.",
       "update": {"x-webex-put": "keep-omitted"},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-hunt-group-put.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-hunt-group-put.sh",
                            "observed": "PUT {\"dialByName\": ...}: 204, firstName and lastName unchanged"}
     },
     {
       "target": "$.components.schemas.ModifyHuntGroupObject.properties.dialByName",
       "description": "Either null or \"\" clears a hunt group's dial-by-name.",
       "update": {"x-webex-clear": "either"},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-hunt-group-put.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-hunt-group-put.sh",
                            "observed": "\"\": 204, cleared; null: 204, cleared"}
     },
     {
       "target": "$.components.schemas.ModifyHuntGroupObject.properties.firstName",
       "description": "A hunt group's first name cannot be cleared: null and \"\" answer 204 and keep it.",
       "update": {"x-webex-clear": "never"},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-hunt-group-put.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-hunt-group-put.sh",
                            "observed": "\"\": 204, unchanged; null: 204, unchanged"}
     },
     {
       "target": "$.components.schemas.ModifyHuntGroupObject.properties.lastName",
       "description": "A hunt group's last name cannot be cleared: null and \"\" answer 204 and keep it.",
       "update": {"x-webex-clear": "never"},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-hunt-group-put.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-hunt-group-put.sh",
                            "observed": "\"\": 204, unchanged; null: 204, unchanged"}
     },
     {
       "target": "$.components.schemas.ModifyHuntGroupObject.properties.name",
       "description": "A hunt group's name cannot be cleared: \"\" is refused and null keeps it.",
       "update": {"x-webex-clear": "never"},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-hunt-group-put.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-hunt-group-put.sh",
                            "observed": "\"\": 400 \"string length (0) is less than minLength facet (1) for ServiceInstanceProfileName\"; null: 204, unchanged"}
+    },
+    {
+      "target": "$.components.schemas.ModifyHuntGroupObject.properties.extension",
+      "description": "Either null or \"\" clears a hunt group's extension, even when it has no phone number.",
+      "update": {"x-webex-clear": "either"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-hunt-group-put.sh",
+                           "observed": "\"\": 204, cleared; null: 204, cleared"}
     },
     {
       "target": "$.paths['/partner/reports'].get",

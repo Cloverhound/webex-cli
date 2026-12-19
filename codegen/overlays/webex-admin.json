@@ -103,28 +103,28 @@
       "target": "$.paths['/identity/scim/{orgId}/v2/Users'].get",
       "description": "Each SCIM user names its organization in the Cisco extension's meta.",
       "update": {"x-webex-org-in-answer": ["Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/org-in-answer.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
                            "observed": "Resources[].<extension>.meta.organizationId is the org UUID; the user's own meta has no organization"}
     },
     {
       "target": "$.paths['/identity/scim/{orgId}/v2/Users/{userId}'].get",
       "description": "A SCIM user names its organization in the Cisco extension's meta.",
       "update": {"x-webex-org-in-answer": ["urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/org-in-answer.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
                            "observed": "<extension>.meta.organizationId is the org UUID"}
     },
     {
       "target": "$.paths['/identity/scim/{orgId}/v2/Groups'].get",
       "description": "Each SCIM group names its organization in the Cisco extension's meta.",
       "update": {"x-webex-org-in-answer": ["Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/org-in-answer.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
                            "observed": "Resources[].<extension>.meta.organizationId is the org UUID"}
     },
     {
       "target": "$.paths['/identity/scim/{orgId}/v2/Groups/{groupId}'].get",
       "description": "A SCIM group names its organization in the Cisco extension's meta.",
       "update": {"x-webex-org-in-answer": ["urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/org-in-answer.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
                            "observed": "<extension>.meta.organizationId is the org UUID"}
     },
     {

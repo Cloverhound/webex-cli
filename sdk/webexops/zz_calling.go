@@ -10646,6 +10646,7 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId = &Ope
 		Required: []string{"alternateNumbers[]/phoneNumber", "callPolicies/policy", "callPolicies/noAnswer", "callPolicies/noAnswer/nextAgentEnabled", "callPolicies/noAnswer/nextAgentRings", "callPolicies/noAnswer/forwardEnabled", "callPolicies/noAnswer/numberOfRings", "callPolicies/noAnswer/destinationVoicemailEnabled", "agents[]/id"},
 		Fields: []FieldFacts{
 			{Path: "name", Clear: ClearNever},
+			{Path: "extension", Clear: ClearEither},
 			{Path: "firstName", Clear: ClearNever},
 			{Path: "lastName", Clear: ClearNever},
 			{Path: "dialByName", Clear: ClearEither},

@@ -87,8 +87,10 @@ def evidence_error(action):
     if not (evidence.get('probe') or evidence.get('source')):
         return 'x-webex-evidence needs a probe script or a source'
     if evidence.get('probe'):
-        if evidence.get('org') not in ORG_LABELS:
-            return f"a probe's x-webex-evidence needs an org: {', '.join(sorted(ORG_LABELS))}"
+        orgs = evidence.get('org')
+        orgs = orgs if isinstance(orgs, list) else [orgs]
+        if not orgs or any(o not in ORG_LABELS for o in orgs):
+            return f"a probe's x-webex-evidence needs an org, or a list of them: {', '.join(sorted(ORG_LABELS))}"
         if not os.path.exists(os.path.join(OVERLAY_DIR, evidence['probe'])):
             return f"x-webex-evidence probe {evidence['probe']} does not exist"
     return None

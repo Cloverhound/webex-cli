@@ -2,8 +2,8 @@
 # What a Calling hunt group PUT does with the fields it leaves out, "" and null:
 # omitted fields keep their values; dialByName is cleared by "" or null;
 # firstName and lastName answer 204 to "" and null but keep their values; name
-# refuses "" with 400 and keeps its value for null. Creates a zz-probe hunt
-# group and deletes it on exit.
+# refuses "" with 400 and keeps its value for null; extension is cleared by ""
+# or null. Creates a zz-probe hunt group and deletes it on exit.
 #
 # Usage: WEBEX_PROBE_USER=<admin email> WEBEX_PROBE_ORG=<org UUID> \
 #   probes/calling-hunt-group-put.sh <location ID> <free extension>
@@ -50,3 +50,10 @@ case $status:$out in
 esac
 status=0; out=$(put '{"name":null}') || status=$?
 expect "name null leaves the name (status $status)" "$(field name)" zz-probe-hg
+
+put '{"extension":""}' >/dev/null
+expect 'extension "" clears it' "$(field extension)" '(none)'
+put '{"extension":"'"$ext"'"}' >/dev/null
+expect "extension is set again" "$(field extension)" "$ext"
+put '{"extension":null}' >/dev/null
+expect 'extension null clears it' "$(field extension)" '(none)'

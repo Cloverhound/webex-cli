@@ -60,6 +60,8 @@ class ApplyTest(unittest.TestCase):
                 (dict(EVIDENCE, date='December'), 'needs a date'),
                 ({'kind': 'docs', 'date': '2026-12-20'}, 'needs a probe script or a source'),
                 ({'kind': 'live-probe', 'date': '2026-12-20', 'probe': 'probes/x.sh', 'org': 'Acme'}, 'needs an org'),
+                ({'kind': 'live-probe', 'date': '2026-12-20', 'probe': 'probes/x.sh', 'org': ['dev', 'Acme']}, 'needs an org'),
+                ({'kind': 'live-probe', 'date': '2026-12-20', 'probe': 'probes/x.sh', 'org': []}, 'needs an org'),
                 ({'kind': 'live-probe', 'date': '2026-12-20', 'probe': 'probes/missing.sh', 'org': 'dev'},
                  'does not exist')):
             with self.assertRaisesRegex(ValueError, message):

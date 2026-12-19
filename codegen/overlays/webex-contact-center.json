@@ -34,42 +34,42 @@
       "target": "$.paths['/v1/{orgId}/functions/{id}'].get",
       "description": "A function's detail names its organization in fnMetadata.",
       "update": {"x-webex-org-in-answer": ["fnMetadata/orgId"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/org-in-answer.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
                            "observed": "fnMetadata.orgId is the org UUID; the answer has no top-level orgId"}
     },
     {
       "target": "$.paths['/organization/{orgid}/entry-point'].post",
       "description": "A chat, email or social entry point needs its Webex Connect asset and org type.",
       "update": {"x-webex-required-when": [{"field": "channelType", "in": ["CHAT", "EMAIL", "SOCIAL_CHANNEL"], "required": ["assetId", "imiOrgType"]}]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-entry-point-digital.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-entry-point-digital.sh",
                            "observed": "400 \"[assetId: should not be null or blank., imiOrgType: invalid value. Should have a valid value.]\" for each of the three channels"}
     },
     {
       "target": "$.components.schemas.OverrideDTO.properties.type",
       "description": "Reads can return UNSELECTED, but a write takes only WORKING_HOURS or NON_WORKING_HOURS.",
       "update": {"x-webex-write-enum": ["WORKING_HOURS", "NON_WORKING_HOURS"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-override-type.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
                            "observed": "UNSELECTED: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
     },
     {
       "target": "$.components.schemas.OverrideDTO",
       "description": "Each override needs its type on a write; the spec's list repeated with type added.",
       "update": {"required": ["name", "workingHours", "type"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-override-type.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
                            "observed": "no type: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
     },
     {
       "target": "$.components.schemas.MultimediaProfileDTO",
       "description": "A multimedia profile write needs manuallyAssignable; the spec's list repeated with it added.",
       "update": {"required": ["active", "blendingMode", "blendingModeEnabled", "chat", "email", "name", "social", "telephony", "manuallyAssignable"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-multimedia-profile.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-multimedia-profile.sh",
                            "observed": "create and update without it: 400 \"Manually Assignable missing for the multimedia Profile type\"; pauseAndResume is not needed"}
     },
     {
       "target": "$.paths['/organization/{orgid}/v2/contact-service-queue/{id}'].put.requestBody.content['application/json'].schema['$ref']",
       "description": "The update's body is the shared queue schema with the restriction below, which create does not have.",
       "remove": true,
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-queue-skill-requirements.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-skill-requirements.sh",
                            "observed": "create with queueSkillRequirements null: 200"}
     },
     {
@@ -77,7 +77,7 @@
       "description": "A queue update with queueSkillRequirements null fails with 500; [] or leaving it out works. Create accepts null.",
       "update": {"allOf": [{"$ref": "#/components/schemas/ContactServiceQueueDTO"},
                            {"properties": {"queueSkillRequirements": {"nullable": false}}}]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-queue-skill-requirements.sh",
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-skill-requirements.sh",
                            "observed": "PUT with null: 500 \"Processing failed. If the issues persists please contact Cisco Support Team\"; [] and omitted: 200; create with null: 200"}
     },
     {
