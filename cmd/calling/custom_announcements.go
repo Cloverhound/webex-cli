@@ -105,15 +105,15 @@ Examples:
 
 func registerAnnouncementUploadLocation() {
 	registerAnnouncementCmd(
-		"upload-binary-greeting-2",
+		"upload-binary-greeting-location",
 		"Upload Binary Announcement Greeting at Location",
 		`Upload an announcement greeting (WAV) at a specific location.
 
 Uses multipart/form-data with a "name" text field and a "file" binary part.
 
 Examples:
-  webex calling announcement-repository upload-binary-greeting-2 --file greeting.wav --name "Lobby Greeting" --location-id <loc-id>
-  webex calling announcement-repository upload-binary-greeting-2 --file greeting.wav --name "Lobby Greeting" --location-id <loc-id> --dry-run`,
+  webex calling announcement-repository upload-binary-greeting-location --file greeting.wav --name "Lobby Greeting" --location-id <loc-id>
+  webex calling announcement-repository upload-binary-greeting-location --file greeting.wav --name "Lobby Greeting" --location-id <loc-id> --dry-run`,
 		"POST",
 		func(locationID, _ string) string {
 			return "/telephony/config/locations/" + url.PathEscape(locationID) + "/announcements"
@@ -143,14 +143,14 @@ Examples:
 
 func registerAnnouncementUpdateLocation() {
 	registerAnnouncementCmd(
-		"update-binary-greeting-2",
+		"update-binary-greeting-location",
 		"Update Binary Announcement Greeting at Location",
 		`Update an existing announcement greeting (WAV) at a specific location.
 
 Uses multipart/form-data with a "name" text field and a "file" binary part.
 
 Examples:
-  webex calling announcement-repository update-binary-greeting-2 --file greeting.wav --name "Updated Greeting" --location-id <loc-id> --announcement-id <ann-id>`,
+  webex calling announcement-repository update-binary-greeting-location --file greeting.wav --name "Updated Greeting" --location-id <loc-id> --announcement-id <ann-id>`,
 		"PUT",
 		func(locationID, announcementID string) string {
 			return "/telephony/config/locations/" + url.PathEscape(locationID) + "/announcements/" + url.PathEscape(announcementID)

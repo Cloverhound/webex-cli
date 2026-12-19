@@ -904,7 +904,7 @@ Group aliases: `call-monitoring`.
 | `accept-preview` | `--campaign-id` *(required)*, `--task-id` *(required)* |
 | `skip-preview` | `--campaign-id` *(required)*, `--task-id` *(required)* |
 | `delete-preview` | `--campaign-id` *(required)*, `--task-id` *(required)* |
-| `append-message` (aliases: `update-2`) | `--task-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
+| `append-message` | `--task-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `drop-participant-conference` | `--task-id` *(required)*, `--participant-id` *(required)* |
 | `pause-digital` | `--task-id` *(required)* |
 | `resume-digital` | `--task-id` *(required)* |
@@ -1055,7 +1055,7 @@ Group aliases: `flows`.
 | `get-template-searched-template-name` | `--workspace-id` *(required)*, `--template-name` *(required)* |
 | `get-historic-view-template-name` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--template-name` *(required)* |
 | `get-historic-view` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--template-id` *(required)* |
-| `get-historic-view-template-name-2` | `--workspace-id` *(required)*, `--identity` *(required)*, `--template-name` *(required)* |
+| `get-historic-view-template-name-by-identity` | `--workspace-id` *(required)*, `--identity` *(required)*, `--template-name` *(required)* |
 | `get-historic-view-template-id` | `--workspace-id` *(required)*, `--identity` *(required)*, `--template-id` *(required)* |
 | `stream-views-template-name` | `--workspace-id` *(required)*, `--identity` *(required)*, `--template-name` *(required)* |
 | `stream-views-template-id` | `--workspace-id` *(required)*, `--identity` *(required)*, `--template-id` *(required)* |
@@ -1132,7 +1132,7 @@ Group aliases: `flows`.
 | Command | Flags |
 |---|---|
 | `list` | `--org-id`, `--interaction-id`, `--search-type`, `--body`, `--body-file` |
-| `list-2` | `--org-id`, `--search-type`, `--body`, `--body-file` |
+| `search` | `--org-id`, `--search-type`, `--body`, `--body-file` |
 
 ### ai-assistant
 

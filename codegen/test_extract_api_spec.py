@@ -6,7 +6,8 @@ import unittest
 
 from extract_api_outline import dedup_commands
 from extract_api_spec import (
-    add_openapi_operations, example_list, extract_endpoint, load_collections, merge_openapi,
+    add_openapi_operations, example_list, extract_endpoint, load_collections, merge_folders,
+    merge_openapi,
 )
 
 
@@ -221,6 +222,67 @@ class DedupCommandsTest(unittest.TestCase):
     def test_the_number_given_is_never_a_name_in_use(self):
         # Two merged folders that both list "get" and "get-2".
         self.assertEqual(self.names(['get', 'get-2', 'get', 'get-2']), ['get', 'get-2', 'get-3', 'get-2-2'])
+
+
+class MergeFoldersTest(unittest.TestCase):
+    def endpoint(self, command, path='/a', **extra):
+        ep = {'original_name': command, 'command': command, 'method': 'GET', 'path': path,
+              'path_params': [], 'query_params': [], 'extra_headers': [], 'body_fields': [],
+              'has_body': False, 'complex_body': False, 'description': '', 'scopes': [],
+              'example_list': None}
+        ep.update(extra)
+        return ep
+
+    def merge(self, *folders):
+        return merge_folders([{'original_folder': f'F{i}', 'group': 'g', 'endpoints': eps}
+                              for i, eps in enumerate(folders)])[0]['endpoints']
+
+    def test_listings_of_one_request_become_one_command_with_the_fuller_documentation(self):
+        first = self.endpoint('get', description='Get.', scopes=['a:read'],
+                              query_params=[{'name': 'max', 'description': ''}])
+        second = self.endpoint('get-thing', description='Get the thing, with details.', scopes=['b:read'],
+                               query_params=[{'name': 'max', 'description': 'Most items to return.'}])
+        [ep] = self.merge([first], [second])
+        self.assertEqual(ep['command'], 'get')
+        self.assertEqual(ep['description'], 'Get the thing, with details.')
+        self.assertEqual(ep['scopes'], ['a:read', 'b:read'])
+        self.assertEqual(ep['query_params'], [{'name': 'max', 'description': 'Most items to return.'}])
+
+    def test_listings_of_one_route_that_send_different_requests_stay_apart(self):
+        variants = [{'query_params': [{'name': 'max', 'description': ''}]},
+                    {'extra_headers': [{'name': 'X-Trace', 'description': ''}]},
+                    {'body_fields': [{'name': 'n', 'type': 'int'}], 'has_body': True},
+                    {'body_example': '{"a": 1}', 'complex_body': True, 'has_body': True}]
+        for extra in variants:
+            with self.subTest(extra=extra):
+                names = [e['command'] for e in self.merge([self.endpoint('get')], [self.endpoint('get', **extra)])]
+                self.assertEqual(names, ['get', 'get-2'])
+
+    def test_body_examples_are_compared_by_their_fields_not_their_values(self):
+        def put(command, example):
+            return self.endpoint(command, method='PUT', has_body=True, complex_body=True, body_example=example)
+        same = self.merge([put('set', '{"tags": [{"action": "ADD"}]}')], [put('set', '{"tags": [{"action": "DELETE"}]}')])
+        self.assertEqual([e['command'] for e in same], ['set'])
+        more = self.merge([put('set', '{"tags": [{"action": "ADD"}]}')], [put('set', '{"tags": [{"action": "ADD", "value": "x"}]}')])
+        self.assertEqual([e['command'] for e in more], ['set', 'set-2'])
+
+    def test_a_missing_list_example_is_taken_from_the_other_listing(self):
+        [ep] = self.merge([self.endpoint('list')], [self.endpoint('list', example_list={'items': 'devices'})])
+        self.assertEqual(ep['example_list'], {'items': 'devices'})
+        names = [e['command'] for e in self.merge([self.endpoint('list', example_list={'items': 'a'})],
+                                                  [self.endpoint('list', example_list={'items': 'b'})])]
+        self.assertEqual(names, ['list', 'list-2'])
+
+    def test_a_body_field_of_another_type_is_another_request(self):
+        names = [e['command'] for e in self.merge(
+            [self.endpoint('set', body_fields=[{'name': 'n', 'type': 'int'}], has_body=True)],
+            [self.endpoint('set', body_fields=[{'name': 'n', 'type': 'string'}], has_body=True)])]
+        self.assertEqual(names, ['set', 'set-2'])
+
+    def test_a_collapsed_listing_leaves_no_gap_in_the_numbers(self):
+        names = [e['command'] for e in self.merge(
+            [self.endpoint('get'), self.endpoint('get')], [self.endpoint('get', path='/b')])]
+        self.assertEqual(names, ['get', 'get-2'])
 
 
 if __name__ == '__main__':

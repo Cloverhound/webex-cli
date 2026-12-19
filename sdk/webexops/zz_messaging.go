@@ -859,7 +859,6 @@ var MessagingGetHdsClustersByClusterIdAvailability = &Operation{
 // MessagingGetHdsOrganizationsByOrganizationIdDatabase is "Get database details for the HDS organization": GET /hds/organizations/{organizationId}/database.
 var MessagingGetHdsOrganizationsByOrganizationIdDatabase = &Operation{
 	ID: "MessagingGetHdsOrganizationsByOrganizationIdDatabase", Area: "messaging", Group: "hds", Command: "get-database-config-org",
-	Aliases:     []string{"get-database-org-2"},
 	Summary:     "Get database details for the HDS organization",
 	Description: "Retrieve details of database information for an Hybrid Data Security organization, such as database type and version used.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/organizations/{organizationId}/database",
@@ -871,7 +870,6 @@ var MessagingGetHdsOrganizationsByOrganizationIdDatabase = &Operation{
 // MessagingGetHdsOrganizationsByOrganizationIdTenants is "Get Multi-Tenant HDS organization details": GET /hds/organizations/{organizationId}/tenants.
 var MessagingGetHdsOrganizationsByOrganizationIdTenants = &Operation{
 	ID: "MessagingGetHdsOrganizationsByOrganizationIdTenants", Area: "messaging", Group: "hds", Command: "list-tenants-org",
-	Aliases:     []string{"get-multi-tenant-org-2"},
 	Summary:     "Get Multi-Tenant HDS organization details",
 	Description: "Retrieve details of Multi-Tenant Hybrid Data Security organization such as Organization Name and ID, CMK state and state of Tenants Organizations.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/organizations/{organizationId}/tenants",

@@ -309,7 +309,7 @@ var MeetingsPostMeetingInvitees = &Operation{
 
 // MeetingsPostMeetingInviteesBulkInsert is "Create Meeting Invitees": POST /meetingInvitees/bulkInsert.
 var MeetingsPostMeetingInviteesBulkInsert = &Operation{
-	ID: "MeetingsPostMeetingInviteesBulkInsert", Area: "meetings", Group: "invitees", Command: "create-meeting-2",
+	ID: "MeetingsPostMeetingInviteesBulkInsert", Area: "meetings", Group: "invitees", Command: "bulk-create",
 	Summary:     "Create Meeting Invitees",
 	Description: "* Invite people to attend a meeting in bulk.\n\n* Identify each invitee by the email address of each item in the `items` of the request body.\n\n* Each invitee should have a unique `email`.\n\n* This API limits the maximum size of `items` in the request body to 100.\n\n* The `sendEmail` parameter for each invitee is `true` by default and the meeting emails will be sent to the invitee's `email`. Please set `sendEmail` to `false` to prevent an invitee from receiving emails.",
 	Method:      "POST", Host: HostWebex, Path: "/meetingInvitees/bulkInsert",

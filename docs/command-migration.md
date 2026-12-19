@@ -144,7 +144,7 @@ Live monitoring sessions moved from `call-monitoring` to `call-monitor`, and the
 | Previous full command | Source | Current full command | What it does | Previous spelling still works? |
 | --- | --- | --- | --- | --- |
 | `webex cc tasks resume` | Before refresh | `webex cc tasks unhold` | Resume a voice call that is on hold. This preserves the released meaning of `tasks resume`. | Yes — alias |
-| `webex cc tasks update-2` | Before refresh | `webex cc tasks append-message` | Append a message to an existing task using the v2 messages endpoint (beta). | Yes — alias |
+| `webex cc tasks update-2` | Before refresh | `webex cc tasks append-message` | Append a message to an existing task using the v2 messages endpoint (beta). | No — use the new command |
 | `webex cc tasks pause` | Generated collection | `webex cc tasks pause-digital` | Pause a non-real-time digital task that cannot be handled immediately. | No — use the new command |
 | `webex cc tasks resume` | Generated collection | `webex cc tasks resume-digital` | Resume a paused non-real-time digital task, such as email or social messaging. | **No — now resolves to a different operation; use the new command.** |
 
@@ -174,8 +174,8 @@ Live monitoring sessions moved from `call-monitoring` to `call-monitor`, and the
 
 | Previous full command | Source | Current full command | What it does | Previous spelling still works? |
 | --- | --- | --- | --- | --- |
-| `webex messaging hds get-database-org-2` | Generated collection | `webex messaging hds get-database-config-org` | Retrieve details of database information for an HDS organization, such as database type and version used. | Yes — alias |
-| `webex messaging hds get-multi-tenant-org-2` | Generated collection | `webex messaging hds list-tenants-org` | Retrieve tenant organization names/IDs, tenant states, and customer-managed-key state for a multi-tenant HDS organization. | Yes — alias |
+| `webex messaging hds get-database-org-2` | Generated collection | `webex messaging hds get-database-config-org` | Retrieve details of database information for an HDS organization, such as database type and version used. | No — use the new command |
+| `webex messaging hds get-multi-tenant-org-2` | Generated collection | `webex messaging hds list-tenants-org` | Retrieve tenant organization names/IDs, tenant states, and customer-managed-key state for a multi-tenant HDS organization. | No — use the new command |
 | `webex messaging hybrid-data-security get-org` | Generated collection | `webex messaging hds get-org` | Retrieve details for an Hybrid Data Security organization, such as the organization name, type of organization. | Yes — alias |
 | `webex messaging hybrid-data-security list-clusters-org` | Generated collection | `webex messaging hds list-clusters-org` | Retrieve a list of all clusters for a specific Hybrid Data Security organization, including cluster status, release channel, and upgrade schedule details. | Yes — alias |
 | `webex messaging hybrid-data-security get-cluster` | Generated collection | `webex messaging hds get-cluster` | Retrieve details for a specific Hybrid Data Security cluster, such as the cluster name, cluster status, upgrade schedule, and Hybrid Data Security nodes in the cluster. | Yes — alias |
@@ -282,6 +282,39 @@ The ID remains a parameter: `get --id`, `delete --id`, `patch --id`, and `update
 | `webex cc channel update-id` | `webex cc channel update` | Update an existing Channel by ID in a given organization. | Yes |
 | `webex cc channel delete-id` | `webex cc channel delete` | Delete an existing Channel by ID in a given organization. | Yes |
 | `webex cc channel patch-id` | `webex cc channel patch` | Partially update a channel by ID | Yes |
+
+## Numbered names
+
+A collection can give one name to several requests in a group; extraction numbers the repeats (`-2`, `-3`). A repeat that sends the same request as an earlier listing is no longer a command of its own: use the command without the number, which carries the fuller documentation of the listings. The repeats that are other requests now have names of their own. No numbered name is kept as an alias. Three requests that were listed under two names each keep the clearer one: `call-settings-for-me get-personal-assistant` and `update-personal-assistant` (not `get-my-…`/`update-my-…`), and `device-call update-dynamic-settings` and `update-dynamic-settings-across-org-location` in both `calling` and `device` (not `update-specified-settings`/`updates-dynamic-settings-across-org-location`).
+
+| Previous command | Current command |
+| --- | --- |
+| `webex admin partner-reports-templates list-2` | `webex admin partner-reports-templates list-templates` |
+| `webex calling partner-reports-templates list-2` | `webex calling partner-reports-templates list-templates` |
+| `webex calling announcement-repository upload-binary-greeting-2` | `webex calling announcement-repository upload-binary-greeting-location` |
+| `webex calling announcement-repository get-binary-greeting-2` | `webex calling announcement-repository get-binary-greeting-location` |
+| `webex calling announcement-repository update-binary-greeting-2` | `webex calling announcement-repository update-binary-greeting-location` |
+| `webex calling call-controls get-2` | `webex calling call-controls get-details` |
+| `webex calling call-park get-2` | `webex calling call-park get-settings` |
+| `webex calling call-park update-2` | `webex calling call-park update-settings` |
+| `webex calling location-call-handling get-outgoing-digit-pattern-2` | `webex calling location-call-handling get-outgoing-digit-pattern-by-id` |
+| `webex calling call-settings-for-me get-user-executive-filtering-2` | `webex calling call-settings-for-me get-user-executive-filtering-criteria` |
+| `webex calling call-settings-for-me update-user-executive-filtering-2` | `webex calling call-settings-for-me update-user-executive-filtering-criteria` |
+| `webex calling call-settings-for-me get-priority-alert-2` | `webex calling call-settings-for-me get-priority-alert-criteria` |
+| `webex calling call-settings-for-me get-selective-accept-user-2` | `webex calling call-settings-for-me get-selective-accept-user-criteria` |
+| `webex calling call-settings-for-me get-selective-reject-user-2` | `webex calling call-settings-for-me get-selective-reject-user-criteria` |
+| `webex calling call-settings-for-me get-sequential-ring-user-2` | `webex calling call-settings-for-me get-sequential-ring-user-criteria` |
+| `webex calling call-settings-for-me update-sequential-ring-user-2` | `webex calling call-settings-for-me update-sequential-ring-user-criteria` |
+| `webex calling call-settings-for-me get-my-simultaneous-ring-2` | `webex calling call-settings-for-me get-my-simultaneous-ring-criteria` |
+| `webex calling call-settings-for-me update-my-simultaneous-ring-2` | `webex calling call-settings-for-me update-my-simultaneous-ring-criteria` |
+| `webex calling user-call get-person-executive-filtering-settings-2` | `webex calling user-call get-person-executive-filtering-criteria` |
+| `webex calling user-call update-person-executive-filtering-settings-2` | `webex calling user-call update-person-executive-filtering-criteria` |
+| `webex calling user-call get-shared-line-appearance-members-2` | `webex calling user-call get-shared-line-appearance-members-apps` |
+| `webex calling user-call search-shared-line-appearance-members-2` | `webex calling user-call search-shared-line-appearance-members-apps` |
+| `webex calling user-call update-shared-line-appearance-members-2` | `webex calling user-call update-shared-line-appearance-members-apps` |
+| `webex cc agent-summaries list-2` | `webex cc agent-summaries search` |
+| `webex cc journey-profile-creation-insights get-historic-view-template-name-2` | `webex cc journey-profile-creation-insights get-historic-view-template-name-by-identity` |
+| `webex meetings invitees create-meeting-2` | `webex meetings invitees bulk-create` |
 
 ## Maintaining this reference
 

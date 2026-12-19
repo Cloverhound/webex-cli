@@ -1446,7 +1446,7 @@
   ]
  },
  {
-  "command": "cc agent-summaries list-2",
+  "command": "cc agent-summaries search",
   "variant": "all-flags",
   "args": [
    "--search-type=s-search-type"
@@ -1465,7 +1465,7 @@
   ]
  },
  {
-  "command": "cc agent-summaries list-2",
+  "command": "cc agent-summaries search",
   "variant": "required",
   "args": null,
   "requests": [
@@ -1482,7 +1482,7 @@
   ]
  },
  {
-  "command": "cc agent-summaries list-2",
+  "command": "cc agent-summaries search",
   "variant": "body",
   "args": [
    "--body={\"golden\":true}"
@@ -20234,7 +20234,7 @@
   ]
  },
  {
-  "command": "cc journey-profile-creation-insights get-historic-view-template-name-2",
+  "command": "cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
   "variant": "all-flags",
   "args": [
    "--identity=s-identity",
@@ -20253,7 +20253,7 @@
   ]
  },
  {
-  "command": "cc journey-profile-creation-insights get-historic-view-template-name-2",
+  "command": "cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
   "variant": "required",
   "args": [
    "--identity=s-identity",
@@ -20272,7 +20272,7 @@
   ]
  },
  {
-  "command": "cc journey-profile-creation-insights get-historic-view-template-name-2",
+  "command": "cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
   "variant": "paginate",
   "args": [
    "--identity=s-identity",

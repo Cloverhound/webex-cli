@@ -433,60 +433,6 @@
   ]
  },
  {
-  "command": "device device-call get-customer-dynamic-settings-2",
-  "variant": "all-flags",
-  "args": [
-   "--family-or-model-display-name=s-family-or-model-display-name",
-   "--tags=s-tags-1,s-tags-2"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke?familyOrModelDisplayName=s-family-or-model-display-name&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"tags\":[\"s-tags-1\",\"s-tags-2\"]}"
-   }
-  ]
- },
- {
-  "command": "device device-call get-customer-dynamic-settings-2",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-customer-dynamic-settings-2",
-  "variant": "body",
-  "args": [
-   "--body={\"golden\":true}"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
- },
- {
   "command": "device device-call get-dect-type-list",
   "variant": "all-flags",
   "args": null,
@@ -638,63 +584,6 @@
   ]
  },
  {
-  "command": "device device-call get-dynamic-settings-2",
-  "variant": "all-flags",
-  "args": [
-   "--device-id=s-device-id",
-   "--tags=s-tags-1,s-tags-2"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/devices/s-device-id/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"tags\":[\"s-tags-1\",\"s-tags-2\"]}"
-   }
-  ]
- },
- {
-  "command": "device device-call get-dynamic-settings-2",
-  "variant": "required",
-  "args": [
-   "--device-id=s-device-id"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/devices/s-device-id/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-dynamic-settings-2",
-  "variant": "body",
-  "args": [
-   "--device-id=s-device-id",
-   "--body={\"golden\":true}"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/devices/s-device-id/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
- },
- {
   "command": "device device-call get-dynamic-settings-job-status",
   "variant": "all-flags",
   "args": [
@@ -730,58 +619,6 @@
  },
  {
   "command": "device device-call get-dynamic-settings-job-status",
-  "variant": "paginate",
-  "args": [
-   "--job-id=s-job-id",
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings/s-job-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-dynamic-settings-job-status-2",
-  "variant": "all-flags",
-  "args": [
-   "--job-id=s-job-id"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings/s-job-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-dynamic-settings-job-status-2",
-  "variant": "required",
-  "args": [
-   "--job-id=s-job-id"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings/s-job-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-dynamic-settings-job-status-2",
   "variant": "paginate",
   "args": [
    "--job-id=s-job-id",
@@ -1169,64 +1006,6 @@
   ]
  },
  {
-  "command": "device device-call get-location-dynamic-settings-2",
-  "variant": "all-flags",
-  "args": [
-   "--family-or-model-display-name=s-family-or-model-display-name",
-   "--location-id=s-location-id",
-   "--tags=s-tags-1,s-tags-2"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/locations/s-location-id/devices/dynamicSettings/actions/getSettings/invoke?familyOrModelDisplayName=s-family-or-model-display-name&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"tags\":[\"s-tags-1\",\"s-tags-2\"]}"
-   }
-  ]
- },
- {
-  "command": "device device-call get-location-dynamic-settings-2",
-  "variant": "required",
-  "args": [
-   "--location-id=s-location-id"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/locations/s-location-id/devices/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-location-dynamic-settings-2",
-  "variant": "body",
-  "args": [
-   "--location-id=s-location-id",
-   "--body={\"golden\":true}"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/lists/locations/s-location-id/devices/dynamicSettings/actions/getSettings/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
- },
- {
   "command": "device device-call get-location-settings",
   "variant": "all-flags",
   "args": [
@@ -1517,56 +1296,6 @@
  },
  {
   "command": "device device-call get-settings-groups",
-  "variant": "paginate",
-  "args": [
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/devices/dynamicSettings/settingsGroups?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-settings-groups-2",
-  "variant": "all-flags",
-  "args": [
-   "--family-or-model-display-name=s-family-or-model-display-name",
-   "--include-settings-type=s-include-settings-type"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/devices/dynamicSettings/settingsGroups?familyOrModelDisplayName=s-family-or-model-display-name&includeSettingsType=s-include-settings-type&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-settings-groups-2",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/devices/dynamicSettings/settingsGroups?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call get-settings-groups-2",
   "variant": "paginate",
   "args": [
    "--paginate"
@@ -2168,68 +1897,6 @@
   ]
  },
  {
-  "command": "device device-call list-dynamic-settings-job-errors-2",
-  "variant": "all-flags",
-  "args": [
-   "--job-id=s-job-id",
-   "--max=s-max",
-   "--start=s-start"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings/s-job-id/errors?max=s-max&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA&start=s-start",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-dynamic-settings-job-errors-2",
-  "variant": "required",
-  "args": [
-   "--job-id=s-job-id"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings/s-job-id/errors?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-dynamic-settings-job-errors-2",
-  "variant": "paginate",
-  "args": [
-   "--job-id=s-job-id",
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings/s-job-id/errors?max=100&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   },
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/golden-next?golden_page=2",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
   "command": "device device-call list-dynamic-settings-jobs",
   "variant": "all-flags",
   "args": [
@@ -2288,64 +1955,6 @@
   ]
  },
  {
-  "command": "device device-call list-dynamic-settings-jobs-2",
-  "variant": "all-flags",
-  "args": [
-   "--max=s-max",
-   "--start=s-start"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings?max=s-max&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA&start=s-start",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-dynamic-settings-jobs-2",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-dynamic-settings-jobs-2",
-  "variant": "paginate",
-  "args": [
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings?max=100&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   },
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/golden-next?golden_page=2",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
   "command": "device device-call list-line-key-templates",
   "variant": "all-flags",
   "args": null,
@@ -2474,106 +2083,6 @@
  },
  {
   "command": "device device-call list-supported",
-  "variant": "paginate",
-  "args": [
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/supportedDevices?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-supported-2",
-  "variant": "all-flags",
-  "args": [
-   "--allow-configure-layout-enabled=s-allow-configure-layout-enabled",
-   "--type=s-type"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/supportedDevices?allowConfigureLayoutEnabled=s-allow-configure-layout-enabled&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA&type=s-type",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-supported-2",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/supportedDevices?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-supported-2",
-  "variant": "paginate",
-  "args": [
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/supportedDevices?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-supported-3",
-  "variant": "all-flags",
-  "args": [
-   "--allow-configure-layout-enabled=s-allow-configure-layout-enabled",
-   "--type=s-type"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/supportedDevices?allowConfigureLayoutEnabled=s-allow-configure-layout-enabled&orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA&type=s-type",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-supported-3",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/telephony/config/supportedDevices?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call list-supported-3",
   "variant": "paginate",
   "args": [
    "--paginate"
@@ -3297,60 +2806,6 @@
   ]
  },
  {
-  "command": "device device-call update-specified-settings",
-  "variant": "all-flags",
-  "args": [
-   "--device-id=s-device-id"
-  ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://webexapis.com/v1/telephony/config/devices/s-device-id/dynamicSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call update-specified-settings",
-  "variant": "required",
-  "args": [
-   "--device-id=s-device-id"
-  ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://webexapis.com/v1/telephony/config/devices/s-device-id/dynamicSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call update-specified-settings",
-  "variant": "body",
-  "args": [
-   "--device-id=s-device-id",
-   "--body={\"golden\":true}"
-  ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://webexapis.com/v1/telephony/config/devices/s-device-id/dynamicSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
- },
- {
   "command": "device device-call update-third-party",
   "variant": "all-flags",
   "args": [
@@ -3457,55 +2912,6 @@
    {
     "method": "PUT",
     "url": "https://webexapis.com/v1/telephony/config/workspaces/s-workspace-id/devices?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
- },
- {
-  "command": "device device-call updates-dynamic-settings-across-org-location",
-  "variant": "all-flags",
-  "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call updates-dynamic-settings-across-org-location",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device device-call updates-dynamic-settings-across-org-location",
-  "variant": "body",
-  "args": [
-   "--body={\"golden\":true}"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/telephony/config/jobs/devices/dynamicDeviceSettings?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
@@ -5609,60 +5015,6 @@
  },
  {
   "command": "device workspaces get",
-  "variant": "paginate",
-  "args": [
-   "--workspace-id=s-workspace-id",
-   "--paginate"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/workspaces/s-workspace-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device workspaces get-2",
-  "variant": "all-flags",
-  "args": [
-   "--include-capabilities=s-include-capabilities",
-   "--include-devices=s-include-devices",
-   "--workspace-id=s-workspace-id"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/workspaces/s-workspace-id?includeCapabilities=s-include-capabilities&includeDevices=s-include-devices",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device workspaces get-2",
-  "variant": "required",
-  "args": [
-   "--workspace-id=s-workspace-id"
-  ],
-  "requests": [
-   {
-    "method": "GET",
-    "url": "https://webexapis.com/v1/workspaces/s-workspace-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "device workspaces get-2",
   "variant": "paginate",
   "args": [
    "--workspace-id=s-workspace-id",

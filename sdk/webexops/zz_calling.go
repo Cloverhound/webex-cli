@@ -382,57 +382,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById,
 	CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById,
 	CallingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById,
-	callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2,
-	callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2,
-	callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSchedules_2,
-	callingPostTelephonyConfigPeopleMeSchedules_2,
-	callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2,
-	callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2,
-	callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2,
-	callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2,
-	callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2,
-	callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2,
-	callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2,
-	callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2,
-	callingGetTelephonyConfigPeopleMeSettingsCallNotify_2,
-	callingPutTelephonyConfigPeopleMeSettingsCallNotify_2,
-	callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2,
-	callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2,
-	callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2,
-	callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2,
-	callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2,
-	callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2,
-	callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2,
-	callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2,
-	callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2,
 	CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing,
 	CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRing,
 	CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById,
@@ -440,8 +389,6 @@ var callingOperations = []*Operation{
 	CallingDeleteTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById,
 	CallingPostTelephonyConfigPeopleMeSettingsSimultaneousRingCriteria,
 	CallingGetTelephonyConfigPeopleMeSettingsGuestCallingNumbers,
-	callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2,
-	callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2,
 	CallingGetTelephonyConfigPeopleMeVoicemailRules,
 	CallingPutTelephonyConfigPeopleMeVoicemailPin,
 	CallingGetTelephonyConfigPeopleMeSettingsHotelingGuest,
@@ -559,7 +506,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleByPersonIdDevicesCount,
 	CallingGetTelephonyConfigDevicesByDeviceIdAvailableMembersCount,
 	CallingGetTelephonyConfigDevicesAvailableMembersCount,
-	callingGetTelephonyConfigSupportedDevices_2,
 	CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema,
 	CallingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups,
 	CallingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke,
@@ -570,16 +516,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings,
 	CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId,
 	CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors,
-	callingGetTelephonyConfigSupportedDevices_3,
-	callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2,
-	callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2,
-	callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2,
-	callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2,
-	callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2,
-	callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2,
-	callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2,
-	callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2,
-	callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2,
 	CallingGetDevices,
 	CallingPostDevices,
 	CallingGetDevicesByDeviceId,
@@ -1055,7 +991,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById,
 	CallingPutTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById,
 	CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById,
-	callingGetPeopleByPersonIdFeaturesApplications_2,
 	CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers,
 	CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers,
 	CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers,
@@ -1293,7 +1228,6 @@ var callingOperations = []*Operation{
 	CallingPutWorkspacesByWorkspaceId,
 	CallingDeleteWorkspacesByWorkspaceId,
 	CallingGetWorkspacesByWorkspaceIdCapabilities,
-	callingGetWorkspacesByWorkspaceId_2,
 	callingPostTelephonyCallsDial_2,
 	callingPostTelephonyCallsAnswer_2,
 	callingPostTelephonyCallsReject_2,
@@ -2053,7 +1987,7 @@ var CallingGetTelephonyCalls = &Operation{
 
 // CallingGetTelephonyCallsByCallId is "Get Call Details": GET /telephony/calls/{callId}.
 var CallingGetTelephonyCallsByCallId = &Operation{
-	ID: "CallingGetTelephonyCallsByCallId", Area: "calling", Group: "call-controls", Command: "get-2",
+	ID: "CallingGetTelephonyCallsByCallId", Area: "calling", Group: "call-controls", Command: "get-details",
 	Summary:     "Get Call Details",
 	Description: "Get the details of the specified active call for the user.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/calls/{callId}",
@@ -4072,7 +4006,7 @@ var CallingPutTelephonyConfigLocationsByLocationIdCallCaptions = &Operation{
 
 // CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant is "Get My Personal Assistant": GET /telephony/config/people/me/settings/personalAssistant.
 var CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "get-my-personal-assistant",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "get-personal-assistant",
 	Summary:     "Get My Personal Assistant",
 	Description: "Retrieve personal assistant settings for a person. The personal assistant feature allows users to configure an automated attendant that can handle incoming calls when they are unavailable, including presence-based routing and call transfer options.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
@@ -4080,7 +4014,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant = &Operation{
 
 // CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant is "Modify My Personal Assistant": PUT /telephony/config/people/me/settings/personalAssistant.
 var CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "update-my-personal-assistant",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "update-personal-assistant",
 	Summary:     "Modify My Personal Assistant",
 	Description: "Update personal assistant settings for a person. Allows configuring the personal assistant feature including enabling/disabling it, setting presence status, configuring call transfer options, and alerting preferences.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
@@ -4764,7 +4698,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFiltering = &Operation
 
 // CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById is "Get User Executive Call Filtering Criteria Settings": GET /telephony/config/people/me/settings/executive/callFiltering/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-user-executive-filtering-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-user-executive-filtering-criteria",
 	Summary:     "Get User Executive Call Filtering Criteria Settings",
 	Description: "Get executive call filtering criteria settings for the authenticated user.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/executive/callFiltering/criteria/{id}",
@@ -4775,7 +4709,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById 
 
 // CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById is "Modify User Executive Call Filtering Criteria Settings": PUT /telephony/config/people/me/settings/executive/callFiltering/criteria/{id}.
 var CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-user-executive-filtering-2",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-user-executive-filtering-criteria",
 	Summary:     "Modify User Executive Call Filtering Criteria Settings",
 	Description: "Update executive call filtering criteria settings for the authenticated user.\n\nExecutive Call Filtering Criteria in Webex allows you to modify detailed configuration for a specific filter rule. This includes updating schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/executive/callFiltering/criteria/{id}",
@@ -4934,7 +4868,7 @@ var CallingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria = &Operation
 
 // CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById is "Get Priority Alert Criteria Settings": GET /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-criteria",
 	Summary:     "Get Priority Alert Criteria Settings",
 	Description: "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
@@ -5215,7 +5149,7 @@ var CallingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria = &Operati
 
 // CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById is "Get Selective Call Accept Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-criteria",
 	Summary:     "Get Selective Call Accept Criteria Settings for User",
 	Description: "Get Selective Call Accept Criteria Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
@@ -5418,7 +5352,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject = &Operation{
 
 // CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById is "Get Selective Call Reject Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-criteria",
 	Summary:     "Get Selective Call Reject Criteria Settings for User",
 	Description: "Get Selective Call Reject Criteria Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
@@ -5515,7 +5449,7 @@ var CallingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria = &Operatio
 
 // CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById is "Get Sequential Ring Criteria Settings for User": GET /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-criteria",
 	Summary:     "Get Sequential Ring Criteria Settings for User",
 	Description: "Get Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
@@ -5526,7 +5460,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Opera
 
 // CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById is "Modify Sequential Ring Criteria Settings for User": PUT /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
 var CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-2",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-criteria",
 	Summary:     "Modify Sequential Ring Criteria Settings for User",
 	Description: "Update Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
@@ -5556,668 +5490,6 @@ var CallingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Op
 	},
 }
 
-// callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2 is "Get Priority Alert Settings": GET /telephony/config/people/me/settings/priorityAlert.
-var callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-3",
-	Summary:     "Get Priority Alert Settings",
-	Description: "Get Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2 is "Modify Priority Alert Settings for User": PUT /telephony/config/people/me/settings/priorityAlert.
-var callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2", Area: "calling", Group: "call-settings-for-me", Command: "update-priority-alert-user-2",
-	Summary:     "Modify Priority Alert Settings for User",
-	Description: "Update Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2 is "Add a Priority Alert Criteria": POST /telephony/config/people/me/settings/priorityAlert/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-priority-alert-2",
-	Summary:     "Add a Priority Alert Criteria",
-	Description: "Create a Priority Alert Criteria for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 is "Get Priority Alert Criteria Settings": GET /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-2-2",
-	Summary:     "Get Priority Alert Criteria Settings",
-	Description: "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 is "Modify Settings for a Priority Alert Criteria": PUT /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-priority-alert-2",
-	Summary:     "Modify Settings for a Priority Alert Criteria",
-	Description: "Modify Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 is "Delete a Priority Alert Criteria": DELETE /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-priority-alert-2",
-	Summary:     "Delete a Priority Alert Criteria",
-	Description: "Delete a Priority Alert criteria for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSchedules_2 is "Get User (and Location) Schedules": GET /telephony/config/people/me/schedules.
-var callingGetTelephonyConfigPeopleMeSchedules_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSchedules_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-schedules-2",
-	Summary:     "Get User (and Location) Schedules",
-	Description: "Get Schedules for Call Settings for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/schedules",
-}
-
-// callingPostTelephonyConfigPeopleMeSchedules_2 is "Add a User level Schedule for Call Settings": POST /telephony/config/people/me/schedules.
-var callingPostTelephonyConfigPeopleMeSchedules_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSchedules_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-schedule-2",
-	Summary:     "Add a User level Schedule for Call Settings",
-	Description: "Create a new Schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/schedules",
-	Body: &Body{Example: "{\n  \"type\": \"businessHours\",\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"MARCH\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"SATURDAY\",\n          \"week\": \"FOURTH\",\n          \"month\": \"JULY\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"JANUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"MONDAY\",\n          \"week\": \"THIRD\",\n          \"month\": \"MARCH\"\n        }\n      }\n    }\n  ]\n}"},
-}
-
-// callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 is "Get User Schedule": GET /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
-var callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-schedule-2",
-	Summary:     "Get User Schedule",
-	Description: "Get a Schedule details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve the schedule with the matching ID."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 is "Modify User Schedule": PUT /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
-var callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "update-user-schedule-2",
-	Summary:     "Modify User Schedule",
-	Description: "Modify a Schedule details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Update the schedule with the matching ID."},
-	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"newName\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<integer>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"newName\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<integer>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    }\n  ]\n}"},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 is "Delete a User Schedule": DELETE /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
-var callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-user-schedule-2",
-	Summary:     "Delete a User Schedule",
-	Description: "Delete a specific schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Delete the schedule with the matching ID."},
-	},
-}
-
-// callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2 is "Add an event for a User Schedule": POST /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events.
-var callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2", Area: "calling", Group: "call-settings-for-me", Command: "create-event-user-schedule-2",
-	Summary:     "Add an event for a User Schedule",
-	Description: "Create a new Event for for the authenticated user's specified schedule.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "add an event for the specified schedule ID."},
-	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<integer>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
-}
-
-// callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 is "Get User Schedule Event": GET /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
-var callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-schedule-event-2",
-	Summary:     "Get User Schedule Event",
-	Description: "Get a Schedule Event details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve the schedule with the matching ID."},
-		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Retrieve the event with the matching ID."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 is "Modify User Schedule Event": PUT /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
-var callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2", Area: "calling", Group: "call-settings-for-me", Command: "update-user-schedule-event-2",
-	Summary:     "Modify User Schedule Event",
-	Description: "Modify a Schedule event details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Update an event for the specified schedule ID."},
-		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Update the event with the matching ID."},
-	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"newName\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<integer>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 is "Delete User a Schedule Event": DELETE /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
-var callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-user-schedule-event-2",
-	Summary:     "Delete User a Schedule Event",
-	Description: "Delete a specific schedule event for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Delete an event for the specified schedule ID."},
-		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Delete the event with the matching ID."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2 is "Get User's Location Level Schedule": GET /telephony/config/people/me/locations/schedules/{scheduleType}/{scheduleId}.
-var callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-location-schedule-2",
-	Summary:     "Get User's Location Level Schedule",
-	Description: "Get Location Schedule for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/locations/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve the schedule with the matching ID."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsCallNotify_2 is "Get Call Notify Settings for User": GET /telephony/config/people/me/settings/callNotify.
-var callingGetTelephonyConfigPeopleMeSettingsCallNotify_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsCallNotify_2", Area: "calling", Group: "call-settings-for-me", Command: "get-notify-user-2",
-	Summary:     "Get Call Notify Settings for User",
-	Description: "Get Call Notify Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsCallNotify_2 is "Modify Call Notify Settings for User": PUT /telephony/config/people/me/settings/callNotify.
-var callingPutTelephonyConfigPeopleMeSettingsCallNotify_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsCallNotify_2", Area: "calling", Group: "call-settings-for-me", Command: "update-notify-user-2",
-	Summary:     "Modify Call Notify Settings for User",
-	Description: "Update Call Notify Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-		{Name: "emailAddress", Flag: "email-address", Type: "string"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2 is "Add a Call Notify Criteria": POST /telephony/config/people/me/settings/callNotify/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-notify-2",
-	Summary:     "Add a Call Notify Criteria",
-	Description: "Create a Call Notify Criteria for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 is "Get Call Notify Criteria Settings": GET /telephony/config/people/me/settings/callNotify/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-notify-2",
-	Summary:     "Get Call Notify Criteria Settings",
-	Description: "Get Call Notify Criteria Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the call notify criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 is "Modify a Call Notify Criteria": PUT /telephony/config/people/me/settings/callNotify/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-notify-2",
-	Summary:     "Modify a Call Notify Criteria",
-	Description: "Modify Call Notify Criteria Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the call notify criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 is "Delete a Call Notify Criteria": DELETE /telephony/config/people/me/settings/callNotify/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-notify-2",
-	Summary:     "Delete a Call Notify Criteria",
-	Description: "Delete a Call Notify criteria for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the call notify criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2 is "Get Selective Call Accept Settings for User": GET /telephony/config/people/me/settings/selectiveAccept.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-3",
-	Summary:     "Get Selective Call Accept Settings for User",
-	Description: "Get Selective Call Accept Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2 is "Modify Selective Call Accept Settings for User": PUT /telephony/config/people/me/settings/selectiveAccept.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-accept-user-2",
-	Summary:     "Modify Selective Call Accept Settings for User",
-	Description: "Update Selective Call Accept Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2 is "Add User Selective Call Accept Criteria": POST /telephony/config/people/me/settings/selectiveAccept/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-selective-accept-2",
-	Summary:     "Add User Selective Call Accept Criteria",
-	Description: "Create a new Selective Call Accept Criteria for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "acceptEnabled", Flag: "accept-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 is "Get Selective Call Accept Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-2-2",
-	Summary:     "Get Selective Call Accept Criteria Settings for User",
-	Description: "Get Selective Call Accept Criteria Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call accept criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 is "Modify a Selective Call Accept Criteria": PUT /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-accept-2",
-	Summary:     "Modify a Selective Call Accept Criteria",
-	Description: "Modify Selective Call Accept Criteria Settings for the authenticated user.\n\n\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call accept. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "acceptEnabled", Flag: "accept-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 is "Delete a Selective Call Accept Criteria": DELETE /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-selective-accept-2",
-	Summary:     "Delete a Selective Call Accept Criteria",
-	Description: "Delete a Selective Call Accept Criteria for the authenticated user.\n\n\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call accept criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2 is "Get Available Numbers for User's Location": GET /telephony/config/people/me/location/assignedNumbers.
-var callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2", Area: "calling", Group: "call-settings-for-me", Command: "get-available-numbers-user-location-2",
-	Summary:     "Get Available Numbers for User's Location",
-	Description: "Get Available Numbers for User's Location.\n\nFetch all the numbers available in User's location.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/location/assignedNumbers",
-	Params: []Param{
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the maximum number of numbers in the response."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Specify the offset from the first result that you want to fetch."},
-		{Name: "name", In: InQuery, Flag: "name", Usage: "List numbers whose owner name contains this string."},
-		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "List numbers whose phoneNumber contains this string."},
-		{Name: "extension", In: InQuery, Flag: "extension", Usage: "List numbers whose extension contains this string."},
-		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort the list of numbers based on `lastName`, `dn`, `extension` either asc or desc."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2 is "Add a Selective Call Forwarding Criteria": POST /telephony/config/people/me/settings/selectiveForward/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-selective-forward-2",
-	Summary:     "Add a Selective Call Forwarding Criteria",
-	Description: "Create a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "forwardToPhoneNumber", Flag: "forward-to-phone-number", Type: "string"},
-		{Name: "destinationVoicemailEnabled", Flag: "destination-voicemail-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 is "Get Settings for a Selective Call Forwarding Criteria": GET /telephony/config/people/me/settings/selectiveForward/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-forward-2",
-	Summary:     "Get Settings for a Selective Call Forwarding Criteria",
-	Description: "Get settings for a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call forwarding criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 is "Modify Settings for a Selective Call Forwarding Criteria": PUT /telephony/config/people/me/settings/selectiveForward/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-forward-2",
-	Summary:     "Modify Settings for a Selective Call Forwarding Criteria",
-	Description: "Modify settings for a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call forwarding criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "forwardToPhoneNumber", Flag: "forward-to-phone-number", Type: "string"},
-		{Name: "destinationVoicemailEnabled", Flag: "destination-voicemail-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 is "Delete a Selective Call Forwarding Criteria": DELETE /telephony/config/people/me/settings/selectiveForward/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-selective-forward-2",
-	Summary:     "Delete a Selective Call Forwarding Criteria",
-	Description: "Delete a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective call forwarding allows you to define rules that automatically forward incoming calls based on specific criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call forwarding criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2 is "Get Selective Call Forward Settings for User": GET /telephony/config/people/me/settings/selectiveForward.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-forward-user-2",
-	Summary:     "Get Selective Call Forward Settings for User",
-	Description: "Get Selective Call Forward Settings for the authenticated user.\n\nSelective Call Forward allows you to create customized rules to forward specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2 is "Modify Selective Call Forward Settings for User": PUT /telephony/config/people/me/settings/selectiveForward.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-forward-user-2",
-	Summary:     "Modify Selective Call Forward Settings for User",
-	Description: "Update the Selective Call Forward Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number, identity, and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-		{Name: "defaultPhoneNumberToForward", Flag: "default-phone-number-to-forward", Type: "string"},
-		{Name: "ringReminderEnabled", Flag: "ring-reminder-enabled", Type: "bool"},
-		{Name: "destinationVoicemailEnabled", Flag: "destination-voicemail-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2 is "Get Selective Call Reject Settings for User": GET /telephony/config/people/me/settings/selectiveReject.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-3",
-	Summary:     "Get Selective Call Reject Settings for User",
-	Description: "Get Selective Call Reject Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2 is "Modify Selective Call Reject Settings for User": PUT /telephony/config/people/me/settings/selectiveReject.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-reject-user-2",
-	Summary:     "Modify Selective Call Reject Settings for User",
-	Description: "Update Selective Call Reject Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2 is "Add User Selective Call Reject Criteria": POST /telephony/config/people/me/settings/selectiveReject/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-selective-reject-2",
-	Summary:     "Add User Selective Call Reject Criteria",
-	Description: "Create a new Selective Call Reject Criteria for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "rejectEnabled", Flag: "reject-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 is "Get Anonymous Call Rejection Settings for User": GET /telephony/config/people/me/settings/anonymousCallReject.
-var callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2", Area: "calling", Group: "call-settings-for-me", Command: "get-anonymous-rejection-user-2",
-	Summary:     "Get Anonymous Call Rejection Settings for User",
-	Description: "Get Anonymous Call Rejection Settings for the authenticated user.\n\nAnonymous Call Rejection allows you to reject calls from anonymous callers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/anonymousCallReject",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 is "Modify Anonymous Call Rejection Settings for User": PUT /telephony/config/people/me/settings/anonymousCallReject.
-var callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2", Area: "calling", Group: "call-settings-for-me", Command: "update-anonymous-rejection-user-2",
-	Summary:     "Modify Anonymous Call Rejection Settings for User",
-	Description: "Update Anonymous Call Rejection Settings for the authenticated user.\n\nAnonymous Call Rejection allows you to reject calls from anonymous callers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/anonymousCallReject",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 is "Get Selective Call Reject Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-2-2",
-	Summary:     "Get Selective Call Reject Criteria Settings for User",
-	Description: "Get Selective Call Reject Criteria Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call reject criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 is "Modify a Selective Call Reject Criteria": PUT /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-reject-2",
-	Summary:     "Modify a Selective Call Reject Criteria",
-	Description: "Modify Selective Call Reject Criteria Settings for the authenticated user.\n\n\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call reject. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "rejectEnabled", Flag: "reject-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 is "Delete a Selective Call Reject Criteria": DELETE /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-selective-reject-2",
-	Summary:     "Delete a Selective Call Reject Criteria",
-	Description: "Delete a Selective Call Reject Criteria for the authenticated user.\n\n\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call reject criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2 is "Get Call Waiting Settings for User": GET /telephony/config/people/me/settings/callWaiting.
-var callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2", Area: "calling", Group: "call-settings-for-me", Command: "get-waiting-user-2",
-	Summary:     "Get Call Waiting Settings for User",
-	Description: "Get Call Waiting Settings for the authenticated user.\n\nCall Waiting allows a user to receive multiple calls simultaneously. When the user is on an active call, they can receive an incoming call and switch between the two calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/callWaiting",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2 is "Modify Call Waiting Settings for User": PUT /telephony/config/people/me/settings/callWaiting.
-var callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2", Area: "calling", Group: "call-settings-for-me", Command: "update-waiting-user-2",
-	Summary:     "Modify Call Waiting Settings for User",
-	Description: "Update Call Waiting Settings for the authenticated user.\n\nCall Waiting allows a user to receive multiple calls simultaneously. When the user is on an active call, they can receive an incoming call and switch between the two calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callWaiting",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2 is "Get Sequential Ring Settings for User": GET /telephony/config/people/me/settings/sequentialRing.
-var callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-3",
-	Summary:     "Get Sequential Ring Settings for User",
-	Description: "Get Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2 is "Modify Sequential Ring Settings for User": PUT /telephony/config/people/me/settings/sequentialRing.
-var callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-3",
-	Summary:     "Modify Sequential Ring Settings for User",
-	Description: "Update Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing",
-	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"ringBaseLocationFirstEnabled\": \"<boolean>\",\n  \"baseLocationNumberOfRings\": \"<integer>\",\n  \"continueIfBaseLocationIsBusyEnabled\": \"<boolean>\",\n  \"callsToVoicemailEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    {\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"phoneNumber\": \"<string>\"\n    },\n    {\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  ]\n}"},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2 is "Add User Sequential Ring Criteria": POST /telephony/config/people/me/settings/sequentialRing/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-sequential-ring-2",
-	Summary:     "Add User Sequential Ring Criteria",
-	Description: "Create a new Sequential Ring Criteria for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 is "Get Sequential Ring Criteria Settings for User": GET /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-2-2",
-	Summary:     "Get Sequential Ring Criteria Settings for User",
-	Description: "Get Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the sequential ring criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 is "Modify Sequential Ring Criteria Settings for User": PUT /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-2-2",
-	Summary:     "Modify Sequential Ring Criteria Settings for User",
-	Description: "Update Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the sequential ring criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 is "Delete Sequential Ring Criteria": DELETE /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-sequential-ring-2",
-	Summary:     "Delete Sequential Ring Criteria",
-	Description: "Delete a Sequential Ring Criteria for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the sequential ring criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
 // CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing is "Retrieve My Simultaneous Ring Settings": GET /telephony/config/people/me/settings/simultaneousRing.
 var CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing = &Operation{
 	ID: "CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing", Area: "calling", Group: "call-settings-for-me", Command: "get-my-simultaneous-ring",
@@ -6237,7 +5509,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRing = &Operation{
 
 // CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById is "Retrieve My Simultaneous Ring Criteria": GET /telephony/config/people/me/settings/simultaneousRing/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-my-simultaneous-ring-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-my-simultaneous-ring-criteria",
 	Summary:     "Retrieve My Simultaneous Ring Criteria",
 	Description: "Retrieve simultaneous ring criteria settings for the authenticated user.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nRetrieving criteria requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/simultaneousRing/criteria/{id}",
@@ -6248,7 +5520,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById = &Ope
 
 // CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById is "Modify My Simultaneous Ring Criteria": PUT /telephony/config/people/me/settings/simultaneousRing/criteria/{id}.
 var CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-my-simultaneous-ring-2",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-my-simultaneous-ring-criteria",
 	Summary:     "Modify My Simultaneous Ring Criteria",
 	Description: "Modify simultaneous ring criteria settings for the authenticated user.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying criteria requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/simultaneousRing/criteria/{id}",
@@ -6302,31 +5574,6 @@ var CallingGetTelephonyConfigPeopleMeSettingsGuestCallingNumbers = &Operation{
 	Summary:     "Retrieve My Guest Calling Numbers",
 	Description: "Retrieve available guest calling numbers for the authenticated user.\n\nThis API returns a list of phone numbers that can be used for guest calling purposes.\n\nRetrieving guest calling numbers requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/guestCalling/numbers",
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2 is "Get Personal Assistant Settings": GET /telephony/config/people/me/settings/personalAssistant.
-var callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2", Area: "calling", Group: "call-settings-for-me", Command: "get-personal-assistant",
-	Summary:     "Get Personal Assistant Settings",
-	Description: "Retrieve personal assistant settings for a person. The personal assistant feature allows users to configure an automated attendant that can handle incoming calls when they are unavailable, including presence-based routing and call transfer options.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2 is "Update Personal Assistant Settings": PUT /telephony/config/people/me/settings/personalAssistant.
-var callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2", Area: "calling", Group: "call-settings-for-me", Command: "update-personal-assistant",
-	Summary:     "Update Personal Assistant Settings",
-	Description: "Update personal assistant settings for a person. Allows configuring the personal assistant feature including enabling/disabling it, setting presence status, configuring call transfer options, and alerting preferences.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-		{Name: "presence", Flag: "presence", Type: "string"},
-		{Name: "untilDateTime", Flag: "until-date-time", Type: "string"},
-		{Name: "transferEnabled", Flag: "transfer-enabled", Type: "bool"},
-		{Name: "transferNumber", Flag: "transfer-number", Type: "string"},
-		{Name: "alerting", Flag: "alerting", Type: "string"},
-		{Name: "alertMeFirstNumberOfRings", Flag: "alert-me-first-number-of-rings", Type: "int64"},
-	}},
 }
 
 // CallingGetTelephonyConfigPeopleMeVoicemailRules is "Get Person's Voicemail Rules": GET /telephony/config/people/me/voicemail/rules.
@@ -7804,20 +7051,6 @@ var CallingGetTelephonyConfigDevicesAvailableMembersCount = &Operation{
 	},
 }
 
-// callingGetTelephonyConfigSupportedDevices_2 is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
-var callingGetTelephonyConfigSupportedDevices_2 = &Operation{
-	ID: "callingGetTelephonyConfigSupportedDevices_2", Area: "calling", Group: "device-call", Command: "list-supported-2",
-	Summary:     "Read the List of Supported Devices",
-	Description: "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/supportedDevices",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List supported devices for an organization."},
-		{Name: "allowConfigureLayoutEnabled", In: InQuery, Flag: "allow-configure-layout-enabled", Usage: "List supported devices that allow the user to configure the layout."},
-		{Name: "type", In: InQuery, Flag: "type", Usage: "List supported devices of a specific type. To excluded device types from a request or query, add `type=not:DEVICE_TYPE`. For example, `type=not:MPP`."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "devices", OmitEmpty: true},
-}
-
 // CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema is "Get Validation Schema": GET /telephony/config/devices/dynamicSettings/validationSchema.
 var CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema = &Operation{
 	ID: "CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema", Area: "calling", Group: "device-call", Command: "get-validation-schema",
@@ -7891,7 +7124,7 @@ var CallingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSet
 
 // CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings is "Update specified settings for the device.": PUT /telephony/config/devices/{deviceId}/dynamicSettings.
 var CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
-	ID: "CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings", Area: "calling", Group: "device-call", Command: "update-specified-settings",
+	ID: "CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings", Area: "calling", Group: "device-call", Command: "update-dynamic-settings",
 	Summary:     "Update specified settings for the device.",
 	Description: "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/dynamicSettings",
@@ -7904,7 +7137,7 @@ var CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
 
 // CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings is "Updates dynamic Device Settings Across Organization Or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
 var CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
-	ID: "CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "calling", Group: "device-call", Command: "updates-dynamic-settings-across-org-location",
+	ID: "CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "calling", Group: "device-call", Command: "update-dynamic-settings-across-org-location",
 	Summary:     "Updates dynamic Device Settings Across Organization Or Location",
 	Description: "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
@@ -7943,144 +7176,6 @@ var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId = &Operatio
 var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors = &Operation{
 	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-job-errors",
 	Summary:     "List Dynamic Device Settings Job Errors",
-	Description: "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors",
-	Params: []Param{
-		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Retrieve job details for this `jobId`."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve the status of job for this organization."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Specifies the offset from the first result that you want to fetch. Default is 0."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000"},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
-}
-
-// callingGetTelephonyConfigSupportedDevices_3 is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
-var callingGetTelephonyConfigSupportedDevices_3 = &Operation{
-	ID: "callingGetTelephonyConfigSupportedDevices_3", Area: "calling", Group: "device-call", Command: "list-supported-3",
-	Summary:     "Read the List of Supported Devices",
-	Description: "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/supportedDevices",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List supported devices for an organization."},
-		{Name: "allowConfigureLayoutEnabled", In: InQuery, Flag: "allow-configure-layout-enabled", Usage: "List supported devices that allow the user to configure the layout."},
-		{Name: "type", In: InQuery, Flag: "type", Usage: "List supported devices of a specific type. To excluded device types from a request or query, add `type=not:DEVICE_TYPE`. For example, `type=not:MPP`."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "devices", OmitEmpty: true},
-}
-
-// callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2 is "Get Settings Groups": GET /telephony/config/devices/dynamicSettings/settingsGroups.
-var callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2 = &Operation{
-	ID: "callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2", Area: "calling", Group: "device-call", Command: "get-settings-groups-2",
-	Summary:     "Get Settings Groups",
-	Description: "This API returns the `settingsGroups` that define the structure and association of tags for device dynamic settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure device dynamic settings.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/dynamicSettings/settingsGroups",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Settings groups for devices in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "Device family or model display name to filter the `settingsGroups`."},
-		{Name: "includeSettingsType", In: InQuery, Flag: "include-settings-type", Usage: "To show groups or tabs or both. Query param is case insensitive. Default is `ALL`."},
-	},
-}
-
-// callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2 is "Get Customer Device Dynamic Settings": POST /telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke.
-var callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2", Area: "calling", Group: "device-call", Command: "get-customer-dynamic-settings-2",
-	Summary:     "Get Customer Device Dynamic Settings",
-	Description: "Retrieve dynamic settings for specific device tags at customer level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List of device dynamic settings in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2 is "Get Location Device Dynamic Settings": POST /telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke.
-var callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2", Area: "calling", Group: "device-call", Command: "get-location-dynamic-settings-2",
-	Summary:     "Get Location Device Dynamic Settings",
-	Description: "Retrieve dynamic settings for specific device tags at the specified location level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations for a specific location.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the `location`."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier for the `organization` to which this location belongs."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2 is "Get Device Dynamic Settings": POST /telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke.
-var callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2", Area: "calling", Group: "device-call", Command: "get-dynamic-settings-2",
-	Summary:     "Get Device Dynamic Settings",
-	Description: "Retrieve settings for a specified device.\n\nThis API retrieves device settings based on the specified `tags`; if the `tags` field is empty or missing, all settings for the device are returned.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to retrieve settings."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the `device` belongs."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2 is "Update Device Dynamic Settings": PUT /telephony/config/devices/{deviceId}/dynamicSettings.
-var callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2 = &Operation{
-	ID: "callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2", Area: "calling", Group: "device-call", Command: "update-dynamic-settings",
-	Summary:     "Update Device Dynamic Settings",
-	Description: "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/dynamicSettings",
-	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to update settings."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the device belongs."},
-	},
-	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"DELETE\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
-}
-
-// callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 is "Update Device Dynamic Settings Across Organization or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
-var callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
-	ID: "callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2", Area: "calling", Group: "device-call", Command: "update-dynamic-settings-across-org-location",
-	Summary:     "Update Device Dynamic Settings Across Organization or Location",
-	Description: "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply update device dynamic settings for all the devices under this organization."},
-	},
-	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"familyOrModelDisplayName\": \"<string>\",\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"locationId\": \"<string>\"\n}"},
-}
-
-// callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 is "List Device Dynamic Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
-var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
-	ID: "callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-jobs-2",
-	Summary:     "List Device Dynamic Settings Jobs",
-	Description: "List device dynamic settings jobs.\n\nLists all the jobs for job type `dynamicdevicesettings` for the given organization in order of most recent one to oldest one irrespective of its status.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve list of device dynamic settings jobs for this organization."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of jobs. Default is 0."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of jobs returned to this maximum count. Default is 2000."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
-}
-
-// callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 is "Get Device Dynamic Settings Job Status": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}.
-var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 = &Operation{
-	ID: "callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2", Area: "calling", Group: "device-call", Command: "get-dynamic-settings-job-status-2",
-	Summary:     "Get Device Dynamic Settings Job Status",
-	Description: "Get device dynamic settings job status.\n\nProvides details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}",
-	Params: []Param{
-		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Retrieve job details for this `jobId`."},
-	},
-}
-
-// callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2 is "List Device Dynamic Settings Job Errors": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors.
-var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2 = &Operation{
-	ID: "callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-job-errors-2",
-	Summary:     "List Device Dynamic Settings Job Errors",
 	Description: "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors",
 	Params: []Param{
@@ -8733,7 +7828,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncement
 
 // CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId is "Fetch details of a binary announcement greeting at location level": GET /telephony/config/locations/{locationId}/announcements/{announcementId}.
 var CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId = &Operation{
-	ID: "CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId", Area: "calling", Group: "announcement-repository", Command: "get-binary-greeting-2",
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId", Area: "calling", Group: "announcement-repository", Command: "get-binary-greeting-location",
 	Summary:     "Fetch details of a binary announcement greeting at location level",
 	Description: "Fetch details of a binary announcement greeting by its ID at a location level.\n\nAn admin can upload a file at a location level. This file will be uploaded to the announcement repository.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/announcements/{announcementId}",
@@ -9319,7 +8414,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdCallParksAvailableRecallHuntGr
 
 // CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings is "Get Call Park Settings": GET /telephony/config/locations/{locationId}/callParks/settings.
 var CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation{
-	ID: "CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "get-2",
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "get-settings",
 	Summary:     "Get Call Park Settings",
 	Description: "Retrieve Call Park Settings from call parks for a given location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nRetrieving settings from call parks requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callParks/settings",
@@ -9331,7 +8426,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation
 
 // CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings is "Update Call Park settings": PUT /telephony/config/locations/{locationId}/callParks/settings.
 var CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation{
-	ID: "CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "update-2",
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "update-settings",
 	Summary:     "Update Call Park settings",
 	Description: "Update Call Park settings for the designated location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nUpdating call park settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callParks/settings",
@@ -12079,7 +11174,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatt
 
 // CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId is "Get Details for a Outgoing Permission Digit Pattern for a Location": GET /telephony/config/locations/{locationId}/outgoingPermission/digitPatterns/{digitPatternId}.
 var CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId = &Operation{
-	ID: "CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "location-call-handling", Command: "get-outgoing-digit-pattern-2",
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "location-call-handling", Command: "get-outgoing-digit-pattern-by-id",
 	Summary:     "Get Details for a Outgoing Permission Digit Pattern for a Location",
 	Description: "Get the digit pattern details.\n\nUse Digit Patterns to bypass the set permissions for all persons/workspaces at this location.\n\nRetrieving digit pattern details requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/outgoingPermission/digitPatterns/{digitPatternId}",
@@ -12872,7 +11967,7 @@ var CallingDeletePartnerReportsByReportId = &Operation{
 
 // CallingGetPartnerReportsTemplates is "List Report Templates": GET /partner/reports/templates.
 var CallingGetPartnerReportsTemplates = &Operation{
-	ID: "CallingGetPartnerReportsTemplates", Area: "calling", Group: "partner-reports-templates", Command: "list-2",
+	ID: "CallingGetPartnerReportsTemplates", Area: "calling", Group: "partner-reports-templates", Command: "list-templates",
 	Summary:     "List Report Templates",
 	Description: "List report templates. Report templates are available for use with the Partner Reports API.\n\nTo access this endpoint, you must use an administrator token with `spark-admin:reports_read` and `identity:people_read` [scopes](/docs/integrations#scopes). The authenticated user must be a Partner full administrator or Partner read-only administrator of the organization.",
 	Method:      "GET", Host: HostWebex, Path: "/partner/reports/templates",
@@ -14979,21 +14074,9 @@ var CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById = &
 	},
 }
 
-// callingGetPeopleByPersonIdFeaturesApplications_2 is "Retrieve a person's Application Services Settings New": GET /people/{personId}/features/applications.
-var callingGetPeopleByPersonIdFeaturesApplications_2 = &Operation{
-	ID: "callingGetPeopleByPersonIdFeaturesApplications_2", Area: "calling", Group: "user-call", Command: "get-person-application-services-settings-2",
-	Summary:     "Retrieve a person's Application Services Settings New",
-	Description: "Gets mobile and PC applications settings for a user.\n\nApplication services let you determine the ringing behavior for calls made to people in certain scenarios. You can also specify which devices can download the Webex Calling app.\n\nRequires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/people/{personId}/features/applications",
-	Params: []Param{
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
-	},
-}
-
 // CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers is "Search Shared-Line Appearance Members New": GET /telephony/config/people/{personId}/applications/availableMembers.
 var CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers", Area: "calling", Group: "user-call", Command: "search-shared-line-appearance-members-2",
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers", Area: "calling", Group: "user-call", Command: "search-shared-line-appearance-members-apps",
 	Summary:     "Search Shared-Line Appearance Members New",
 	Description: "Get members available for shared-line assignment to a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/availableMembers",
@@ -15012,7 +14095,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers = &Ope
 
 // CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers is "Get Shared-Line Appearance Members New": GET /telephony/config/people/{personId}/applications/members.
 var CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "get-shared-line-appearance-members-2",
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "get-shared-line-appearance-members-apps",
 	Summary:     "Get Shared-Line Appearance Members New",
 	Description: "Get primary and secondary members assigned to a shared line on a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/members",
@@ -15023,7 +14106,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
 
 // CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers is "Put Shared-Line Appearance Members New": PUT /telephony/config/people/{personId}/applications/members.
 var CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "update-shared-line-appearance-members-2",
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "update-shared-line-appearance-members-apps",
 	Summary:     "Put Shared-Line Appearance Members New",
 	Description: "Add or modify primary and secondary users assigned to shared-lines on a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/members",
@@ -15089,7 +14172,7 @@ var CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFiltering = &Operation
 
 // CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById is "Get Person Executive Call Filtering Criteria Settings": GET /telephony/config/people/{personId}/executive/callFiltering/criteria/{id}.
 var CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "get-person-executive-filtering-settings-2",
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "get-person-executive-filtering-criteria",
 	Summary:     "Get Person Executive Call Filtering Criteria Settings",
 	Description: "Retrieve the executive call filtering criteria settings for the specified person.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve the detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/executive/callFiltering/criteria/{id}",
@@ -15102,7 +14185,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById 
 
 // CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById is "Modify Person Executive Call Filtering Criteria Settings": PUT /telephony/config/people/{personId}/executive/callFiltering/criteria/{id}.
 var CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "update-person-executive-filtering-settings-2",
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "update-person-executive-filtering-criteria",
 	Summary:     "Modify Person Executive Call Filtering Criteria Settings",
 	Description: "Update the executive call filtering settings for the specified person.\n\nExecutive Call Filtering in Webex allows you to control which calls are allowed to reach the executive assistant based on custom criteria, such as specific phone numbers or call types. You can enable or disable call filtering and configure filter rules to manage incoming calls.\n\nThis API requires a full, user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/executive/callFiltering/criteria/{id}",
@@ -18450,19 +17533,6 @@ var CallingGetWorkspacesByWorkspaceIdCapabilities = &Operation{
 	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}/capabilities",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
-	},
-}
-
-// callingGetWorkspacesByWorkspaceId_2 is "Get Workspace Details": GET /workspaces/{workspaceId}.
-var callingGetWorkspacesByWorkspaceId_2 = &Operation{
-	ID: "callingGetWorkspacesByWorkspaceId_2", Area: "calling", Group: "workspaces", Command: "get-2",
-	Summary:     "Get Workspace Details",
-	Description: "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.\n\n`enhancedAI.enabled` indicates whether a license is applied to the workspace. When `true`, `enhancedAI.license` contains the applied license, including a license selected automatically.",
-	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}",
-	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
-		{Name: "includeDevices", In: InQuery, Flag: "include-devices", Usage: "Flag identifying whether to include the devices associated with the workspace in the response."},
-		{Name: "includeCapabilities", In: InQuery, Flag: "include-capabilities", Usage: "Flag identifying whether to include the workspace capabilities in the response."},
 	},
 }
 

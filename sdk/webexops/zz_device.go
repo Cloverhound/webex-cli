@@ -70,7 +70,6 @@ var deviceOperations = []*Operation{
 	DeviceGetTelephonyConfigPeopleByPersonIdDevicesCount,
 	DeviceGetTelephonyConfigDevicesByDeviceIdAvailableMembersCount,
 	DeviceGetTelephonyConfigDevicesAvailableMembersCount,
-	deviceGetTelephonyConfigSupportedDevices_2,
 	DeviceGetTelephonyConfigDevicesDynamicSettingsValidationSchema,
 	DeviceGetTelephonyConfigDevicesDynamicSettingsSettingsGroups,
 	DevicePostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke,
@@ -81,16 +80,6 @@ var deviceOperations = []*Operation{
 	DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettings,
 	DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId,
 	DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors,
-	deviceGetTelephonyConfigSupportedDevices_3,
-	deviceGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2,
-	devicePostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2,
-	devicePostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2,
-	devicePostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2,
-	devicePutTelephonyConfigDevicesByDeviceIdDynamicSettings_2,
-	devicePostTelephonyConfigJobsDevicesDynamicDeviceSettings_2,
-	deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2,
-	deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2,
-	deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2,
 	DeviceGetDeviceConfigurations,
 	DevicePatchDeviceConfigurations,
 	DeviceGetDevices,
@@ -123,7 +112,6 @@ var deviceOperations = []*Operation{
 	DevicePutWorkspacesByWorkspaceId,
 	DeviceDeleteWorkspacesByWorkspaceId,
 	DeviceGetWorkspacesByWorkspaceIdCapabilities,
-	deviceGetWorkspacesByWorkspaceId_2,
 	DeviceGetXapiStatus,
 	DevicePostXapiCommandByCommandName,
 	DeviceGetXapiSchema,
@@ -767,20 +755,6 @@ var DeviceGetTelephonyConfigDevicesAvailableMembersCount = &Operation{
 	},
 }
 
-// deviceGetTelephonyConfigSupportedDevices_2 is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
-var deviceGetTelephonyConfigSupportedDevices_2 = &Operation{
-	ID: "deviceGetTelephonyConfigSupportedDevices_2", Area: "device", Group: "device-call", Command: "list-supported-2",
-	Summary:     "Read the List of Supported Devices",
-	Description: "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/supportedDevices",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List supported devices for an organization."},
-		{Name: "allowConfigureLayoutEnabled", In: InQuery, Flag: "allow-configure-layout-enabled", Usage: "List supported devices that allow the user to configure the layout."},
-		{Name: "type", In: InQuery, Flag: "type", Usage: "List supported devices of a specific type. To excluded device types from a request or query, add `type=not:DEVICE_TYPE`. For example, `type=not:MPP`."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "devices", OmitEmpty: true},
-}
-
 // DeviceGetTelephonyConfigDevicesDynamicSettingsValidationSchema is "Get Validation Schema": GET /telephony/config/devices/dynamicSettings/validationSchema.
 var DeviceGetTelephonyConfigDevicesDynamicSettingsValidationSchema = &Operation{
 	ID: "DeviceGetTelephonyConfigDevicesDynamicSettingsValidationSchema", Area: "device", Group: "device-call", Command: "get-validation-schema",
@@ -854,7 +828,7 @@ var DevicePostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSett
 
 // DevicePutTelephonyConfigDevicesByDeviceIdDynamicSettings is "Update specified settings for the device.": PUT /telephony/config/devices/{deviceId}/dynamicSettings.
 var DevicePutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
-	ID: "DevicePutTelephonyConfigDevicesByDeviceIdDynamicSettings", Area: "device", Group: "device-call", Command: "update-specified-settings",
+	ID: "DevicePutTelephonyConfigDevicesByDeviceIdDynamicSettings", Area: "device", Group: "device-call", Command: "update-dynamic-settings",
 	Summary:     "Update specified settings for the device.",
 	Description: "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/dynamicSettings",
@@ -867,7 +841,7 @@ var DevicePutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
 
 // DevicePostTelephonyConfigJobsDevicesDynamicDeviceSettings is "Updates dynamic Device Settings Across Organization Or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
 var DevicePostTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
-	ID: "DevicePostTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "device", Group: "device-call", Command: "updates-dynamic-settings-across-org-location",
+	ID: "DevicePostTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "device", Group: "device-call", Command: "update-dynamic-settings-across-org-location",
 	Summary:     "Updates dynamic Device Settings Across Organization Or Location",
 	Description: "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
@@ -906,144 +880,6 @@ var DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId = &Operation
 var DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors = &Operation{
 	ID: "DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors", Area: "device", Group: "device-call", Command: "list-dynamic-settings-job-errors",
 	Summary:     "List Dynamic Device Settings Job Errors",
-	Description: "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors",
-	Params: []Param{
-		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Retrieve job details for this `jobId`."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve the status of job for this organization."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Specifies the offset from the first result that you want to fetch. Default is 0."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000"},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
-}
-
-// deviceGetTelephonyConfigSupportedDevices_3 is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
-var deviceGetTelephonyConfigSupportedDevices_3 = &Operation{
-	ID: "deviceGetTelephonyConfigSupportedDevices_3", Area: "device", Group: "device-call", Command: "list-supported-3",
-	Summary:     "Read the List of Supported Devices",
-	Description: "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/supportedDevices",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List supported devices for an organization."},
-		{Name: "allowConfigureLayoutEnabled", In: InQuery, Flag: "allow-configure-layout-enabled", Usage: "List supported devices that allow the user to configure the layout."},
-		{Name: "type", In: InQuery, Flag: "type", Usage: "List supported devices of a specific type. To excluded device types from a request or query, add `type=not:DEVICE_TYPE`. For example, `type=not:MPP`."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "devices", OmitEmpty: true},
-}
-
-// deviceGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2 is "Get Settings Groups": GET /telephony/config/devices/dynamicSettings/settingsGroups.
-var deviceGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2 = &Operation{
-	ID: "deviceGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2", Area: "device", Group: "device-call", Command: "get-settings-groups-2",
-	Summary:     "Get Settings Groups",
-	Description: "This API returns the `settingsGroups` that define the structure and association of tags for device dynamic settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure device dynamic settings.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/dynamicSettings/settingsGroups",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Settings groups for devices in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "Device family or model display name to filter the `settingsGroups`."},
-		{Name: "includeSettingsType", In: InQuery, Flag: "include-settings-type", Usage: "To show groups or tabs or both. Query param is case insensitive. Default is `ALL`."},
-	},
-}
-
-// devicePostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2 is "Get Customer Device Dynamic Settings": POST /telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke.
-var devicePostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "devicePostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2", Area: "device", Group: "device-call", Command: "get-customer-dynamic-settings-2",
-	Summary:     "Get Customer Device Dynamic Settings",
-	Description: "Retrieve dynamic settings for specific device tags at customer level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List of device dynamic settings in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// devicePostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2 is "Get Location Device Dynamic Settings": POST /telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke.
-var devicePostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "devicePostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2", Area: "device", Group: "device-call", Command: "get-location-dynamic-settings-2",
-	Summary:     "Get Location Device Dynamic Settings",
-	Description: "Retrieve dynamic settings for specific device tags at the specified location level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations for a specific location.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the `location`."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier for the `organization` to which this location belongs."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// devicePostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2 is "Get Device Dynamic Settings": POST /telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke.
-var devicePostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "devicePostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2", Area: "device", Group: "device-call", Command: "get-dynamic-settings-2",
-	Summary:     "Get Device Dynamic Settings",
-	Description: "Retrieve settings for a specified device.\n\nThis API retrieves device settings based on the specified `tags`; if the `tags` field is empty or missing, all settings for the device are returned.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to retrieve settings."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the `device` belongs."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// devicePutTelephonyConfigDevicesByDeviceIdDynamicSettings_2 is "Update Device Dynamic Settings": PUT /telephony/config/devices/{deviceId}/dynamicSettings.
-var devicePutTelephonyConfigDevicesByDeviceIdDynamicSettings_2 = &Operation{
-	ID: "devicePutTelephonyConfigDevicesByDeviceIdDynamicSettings_2", Area: "device", Group: "device-call", Command: "update-dynamic-settings",
-	Summary:     "Update Device Dynamic Settings",
-	Description: "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/dynamicSettings",
-	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to update settings."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the device belongs."},
-	},
-	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"SET\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"CLEAR\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
-}
-
-// devicePostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 is "Update Device Dynamic Settings Across Organization or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
-var devicePostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
-	ID: "devicePostTelephonyConfigJobsDevicesDynamicDeviceSettings_2", Area: "device", Group: "device-call", Command: "update-dynamic-settings-across-org-location",
-	Summary:     "Update Device Dynamic Settings Across Organization or Location",
-	Description: "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply update device dynamic settings for all the devices under this organization."},
-	},
-	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"familyOrModelDisplayName\": \"<string>\",\n      \"tag\": \"<string>\",\n      \"action\": \"SET\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"locationId\": \"<string>\"\n}"},
-}
-
-// deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 is "List Device Dynamic Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
-var deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
-	ID: "deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2", Area: "device", Group: "device-call", Command: "list-dynamic-settings-jobs-2",
-	Summary:     "List Device Dynamic Settings Jobs",
-	Description: "List device dynamic settings jobs.\n\nLists all the jobs for job type `dynamicdevicesettings` for the given organization in order of most recent one to oldest one irrespective of its status.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve list of device dynamic settings jobs for this organization."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of jobs. Default is 0."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of jobs returned to this maximum count. Default is 2000."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
-}
-
-// deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 is "Get Device Dynamic Settings Job Status": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}.
-var deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 = &Operation{
-	ID: "deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2", Area: "device", Group: "device-call", Command: "get-dynamic-settings-job-status-2",
-	Summary:     "Get Device Dynamic Settings Job Status",
-	Description: "Get device dynamic settings job status.\n\nProvides details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}",
-	Params: []Param{
-		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Retrieve job details for this `jobId`."},
-	},
-}
-
-// deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2 is "List Device Dynamic Settings Job Errors": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors.
-var deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2 = &Operation{
-	ID: "deviceGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2", Area: "device", Group: "device-call", Command: "list-dynamic-settings-job-errors-2",
-	Summary:     "List Device Dynamic Settings Job Errors",
 	Description: "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors",
 	Params: []Param{
@@ -1525,19 +1361,6 @@ var DeviceGetWorkspacesByWorkspaceIdCapabilities = &Operation{
 	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}/capabilities",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
-	},
-}
-
-// deviceGetWorkspacesByWorkspaceId_2 is "Get Workspace Details": GET /workspaces/{workspaceId}.
-var deviceGetWorkspacesByWorkspaceId_2 = &Operation{
-	ID: "deviceGetWorkspacesByWorkspaceId_2", Area: "device", Group: "workspaces", Command: "get-2",
-	Summary:     "Get Workspace Details",
-	Description: "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.\n\n`enhancedAI.enabled` indicates whether a license is applied to the workspace. When `true`, `enhancedAI.license` contains the applied license, including a license selected automatically.",
-	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}",
-	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
-		{Name: "includeDevices", In: InQuery, Flag: "include-devices", Usage: "Flag identifying whether to include the devices associated with the workspace in the response."},
-		{Name: "includeCapabilities", In: InQuery, Flag: "include-capabilities", Usage: "Flag identifying whether to include the workspace capabilities in the response."},
 	},
 }
 

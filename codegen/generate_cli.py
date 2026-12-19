@@ -163,9 +163,9 @@ SKIP_COMMANDS = {
         # Replaced by: cmd/calling/custom_announcements.go
         "announcement-repository": {
             "upload-binary-greeting",       # POST org-level announcement (create)
-            "upload-binary-greeting-2",     # POST location-level announcement (create)
+            "upload-binary-greeting-location",  # POST location-level announcement (create)
             "update-binary-greeting",       # PUT org-level announcement (update)
-            "update-binary-greeting-2",     # PUT location-level announcement (update)
+            "update-binary-greeting-location",  # PUT location-level announcement (update)
         },
         # Replaced by: cmd/calling/custom_voicemail_greetings.go
         "user-call": {

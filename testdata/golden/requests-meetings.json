@@ -249,6 +249,55 @@
   ]
  },
  {
+  "command": "meetings invitees bulk-create",
+  "variant": "all-flags",
+  "args": null,
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/meetingInvitees/bulkInsert",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "meetings invitees bulk-create",
+  "variant": "required",
+  "args": null,
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/meetingInvitees/bulkInsert",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "meetings invitees bulk-create",
+  "variant": "body",
+  "args": [
+   "--body={\"golden\":true}"
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/meetingInvitees/bulkInsert",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"golden\":true}"
+   }
+  ]
+ },
+ {
   "command": "meetings invitees create-meeting",
   "variant": "all-flags",
   "args": [
@@ -298,55 +347,6 @@
    {
     "method": "POST",
     "url": "https://webexapis.com/v1/meetingInvitees",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
- },
- {
-  "command": "meetings invitees create-meeting-2",
-  "variant": "all-flags",
-  "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/meetingInvitees/bulkInsert",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "meetings invitees create-meeting-2",
-  "variant": "required",
-  "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/meetingInvitees/bulkInsert",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
- },
- {
-  "command": "meetings invitees create-meeting-2",
-  "variant": "body",
-  "args": [
-   "--body={\"golden\":true}"
-  ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://webexapis.com/v1/meetingInvitees/bulkInsert",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",

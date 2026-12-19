@@ -398,8 +398,6 @@ def extract_collection(filepath, keep_trailing_slash=False):
                 del ep['_version_suffix']
             ep['command'] = cmd
 
-        dedup_commands(endpoints)
-
         folders.append({
             'original_folder': raw_folder,
             'group': norm_folder,
@@ -407,6 +405,79 @@ def extract_collection(filepath, keep_trailing_slash=False):
         })
 
     return collection_name, folders
+
+
+def example_shape(example):
+    """A body example's fields and value types. Postman fills an example's enum
+    values at random, so two listings of one request rarely agree on them."""
+    def shape(value):
+        if isinstance(value, dict):
+            return {k: shape(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return sorted({json.dumps(shape(v), sort_keys=True) for v in value})
+        return type(value).__name__
+    try:
+        return shape(json.loads(example))
+    except (TypeError, ValueError):
+        return example
+
+
+def request_key(ep):
+    """Everything a listing says its request sends; listings with one key and
+    compatible list examples are one command."""
+    return json.dumps([
+        ep['method'], ep['path'],
+        sorted(p['name'] for p in ep['path_params']),
+        sorted(p['name'] for p in ep['query_params']),
+        sorted(h['name'] for h in ep['extra_headers']),
+        sorted((f['name'], f['type']) for f in ep['body_fields']),
+        ep['has_body'], ep['complex_body'], example_shape(ep.get('body_example')),
+    ], sort_keys=True)
+
+
+def same_list(a, b):
+    """Whether two listings' list examples, which paging reads, agree; a listing
+    without one agrees with any."""
+    return a.get('example_list') is None or b.get('example_list') is None or a['example_list'] == b['example_list']
+
+
+def fuller(a, b):
+    return b if len(b.strip()) > len(a.strip()) else a
+
+
+def absorb(kept, other):
+    """Give the kept listing the other's documentation wherever it says more."""
+    kept['description'] = fuller(kept['description'], other['description'])
+    kept['scopes'] = list(dict.fromkeys(kept['scopes'] + other['scopes']))
+    if kept.get('example_list') is None:
+        kept['example_list'] = other.get('example_list')
+    for kind in ('path_params', 'query_params', 'extra_headers', 'body_fields'):
+        theirs = {p['name']: p for p in other[kind]}
+        for p in kept[kind]:
+            if 'description' in theirs[p['name']]:
+                p['description'] = fuller(p.get('description', ''), theirs[p['name']]['description'])
+
+
+def collapse_identical(group, endpoints):
+    """One command for each request a group's listings send, under its first
+    listing's name. Listings of one route that send different requests stay
+    separate commands."""
+    kept, routes = {}, {}
+    result = []
+    for ep in endpoints:
+        listings = kept.setdefault(request_key(ep), [])
+        same = next((k for k in listings if same_list(k, ep)), None)
+        if same is not None:
+            absorb(same, ep)
+            continue
+        listings.append(ep)
+        routes.setdefault((ep['method'], ep['path']), []).append(ep)
+        result.append(ep)
+    for (method, path), listings in routes.items():
+        if len(listings) > 1:
+            print(f"  WARNING: {group}: {method} {path} is listed with different requests: "
+                  f"{', '.join(e['original_name'] for e in listings)}; each stays a command")
+    return result
 
 
 def merge_folders(folders):
@@ -425,8 +496,8 @@ def merge_folders(folders):
         merged[group]['original_folders'].append(f['original_folder'])
         merged[group]['endpoints'].extend(f['endpoints'])
 
-    # Dedup commands after merging
     for g in order:
+        merged[g]['endpoints'] = collapse_identical(g, merged[g]['endpoints'])
         dedup_commands(merged[g]['endpoints'])
 
     return [merged[g] for g in order]

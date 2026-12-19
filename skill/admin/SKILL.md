@@ -422,7 +422,7 @@ webex admin service-apps create-access-token --application-id <id> \
 |---|---|
 | `list` | `--service`, `--template-id`, `--from`, `--to`, `--region-id`, `--on-behalf-of-sub-partner-org-id`, `--last` |
 | `get` | `--report-id` *(required)*, `--on-behalf-of-sub-partner-org-id` |
-| `list-2` | `--on-behalf-of-sub-partner-org-id` |
+| `list-templates` | `--on-behalf-of-sub-partner-org-id` |
 | `create` | `--on-behalf-of-sub-partner-org-id`, `--template-id`, `--start-date`, `--end-date`, `--region-id`, `--body`, `--body-file` |
 | `delete` | `--report-id` *(required)*, `--on-behalf-of-sub-partner-org-id` |
 

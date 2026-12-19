@@ -2420,8 +2420,8 @@
   ]
  },
  {
-  "path": "webex admin partner-reports-templates list-2",
-  "use": "list-2",
+  "path": "webex admin partner-reports-templates list-templates",
+  "use": "list-templates",
   "short": "List Report Templates",
   "long": "List report templates. Report templates are available for use with the Partner Reports API.\n\nTo access this endpoint, you must use an administrator token with `spark-admin:reports_read` and `identity:people_read` [scopes](/docs/integrations#scopes). The authenticated user must be a Partner full administrator or Partner read-only administrator of the organization.",
   "flags": [
@@ -2430,7 +2430,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for list-2"
+    "usage": "help for list-templates"
    },
    {
     "name": "on-behalf-of-sub-partner-org-id",
@@ -7613,8 +7613,8 @@
   ]
  },
  {
-  "path": "webex calling announcement-repository get-binary-greeting-2",
-  "use": "get-binary-greeting-2",
+  "path": "webex calling announcement-repository get-binary-greeting-location",
+  "use": "get-binary-greeting-location",
   "short": "Fetch details of a binary announcement greeting at location level",
   "long": "Fetch details of a binary announcement greeting by its ID at a location level.\n\nAn admin can upload a file at a location level. This file will be uploaded to the announcement repository.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
   "flags": [
@@ -7629,7 +7629,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-binary-greeting-2"
+    "usage": "help for get-binary-greeting-location"
    },
    {
     "name": "location-id",
@@ -7955,10 +7955,10 @@
   ]
  },
  {
-  "path": "webex calling announcement-repository update-binary-greeting-2",
-  "use": "update-binary-greeting-2",
+  "path": "webex calling announcement-repository update-binary-greeting-location",
+  "use": "update-binary-greeting-location",
   "short": "Update Binary Announcement Greeting at Location",
-  "long": "Update an existing announcement greeting (WAV) at a specific location.\n\nUses multipart/form-data with a \"name\" text field and a \"file\" binary part.\n\nExamples:\n  webex calling announcement-repository update-binary-greeting-2 --file greeting.wav --name \"Updated Greeting\" --location-id <loc-id> --announcement-id <ann-id>",
+  "long": "Update an existing announcement greeting (WAV) at a specific location.\n\nUses multipart/form-data with a \"name\" text field and a \"file\" binary part.\n\nExamples:\n  webex calling announcement-repository update-binary-greeting-location --file greeting.wav --name \"Updated Greeting\" --location-id <loc-id> --announcement-id <ann-id>",
   "flags": [
    {
     "name": "announcement-id",
@@ -7977,7 +7977,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for update-binary-greeting-2"
+    "usage": "help for update-binary-greeting-location"
    },
    {
     "name": "location-id",
@@ -8033,10 +8033,10 @@
   ]
  },
  {
-  "path": "webex calling announcement-repository upload-binary-greeting-2",
-  "use": "upload-binary-greeting-2",
+  "path": "webex calling announcement-repository upload-binary-greeting-location",
+  "use": "upload-binary-greeting-location",
   "short": "Upload Binary Announcement Greeting at Location",
-  "long": "Upload an announcement greeting (WAV) at a specific location.\n\nUses multipart/form-data with a \"name\" text field and a \"file\" binary part.\n\nExamples:\n  webex calling announcement-repository upload-binary-greeting-2 --file greeting.wav --name \"Lobby Greeting\" --location-id <loc-id>\n  webex calling announcement-repository upload-binary-greeting-2 --file greeting.wav --name \"Lobby Greeting\" --location-id <loc-id> --dry-run",
+  "long": "Upload an announcement greeting (WAV) at a specific location.\n\nUses multipart/form-data with a \"name\" text field and a \"file\" binary part.\n\nExamples:\n  webex calling announcement-repository upload-binary-greeting-location --file greeting.wav --name \"Lobby Greeting\" --location-id <loc-id>\n  webex calling announcement-repository upload-binary-greeting-location --file greeting.wav --name \"Lobby Greeting\" --location-id <loc-id> --dry-run",
   "flags": [
    {
     "name": "file",
@@ -8049,7 +8049,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for upload-binary-greeting-2"
+    "usage": "help for upload-binary-greeting-location"
    },
    {
     "name": "location-id",
@@ -9515,8 +9515,8 @@
   ]
  },
  {
-  "path": "webex calling call-controls get-2",
-  "use": "get-2",
+  "path": "webex calling call-controls get-details",
+  "use": "get-details",
   "short": "Get Call Details",
   "long": "Get the details of the specified active call for the user.",
   "flags": [
@@ -9531,7 +9531,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-2"
+    "usage": "help for get-details"
    },
    {
     "name": "line-owner-id",
@@ -12103,33 +12103,6 @@
   ]
  },
  {
-  "path": "webex calling call-park get-2",
-  "use": "get-2",
-  "short": "Get Call Park Settings",
-  "long": "Retrieve Call Park Settings from call parks for a given location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nRetrieving settings from call parks requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-2"
-   },
-   {
-    "name": "location-id",
-    "type": "string",
-    "usage": "Return the call park settings for this location.",
-    "required": true
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Return the call park settings for this organization.",
-    "hidden": true
-   }
-  ]
- },
- {
   "path": "webex calling call-park get-available-agents",
   "use": "get-available-agents",
   "short": "Get available agents from Call Parks",
@@ -12262,6 +12235,33 @@
     "name": "org-id",
     "type": "string",
     "usage": "Retrieve call park extension details from this organization.",
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "path": "webex calling call-park get-settings",
+  "use": "get-settings",
+  "short": "Get Call Park Settings",
+  "long": "Retrieve Call Park Settings from call parks for a given location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nRetrieving settings from call parks requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+  "flags": [
+   {
+    "name": "help",
+    "shorthand": "h",
+    "type": "bool",
+    "default": "false",
+    "usage": "help for get-settings"
+   },
+   {
+    "name": "location-id",
+    "type": "string",
+    "usage": "Return the call park settings for this location.",
+    "required": true
+   },
+   {
+    "name": "org-id",
+    "type": "string",
+    "usage": "Return the call park settings for this organization.",
     "hidden": true
    }
   ]
@@ -12413,43 +12413,6 @@
   ]
  },
  {
-  "path": "webex calling call-park update-2",
-  "use": "update-2",
-  "short": "Update Call Park settings",
-  "long": "Update Call Park settings for the designated location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nUpdating call park settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"callParkRecall\": {\n      \"option\": \"ALERT_HUNT_GROUP_ONLY\",\n      \"huntGroupId\": \"<string>\"\n    },\n    \"callParkSettings\": {\n      \"ringPattern\": \"LONG_LONG\",\n      \"recallTime\": \"<number>\",\n      \"huntWaitTime\": \"<number>\"\n    }\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-2"
-   },
-   {
-    "name": "location-id",
-    "type": "string",
-    "usage": "Location for which call park settings will be updated.",
-    "required": true
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Update call park settings from this organization.",
-    "hidden": true
-   }
-  ]
- },
- {
   "path": "webex calling call-park update-extension",
   "use": "update-extension",
   "short": "Update a Call Park Extension",
@@ -12496,6 +12459,43 @@
     "name": "org-id",
     "type": "string",
     "usage": "Update a call park extension from this organization.",
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "path": "webex calling call-park update-settings",
+  "use": "update-settings",
+  "short": "Update Call Park settings",
+  "long": "Update Call Park settings for the designated location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nUpdating call park settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"callParkRecall\": {\n      \"option\": \"ALERT_HUNT_GROUP_ONLY\",\n      \"huntGroupId\": \"<string>\"\n    },\n    \"callParkSettings\": {\n      \"ringPattern\": \"LONG_LONG\",\n      \"recallTime\": \"<number>\",\n      \"huntWaitTime\": \"<number>\"\n    }\n  }",
+  "flags": [
+   {
+    "name": "body",
+    "type": "string",
+    "usage": "Raw JSON body"
+   },
+   {
+    "name": "body-file",
+    "type": "string",
+    "usage": "Path to JSON body file"
+   },
+   {
+    "name": "help",
+    "shorthand": "h",
+    "type": "bool",
+    "default": "false",
+    "usage": "help for update-settings"
+   },
+   {
+    "name": "location-id",
+    "type": "string",
+    "usage": "Location for which call park settings will be updated.",
+    "required": true
+   },
+   {
+    "name": "org-id",
+    "type": "string",
+    "usage": "Update call park settings from this organization.",
     "hidden": true
    }
   ]
@@ -18075,43 +18075,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me create-event-user-schedule-2",
-  "use": "create-event-user-schedule-2",
-  "short": "Add an event for a User Schedule",
-  "long": "Create a new Event for for the authenticated user's specified schedule.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"startDate\": \"<string>\",\n    \"endDate\": \"<string>\",\n    \"allDayEnabled\": \"<boolean>\",\n    \"startTime\": \"<string>\",\n    \"endTime\": \"<string>\",\n    \"recurrence\": {\n      \"recurForEver\": \"<boolean>\",\n      \"recurEndDate\": \"<string>\",\n      \"recurEndOccurrence\": \"<integer>\",\n      \"recurDaily\": {\n        \"recurInterval\": \"<number>\"\n      },\n      \"recurWeekly\": {\n        \"sunday\": \"<boolean>\",\n        \"monday\": \"<boolean>\",\n        \"tuesday\": \"<boolean>\",\n        \"wednesday\": \"<boolean>\",\n        \"thursday\": \"<boolean>\",\n        \"friday\": \"<boolean>\",\n        \"saturday\": \"<boolean>\"\n      }\n    }\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-event-user-schedule-2"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "add an event for the specified schedule ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me create-my-simultaneous-ring",
   "use": "create-my-simultaneous-ring",
   "short": "Create My Simultaneous Ring Criteria",
@@ -18203,67 +18166,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for create-notify"
-   },
-   {
-    "name": "notification-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me create-notify-2",
-  "use": "create-notify-2",
-  "short": "Add a Call Notify Criteria",
-  "long": "Create a Call Notify Criteria for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-notify-2"
    },
    {
     "name": "notification-enabled",
@@ -18437,71 +18339,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me create-priority-alert-2",
-  "use": "create-priority-alert-2",
-  "short": "Add a Priority Alert Criteria",
-  "long": "Create a Priority Alert Criteria for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-priority-alert-2"
-   },
-   {
-    "name": "notification-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "ring-pattern",
-    "type": "string"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me create-selective-forward",
   "use": "create-selective-forward",
   "short": "Add a Selective Call Forwarding Criteria",
@@ -18546,76 +18383,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for create-selective-forward"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me create-selective-forward-2",
-  "use": "create-selective-forward-2",
-  "short": "Add a Selective Call Forwarding Criteria",
-  "long": "Create a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "destination-voicemail-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "forward-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "forward-to-phone-number",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-selective-forward-2"
    },
    {
     "name": "phone-numbers",
@@ -18692,31 +18459,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me create-user-schedule-2",
-  "use": "create-user-schedule-2",
-  "short": "Add a User level Schedule for Call Settings",
-  "long": "Create a new Schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"type\": \"businessHours\",\n    \"name\": \"<string>\",\n    \"events\": [\n      {\n        \"name\": \"<string>\",\n        \"startDate\": \"<string>\",\n        \"endDate\": \"<string>\",\n        \"startTime\": \"<string>\",\n        \"endTime\": \"<string>\",\n        \"allDayEnabled\": \"<boolean>\",\n        \"recurrence\": {\n          \"recurForEver\": \"<boolean>\",\n          \"recurEndDate\": \"<string>\",\n          \"recurWeekly\": {\n            \"sunday\": \"<boolean>\",\n            \"monday\": \"<boolean>\",\n            \"tuesday\": \"<boolean>\",\n            \"wednesday\": \"<boolean>\",\n            \"thursday\": \"<boolean>\",\n            \"friday\": \"<boolean>\",\n            \"saturday\": \"<boolean>\"\n          },\n          \"recurYearlyByDate\": {\n            \"dayOfMonth\": \"<number>\",\n            \"month\": \"MARCH\"\n          },\n          \"recurYearlyByDay\": {\n            \"day\": \"SATURDAY\",\n            \"week\": \"FOURTH\",\n            \"month\": \"JULY\"\n          }\n        }\n      },\n      {\n        \"name\": \"<string>\",\n        \"startDate\": \"<string>\",\n        \"endDate\": \"<string>\",\n        \"startTime\": \"<string>\",\n        \"endTime\": \"<string>\",\n        \"allDayEnabled\": \"<boolean>\",\n        \"recurrence\": {\n          \"recurForEver\": \"<boolean>\",\n          \"recurEndDate\": \"<string>\",\n          \"recurWeekly\": {\n            \"sunday\": \"<boolean>\",\n            \"monday\": \"<boolean>\",\n            \"tuesday\": \"<boolean>\",\n            \"wednesday\": \"<boolean>\",\n            \"thursday\": \"<boolean>\",\n            \"friday\": \"<boolean>\",\n            \"saturday\": \"<boolean>\"\n          },\n          \"recurYearlyByDate\": {\n            \"dayOfMonth\": \"<number>\",\n            \"month\": \"JANUARY\"\n          },\n          \"recurYearlyByDay\": {\n            \"day\": \"MONDAY\",\n            \"week\": \"THIRD\",\n            \"month\": \"MARCH\"\n          }\n        }\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-user-schedule-2"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me create-user-selective-accept",
   "use": "create-user-selective-accept",
   "short": "Add User Selective Call Accept Criteria",
@@ -18778,67 +18520,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me create-user-selective-accept-2",
-  "use": "create-user-selective-accept-2",
-  "short": "Add User Selective Call Accept Criteria",
-  "long": "Create a new Selective Call Accept Criteria for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "accept-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-user-selective-accept-2"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me create-user-selective-reject",
   "use": "create-user-selective-reject",
   "short": "Add User Selective Call Reject Criteria",
@@ -18869,67 +18550,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for create-user-selective-reject"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "reject-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me create-user-selective-reject-2",
-  "use": "create-user-selective-reject-2",
-  "short": "Add User Selective Call Reject Criteria",
-  "long": "Create a new Selective Call Reject Criteria for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-user-selective-reject-2"
    },
    {
     "name": "phone-numbers",
@@ -19022,67 +18642,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me create-user-sequential-ring-2",
-  "use": "create-user-sequential-ring-2",
-  "short": "Add User Sequential Ring Criteria",
-  "long": "Create a new Sequential Ring Criteria for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-user-sequential-ring-2"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "ring-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me delete-my-simultaneous-ring",
   "use": "delete-my-simultaneous-ring",
   "short": "Delete My Simultaneous Ring Criteria",
@@ -19125,27 +18684,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me delete-notify-2",
-  "use": "delete-notify-2",
-  "short": "Delete a Call Notify Criteria",
-  "long": "Delete a Call Notify criteria for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-notify-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the call notify criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me delete-priority-alert",
   "use": "delete-priority-alert",
   "short": "Delete a Priority Alert Criteria",
@@ -19157,27 +18695,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for delete-priority-alert"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the priority alert criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me delete-priority-alert-2",
-  "use": "delete-priority-alert-2",
-  "short": "Delete a Priority Alert Criteria",
-  "long": "Delete a Priority Alert criteria for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-priority-alert-2"
    },
    {
     "name": "id",
@@ -19209,27 +18726,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me delete-selective-accept-2",
-  "use": "delete-selective-accept-2",
-  "short": "Delete a Selective Call Accept Criteria",
-  "long": "Delete a Selective Call Accept Criteria for the authenticated user.\n\n\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-selective-accept-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call accept criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me delete-selective-forward",
   "use": "delete-selective-forward",
   "short": "Delete a Selective Call Forwarding Criteria",
@@ -19241,27 +18737,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for delete-selective-forward"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call forwarding criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me delete-selective-forward-2",
-  "use": "delete-selective-forward-2",
-  "short": "Delete a Selective Call Forwarding Criteria",
-  "long": "Delete a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective call forwarding allows you to define rules that automatically forward incoming calls based on specific criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-selective-forward-2"
    },
    {
     "name": "id",
@@ -19293,27 +18768,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me delete-selective-reject-2",
-  "use": "delete-selective-reject-2",
-  "short": "Delete a Selective Call Reject Criteria",
-  "long": "Delete a Selective Call Reject Criteria for the authenticated user.\n\n\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-selective-reject-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call reject criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me delete-sequential-ring",
   "use": "delete-sequential-ring",
   "short": "Delete Sequential Ring Criteria",
@@ -19325,27 +18779,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for delete-sequential-ring"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the sequential ring criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me delete-sequential-ring-2",
-  "use": "delete-sequential-ring-2",
-  "short": "Delete Sequential Ring Criteria",
-  "long": "Delete a Sequential Ring Criteria for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-sequential-ring-2"
    },
    {
     "name": "id",
@@ -19425,33 +18858,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me delete-user-schedule-2",
-  "use": "delete-user-schedule-2",
-  "short": "Delete a User Schedule",
-  "long": "Delete a specific schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-user-schedule-2"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Delete the schedule with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me delete-user-schedule-event",
   "use": "delete-user-schedule-event",
   "short": "Delete User a Schedule Event",
@@ -19469,39 +18875,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for delete-user-schedule-event"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Delete an event for the specified schedule ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me delete-user-schedule-event-2",
-  "use": "delete-user-schedule-event-2",
-  "short": "Delete User a Schedule Event",
-  "long": "Delete a specific schedule event for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "event-id",
-    "type": "string",
-    "usage": "Delete the event with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-user-schedule-event-2"
    },
    {
     "name": "schedule-id",
@@ -19569,21 +18942,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-anonymous-rejection-user-2",
-  "use": "get-anonymous-rejection-user-2",
-  "short": "Get Anonymous Call Rejection Settings for User",
-  "long": "Get Anonymous Call Rejection Settings for the authenticated user.\n\nAnonymous Call Rejection allows you to reject calls from anonymous callers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-anonymous-rejection-user-2"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me get-available-hoteling-hosts",
   "use": "get-available-hoteling-hosts",
   "short": "Get Available Hoteling Hosts",
@@ -19635,51 +18993,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-available-numbers-user-location"
-   },
-   {
-    "name": "max",
-    "type": "string",
-    "usage": "Limit the maximum number of numbers in the response."
-   },
-   {
-    "name": "name",
-    "type": "string",
-    "usage": "List numbers whose owner name contains this string."
-   },
-   {
-    "name": "order",
-    "type": "string",
-    "usage": "Sort the list of numbers based on lastName, dn, extension either asc or desc."
-   },
-   {
-    "name": "phone-number",
-    "type": "string",
-    "usage": "List numbers whose phoneNumber contains this string."
-   },
-   {
-    "name": "start",
-    "type": "string",
-    "usage": "Specify the offset from the first result that you want to fetch."
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-available-numbers-user-location-2",
-  "use": "get-available-numbers-user-location-2",
-  "short": "Get Available Numbers for User's Location",
-  "long": "Get Available Numbers for User's Location.\n\nFetch all the numbers available in User's location.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "extension",
-    "type": "string",
-    "usage": "List numbers whose extension contains this string."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-available-numbers-user-location-2"
    },
    {
     "name": "max",
@@ -20128,21 +19441,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-my-personal-assistant",
-  "use": "get-my-personal-assistant",
-  "short": "Get My Personal Assistant",
-  "long": "Retrieve personal assistant settings for a person. The personal assistant feature allows users to configure an automated attendant that can handle incoming calls when they are unavailable, including presence-based routing and call transfer options.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-my-personal-assistant"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me get-my-pickup-group",
   "use": "get-my-pickup-group",
   "short": "Get My Call Pickup Group Settings",
@@ -20455,8 +19753,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-my-simultaneous-ring-2",
-  "use": "get-my-simultaneous-ring-2",
+  "path": "webex calling call-settings-for-me get-my-simultaneous-ring-criteria",
+  "use": "get-my-simultaneous-ring-criteria",
   "short": "Retrieve My Simultaneous Ring Criteria",
   "long": "Retrieve simultaneous ring criteria settings for the authenticated user.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nRetrieving criteria requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
@@ -20465,7 +19763,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-my-simultaneous-ring-2"
+    "usage": "help for get-my-simultaneous-ring-criteria"
    },
    {
     "name": "id",
@@ -20512,27 +19810,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-notify-2",
-  "use": "get-notify-2",
-  "short": "Get Call Notify Criteria Settings",
-  "long": "Get Call Notify Criteria Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-notify-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the call notify criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me get-notify-user",
   "use": "get-notify-user",
   "short": "Get Call Notify Settings for User",
@@ -20544,21 +19821,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-notify-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-notify-user-2",
-  "use": "get-notify-user-2",
-  "short": "Get Call Notify Settings for User",
-  "long": "Get Call Notify Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-notify-user-2"
    }
   ]
  },
@@ -20607,7 +19869,7 @@
  {
   "path": "webex calling call-settings-for-me get-personal-assistant",
   "use": "get-personal-assistant",
-  "short": "Get Personal Assistant Settings",
+  "short": "Get My Personal Assistant",
   "long": "Retrieve personal assistant settings for a person. The personal assistant feature allows users to configure an automated attendant that can handle incoming calls when they are unavailable, including presence-based routing and call transfer options.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
    {
@@ -20665,8 +19927,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-priority-alert-2",
-  "use": "get-priority-alert-2",
+  "path": "webex calling call-settings-for-me get-priority-alert-criteria",
+  "use": "get-priority-alert-criteria",
   "short": "Get Priority Alert Criteria Settings",
   "long": "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
@@ -20675,49 +19937,13 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-priority-alert-2"
+    "usage": "help for get-priority-alert-criteria"
    },
    {
     "name": "id",
     "type": "string",
     "usage": "The id parameter specifies the unique identifier for the priority alert criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
     "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-priority-alert-2-2",
-  "use": "get-priority-alert-2-2",
-  "short": "Get Priority Alert Criteria Settings",
-  "long": "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-priority-alert-2-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the priority alert criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-priority-alert-3",
-  "use": "get-priority-alert-3",
-  "short": "Get Priority Alert Settings",
-  "long": "Get Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-priority-alert-3"
    }
   ]
  },
@@ -20737,8 +19963,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-selective-accept-user-2",
-  "use": "get-selective-accept-user-2",
+  "path": "webex calling call-settings-for-me get-selective-accept-user-criteria",
+  "use": "get-selective-accept-user-criteria",
   "short": "Get Selective Call Accept Criteria Settings for User",
   "long": "Get Selective Call Accept Criteria Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
@@ -20747,49 +19973,13 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-selective-accept-user-2"
+    "usage": "help for get-selective-accept-user-criteria"
    },
    {
     "name": "id",
     "type": "string",
     "usage": "The id parameter specifies the unique identifier for the selective call accept criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
     "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-selective-accept-user-2-2",
-  "use": "get-selective-accept-user-2-2",
-  "short": "Get Selective Call Accept Criteria Settings for User",
-  "long": "Get Selective Call Accept Criteria Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-selective-accept-user-2-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call accept criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-selective-accept-user-3",
-  "use": "get-selective-accept-user-3",
-  "short": "Get Selective Call Accept Settings for User",
-  "long": "Get Selective Call Accept Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-selective-accept-user-3"
    }
   ]
  },
@@ -20815,27 +20005,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-selective-forward-2",
-  "use": "get-selective-forward-2",
-  "short": "Get Settings for a Selective Call Forwarding Criteria",
-  "long": "Get settings for a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-selective-forward-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call forwarding criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me get-selective-forward-user",
   "use": "get-selective-forward-user",
   "short": "Get Selective Call Forward Settings for User",
@@ -20847,21 +20016,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-selective-forward-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-selective-forward-user-2",
-  "use": "get-selective-forward-user-2",
-  "short": "Get Selective Call Forward Settings for User",
-  "long": "Get Selective Call Forward Settings for the authenticated user.\n\nSelective Call Forward allows you to create customized rules to forward specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-selective-forward-user-2"
    }
   ]
  },
@@ -20881,8 +20035,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-selective-reject-user-2",
-  "use": "get-selective-reject-user-2",
+  "path": "webex calling call-settings-for-me get-selective-reject-user-criteria",
+  "use": "get-selective-reject-user-criteria",
   "short": "Get Selective Call Reject Criteria Settings for User",
   "long": "Get Selective Call Reject Criteria Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
@@ -20891,49 +20045,13 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-selective-reject-user-2"
+    "usage": "help for get-selective-reject-user-criteria"
    },
    {
     "name": "id",
     "type": "string",
     "usage": "The id parameter specifies the unique identifier for the selective call reject criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
     "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-selective-reject-user-2-2",
-  "use": "get-selective-reject-user-2-2",
-  "short": "Get Selective Call Reject Criteria Settings for User",
-  "long": "Get Selective Call Reject Criteria Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-selective-reject-user-2-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call reject criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-selective-reject-user-3",
-  "use": "get-selective-reject-user-3",
-  "short": "Get Selective Call Reject Settings for User",
-  "long": "Get Selective Call Reject Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-selective-reject-user-3"
    }
   ]
  },
@@ -20953,8 +20071,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-sequential-ring-user-2",
-  "use": "get-sequential-ring-user-2",
+  "path": "webex calling call-settings-for-me get-sequential-ring-user-criteria",
+  "use": "get-sequential-ring-user-criteria",
   "short": "Get Sequential Ring Criteria Settings for User",
   "long": "Get Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
@@ -20963,49 +20081,13 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-sequential-ring-user-2"
+    "usage": "help for get-sequential-ring-user-criteria"
    },
    {
     "name": "id",
     "type": "string",
     "usage": "The id parameter specifies the unique identifier for the sequential ring criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
     "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-sequential-ring-user-2-2",
-  "use": "get-sequential-ring-user-2-2",
-  "short": "Get Sequential Ring Criteria Settings for User",
-  "long": "Get Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-sequential-ring-user-2-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the sequential ring criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-sequential-ring-user-3",
-  "use": "get-sequential-ring-user-3",
-  "short": "Get Sequential Ring Settings for User",
-  "long": "Get Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-sequential-ring-user-3"
    }
   ]
  },
@@ -21100,8 +20182,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-user-executive-filtering-2",
-  "use": "get-user-executive-filtering-2",
+  "path": "webex calling call-settings-for-me get-user-executive-filtering-criteria",
+  "use": "get-user-executive-filtering-criteria",
   "short": "Get User Executive Call Filtering Criteria Settings",
   "long": "Get executive call filtering criteria settings for the authenticated user.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
   "flags": [
@@ -21110,7 +20192,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-user-executive-filtering-2"
+    "usage": "help for get-user-executive-filtering-criteria"
    },
    {
     "name": "id",
@@ -21163,33 +20245,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-user-location-schedule-2",
-  "use": "get-user-location-schedule-2",
-  "short": "Get User's Location Level Schedule",
-  "long": "Get Location Schedule for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-user-location-schedule-2"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Retrieve the schedule with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me get-user-schedule",
   "use": "get-user-schedule",
   "short": "Get User Schedule",
@@ -21201,33 +20256,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-user-schedule"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Retrieve the schedule with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-user-schedule-2",
-  "use": "get-user-schedule-2",
-  "short": "Get User Schedule",
-  "long": "Get a Schedule details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-user-schedule-2"
    },
    {
     "name": "schedule-id",
@@ -21277,39 +20305,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me get-user-schedule-event-2",
-  "use": "get-user-schedule-event-2",
-  "short": "Get User Schedule Event",
-  "long": "Get a Schedule Event details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "event-id",
-    "type": "string",
-    "usage": "Retrieve the event with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-user-schedule-event-2"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Retrieve the schedule with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me get-user-schedules",
   "use": "get-user-schedules",
   "short": "Get User (and Location) Schedules",
@@ -21321,21 +20316,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-user-schedules"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-user-schedules-2",
-  "use": "get-user-schedules-2",
-  "short": "Get User (and Location) Schedules",
-  "long": "Get Schedules for Call Settings for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-user-schedules-2"
    }
   ]
  },
@@ -21381,21 +20361,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-waiting-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me get-waiting-user-2",
-  "use": "get-waiting-user-2",
-  "short": "Get Call Waiting Settings for User",
-  "long": "Get Call Waiting Settings for the authenticated user.\n\nCall Waiting allows a user to receive multiple calls simultaneously. When the user is on an active call, they can receive an incoming call and switch between the two calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-waiting-user-2"
    }
   ]
  },
@@ -21456,36 +20421,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-anonymous-rejection-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-anonymous-rejection-user-2",
-  "use": "update-anonymous-rejection-user-2",
-  "short": "Modify Anonymous Call Rejection Settings for User",
-  "long": "Update Anonymous Call Rejection Settings for the authenticated user.\n\nAnonymous Call Rejection allows you to reject calls from anonymous callers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-anonymous-rejection-user-2"
    }
   ]
  },
@@ -21785,62 +20720,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-my-personal-assistant",
-  "use": "update-my-personal-assistant",
-  "short": "Modify My Personal Assistant",
-  "long": "Update personal assistant settings for a person. Allows configuring the personal assistant feature including enabling/disabling it, setting presence status, configuring call transfer options, and alerting preferences.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "alert-me-first-number-of-rings",
-    "type": "int64",
-    "default": "0"
-   },
-   {
-    "name": "alerting",
-    "type": "string"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-my-personal-assistant"
-   },
-   {
-    "name": "presence",
-    "type": "string"
-   },
-   {
-    "name": "transfer-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "transfer-number",
-    "type": "string"
-   },
-   {
-    "name": "until-date-time",
-    "type": "string"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-my-secondary-owner-caller-id",
   "use": "update-my-secondary-owner-caller-id",
   "short": "Modify My Secondary Line Owner Caller ID Settings",
@@ -22091,8 +20970,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-my-simultaneous-ring-2",
-  "use": "update-my-simultaneous-ring-2",
+  "path": "webex calling call-settings-for-me update-my-simultaneous-ring-criteria",
+  "use": "update-my-simultaneous-ring-criteria",
   "short": "Modify My Simultaneous Ring Criteria",
   "long": "Modify simultaneous ring criteria settings for the authenticated user.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying criteria requires a user auth token with a scope of `spark:telephony_config_write`.",
   "flags": [
@@ -22120,7 +20999,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for update-my-simultaneous-ring-2"
+    "usage": "help for update-my-simultaneous-ring-criteria"
    },
    {
     "name": "id",
@@ -22255,73 +21134,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-notify-2",
-  "use": "update-notify-2",
-  "short": "Modify a Call Notify Criteria",
-  "long": "Modify Call Notify Criteria Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-notify-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the call notify criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   },
-   {
-    "name": "notification-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-notify-user",
   "use": "update-notify-user",
   "short": "Modify Call Notify Settings for User",
@@ -22356,43 +21168,9 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-notify-user-2",
-  "use": "update-notify-user-2",
-  "short": "Modify Call Notify Settings for User",
-  "long": "Update Call Notify Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "email-address",
-    "type": "string"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-notify-user-2"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-personal-assistant",
   "use": "update-personal-assistant",
-  "short": "Update Personal Assistant Settings",
+  "short": "Modify My Personal Assistant",
   "long": "Update personal assistant settings for a person. Allows configuring the personal assistant feature including enabling/disabling it, setting presence status, configuring call transfer options, and alerting preferences.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
   "flags": [
    {
@@ -22575,77 +21353,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-priority-alert-2",
-  "use": "update-priority-alert-2",
-  "short": "Modify Settings for a Priority Alert Criteria",
-  "long": "Modify Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-priority-alert-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the priority alert criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   },
-   {
-    "name": "notification-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "ring-pattern",
-    "type": "string"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-priority-alert-user",
   "use": "update-priority-alert-user",
   "short": "Modify Priority Alert Settings for User",
@@ -22672,36 +21379,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-priority-alert-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-priority-alert-user-2",
-  "use": "update-priority-alert-user-2",
-  "short": "Modify Priority Alert Settings for User",
-  "long": "Update Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-priority-alert-user-2"
    }
   ]
  },
@@ -22773,73 +21450,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-selective-accept-2",
-  "use": "update-selective-accept-2",
-  "short": "Modify a Selective Call Accept Criteria",
-  "long": "Modify Selective Call Accept Criteria Settings for the authenticated user.\n\n\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "accept-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-selective-accept-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call accept. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-selective-accept-user",
   "use": "update-selective-accept-user",
   "short": "Modify Selective Call Accept Settings for User",
@@ -22866,36 +21476,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-selective-accept-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-selective-accept-user-2",
-  "use": "update-selective-accept-user-2",
-  "short": "Modify Selective Call Accept Settings for User",
-  "long": "Update Selective Call Accept Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-selective-accept-user-2"
    }
   ]
  },
@@ -22976,82 +21556,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-selective-forward-2",
-  "use": "update-selective-forward-2",
-  "short": "Modify Settings for a Selective Call Forwarding Criteria",
-  "long": "Modify settings for a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "destination-voicemail-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "forward-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "forward-to-phone-number",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-selective-forward-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call forwarding criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-selective-forward-user",
   "use": "update-selective-forward-user",
   "short": "Modify Selective Call Forward Settings for User",
@@ -23087,50 +21591,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-selective-forward-user"
-   },
-   {
-    "name": "ring-reminder-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-selective-forward-user-2",
-  "use": "update-selective-forward-user-2",
-  "short": "Modify Selective Call Forward Settings for User",
-  "long": "Update the Selective Call Forward Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number, identity, and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "default-phone-number-to-forward",
-    "type": "string"
-   },
-   {
-    "name": "destination-voicemail-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-selective-forward-user-2"
    },
    {
     "name": "ring-reminder-enabled",
@@ -23207,73 +21667,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-selective-reject-2",
-  "use": "update-selective-reject-2",
-  "short": "Modify a Selective Call Reject Criteria",
-  "long": "Modify Selective Call Reject Criteria Settings for the authenticated user.\n\n\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-selective-reject-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the selective call reject. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "reject-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-selective-reject-user",
   "use": "update-selective-reject-user",
   "short": "Modify Selective Call Reject Settings for User",
@@ -23304,36 +21697,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-selective-reject-user-2",
-  "use": "update-selective-reject-user-2",
-  "short": "Modify Selective Call Reject Settings for User",
-  "long": "Update Selective Call Reject Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-selective-reject-user-2"
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-sequential-ring-user",
   "use": "update-sequential-ring-user",
   "short": "Modify Sequential Ring Settings for User",
@@ -23359,8 +21722,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-sequential-ring-user-2",
-  "use": "update-sequential-ring-user-2",
+  "path": "webex calling call-settings-for-me update-sequential-ring-user-criteria",
+  "use": "update-sequential-ring-user-criteria",
   "short": "Modify Sequential Ring Criteria Settings for User",
   "long": "Update Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
   "flags": [
@@ -23388,7 +21751,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for update-sequential-ring-user-2"
+    "usage": "help for update-sequential-ring-user-criteria"
    },
    {
     "name": "id",
@@ -23422,98 +21785,6 @@
     "name": "unavailable-callers-enabled",
     "type": "bool",
     "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-sequential-ring-user-2-2",
-  "use": "update-sequential-ring-user-2-2",
-  "short": "Modify Sequential Ring Criteria Settings for User",
-  "long": "Update Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "anonymous-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "calls-from",
-    "type": "string"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-sequential-ring-user-2-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the sequential ring criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY.",
-    "required": true
-   },
-   {
-    "name": "phone-numbers",
-    "type": "stringSlice",
-    "default": "[]"
-   },
-   {
-    "name": "ring-enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "schedule-level",
-    "type": "string"
-   },
-   {
-    "name": "schedule-name",
-    "type": "string"
-   },
-   {
-    "name": "schedule-type",
-    "type": "string"
-   },
-   {
-    "name": "unavailable-callers-enabled",
-    "type": "bool",
-    "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-sequential-ring-user-3",
-  "use": "update-sequential-ring-user-3",
-  "short": "Modify Sequential Ring Settings for User",
-  "long": "Update Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"enabled\": \"<boolean>\",\n    \"ringBaseLocationFirstEnabled\": \"<boolean>\",\n    \"baseLocationNumberOfRings\": \"<integer>\",\n    \"continueIfBaseLocationIsBusyEnabled\": \"<boolean>\",\n    \"callsToVoicemailEnabled\": \"<boolean>\",\n    \"phoneNumbers\": [\n      {\n        \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n        \"numberOfRings\": \"<number>\",\n        \"phoneNumber\": \"<string>\"\n      },\n      {\n        \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n        \"numberOfRings\": \"<number>\",\n        \"phoneNumber\": \"<string>\"\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-sequential-ring-user-3"
    }
   ]
  },
@@ -23640,8 +21911,8 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-user-executive-filtering-2",
-  "use": "update-user-executive-filtering-2",
+  "path": "webex calling call-settings-for-me update-user-executive-filtering-criteria",
+  "use": "update-user-executive-filtering-criteria",
   "short": "Modify User Executive Call Filtering Criteria Settings",
   "long": "Update executive call filtering criteria settings for the authenticated user.\n\nExecutive Call Filtering Criteria in Webex allows you to modify detailed configuration for a specific filter rule. This includes updating schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"scheduleName\": \"<string>\",\n    \"scheduleType\": \"businessHours\",\n    \"scheduleLevel\": \"PEOPLE\",\n    \"callsFrom\": \"ANY_PHONE_NUMBER\",\n    \"anonymousCallersEnabled\": \"<boolean>\",\n    \"unavailableCallersEnabled\": \"<boolean>\",\n    \"phoneNumbers\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"filterEnabled\": \"<boolean>\",\n    \"callsToNumbers\": [\n      {\n        \"type\": \"ALTERNATE\",\n        \"phoneNumber\": \"<string>\"\n      },\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\"\n      }\n    ]\n  }",
   "flags": [
@@ -23660,7 +21931,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for update-user-executive-filtering-2"
+    "usage": "help for update-user-executive-filtering-criteria"
    },
    {
     "name": "id",
@@ -23757,43 +22028,6 @@
   ]
  },
  {
-  "path": "webex calling call-settings-for-me update-user-schedule-2",
-  "use": "update-user-schedule-2",
-  "short": "Modify User Schedule",
-  "long": "Modify a Schedule details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"events\": [\n      {\n        \"name\": \"<string>\",\n        \"startDate\": \"<string>\",\n        \"endDate\": \"<string>\",\n        \"allDayEnabled\": \"<boolean>\",\n        \"newName\": \"<string>\",\n        \"startTime\": \"<string>\",\n        \"endTime\": \"<string>\",\n        \"recurrence\": {\n          \"recurForEver\": \"<boolean>\",\n          \"recurEndDate\": \"<string>\",\n          \"recurEndOccurrence\": \"<integer>\",\n          \"recurDaily\": {\n            \"recurInterval\": \"<number>\"\n          },\n          \"recurWeekly\": {\n            \"sunday\": \"<boolean>\",\n            \"monday\": \"<boolean>\",\n            \"tuesday\": \"<boolean>\",\n            \"wednesday\": \"<boolean>\",\n            \"thursday\": \"<boolean>\",\n            \"friday\": \"<boolean>\",\n            \"saturday\": \"<boolean>\"\n          }\n        }\n      },\n      {\n        \"name\": \"<string>\",\n        \"startDate\": \"<string>\",\n        \"endDate\": \"<string>\",\n        \"allDayEnabled\": \"<boolean>\",\n        \"newName\": \"<string>\",\n        \"startTime\": \"<string>\",\n        \"endTime\": \"<string>\",\n        \"recurrence\": {\n          \"recurForEver\": \"<boolean>\",\n          \"recurEndDate\": \"<string>\",\n          \"recurEndOccurrence\": \"<integer>\",\n          \"recurDaily\": {\n            \"recurInterval\": \"<number>\"\n          },\n          \"recurWeekly\": {\n            \"sunday\": \"<boolean>\",\n            \"monday\": \"<boolean>\",\n            \"tuesday\": \"<boolean>\",\n            \"wednesday\": \"<boolean>\",\n            \"thursday\": \"<boolean>\",\n            \"friday\": \"<boolean>\",\n            \"saturday\": \"<boolean>\"\n          }\n        }\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-user-schedule-2"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Update the schedule with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling call-settings-for-me update-user-schedule-event",
   "use": "update-user-schedule-event",
   "short": "Modify User Schedule Event",
@@ -23821,49 +22055,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-user-schedule-event"
-   },
-   {
-    "name": "schedule-id",
-    "type": "string",
-    "usage": "Update an event for the specified schedule ID.",
-    "required": true
-   },
-   {
-    "name": "schedule-type",
-    "type": "string",
-    "usage": "Type of the schedule.  * businessHours - Business hours schedule type.  * holidays - Holidays schedule type. ",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-user-schedule-event-2",
-  "use": "update-user-schedule-event-2",
-  "short": "Modify User Schedule Event",
-  "long": "Modify a Schedule event details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"startDate\": \"<string>\",\n    \"endDate\": \"<string>\",\n    \"allDayEnabled\": \"<boolean>\",\n    \"newName\": \"<string>\",\n    \"startTime\": \"<string>\",\n    \"endTime\": \"<string>\",\n    \"recurrence\": {\n      \"recurForEver\": \"<boolean>\",\n      \"recurEndDate\": \"<string>\",\n      \"recurEndOccurrence\": \"<integer>\",\n      \"recurDaily\": {\n        \"recurInterval\": \"<number>\"\n      },\n      \"recurWeekly\": {\n        \"sunday\": \"<boolean>\",\n        \"monday\": \"<boolean>\",\n        \"tuesday\": \"<boolean>\",\n        \"wednesday\": \"<boolean>\",\n        \"thursday\": \"<boolean>\",\n        \"friday\": \"<boolean>\",\n        \"saturday\": \"<boolean>\"\n      }\n    }\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "event-id",
-    "type": "string",
-    "usage": "Update the event with the matching ID.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-user-schedule-event-2"
    },
    {
     "name": "schedule-id",
@@ -24044,36 +22235,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-waiting-user"
-   }
-  ]
- },
- {
-  "path": "webex calling call-settings-for-me update-waiting-user-2",
-  "use": "update-waiting-user-2",
-  "short": "Modify Call Waiting Settings for User",
-  "long": "Update Call Waiting Settings for the authenticated user.\n\nCall Waiting allows a user to receive multiple calls simultaneously. When the user is on an active call, they can receive an incoming call and switch between the two calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "enabled",
-    "type": "bool",
-    "default": "false"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-waiting-user-2"
    }
   ]
  },
@@ -28568,47 +26729,6 @@
   ]
  },
  {
-  "path": "webex calling device-call get-customer-dynamic-settings-2",
-  "use": "get-customer-dynamic-settings-2",
-  "short": "Get Customer Device Dynamic Settings",
-  "long": "Retrieve dynamic settings for specific device tags at customer level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "family-or-model-display-name",
-    "type": "string",
-    "usage": "The family or model name for the device. If no tag is specified, all tags related to familyOrModelDisplayName are returned."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-customer-dynamic-settings-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "List of device dynamic settings in this organization.",
-    "hidden": true
-   },
-   {
-    "name": "tags",
-    "type": "stringSlice",
-    "default": "[]"
-   }
-  ]
- },
- {
   "path": "webex calling device-call get-dect-type-list",
   "use": "get-dect-type-list",
   "short": "Read the DECT device type list",
@@ -28693,48 +26813,6 @@
   ]
  },
  {
-  "path": "webex calling device-call get-dynamic-settings-2",
-  "use": "get-dynamic-settings-2",
-  "short": "Get Device Dynamic Settings",
-  "long": "Retrieve settings for a specified device.\n\nThis API retrieves device settings based on the specified `tags`; if the `tags` field is empty or missing, all settings for the device are returned.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "device-id",
-    "type": "string",
-    "usage": "Device for which to retrieve settings.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-dynamic-settings-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Organization to which the device belongs.",
-    "hidden": true
-   },
-   {
-    "name": "tags",
-    "type": "stringSlice",
-    "default": "[]"
-   }
-  ]
- },
- {
   "path": "webex calling device-call get-dynamic-settings-job-status",
   "use": "get-dynamic-settings-job-status",
   "short": "Get Device Dynamic Settings Job Status",
@@ -28746,27 +26824,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-dynamic-settings-job-status"
-   },
-   {
-    "name": "job-id",
-    "type": "string",
-    "usage": "Retrieve job details for this jobId.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling device-call get-dynamic-settings-job-status-2",
-  "use": "get-dynamic-settings-job-status-2",
-  "short": "Get Device Dynamic Settings Job Status",
-  "long": "Get device dynamic settings job status.\n\nProvides details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-dynamic-settings-job-status-2"
    },
    {
     "name": "job-id",
@@ -28986,53 +27043,6 @@
   ]
  },
  {
-  "path": "webex calling device-call get-location-dynamic-settings-2",
-  "use": "get-location-dynamic-settings-2",
-  "short": "Get Location Device Dynamic Settings",
-  "long": "Retrieve dynamic settings for specific device tags at the specified location level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations for a specific location.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "family-or-model-display-name",
-    "type": "string",
-    "usage": "The family or model name for the device. If no tag is specified, all tags related to familyOrModelDisplayName are returned."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-location-dynamic-settings-2"
-   },
-   {
-    "name": "location-id",
-    "type": "string",
-    "usage": "Unique identifier for the location.",
-    "required": true
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Unique identifier for the organization to which this location belongs.",
-    "hidden": true
-   },
-   {
-    "name": "tags",
-    "type": "stringSlice",
-    "default": "[]"
-   }
-  ]
- },
- {
   "path": "webex calling device-call get-location-settings",
   "use": "get-location-settings",
   "short": "Get Location Device Settings",
@@ -29183,37 +27193,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-settings-groups"
-   },
-   {
-    "name": "include-settings-type",
-    "type": "string",
-    "usage": "To show groups or tabs or both. Query param is case insensitive. Default is ALL."
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Settings groups for devices in this organization.",
-    "hidden": true
-   }
-  ]
- },
- {
-  "path": "webex calling device-call get-settings-groups-2",
-  "use": "get-settings-groups-2",
-  "short": "Get Settings Groups",
-  "long": "This API returns the `settingsGroups` that define the structure and association of tags for device dynamic settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure device dynamic settings.",
-  "flags": [
-   {
-    "name": "family-or-model-display-name",
-    "type": "string",
-    "usage": "Device family or model display name to filter the settingsGroups."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-settings-groups-2"
    },
    {
     "name": "include-settings-type",
@@ -29537,43 +27516,6 @@
   ]
  },
  {
-  "path": "webex calling device-call list-dynamic-settings-job-errors-2",
-  "use": "list-dynamic-settings-job-errors-2",
-  "short": "List Device Dynamic Settings Job Errors",
-  "long": "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-dynamic-settings-job-errors-2"
-   },
-   {
-    "name": "job-id",
-    "type": "string",
-    "usage": "Retrieve job details for this jobId.",
-    "required": true
-   },
-   {
-    "name": "max",
-    "type": "string",
-    "usage": "Specifies the maximum number of records that you want to fetch. Default is 2000"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Retrieve the status of job for this organization.",
-    "hidden": true
-   },
-   {
-    "name": "start",
-    "type": "string",
-    "usage": "Specifies the offset from the first result that you want to fetch. Default is 0."
-   }
-  ]
- },
- {
   "path": "webex calling device-call list-dynamic-settings-jobs",
   "use": "list-dynamic-settings-jobs",
   "short": "List dynamic device Settings Jobs",
@@ -29585,37 +27527,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for list-dynamic-settings-jobs"
-   },
-   {
-    "name": "max",
-    "type": "string",
-    "usage": "Limit the number of jobs returned to this maximum count. Default is 2000."
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Retrieve list of device dynamic settings jobs for this organization.",
-    "hidden": true
-   },
-   {
-    "name": "start",
-    "type": "string",
-    "usage": "Start at the zero-based offset in the list of jobs. Default is 0."
-   }
-  ]
- },
- {
-  "path": "webex calling device-call list-dynamic-settings-jobs-2",
-  "use": "list-dynamic-settings-jobs-2",
-  "short": "List Device Dynamic Settings Jobs",
-  "long": "List device dynamic settings jobs.\n\nLists all the jobs for job type `dynamicdevicesettings` for the given organization in order of most recent one to oldest one irrespective of its status.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-dynamic-settings-jobs-2"
    },
    {
     "name": "max",
@@ -29694,68 +27605,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for list-supported"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "List supported devices for an organization.",
-    "hidden": true
-   },
-   {
-    "name": "type",
-    "type": "string",
-    "usage": "List supported devices of a specific type. To excluded device types from a request or query, add type=not:DEVICE_TYPE. For example, type=not:MPP."
-   }
-  ]
- },
- {
-  "path": "webex calling device-call list-supported-2",
-  "use": "list-supported-2",
-  "short": "Read the List of Supported Devices",
-  "long": "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "allow-configure-layout-enabled",
-    "type": "string",
-    "usage": "List supported devices that allow the user to configure the layout."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-supported-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "List supported devices for an organization.",
-    "hidden": true
-   },
-   {
-    "name": "type",
-    "type": "string",
-    "usage": "List supported devices of a specific type. To excluded device types from a request or query, add type=not:DEVICE_TYPE. For example, type=not:MPP."
-   }
-  ]
- },
- {
-  "path": "webex calling device-call list-supported-3",
-  "use": "list-supported-3",
-  "short": "Read the List of Supported Devices",
-  "long": "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "allow-configure-layout-enabled",
-    "type": "string",
-    "usage": "List supported devices that allow the user to configure the layout."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-supported-3"
    },
    {
     "name": "org-id",
@@ -29906,8 +27755,8 @@
  {
   "path": "webex calling device-call update-dynamic-settings",
   "use": "update-dynamic-settings",
-  "short": "Update Device Dynamic Settings",
-  "long": "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"DELETE\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }",
+  "short": "Update specified settings for the device.",
+  "long": "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }",
   "flags": [
    {
     "name": "body",
@@ -29943,7 +27792,7 @@
  {
   "path": "webex calling device-call update-dynamic-settings-across-org-location",
   "use": "update-dynamic-settings-across-org-location",
-  "short": "Update Device Dynamic Settings Across Organization or Location",
+  "short": "Updates dynamic Device Settings Across Organization Or Location",
   "long": "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"familyOrModelDisplayName\": \"<string>\",\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      }\n    ],\n    \"locationId\": \"<string>\"\n  }",
   "flags": [
    {
@@ -30275,43 +28124,6 @@
   ]
  },
  {
-  "path": "webex calling device-call update-specified-settings",
-  "use": "update-specified-settings",
-  "short": "Update specified settings for the device.",
-  "long": "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "device-id",
-    "type": "string",
-    "usage": "Device for which to update settings.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-specified-settings"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Organization to which the device belongs.",
-    "hidden": true
-   }
-  ]
- },
- {
   "path": "webex calling device-call update-third-party",
   "use": "update-third-party",
   "short": "Update Third Party Device",
@@ -30401,37 +28213,6 @@
     "type": "string",
     "usage": "ID of the workspace for which to modify devices.",
     "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling device-call updates-dynamic-settings-across-org-location",
-  "use": "updates-dynamic-settings-across-org-location",
-  "short": "Updates dynamic Device Settings Across Organization Or Location",
-  "long": "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"familyOrModelDisplayName\": \"<string>\",\n        \"tag\": \"<string>\",\n        \"action\": \"ADD\",\n        \"value\": \"<string>\"\n      }\n    ],\n    \"locationId\": \"<string>\"\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for updates-dynamic-settings-across-org-location"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Apply update device dynamic settings for all the devices under this organization.",
-    "hidden": true
    }
   ]
  },
@@ -36084,8 +33865,8 @@
   ]
  },
  {
-  "path": "webex calling location-call-handling get-outgoing-digit-pattern-2",
-  "use": "get-outgoing-digit-pattern-2",
+  "path": "webex calling location-call-handling get-outgoing-digit-pattern-by-id",
+  "use": "get-outgoing-digit-pattern-by-id",
   "short": "Get Details for a Outgoing Permission Digit Pattern for a Location",
   "long": "Get the digit pattern details.\n\nUse Digit Patterns to bypass the set permissions for all persons/workspaces at this location.\n\nRetrieving digit pattern details requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
   "flags": [
@@ -36100,7 +33881,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-outgoing-digit-pattern-2"
+    "usage": "help for get-outgoing-digit-pattern-by-id"
    },
    {
     "name": "location-id",
@@ -39973,8 +37754,8 @@
   ]
  },
  {
-  "path": "webex calling partner-reports-templates list-2",
-  "use": "list-2",
+  "path": "webex calling partner-reports-templates list-templates",
+  "use": "list-templates",
   "short": "List Report Templates",
   "long": "List report templates. Report templates are available for use with the Partner Reports API.\n\nTo access this endpoint, you must use an administrator token with `spark-admin:reports_read` and `identity:people_read` [scopes](/docs/integrations#scopes). The authenticated user must be a Partner full administrator or Partner read-only administrator of the organization.",
   "flags": [
@@ -39983,7 +37764,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for list-2"
+    "usage": "help for list-templates"
    },
    {
     "name": "on-behalf-of-sub-partner-org-id",
@@ -43439,33 +41220,6 @@
   ]
  },
  {
-  "path": "webex calling user-call get-person-application-services-settings-2",
-  "use": "get-person-application-services-settings-2",
-  "short": "Retrieve a person's Application Services Settings New",
-  "long": "Gets mobile and PC applications settings for a user.\n\nApplication services let you determine the ringing behavior for calls made to people in certain scenarios. You can also specify which devices can download the Webex Calling app.\n\nRequires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-person-application-services-settings-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API.",
-    "hidden": true
-   },
-   {
-    "name": "person-id",
-    "type": "string",
-    "usage": "Unique identifier for the person.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling user-call get-person-calling-behavior",
   "use": "get-person-calling-behavior",
   "short": "Read Person's Calling Behavior",
@@ -43668,6 +41422,39 @@
   ]
  },
  {
+  "path": "webex calling user-call get-person-executive-filtering-criteria",
+  "use": "get-person-executive-filtering-criteria",
+  "short": "Get Person Executive Call Filtering Criteria Settings",
+  "long": "Retrieve the executive call filtering criteria settings for the specified person.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve the detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+  "flags": [
+   {
+    "name": "help",
+    "shorthand": "h",
+    "type": "bool",
+    "default": "false",
+    "usage": "help for get-person-executive-filtering-criteria"
+   },
+   {
+    "name": "id",
+    "type": "string",
+    "usage": "The id parameter specifies the unique identifier for the executive call filtering criteria.",
+    "required": true
+   },
+   {
+    "name": "org-id",
+    "type": "string",
+    "usage": "Organization ID for the user.",
+    "hidden": true
+   },
+   {
+    "name": "person-id",
+    "type": "string",
+    "usage": "Unique identifier for the person.",
+    "required": true
+   }
+  ]
+ },
+ {
   "path": "webex calling user-call get-person-executive-filtering-settings",
   "use": "get-person-executive-filtering-settings",
   "short": "Get Person Executive Call Filtering Settings",
@@ -43690,39 +41477,6 @@
     "name": "person-id",
     "type": "string",
     "usage": "A unique identifier for the person.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling user-call get-person-executive-filtering-settings-2",
-  "use": "get-person-executive-filtering-settings-2",
-  "short": "Get Person Executive Call Filtering Criteria Settings",
-  "long": "Retrieve the executive call filtering criteria settings for the specified person.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve the detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-person-executive-filtering-settings-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the executive call filtering criteria.",
-    "required": true
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Organization ID for the user.",
-    "hidden": true
-   },
-   {
-    "name": "person-id",
-    "type": "string",
-    "usage": "Unique identifier for the person.",
     "required": true
    }
   ]
@@ -44418,8 +42172,8 @@
   ]
  },
  {
-  "path": "webex calling user-call get-shared-line-appearance-members-2",
-  "use": "get-shared-line-appearance-members-2",
+  "path": "webex calling user-call get-shared-line-appearance-members-apps",
+  "use": "get-shared-line-appearance-members-apps",
   "short": "Get Shared-Line Appearance Members New",
   "long": "Get primary and secondary members assigned to a shared line on a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
   "flags": [
@@ -44428,7 +42182,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-shared-line-appearance-members-2"
+    "usage": "help for get-shared-line-appearance-members-apps"
    },
    {
     "name": "person-id",
@@ -45563,8 +43317,8 @@
   ]
  },
  {
-  "path": "webex calling user-call search-shared-line-appearance-members-2",
-  "use": "search-shared-line-appearance-members-2",
+  "path": "webex calling user-call search-shared-line-appearance-members-apps",
+  "use": "search-shared-line-appearance-members-apps",
   "short": "Search Shared-Line Appearance Members New",
   "long": "Get members available for shared-line assignment to a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
   "flags": [
@@ -45578,7 +43332,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for search-shared-line-appearance-members-2"
+    "usage": "help for search-shared-line-appearance-members-apps"
    },
    {
     "name": "location",
@@ -46846,6 +44600,49 @@
   ]
  },
  {
+  "path": "webex calling user-call update-person-executive-filtering-criteria",
+  "use": "update-person-executive-filtering-criteria",
+  "short": "Modify Person Executive Call Filtering Criteria Settings",
+  "long": "Update the executive call filtering settings for the specified person.\n\nExecutive Call Filtering in Webex allows you to control which calls are allowed to reach the executive assistant based on custom criteria, such as specific phone numbers or call types. You can enable or disable call filtering and configure filter rules to manage incoming calls.\n\nThis API requires a full, user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"scheduleName\": \"<string>\",\n    \"scheduleType\": \"holidays\",\n    \"scheduleLevel\": \"PEOPLE\",\n    \"callsFrom\": \"ANY_INTERNAL\",\n    \"anonymousCallersEnabled\": \"<boolean>\",\n    \"unavailableCallersEnabled\": \"<boolean>\",\n    \"phoneNumbers\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"filterEnabled\": \"<boolean>\",\n    \"callsToNumbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\"\n      },\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\"\n      }\n    ]\n  }",
+  "flags": [
+   {
+    "name": "body",
+    "type": "string",
+    "usage": "Raw JSON body"
+   },
+   {
+    "name": "body-file",
+    "type": "string",
+    "usage": "Path to JSON body file"
+   },
+   {
+    "name": "help",
+    "shorthand": "h",
+    "type": "bool",
+    "default": "false",
+    "usage": "help for update-person-executive-filtering-criteria"
+   },
+   {
+    "name": "id",
+    "type": "string",
+    "usage": "The id parameter specifies the unique identifier for the executive call filtering criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL2RHVnpkRjltYVd4MFpYST0.",
+    "required": true
+   },
+   {
+    "name": "org-id",
+    "type": "string",
+    "usage": "Organization ID for the user.",
+    "hidden": true
+   },
+   {
+    "name": "person-id",
+    "type": "string",
+    "usage": "A unique identifier for the person.",
+    "required": true
+   }
+  ]
+ },
+ {
   "path": "webex calling user-call update-person-executive-filtering-settings",
   "use": "update-person-executive-filtering-settings",
   "short": "Modify Person Executive Call Filtering Settings",
@@ -46867,49 +44664,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for update-person-executive-filtering-settings"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Organization ID for the user.",
-    "hidden": true
-   },
-   {
-    "name": "person-id",
-    "type": "string",
-    "usage": "A unique identifier for the person.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex calling user-call update-person-executive-filtering-settings-2",
-  "use": "update-person-executive-filtering-settings-2",
-  "short": "Modify Person Executive Call Filtering Criteria Settings",
-  "long": "Update the executive call filtering settings for the specified person.\n\nExecutive Call Filtering in Webex allows you to control which calls are allowed to reach the executive assistant based on custom criteria, such as specific phone numbers or call types. You can enable or disable call filtering and configure filter rules to manage incoming calls.\n\nThis API requires a full, user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"scheduleName\": \"<string>\",\n    \"scheduleType\": \"holidays\",\n    \"scheduleLevel\": \"PEOPLE\",\n    \"callsFrom\": \"ANY_INTERNAL\",\n    \"anonymousCallersEnabled\": \"<boolean>\",\n    \"unavailableCallersEnabled\": \"<boolean>\",\n    \"phoneNumbers\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"filterEnabled\": \"<boolean>\",\n    \"callsToNumbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\"\n      },\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\"\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-person-executive-filtering-settings-2"
-   },
-   {
-    "name": "id",
-    "type": "string",
-    "usage": "The id parameter specifies the unique identifier for the executive call filtering criteria. Example: Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL2RHVnpkRjltYVd4MFpYST0.",
-    "required": true
    },
    {
     "name": "org-id",
@@ -47721,8 +45475,8 @@
   ]
  },
  {
-  "path": "webex calling user-call update-shared-line-appearance-members-2",
-  "use": "update-shared-line-appearance-members-2",
+  "path": "webex calling user-call update-shared-line-appearance-members-apps",
+  "use": "update-shared-line-appearance-members-apps",
   "short": "Put Shared-Line Appearance Members New",
   "long": "Add or modify primary and secondary users assigned to shared-lines on a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"members\": [\n      {\n        \"id\": \"<string>\",\n        \"port\": \"<number>\",\n        \"primaryOwner\": \"<string>\",\n        \"lineType\": \"SHARED_CALL_APPEARANCE\",\n        \"lineWeight\": \"<number>\",\n        \"allowCallDeclineEnabled\": \"<boolean>\",\n        \"lineLabel\": \"<string>\"\n      },\n      {\n        \"id\": \"<string>\",\n        \"port\": \"<number>\",\n        \"primaryOwner\": \"<string>\",\n        \"lineType\": \"PRIMARY\",\n        \"lineWeight\": \"<number>\",\n        \"allowCallDeclineEnabled\": \"<boolean>\",\n        \"lineLabel\": \"<string>\"\n      }\n    ]\n  }",
   "flags": [
@@ -47741,7 +45495,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for update-shared-line-appearance-members-2"
+    "usage": "help for update-shared-line-appearance-members-apps"
    },
    {
     "name": "person-id",
@@ -56162,37 +53916,6 @@
   ]
  },
  {
-  "path": "webex calling workspaces get-2",
-  "use": "get-2",
-  "short": "Get Workspace Details",
-  "long": "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.\n\n`enhancedAI.enabled` indicates whether a license is applied to the workspace. When `true`, `enhancedAI.license` contains the applied license, including a license selected automatically.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-2"
-   },
-   {
-    "name": "include-capabilities",
-    "type": "string",
-    "usage": "Flag identifying whether to include the workspace capabilities in the response."
-   },
-   {
-    "name": "include-devices",
-    "type": "string",
-    "usage": "Flag identifying whether to include the devices associated with the workspace in the response."
-   },
-   {
-    "name": "workspace-id",
-    "type": "string",
-    "usage": "A unique identifier for the workspace.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex calling workspaces get-capabilities",
   "use": "get-capabilities",
   "short": "Get Workspace Capabilities",
@@ -57497,8 +55220,8 @@
   ]
  },
  {
-  "path": "webex cc agent-summaries list-2",
-  "use": "list-2",
+  "path": "webex cc agent-summaries search",
+  "use": "search",
   "short": "List summaries",
   "long": "Lists summaries based on the requested search type.",
   "flags": [
@@ -57517,7 +55240,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for list-2"
+    "usage": "help for search"
    },
    {
     "name": "org-id",
@@ -71482,8 +69205,8 @@
   ]
  },
  {
-  "path": "webex cc journey-profile-creation-insights get-historic-view-template-name-2",
-  "use": "get-historic-view-template-name-2",
+  "path": "webex cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
+  "use": "get-historic-view-template-name-by-identity",
   "short": "Historic Progressive Profile View By Template Name",
   "long": "Get Historic Progressive Profile View in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
   "flags": [
@@ -71492,7 +69215,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for get-historic-view-template-name-2"
+    "usage": "help for get-historic-view-template-name-by-identity"
    },
    {
     "name": "identity",
@@ -76630,9 +74353,6 @@
  {
   "path": "webex cc tasks append-message",
   "use": "append-message",
-  "aliases": [
-   "update-2"
-  ],
   "short": "Append Task Message",
   "long": "Appends an inbound Custom Messaging message or updates Work Item metadata for an existing task. Use this API after the initial task has been created through Create Task. Inbound message appends require an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope.\n\nOn success, returns a `202` response containing the append event identifier as `data.id`. Partners can use this identifier to correlate subsequent webhook delivery for the appended message.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"mediaType\": \"customMessaging\",\n    \"channelParams\": {\n      \"type\": \"text\",\n      \"message\": {\n        \"aliasId\": \"<string>\",\n        \"workItemData\": {\n          \"key_0\": \"<string>\",\n          \"key_1\": \"<string>\",\n          \"key_2\": \"<string>\",\n          \"key_3\": \"<string>\",\n          \"key_4\": \"<string>\",\n          \"key_5\": \"<string>\",\n          \"key_6\": \"<string>\",\n          \"key_7\": \"<string>\",\n          \"key_8\": \"<string>\",\n          \"key_9\": \"<string>\",\n          \"key_10\": \"<string>\",\n          \"key_11\": \"<string>\",\n          \"key_12\": \"<string>\",\n          \"key_13\": \"<string>\",\n          \"key_14\": \"<string>\",\n          \"key_15\": \"<string>\",\n          \"key_16\": \"<string>\",\n          \"key_17\": \"<string>\",\n          \"key_18\": \"<string>\",\n          \"key_19\": \"<string>\",\n          \"key_20\": \"<string>\",\n          \"key_21\": \"<string>\",\n          \"key_22\": \"<string>\",\n          \"key_23\": \"<string>\",\n          \"key_24\": \"<string>\",\n          \"key_25\": \"<string>\",\n          \"key_26\": \"<string>\",\n          \"key_27\": \"<string>\",\n          \"key_28\": \"<string>\",\n          \"key_29\": \"<string>\"\n        },\n        \"timestamp\": \"<long>\"\n      }\n    }\n  }",
   "flags": [
@@ -80375,47 +78095,6 @@
   ]
  },
  {
-  "path": "webex device device-call get-customer-dynamic-settings-2",
-  "use": "get-customer-dynamic-settings-2",
-  "short": "Get Customer Device Dynamic Settings",
-  "long": "Retrieve dynamic settings for specific device tags at customer level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "family-or-model-display-name",
-    "type": "string",
-    "usage": "The family or model name for the device. If no tag is specified, all tags related to familyOrModelDisplayName are returned."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-customer-dynamic-settings-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "List of device dynamic settings in this organization.",
-    "hidden": true
-   },
-   {
-    "name": "tags",
-    "type": "stringSlice",
-    "default": "[]"
-   }
-  ]
- },
- {
   "path": "webex device device-call get-dect-type-list",
   "use": "get-dect-type-list",
   "short": "Read the DECT device type list",
@@ -80500,48 +78179,6 @@
   ]
  },
  {
-  "path": "webex device device-call get-dynamic-settings-2",
-  "use": "get-dynamic-settings-2",
-  "short": "Get Device Dynamic Settings",
-  "long": "Retrieve settings for a specified device.\n\nThis API retrieves device settings based on the specified `tags`; if the `tags` field is empty or missing, all settings for the device are returned.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "device-id",
-    "type": "string",
-    "usage": "Device for which to retrieve settings.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-dynamic-settings-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Organization to which the device belongs.",
-    "hidden": true
-   },
-   {
-    "name": "tags",
-    "type": "stringSlice",
-    "default": "[]"
-   }
-  ]
- },
- {
   "path": "webex device device-call get-dynamic-settings-job-status",
   "use": "get-dynamic-settings-job-status",
   "short": "Get Device Dynamic Settings Job Status",
@@ -80553,27 +78190,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-dynamic-settings-job-status"
-   },
-   {
-    "name": "job-id",
-    "type": "string",
-    "usage": "Retrieve job details for this jobId.",
-    "required": true
-   }
-  ]
- },
- {
-  "path": "webex device device-call get-dynamic-settings-job-status-2",
-  "use": "get-dynamic-settings-job-status-2",
-  "short": "Get Device Dynamic Settings Job Status",
-  "long": "Get device dynamic settings job status.\n\nProvides details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-dynamic-settings-job-status-2"
    },
    {
     "name": "job-id",
@@ -80793,53 +78409,6 @@
   ]
  },
  {
-  "path": "webex device device-call get-location-dynamic-settings-2",
-  "use": "get-location-dynamic-settings-2",
-  "short": "Get Location Device Dynamic Settings",
-  "long": "Retrieve dynamic settings for specific device tags at the specified location level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations for a specific location.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "family-or-model-display-name",
-    "type": "string",
-    "usage": "The family or model name for the device. If no tag is specified, all tags related to familyOrModelDisplayName are returned."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-location-dynamic-settings-2"
-   },
-   {
-    "name": "location-id",
-    "type": "string",
-    "usage": "Unique identifier for the location.",
-    "required": true
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Unique identifier for the organization to which this location belongs.",
-    "hidden": true
-   },
-   {
-    "name": "tags",
-    "type": "stringSlice",
-    "default": "[]"
-   }
-  ]
- },
- {
   "path": "webex device device-call get-location-settings",
   "use": "get-location-settings",
   "short": "Get Location Device Settings",
@@ -80990,37 +78559,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for get-settings-groups"
-   },
-   {
-    "name": "include-settings-type",
-    "type": "string",
-    "usage": "To show groups or tabs or both. Query param is case insensitive. Default is ALL."
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Settings groups for devices in this organization.",
-    "hidden": true
-   }
-  ]
- },
- {
-  "path": "webex device device-call get-settings-groups-2",
-  "use": "get-settings-groups-2",
-  "short": "Get Settings Groups",
-  "long": "This API returns the `settingsGroups` that define the structure and association of tags for device dynamic settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure device dynamic settings.",
-  "flags": [
-   {
-    "name": "family-or-model-display-name",
-    "type": "string",
-    "usage": "Device family or model display name to filter the settingsGroups."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-settings-groups-2"
    },
    {
     "name": "include-settings-type",
@@ -81344,43 +78882,6 @@
   ]
  },
  {
-  "path": "webex device device-call list-dynamic-settings-job-errors-2",
-  "use": "list-dynamic-settings-job-errors-2",
-  "short": "List Device Dynamic Settings Job Errors",
-  "long": "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-dynamic-settings-job-errors-2"
-   },
-   {
-    "name": "job-id",
-    "type": "string",
-    "usage": "Retrieve job details for this jobId.",
-    "required": true
-   },
-   {
-    "name": "max",
-    "type": "string",
-    "usage": "Specifies the maximum number of records that you want to fetch. Default is 2000"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Retrieve the status of job for this organization.",
-    "hidden": true
-   },
-   {
-    "name": "start",
-    "type": "string",
-    "usage": "Specifies the offset from the first result that you want to fetch. Default is 0."
-   }
-  ]
- },
- {
   "path": "webex device device-call list-dynamic-settings-jobs",
   "use": "list-dynamic-settings-jobs",
   "short": "List dynamic device Settings Jobs",
@@ -81392,37 +78893,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for list-dynamic-settings-jobs"
-   },
-   {
-    "name": "max",
-    "type": "string",
-    "usage": "Limit the number of jobs returned to this maximum count. Default is 2000."
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Retrieve list of device dynamic settings jobs for this organization.",
-    "hidden": true
-   },
-   {
-    "name": "start",
-    "type": "string",
-    "usage": "Start at the zero-based offset in the list of jobs. Default is 0."
-   }
-  ]
- },
- {
-  "path": "webex device device-call list-dynamic-settings-jobs-2",
-  "use": "list-dynamic-settings-jobs-2",
-  "short": "List Device Dynamic Settings Jobs",
-  "long": "List device dynamic settings jobs.\n\nLists all the jobs for job type `dynamicdevicesettings` for the given organization in order of most recent one to oldest one irrespective of its status.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-dynamic-settings-jobs-2"
    },
    {
     "name": "max",
@@ -81501,68 +78971,6 @@
     "type": "bool",
     "default": "false",
     "usage": "help for list-supported"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "List supported devices for an organization.",
-    "hidden": true
-   },
-   {
-    "name": "type",
-    "type": "string",
-    "usage": "List supported devices of a specific type. To excluded device types from a request or query, add type=not:DEVICE_TYPE. For example, type=not:MPP."
-   }
-  ]
- },
- {
-  "path": "webex device device-call list-supported-2",
-  "use": "list-supported-2",
-  "short": "Read the List of Supported Devices",
-  "long": "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "allow-configure-layout-enabled",
-    "type": "string",
-    "usage": "List supported devices that allow the user to configure the layout."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-supported-2"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "List supported devices for an organization.",
-    "hidden": true
-   },
-   {
-    "name": "type",
-    "type": "string",
-    "usage": "List supported devices of a specific type. To excluded device types from a request or query, add type=not:DEVICE_TYPE. For example, type=not:MPP."
-   }
-  ]
- },
- {
-  "path": "webex device device-call list-supported-3",
-  "use": "list-supported-3",
-  "short": "Read the List of Supported Devices",
-  "long": "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-  "flags": [
-   {
-    "name": "allow-configure-layout-enabled",
-    "type": "string",
-    "usage": "List supported devices that allow the user to configure the layout."
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for list-supported-3"
    },
    {
     "name": "org-id",
@@ -81713,8 +79121,8 @@
  {
   "path": "webex device device-call update-dynamic-settings",
   "use": "update-dynamic-settings",
-  "short": "Update Device Dynamic Settings",
-  "long": "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"SET\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"CLEAR\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }",
+  "short": "Update specified settings for the device.",
+  "long": "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"SET\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"SET\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }",
   "flags": [
    {
     "name": "body",
@@ -81750,8 +79158,8 @@
  {
   "path": "webex device device-call update-dynamic-settings-across-org-location",
   "use": "update-dynamic-settings-across-org-location",
-  "short": "Update Device Dynamic Settings Across Organization or Location",
-  "long": "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"familyOrModelDisplayName\": \"<string>\",\n        \"tag\": \"<string>\",\n        \"action\": \"SET\",\n        \"value\": \"<string>\"\n      }\n    ],\n    \"locationId\": \"<string>\"\n  }",
+  "short": "Updates dynamic Device Settings Across Organization Or Location",
+  "long": "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"familyOrModelDisplayName\": \"<string>\",\n        \"tag\": \"<string>\",\n        \"action\": \"CLEAR\",\n        \"value\": \"<string>\"\n      }\n    ],\n    \"locationId\": \"<string>\"\n  }",
   "flags": [
    {
     "name": "body",
@@ -82082,43 +79490,6 @@
   ]
  },
  {
-  "path": "webex device device-call update-specified-settings",
-  "use": "update-specified-settings",
-  "short": "Update specified settings for the device.",
-  "long": "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"SET\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"tag\": \"<string>\",\n        \"action\": \"SET\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "device-id",
-    "type": "string",
-    "usage": "Device for which to update settings.",
-    "required": true
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for update-specified-settings"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Organization to which the device belongs.",
-    "hidden": true
-   }
-  ]
- },
- {
   "path": "webex device device-call update-third-party",
   "use": "update-third-party",
   "short": "Update Third Party Device",
@@ -82208,37 +79579,6 @@
     "type": "string",
     "usage": "ID of the workspace for which to modify devices.",
     "required": true
-   }
-  ]
- },
- {
-  "path": "webex device device-call updates-dynamic-settings-across-org-location",
-  "use": "updates-dynamic-settings-across-org-location",
-  "short": "Updates dynamic Device Settings Across Organization Or Location",
-  "long": "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"tags\": [\n      {\n        \"familyOrModelDisplayName\": \"<string>\",\n        \"tag\": \"<string>\",\n        \"action\": \"CLEAR\",\n        \"value\": \"<string>\"\n      }\n    ],\n    \"locationId\": \"<string>\"\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for updates-dynamic-settings-across-org-location"
-   },
-   {
-    "name": "org-id",
-    "type": "string",
-    "usage": "Apply update device dynamic settings for all the devices under this organization.",
-    "hidden": true
    }
   ]
  },
@@ -83837,37 +81177,6 @@
   ]
  },
  {
-  "path": "webex device workspaces get-2",
-  "use": "get-2",
-  "short": "Get Workspace Details",
-  "long": "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.\n\n`enhancedAI.enabled` indicates whether a license is applied to the workspace. When `true`, `enhancedAI.license` contains the applied license, including a license selected automatically.",
-  "flags": [
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for get-2"
-   },
-   {
-    "name": "include-capabilities",
-    "type": "string",
-    "usage": "Flag identifying whether to include the workspace capabilities in the response."
-   },
-   {
-    "name": "include-devices",
-    "type": "string",
-    "usage": "Flag identifying whether to include the devices associated with the workspace in the response."
-   },
-   {
-    "name": "workspace-id",
-    "type": "string",
-    "usage": "A unique identifier for the workspace.",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex device workspaces get-capabilities",
   "use": "get-capabilities",
   "short": "Get Workspace Capabilities",
@@ -84466,6 +81775,31 @@
   ]
  },
  {
+  "path": "webex meetings invitees bulk-create",
+  "use": "bulk-create",
+  "short": "Create Meeting Invitees",
+  "long": "* Invite people to attend a meeting in bulk.\n\n* Identify each invitee by the email address of each item in the `items` of the request body.\n\n* Each invitee should have a unique `email`.\n\n* This API limits the maximum size of `items` in the request body to 100.\n\n* The `sendEmail` parameter for each invitee is `true` by default and the meeting emails will be sent to the invitee's `email`. Please set `sendEmail` to `false` to prevent an invitee from receiving emails.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"meetingId\": \"<string>\",\n    \"hostEmail\": \"<string>\",\n    \"items\": [\n      {\n        \"email\": \"<string>\",\n        \"displayName\": \"<string>\",\n        \"coHost\": \"<boolean>\",\n        \"sendEmail\": \"<boolean>\",\n        \"panelist\": \"<boolean>\"\n      },\n      {\n        \"email\": \"<string>\",\n        \"displayName\": \"<string>\",\n        \"coHost\": \"<boolean>\",\n        \"sendEmail\": \"<boolean>\",\n        \"panelist\": \"<boolean>\"\n      }\n    ]\n  }",
+  "flags": [
+   {
+    "name": "body",
+    "type": "string",
+    "usage": "Raw JSON body"
+   },
+   {
+    "name": "body-file",
+    "type": "string",
+    "usage": "Path to JSON body file"
+   },
+   {
+    "name": "help",
+    "shorthand": "h",
+    "type": "bool",
+    "default": "false",
+    "usage": "help for bulk-create"
+   }
+  ]
+ },
+ {
   "path": "webex meetings invitees create-meeting",
   "use": "create-meeting",
   "short": "Create a Meeting Invitee",
@@ -84518,31 +81852,6 @@
     "name": "send-email",
     "type": "bool",
     "default": "false"
-   }
-  ]
- },
- {
-  "path": "webex meetings invitees create-meeting-2",
-  "use": "create-meeting-2",
-  "short": "Create Meeting Invitees",
-  "long": "* Invite people to attend a meeting in bulk.\n\n* Identify each invitee by the email address of each item in the `items` of the request body.\n\n* Each invitee should have a unique `email`.\n\n* This API limits the maximum size of `items` in the request body to 100.\n\n* The `sendEmail` parameter for each invitee is `true` by default and the meeting emails will be sent to the invitee's `email`. Please set `sendEmail` to `false` to prevent an invitee from receiving emails.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"meetingId\": \"<string>\",\n    \"hostEmail\": \"<string>\",\n    \"items\": [\n      {\n        \"email\": \"<string>\",\n        \"displayName\": \"<string>\",\n        \"coHost\": \"<boolean>\",\n        \"sendEmail\": \"<boolean>\",\n        \"panelist\": \"<boolean>\"\n      },\n      {\n        \"email\": \"<string>\",\n        \"displayName\": \"<string>\",\n        \"coHost\": \"<boolean>\",\n        \"sendEmail\": \"<boolean>\",\n        \"panelist\": \"<boolean>\"\n      }\n    ]\n  }",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for create-meeting-2"
    }
   ]
  },
@@ -91546,9 +88855,6 @@
  {
   "path": "webex messaging hds get-database-config-org",
   "use": "get-database-config-org",
-  "aliases": [
-   "get-database-org-2"
-  ],
   "short": "Get database details for the HDS organization",
   "long": "Retrieve details of database information for an Hybrid Data Security organization, such as database type and version used.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
   "flags": [
@@ -91758,9 +89064,6 @@
  {
   "path": "webex messaging hds list-tenants-org",
   "use": "list-tenants-org",
-  "aliases": [
-   "get-multi-tenant-org-2"
-  ],
   "short": "Get Multi-Tenant HDS organization details",
   "long": "Retrieve details of Multi-Tenant Hybrid Data Security organization such as Organization Name and ID, CMK state and state of Tenants Organizations.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
   "flags": [

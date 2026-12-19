@@ -5524,7 +5524,6 @@ var CcPostV1DialerCampaignByCampaignIdPreviewTaskByTaskIdRemove = &Operation{
 // CcPostV2TasksByTaskIdMessages is "Append Task Message": POST /v2/tasks/{taskId}/messages.
 var CcPostV2TasksByTaskIdMessages = &Operation{
 	ID: "CcPostV2TasksByTaskIdMessages", Area: "cc", Group: "tasks", Command: "append-message",
-	Aliases:     []string{"update-2"},
 	Summary:     "Append Task Message",
 	Description: "Appends an inbound Custom Messaging message or updates Work Item metadata for an existing task. Use this API after the initial task has been created through Create Task. Inbound message appends require an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope.\n\nOn success, returns a `202` response containing the append event identifier as `data.id`. Partners can use this identifier to correlate subsequent webhook delivery for the appended message.",
 	Method:      "POST", Host: HostCC, Path: "/v2/tasks/{taskId}/messages",
@@ -6978,7 +6977,7 @@ var ccGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPersonIdTe
 
 // ccGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName_2 is "Historic Progressive Profile View By Template Name": GET /v1/api/progressive-profile-view/workspace-id/{workspaceId}/identity/{identity}/template-name/{templateName}.
 var ccGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName_2 = &Operation{
-	ID: "ccGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName_2", Area: "cc", Group: "journey-profile-creation-insights", Command: "get-historic-view-template-name-2",
+	ID: "ccGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName_2", Area: "cc", Group: "journey-profile-creation-insights", Command: "get-historic-view-template-name-by-identity",
 	Summary:     "Historic Progressive Profile View By Template Name",
 	Description: "Get Historic Progressive Profile View in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/progressive-profile-view/workspace-id/{workspaceId}/identity/{identity}/template-name/{templateName}",
@@ -7508,7 +7507,7 @@ var CcPostSummaryList = &Operation{
 
 // CcPostGeneratedSummariesSearch is "List summaries": POST /generated-summaries/search.
 var CcPostGeneratedSummariesSearch = &Operation{
-	ID: "CcPostGeneratedSummariesSearch", Area: "cc", Group: "agent-summaries", Command: "list-2",
+	ID: "CcPostGeneratedSummariesSearch", Area: "cc", Group: "agent-summaries", Command: "search",
 	Summary:     "List summaries",
 	Description: "Lists summaries based on the requested search type.",
 	Method:      "POST", Host: HostCC, Path: "/generated-summaries/search",
