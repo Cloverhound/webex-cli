@@ -210,7 +210,8 @@ var findCCRegion = func(orgID string) (string, error) {
 // points this run at it and saves it for the org. When it cannot be found, the
 // run uses DefaultCCRegion, as it would without detection, and saves nothing.
 // The region is saved into the config file as it is now, not as this run loaded
-// it, since another run may have saved changes during the search.
+// it, since another run may have saved changes during the search; a region saved
+// for the org meanwhile is kept and used.
 func detectCCRegion(orgID string) {
 	region, err := findCCRegion(orgID)
 	if err != nil {
@@ -218,8 +219,12 @@ func detectCCRegion(orgID string) {
 			orgID, config.DefaultCCRegion, err)
 		return
 	}
-	config.SetCCRegion(region)
 	latest, err := appconfig.Load()
+	if err == nil && latest.CCRegions[orgID] != "" {
+		config.SetCCRegion(latest.CCRegions[orgID])
+		return
+	}
+	config.SetCCRegion(region)
 	if err == nil {
 		if latest.CCRegions == nil {
 			latest.CCRegions = map[string]string{}
@@ -231,8 +236,8 @@ func detectCCRegion(orgID string) {
 		fmt.Fprintf(os.Stderr, "Found the Contact Center data center of organization %s: %s; could not save it: %v\n", orgID, region, err)
 		return
 	}
-	fmt.Fprintf(os.Stderr, "Found the Contact Center data center of organization %s: %s; saved it (change it with: webex config set cc-region <region>)\n",
-		orgID, region)
+	fmt.Fprintf(os.Stderr, "Found the Contact Center data center of organization %s: %s; saved it (change it with: webex config set cc-region <region> --organization %s)\n",
+		orgID, region, orgID)
 }
 
 // topLevel is the command under the root that cmd belongs to.

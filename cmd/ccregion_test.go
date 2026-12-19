@@ -2,6 +2,8 @@ package cmd
 
 import (
 	"errors"
+	"io"
+	"os"
 	"strings"
 	"testing"
 
@@ -216,6 +218,43 @@ func TestAFoundDataCenterIsSavedIntoTheLatestConfig(t *testing.T) {
 	saved, _ := appconfig.Load()
 	if saved.Region != "eu" || saved.CCRegions[usOrg] != "anz1" || saved.CCRegions[euOrg] != "eu2" {
 		t.Errorf("saved region %q, CC regions %v; want eu, and anz1 and eu2", saved.Region, saved.CCRegions)
+	}
+}
+
+func TestARegionSavedForTheOrgDuringTheSearchIsKept(t *testing.T) {
+	isolate(t)
+	findCCRegion = func(string) (string, error) {
+		latest, _ := appconfig.Load()
+		latest.CCRegions = map[string]string{euOrg: "anz1"}
+		if err := latest.Save(); err != nil {
+			t.Fatal(err)
+		}
+		return "eu2", nil
+	}
+	if got := regionFor(t, "orgid", euOrg); got != "https://api.wxcc-anz1.cisco.com" {
+		t.Errorf("CC host = %s, want anz1's, as saved", got)
+	}
+	saved, _ := appconfig.Load()
+	if saved.CCRegions[euOrg] != "anz1" {
+		t.Errorf("saved regions = %v, want anz1 kept", saved.CCRegions)
+	}
+}
+
+func TestTheFoundMessageSaysHowToChangeThatOrgsRegion(t *testing.T) {
+	isolate(t)
+	findCCRegion = func(string) (string, error) { return "eu2", nil }
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stderr := os.Stderr
+	os.Stderr = w
+	detectCCRegion(euOrg)
+	os.Stderr = stderr
+	w.Close()
+	out, _ := io.ReadAll(r)
+	if want := "webex config set cc-region <region> --organization " + euOrg; !strings.Contains(string(out), want) {
+		t.Errorf("message %q lacks %q", out, want)
 	}
 }
 
