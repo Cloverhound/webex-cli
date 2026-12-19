@@ -4,6 +4,7 @@ import unittest
 import json
 from pathlib import Path
 
+import openapi_spec
 from extract_api_spec import load_collections, merge_folders, apply_naming_overrides
 from naming_overrides import NAMING_OVERRIDES, RELEASED_ID_ALIASES
 
@@ -23,11 +24,14 @@ class NamingOverridesTest(unittest.TestCase):
         return next(e for e in folder['endpoints']
                     if name in [e['command'], *e.get('aliases', [])])
 
-    def test_every_override_matches_a_collection_endpoint(self):
+    def test_every_override_matches_a_collection_endpoint_or_an_openapi_operation(self):
         for area, overrides in NAMING_OVERRIDES.items():
             identities = {(g['group'], e['method'], e['path'])
                           for g in self.raw[area] for e in g['endpoints']}
-            self.assertFalse(set(overrides) - identities, area)
+            doc = openapi_spec.load(area)
+            operations = {(e['method'], e['path']) for _, e in openapi_spec.operations(doc)} if doc else set()
+            unmatched = {o for o in set(overrides) - identities if o[1:] not in operations}
+            self.assertFalse(unmatched, area)
 
     def test_names_do_not_depend_on_numeric_collision_suffixes(self):
         for area, overrides in NAMING_OVERRIDES.items():

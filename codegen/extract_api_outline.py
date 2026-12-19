@@ -60,6 +60,12 @@ FOLDER_MERGES = {
     'call-queue-with-playlist': 'call-queue',
     'call-settings-for-me': 'call-settings-for-me',
     'settings-features-for-barge-in': 'call-settings-for-me',
+    # Calling groups only the OpenAPI specs have
+    'ai-receptionist-for-webex-calling': 'ai-receptionist',
+    'call-controls-members': 'call-controls',
+    'call-controls-members-me': 'call-controls',
+    'call-settings-configurable-storage-region': 'data-policies',
+    'org-wide-schedules': 'org-schedules',
     # Admin
     'bulk-manage-scim-2-users-and-groups': 'scim-2-bulk',
     'identity-organization': 'identity-org',
@@ -328,22 +334,23 @@ def normalize_endpoint(name, group=''):
 # ── Dedup commands within a group ─────────────────────────────────────
 
 def dedup_commands(endpoints):
-    """Add numeric suffix to duplicate command names within a group."""
+    """Number repeated command names within a group: the first keeps its name, and
+    each repeat gets the next number that no command in the group already has."""
+    in_use = {ep['command'] for ep in endpoints}
     seen = {}
     for ep in endpoints:
         cmd = ep['command']
-        if cmd in seen:
-            seen[cmd] += 1
-            ep['command'] = f"{cmd}-{seen[cmd]}"
-        else:
+        if cmd not in seen:
             seen[cmd] = 1
-    # Go back and suffix the first occurrence if there were dupes
-    seen2 = {}
-    for ep in endpoints:
-        base = re.sub(r'-\d+$', '', ep['command'])
-        if base in seen and seen[base] > 1 and base not in seen2:
-            seen2[base] = True
-            # Don't rename the first one — it keeps the base name
+            continue
+        n = seen[cmd]
+        while True:
+            n += 1
+            if f"{cmd}-{n}" not in in_use:
+                break
+        seen[cmd] = n
+        ep['command'] = f"{cmd}-{n}"
+        in_use.add(ep['command'])
     return endpoints
 
 

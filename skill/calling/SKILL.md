@@ -19,6 +19,8 @@ No `--orgid` needed — org is inferred from the login token.
 | `call-queue` | list-customer-assist, get-customer-assist, create-customer-assist, update, delete |
 | `hunt-group` | list, get, create, update, delete |
 | `auto-attendant` | list, get, create, update, delete |
+| `ai-receptionist` | list, get, create, update, delete, list-intents, list-knowledge-bases |
+| `org-schedules` | list-location, get, create-org-level, update, delete, create-event |
 | `numbers` | get-phone-org, create-phone-location, validate-phone, manage-state-location |
 | `converged-recordings` | list, list-admin-compliance-officer, get, download, delete |
 | `announcement-repository` | upload-binary-greeting, update-binary-greeting, get-binary-greeting, get-usage |
@@ -283,6 +285,7 @@ webex calling metrics get-call-quality-stats --help
 | `update-network` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--org-id`, `--name`, `--default-access-code-enabled`, `--default-access-code`, `--display-name`, `--body`, `--body-file` |
 | `update-network-handset` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--handset-id` *(required)*, `--org-id`, `--line1-member-id`, `--custom-display-name`, `--line2-member-id`, `--body`, `--body-file` |
 | `update-service-password-status` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
+| `update-network-debug` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--org-id`, `--debug-level`, `--body`, `--body-file` |
 | `delete-network` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--org-id` |
 | `delete-bulk-network-base-stations` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--org-id` |
 | `delete-network-base-station` | `--location-id` *(required)*, `--dect-network-id` *(required)*, `--base-station-id` *(required)*, `--org-id` |
@@ -298,6 +301,8 @@ webex calling metrics get-call-quality-stats --help
 | `list-history` | `--type` |
 | `list-member-id` | `--member-id` *(required)*, `--org-id` |
 | `get-member-id` | `--member-id` *(required)*, `--call-id` *(required)*, `--org-id` |
+| `list-queue` | `--queue-id` *(required)* |
+| `list-history-member-id` | `--member-id` *(required)*, `--org-id`, `--type` |
 | `dial` | `--destination`, `--endpoint-id`, `--single-number-reach-phone-number`, `--line-owner-id`, `--body`, `--body-file` |
 | `answer` | `--call-id`, `--endpoint-id`, `--line-owner-id`, `--body`, `--body-file` |
 | `reject` | `--call-id`, `--action`, `--line-owner-id`, `--body`, `--body-file` |
@@ -322,6 +327,25 @@ webex calling metrics get-call-quality-stats --help
 | `answer-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--endpoint-id`, `--body`, `--body-file` |
 | `hangup-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
 | `pull` | `--endpoint-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `start-recording-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `stop-recording-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `pause-recording-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `resume-recording-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `barge-member-id` | `--member-id` *(required)*, `--org-id`, `--target`, `--endpoint-id`, `--single-number-reach-phone-number`, `--body`, `--body-file` |
+| `divert-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--destination`, `--to-voicemail`, `--body`, `--body-file` |
+| `push-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `hold-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `mute-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `park-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--destination`, `--is-group-park`, `--body`, `--body-file` |
+| `pickup-member-id` | `--member-id` *(required)*, `--org-id`, `--target`, `--endpoint-id`, `--single-number-reach-phone-number`, `--body`, `--body-file` |
+| `pull-member-id` | `--member-id` *(required)*, `--org-id`, `--endpoint-id`, `--body`, `--body-file` |
+| `reject-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--action`, `--body`, `--body-file` |
+| `resume-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `retrieve-member-id` | `--member-id` *(required)*, `--org-id`, `--destination`, `--endpoint-id`, `--single-number-reach-phone-number`, `--body`, `--body-file` |
+| `transfer-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id1`, `--call-id2`, `--destination`, `--body`, `--body-file` |
+| `transmit-dtmf-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--dtmf`, `--body`, `--body-file` |
+| `unmute-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `update-wrap-up-reasons-member-id` | `--member-id` *(required)*, `--org-id`, `--wrapup-reasons`, `--body`, `--body-file` |
 
 ### call-controls-for-me
 
@@ -329,9 +353,29 @@ webex calling metrics get-call-quality-stats --help
 |---|---|
 | `list` | `--line-owner-id` |
 | `get` | `--call-id` *(required)*, `--line-owner-id` |
+| `list-history` | `--type` |
 | `dial` | `--destination`, `--endpoint-id`, `--single-number-reach-phone-number`, `--line-owner-id`, `--body`, `--body-file` |
 | `answer` | `--call-id`, `--endpoint-id`, `--line-owner-id`, `--body`, `--body-file` |
 | `hangup` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `start-recording` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `stop-recording` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `pause-recording` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `resume-recording` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `reject` | `--call-id`, `--action`, `--line-owner-id`, `--body`, `--body-file` |
+| `barge` | `--target`, `--endpoint-id`, `--single-number-reach-phone-number`, `--line-owner-id`, `--body`, `--body-file` |
+| `divert` | `--call-id`, `--destination`, `--to-voicemail`, `--line-owner-id`, `--body`, `--body-file` |
+| `push` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `hold` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `mute` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `park` | `--call-id`, `--destination`, `--is-group-park`, `--line-owner-id`, `--body`, `--body-file` |
+| `pickup` | `--target`, `--endpoint-id`, `--single-number-reach-phone-number`, `--line-owner-id`, `--body`, `--body-file` |
+| `pull` | `--endpoint-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `resume` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `retrieve` | `--destination`, `--endpoint-id`, `--single-number-reach-phone-number`, `--line-owner-id`, `--body`, `--body-file` |
+| `transfer` | `--call-id1`, `--call-id2`, `--destination`, `--line-owner-id`, `--body`, `--body-file` |
+| `transmit-dtmf` | `--call-id`, `--dtmf`, `--line-owner-id`, `--body`, `--body-file` |
+| `unmute` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `update-wrap-up-reasons` | `--wrapup-reasons`, `--body`, `--body-file` |
 
 ### call-routing
 
@@ -364,11 +408,12 @@ webex calling metrics get-call-quality-stats --help
 | `validate-dial-pattern` | `--org-id`, `--dial-patterns`, `--body`, `--body-file` |
 | `create-dial-plan` | `--org-id`, `--name`, `--route-id`, `--route-type`, `--dial-patterns`, `--body`, `--body-file` |
 | `validate-lgw-fqdn-domain-trunk` | `--org-id`, `--address`, `--domain`, `--port`, `--body`, `--body-file` |
-| `create-trunk` | `--org-id`, `--name`, `--location-id`, `--password`, `--trunk-type`, `--dual-identity-support-enabled`, `--device-type`, `--address`, `--domain`, `--port`, `--max-concurrent-calls`, `--p-charge-info-support-policy`, `--body`, `--body-file` |
+| `create-trunk` | `--org-id`, `--name`, `--location-id`, `--password`, `--trunk-type`, `--dual-identity-support-enabled`, `--device-type`, `--address`, `--domain`, `--port`, `--max-concurrent-calls`, `--p-charge-info-support-policy`, `--peer-identity`, `--body`, `--body-file` |
 | `create-route-group` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-route-list` | `--org-id`, `--name`, `--location-id`, `--route-group-id`, `--body`, `--body-file` |
 | `create-translation-pattern` | `--org-id`, `--name`, `--matching-pattern`, `--replacement-pattern`, `--body`, `--body-file` |
 | `create-translation-pattern-location` | `--location-id` *(required)*, `--org-id`, `--name`, `--matching-pattern`, `--replacement-pattern`, `--body`, `--body-file` |
+| `validate-trunk` | `--org-id`, `--fqdn-address`, `--fqdn-domain`, `--fqdn-port`, `--trunk-type`, `--is-restricted-to-dedicated-instance`, `--peer-identity`, `--body`, `--body-file` |
 | `update-dial-patterns` | `--dial-plan-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-dial-plan` | `--dial-plan-id` *(required)*, `--org-id`, `--name`, `--route-id`, `--route-type`, `--body`, `--body-file` |
 | `update-trunk` | `--trunk-id` *(required)*, `--org-id`, `--name`, `--password`, `--dual-identity-support-enabled`, `--max-concurrent-calls`, `--p-charge-info-support-policy`, `--body`, `--body-file` |
@@ -498,7 +543,7 @@ webex calling metrics get-call-quality-stats --help
 | `get-waiting-user` | — |
 | `get-sequential-ring-user` | — |
 | `get-sequential-ring-user-2` | `--id` *(required)* |
-| `get-priority-alert-2` | — |
+| `get-priority-alert-3` | — |
 | `get-priority-alert-2-2` | `--id` *(required)* |
 | `get-user-schedules-2` | — |
 | `get-user-schedule-2` | `--schedule-type` *(required)*, `--schedule-id` *(required)* |
@@ -506,16 +551,16 @@ webex calling metrics get-call-quality-stats --help
 | `get-user-location-schedule-2` | `--schedule-type` *(required)*, `--schedule-id` *(required)* |
 | `get-notify-user-2` | — |
 | `get-notify-2` | `--id` *(required)* |
-| `get-selective-accept-user-2` | — |
+| `get-selective-accept-user-3` | — |
 | `get-selective-accept-user-2-2` | `--id` *(required)* |
 | `get-available-numbers-user-location-2` | `--max`, `--start`, `--name`, `--phone-number`, `--extension`, `--order` |
 | `get-selective-forward-2` | `--id` *(required)* |
 | `get-selective-forward-user-2` | — |
-| `get-selective-reject-user-2` | — |
+| `get-selective-reject-user-3` | — |
 | `get-anonymous-rejection-user-2` | — |
 | `get-selective-reject-user-2-2` | `--id` *(required)* |
 | `get-waiting-user-2` | — |
-| `get-sequential-ring-user-2` | — |
+| `get-sequential-ring-user-3` | — |
 | `get-sequential-ring-user-2-2` | `--id` *(required)* |
 | `get-my-simultaneous-ring` | — |
 | `get-my-simultaneous-ring-2` | `--id` *(required)* |
@@ -524,10 +569,16 @@ webex calling metrics get-call-quality-stats --help
 | `get-person-voicemail-rules` | — |
 | `get-hoteling-guest` | — |
 | `get-available-hoteling-hosts` | `--max`, `--start`, `--name`, `--phone-number` |
+| `get-org-schedule-user` | `--schedule-type` *(required)*, `--schedule-id` *(required)* |
+| `get-speed-dials` | — |
+| `get-speed-dial-available-members` | `--max`, `--start`, `--location-id`, `--name`, `--phone-number`, `--order` |
+| `get-location-list-my-org` | `--max`, `--start`, `--name`, `--order` |
+| `get-large-org-status` | — |
+| `get-contact-center-extensions` | — |
 | `create-phone-number-user-single-number-reach` | `--phone-number`, `--name`, `--enabled`, `--do-not-forward-calls-enabled`, `--answer-confirmation-enabled`, `--body`, `--body-file` |
 | `create-phone-number-user-block-list` | `--phone-number`, `--body`, `--body-file` |
 | `create-user-executive-filtering` | `--body` *(example in `--help`)*, `--body-file` |
-| `create-priority-alert` | `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
+| `create-priority-alert` | `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
 | `create-user-schedule` | `--body` *(example in `--help`)*, `--body-file` |
 | `create-event-user-schedule` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-notify` | `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
@@ -535,7 +586,7 @@ webex calling metrics get-call-quality-stats --help
 | `create-selective-forward` | `--forward-to-phone-number`, `--destination-voicemail-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--forward-enabled`, `--body`, `--body-file` |
 | `create-user-selective-reject` | `--calls-from`, `--reject-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
 | `create-user-sequential-ring` | `--calls-from`, `--ring-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
-| `create-priority-alert-2` | `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
+| `create-priority-alert-2` | `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
 | `create-user-schedule-2` | `--body` *(example in `--help`)*, `--body-file` |
 | `create-event-user-schedule-2` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-notify-2` | `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
@@ -571,7 +622,7 @@ webex calling metrics get-call-quality-stats --help
 | `update-user-executive-alert` | `--alerting-mode`, `--next-assistant-number-of-rings`, `--rollover-enabled`, `--rollover-action`, `--rollover-forward-to-phone-number`, `--rollover-wait-time-in-secs`, `--clid-name-mode`, `--custom-clidname`, `--custom-clidname-in-unicode`, `--clid-phone-number-mode`, `--custom-clidphone-number`, `--body`, `--body-file` |
 | `update-barge-in` | `--enabled`, `--tone-enabled`, `--body`, `--body-file` |
 | `update-priority-alert-user` | `--enabled`, `--body`, `--body-file` |
-| `update-priority-alert` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
+| `update-priority-alert` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
 | `update-user-schedule` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-user-schedule-event` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-notify-user` | `--enabled`, `--email-address`, `--body`, `--body-file` |
@@ -587,7 +638,7 @@ webex calling metrics get-call-quality-stats --help
 | `update-sequential-ring-user` | `--body` *(example in `--help`)*, `--body-file` |
 | `update-sequential-ring-user-2` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--ring-enabled`, `--body`, `--body-file` |
 | `update-priority-alert-user-2` | `--enabled`, `--body`, `--body-file` |
-| `update-priority-alert-2` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
+| `update-priority-alert-2` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
 | `update-user-schedule-2` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-user-schedule-event-2` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `update-notify-user-2` | `--enabled`, `--email-address`, `--body`, `--body-file` |
@@ -600,13 +651,14 @@ webex calling metrics get-call-quality-stats --help
 | `update-anonymous-rejection-user-2` | `--enabled`, `--body`, `--body-file` |
 | `update-selective-reject-2` | `--id` *(required)*, `--calls-from`, `--reject-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
 | `update-waiting-user-2` | `--enabled`, `--body`, `--body-file` |
-| `update-sequential-ring-user-2` | `--body` *(example in `--help`)*, `--body-file` |
+| `update-sequential-ring-user-3` | `--body` *(example in `--help`)*, `--body-file` |
 | `update-sequential-ring-user-2-2` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--ring-enabled`, `--body`, `--body-file` |
 | `update-my-simultaneous-ring` | `--body` *(example in `--help`)*, `--body-file` |
 | `update-my-simultaneous-ring-2` | `--id` *(required)*, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--ring-enabled`, `--body`, `--body-file` |
 | `update-personal-assistant` | `--enabled`, `--presence`, `--until-date-time`, `--transfer-enabled`, `--transfer-number`, `--alerting`, `--alert-me-first-number-of-rings`, `--body`, `--body-file` |
 | `update-voicemail-pin` | `--passcode`, `--body`, `--body-file` |
 | `update-hoteling-guest` | `--enabled`, `--association-limit-enabled`, `--association-limit-hours`, `--host-id`, `--body`, `--body-file` |
+| `update-speed-dials` | `--body` *(example in `--help`)*, `--body-file` |
 | `delete-user-single-number-reach-contact` | `--phone-number-id` *(required)* |
 | `delete-user-block-number` | `--phone-number-id` *(required)* |
 | `delete-user-executive-filtering` | `--id` *(required)* |
@@ -638,7 +690,7 @@ webex calling metrics get-call-quality-stats --help
 | `get-org-music-hold-configuration` | `--org-id` |
 | `get-org-call-captions-settings` | `--org-id` |
 | `get-large-org-status` | `--org-id` |
-| `update-voicemail` | `--org-id`, `--message-expiry-enabled`, `--number-of-days-for-message-expiry`, `--strict-deletion-enabled`, `--voice-message-forwarding-enabled`, `--body`, `--body-file` |
+| `update-voicemail` | `--org-id`, `--message-expiry-enabled`, `--number-of-days-for-message-expiry`, `--strict-deletion-enabled`, `--voice-message-forwarding-enabled`, `--voice-portal-access-vmdeposit-enabled`, `--body`, `--body-file` |
 | `update-voicemail-rules` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-org-music-hold-configuration` | `--org-id`, `--default-org-moh`, `--body`, `--body-file` |
 | `update-org-call-captions-settings` | `--org-id`, `--org-closed-captions-enabled`, `--org-transcripts-enabled`, `--body`, `--body-file` |
@@ -655,6 +707,8 @@ webex calling metrics get-call-quality-stats --help
 | Command | Flags |
 |---|---|
 | `get` | `--line-owner-id` |
+| `get-member-id` | `--member-id` *(required)*, `--org-id` |
+| `get-me` | `--line-owner-id` |
 | `start` | `--call-ids`, `--line-owner-id`, `--body`, `--body-file` |
 | `create-participant` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
 | `mute` | `--call-id`, `--body`, `--body-file` |
@@ -663,7 +717,31 @@ webex calling metrics get-call-quality-stats --help
 | `undeafen-participant` | `--call-id`, `--body`, `--body-file` |
 | `hold` | `--line-owner-id` |
 | `resume` | `--line-owner-id` |
+| `barge-member-id` | `--member-id` *(required)*, `--org-id` |
+| `silent-monitor-member-id` | `--member-id` *(required)*, `--org-id` |
+| `supervisor-coach-member-id` | `--member-id` *(required)*, `--org-id` |
+| `start-member-id` | `--member-id` *(required)*, `--org-id`, `--call-ids`, `--body`, `--body-file` |
+| `create-participant-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `mute-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `unmute-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `deafen-participant-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `undeafen-participant-member-id` | `--member-id` *(required)*, `--org-id`, `--call-id`, `--body`, `--body-file` |
+| `hold-member-id` | `--member-id` *(required)*, `--org-id` |
+| `resume-member-id` | `--member-id` *(required)*, `--org-id` |
+| `barge` | — |
+| `silent-monitor` | — |
+| `supervisor-coach` | — |
+| `start-me` | `--call-ids`, `--line-owner-id`, `--body`, `--body-file` |
+| `create-participant-me` | `--call-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `mute-me` | `--call-id`, `--body`, `--body-file` |
+| `unmute-me` | `--call-id`, `--body`, `--body-file` |
+| `deafen-participant-me` | `--call-id`, `--body`, `--body-file` |
+| `undeafen-participant-me` | `--call-id`, `--body`, `--body-file` |
+| `hold-me` | `--line-owner-id` |
+| `resume-me` | `--line-owner-id` |
 | `release` | `--line-owner-id` |
+| `release-member-id` | `--member-id` *(required)*, `--org-id` |
+| `release-me` | `--line-owner-id` |
 
 ### converged-recordings
 
@@ -818,8 +896,12 @@ webex calling metrics get-call-quality-stats --help
 | `get-binary-greeting-2` | `--location-id` *(required)*, `--announcement-id` *(required)*, `--org-id` |
 | `get-text-to-speech-usage` | `--org-id` |
 | `get-text-to-speech-generation-status` | `--tts-id` *(required)*, `--org-id` |
-| `list-text-to-speech-voices` | `--org-id` |
+| `list-text-to-speech-voices` | `--org-id`, `--language-code` |
+| `get-file-uri` | `--announcement-id` *(required)*, `--org-id` |
+| `get-location-file-uri` | `--location-id` *(required)*, `--announcement-id` *(required)*, `--org-id` |
+| `get-media-download-url` | `--s3-path` *(required)*, `--org-id` |
 | `generate-text-to-speech-prompt` | `--org-id`, `--voice`, `--text`, `--language-code`, `--body`, `--body-file` |
+| `generate-upload-url` | `--org-id` |
 | `delete-greeting-org` | `--announcement-id` *(required)*, `--org-id` |
 | `delete-greeting-location` | `--location-id` *(required)*, `--announcement-id` *(required)*, `--org-id` |
 
@@ -835,12 +917,20 @@ webex calling metrics get-call-quality-stats --help
 | `get-alternate-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `get-forward-available-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number`, `--owner-name`, `--extension` |
 | `list-announcement-files` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id` |
+| `get-voicemail` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id` |
+| `get-available-members-voicemail` | `--auto-attendant-id` *(required)*, `--org-id`, `--max`, `--start`, `--name`, `--phone-number`, `--extension`, `--location-id` |
+| `get-members-voicemail` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id` |
+| `get-fax-available-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `create` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-selective-forward-rule` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `switch-mode-call-forward` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id` |
 | `update` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-call-forward` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-selective-forward-rule` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--rule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-voicemail` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-members-voicemail` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `reset-voicemail-passcode` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--passcode`, `--body`, `--body-file` |
 | `delete` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id` |
 | `delete-selective-forward-rule` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--rule-id` *(required)*, `--org-id` |
 | `delete-announcement-file` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--file-name` *(required)*, `--org-id` |
@@ -879,7 +969,7 @@ webex calling metrics get-call-quality-stats --help
 
 | Command | Flags |
 |---|---|
-| `list-customer-assist` | `--org-id`, `--location-id`, `--max`, `--start`, `--name`, `--phone-number`, `--department-id`, `--department-name`, `--has-cx-essentials` |
+| `list-customer-assist` | `--org-id`, `--location-id`, `--max`, `--start`, `--name`, `--phone-number`, `--department-id`, `--department-name`, `--has-cx-essentials`, `--digital-inbox-enabled` |
 | `get-customer-assist` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--has-cx-essentials` |
 | `list-announcement-files` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
 | `get-forward` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
@@ -899,10 +989,22 @@ webex calling metrics get-call-quality-stats --help
 | `list-agents-customer-assist` | `--org-id`, `--location-id`, `--queue-id`, `--max`, `--start`, `--name`, `--phone-number`, `--join-enabled`, `--has-cx-essentials`, `--order` |
 | `get-agent-customer-assist` | `--id` *(required)*, `--org-id`, `--has-cx-essentials`, `--max`, `--start` |
 | `get-playlist-usage` | `--play-list-id` *(required)*, `--playlist-usage-type` |
+| `get-settings` | `--org-id` |
+| `list-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
+| `get-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--dnis-id` *(required)*, `--org-id` |
+| `get-dnis-settings` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
+| `get-dnis-announcements` | `--location-id` *(required)*, `--queue-id` *(required)*, `--dnis-id` *(required)*, `--org-id` |
+| `get-available-numbers-dnis` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
+| `get-voicemail` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
+| `get-available-members-voicemail` | `--queue-id` *(required)*, `--org-id`, `--max`, `--start`, `--name`, `--phone-number`, `--extension`, `--location-id`, `--include-agents-only` |
+| `get-members-voicemail` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
+| `get-fax-available-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `create-customer-assist` | `--location-id` *(required)*, `--org-id`, `--has-cx-essentials`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-selective-forward-rule` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-supervisor-customer-assist` | `--org-id`, `--has-cx-essentials`, `--body` *(example in `--help`)*, `--body-file` |
 | `switch-mode-forward` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `create-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--name`, `--phone-number`, `--extension`, `--ring-pattern`, `--body`, `--body-file` |
+| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
 | `update` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-forward` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-selective-forward-rule` | `--location-id` *(required)*, `--queue-id` *(required)*, `--rule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -912,11 +1014,20 @@ webex calling metrics get-call-quality-stats --help
 | `update-stranded-service` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `assign-unassign-agents-supervisor-customer-assist` | `--supervisor-id` *(required)*, `--org-id`, `--has-cx-essentials`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-agent-settings-one-more-customer-assist` | `--id` *(required)*, `--org-id`, `--has-cx-essentials`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-settings` | `--org-id`, `--maintain-queue-position-for-sim-ring-enabled`, `--force-agent-unavailable-on-bounced-enabled`, `--play-tone-to-agent-for-barge-in-enabled`, `--play-tone-to-agent-for-silent-monitoring-enabled`, `--play-tone-to-agent-for-supervisor-coaching-enabled`, `--body`, `--body-file` |
+| `update-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--dnis-id` *(required)*, `--org-id`, `--name`, `--phone-number`, `--extension`, `--ring-pattern`, `--custom-dnis-announcement-settings-enabled`, `--body`, `--body-file` |
+| `update-dnis-settings` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--distinctive-ringing-enabled`, `--display-dnis-name-and-number-enabled`, `--body`, `--body-file` |
+| `update-dnis-announcements` | `--location-id` *(required)*, `--queue-id` *(required)*, `--dnis-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-voicemail` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-members-voicemail` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `reset-voicemail-passcode` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--passcode`, `--body`, `--body-file` |
 | `delete` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
 | `delete-announcement-file` | `--location-id` *(required)*, `--queue-id` *(required)*, `--file-name` *(required)*, `--org-id` |
 | `delete-selective-forward-rule` | `--location-id` *(required)*, `--queue-id` *(required)*, `--rule-id` *(required)*, `--org-id` |
-| `delete-bulk-supervisors` | `--org-id`, `--supervisor-ids`, `--delete-all`, `--body`, `--body-file` |
+| `delete-bulk-supervisors` | `--org-id`, `--supervisor-ids`, `--delete-all`, `--has-cx-essentials`, `--body`, `--body-file` |
 | `delete-supervisor` | `--supervisor-id` *(required)*, `--org-id` |
+| `bulk-delete-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--items`, `--body`, `--body-file` |
+| `delete-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--dnis-id` *(required)*, `--org-id` |
 
 ### call-recording
 
@@ -934,12 +1045,16 @@ webex calling metrics get-call-quality-stats --help
 | `get-job-status-job` | `--job-id` *(required)*, `--org-id` |
 | `get-job-errors-job` | `--job-id` *(required)*, `--org-id`, `--max` |
 | `get-org-vendors` | `--org-id` |
+| `get-org-announcement-settings` | `--org-id` |
+| `get-location-announcement-settings` | `--location-id` *(required)*, `--org-id` |
 | `update` | `--org-id`, `--enabled`, `--body`, `--body-file` |
 | `update-terms-settings` | `--vendor-id` *(required)*, `--org-id`, `--terms-of-service-enabled`, `--body`, `--body-file` |
-| `update-org-compliance-announcement` | `--org-id`, `--inbound-pstncalls-enabled`, `--outbound-pstncalls-enabled`, `--outbound-pstncalls-delay-enabled`, `--delay-in-seconds`, `--body`, `--body-file` |
-| `update-location-compliance-announcement` | `--location-id` *(required)*, `--org-id`, `--inbound-pstncalls-enabled`, `--use-org-settings-enabled`, `--outbound-pstncalls-enabled`, `--outbound-pstncalls-delay-enabled`, `--delay-in-seconds`, `--body`, `--body-file` |
+| `update-org-compliance-announcement` | `--org-id`, `--inbound-pstncalls-enabled`, `--outbound-pstncalls-enabled`, `--outbound-pstncalls-delay-enabled`, `--delay-in-seconds`, `--use-custom-announcement-enabled`, `--audio-announcement-file-id`, `--body`, `--body-file` |
+| `update-location-compliance-announcement` | `--location-id` *(required)*, `--org-id`, `--inbound-pstncalls-enabled`, `--use-org-settings-enabled`, `--outbound-pstncalls-enabled`, `--outbound-pstncalls-delay-enabled`, `--delay-in-seconds`, `--use-org-level-announcement-enabled`, `--body`, `--body-file` |
 | `update-vendor-location` | `--location-id` *(required)*, `--org-id`, `--id`, `--org-default-enabled`, `--storage-region`, `--org-storage-region-enabled`, `--failure-behavior`, `--org-failure-behavior-enabled`, `--body`, `--body-file` |
 | `update-org-vendor` | `--org-id`, `--vendor-id`, `--storage-region`, `--failure-behavior`, `--body`, `--body-file` |
+| `update-org-announcement-settings` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-location-announcement-settings` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 
 ### customer-experience-essentials
 
@@ -978,12 +1093,20 @@ webex calling metrics get-call-quality-stats --help
 | `get-primary-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `get-alternate-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `get-forward-available-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number`, `--owner-name`, `--extension` |
+| `get-voicemail` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id` |
+| `get-available-members-voicemail` | `--hunt-group-id` *(required)*, `--org-id`, `--max`, `--start`, `--name`, `--phone-number`, `--extension`, `--location-id`, `--include-agents-only` |
+| `get-members-voicemail` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id` |
+| `get-fax-available-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `create` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-selective-forward-rule` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `switch-mode-call-forward` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body`, `--body-file` |
+| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id` |
 | `update` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-call-forward` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-selective-forward-rule` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--rule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-voicemail` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-members-voicemail` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `reset-voicemail-passcode` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--passcode`, `--body`, `--body-file` |
 | `delete` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id` |
 | `delete-selective-forward-rule` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--rule-id` *(required)*, `--org-id` |
 
@@ -1049,6 +1172,8 @@ webex calling metrics get-call-quality-stats --help
 | Command | Flags |
 |---|---|
 | `list-sessions` | `--org-id`, `--person-id`, `--workspace-id` |
+| `get-session` | `--session-id` *(required)* |
+| `create-session` | `--workspace-id`, `--person-id`, `--session-end-time`, `--body`, `--body-file` |
 | `delete-session` | `--session-id` *(required)* |
 
 ### location-call-handling
@@ -1082,8 +1207,12 @@ webex calling metrics get-call-quality-stats --help
 | `list` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--name`, `--type` |
 | `get` | `--location-id` *(required)*, `--type` *(required)*, `--schedule-id` *(required)*, `--org-id` |
 | `get-event` | `--location-id` *(required)*, `--type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--org-id` |
+| `list-people-features` | `--location-id` *(required)*, `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--max`, `--start` |
 | `create` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-event` | `--location-id` *(required)*, `--type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `validate-event-name` | `--location-id` *(required)*, `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--name`, `--body`, `--body-file` |
+| `promote-org-scope` | `--location-id` *(required)*, `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id` |
+| `validate-name` | `--location-id` *(required)*, `--org-id`, `--name`, `--type`, `--body`, `--body-file` |
 | `update` | `--location-id` *(required)*, `--type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-event` | `--location-id` *(required)*, `--type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--location-id` *(required)*, `--type` *(required)*, `--schedule-id` *(required)*, `--org-id` |
@@ -1126,13 +1255,13 @@ webex calling metrics get-call-quality-stats --help
 
 | Command | Flags |
 |---|---|
-| `get-phone-org` | `--org-id`, `--location-id`, `--max`, `--start`, `--phone-number`, `--available`, `--order`, `--owner-name`, `--owner-id`, `--owner-type`, `--extension`, `--number-type`, `--phone-number-type`, `--state`, `--details`, `--toll-free-numbers`, `--restricted-non-geo-numbers`, `--included-telephony-types`, `--service-number` |
+| `get-phone-org` | `--org-id`, `--location-id`, `--max`, `--start`, `--phone-number`, `--available`, `--order`, `--owner-name`, `--owner-id`, `--owner-type`, `--extension`, `--number-type`, `--phone-number-type`, `--state`, `--details`, `--toll-free-numbers`, `--restricted-non-geo-numbers`, `--included-telephony-types`, `--service-number`, `--assigned`, `--reserved-number`, `--elin-enabled` |
 | `list-manage-jobs` | `--org-id`, `--start`, `--max` |
-| `get-manage-job-status` | `--job-id` *(required)* |
+| `get-manage-job-status` | `--job-id` *(required)*, `--org-id` |
 | `list-manage-job-errors` | `--job-id` *(required)*, `--org-id`, `--start`, `--max` |
 | `create-phone-location` | `--location-id` *(required)*, `--org-id`, `--phone-numbers`, `--number-type`, `--number-usage-type`, `--state`, `--subscription-id`, `--carrier-id`, `--body`, `--body-file` |
 | `validate-phone` | `--org-id`, `--phone-numbers`, `--body`, `--body-file` |
-| `initiate-jobs` | `--body` *(example in `--help`)*, `--body-file` |
+| `initiate-jobs` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `pause-manage-job` | `--job-id` *(required)*, `--org-id` |
 | `resume-manage-job` | `--job-id` *(required)*, `--org-id` |
 | `manage-state-location` | `--location-id` *(required)*, `--org-id`, `--phone-numbers`, `--action`, `--body`, `--body-file` |
@@ -1165,8 +1294,10 @@ webex calling metrics get-call-quality-stats --help
 |---|---|
 | `get-connection-options-location` | `--location-id` *(required)*, `--org-id`, `--service-types` |
 | `get-connection-location` | `--location-id` *(required)*, `--org-id` |
+| `get-modifiable-numbers` | `--location-id` *(required)*, `--action`, `--org-id` |
 | `emergency-address-lookup-verify-address-is-valid` | `--location-id` *(required)*, `--org-id`, `--address1`, `--address2`, `--city`, `--state`, `--postal-code`, `--country`, `--body`, `--body-file` |
 | `create-emergency-address-location` | `--location-id` *(required)*, `--org-id`, `--address1`, `--address2`, `--city`, `--state`, `--postal-code`, `--country`, `--body`, `--body-file` |
+| `perform-numbers-action` | `--location-id` *(required)*, `--action`, `--org-id`, `--numbers`, `--body`, `--body-file` |
 | `setup-connection-location` | `--location-id` *(required)*, `--org-id`, `--id`, `--premise-route-type`, `--premise-route-id`, `--body`, `--body-file` |
 | `update-emergency-address-phone-number` | `--phone-number` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-emergency-address-location` | `--location-id` *(required)*, `--address-id` *(required)*, `--org-id`, `--address1`, `--address2`, `--city`, `--state`, `--postal-code`, `--country`, `--body`, `--body-file` |
@@ -1186,7 +1317,7 @@ webex calling metrics get-call-quality-stats --help
 |---|---|
 | `list` | `--report-id`, `--service`, `--template-id`, `--from`, `--to`, `--last` |
 | `get` | `--report-id` *(required)* |
-| `create` | `--template-id`, `--start-date`, `--end-date`, `--site-list`, `--body`, `--body-file` |
+| `create` | `--template-id`, `--start-date`, `--end-date`, `--site-list`, `--time-zone`, `--body`, `--body-file` |
 | `delete` | `--report-id` *(required)* |
 
 ### reports-detailed-call-history
@@ -1241,7 +1372,7 @@ webex calling metrics get-call-quality-stats --help
 | `get-preferred-endpoint` | `--person-id` *(required)*, `--org-id` |
 | `search-shared-line-appearance-members` | `--person-id` *(required)*, `--application-id` *(required)*, `--max`, `--start`, `--location`, `--name`, `--number`, `--order`, `--extension` |
 | `get-shared-line-appearance-members` | `--person-id` *(required)*, `--application-id` *(required)* |
-| `get-message-summary` | — |
+| `get-message-summary` | `--line-owner-id` |
 | `list-messages` | `--line-owner-id` |
 | `get-agent-list-available-caller-ids` | `--person-id` *(required)*, `--org-id` |
 | `get-agent-caller-id` | `--person-id` *(required)* |
@@ -1276,6 +1407,27 @@ webex calling metrics get-call-quality-stats --help
 | `get-count-shared-line-appearance-members` | `--person-id` *(required)*, `--org-id`, `--location-id`, `--member-name`, `--phone-number`, `--extension` |
 | `get-timezone-announcement-language-settings-person` | `--person-id` *(required)*, `--org-id` |
 | `get-country-calling-configuration` | `--country-code` *(required)*, `--org-id` |
+| `get-executive-settings-person` | `--person-id` *(required)*, `--org-id` |
+| `get-available-speed-dials-person-monitoring` | `--person-id` *(required)*, `--org-id`, `--location-id`, `--member-name`, `--phone-number`, `--order`, `--start`, `--max` |
+| `get-available-members-person-monitoring` | `--person-id` *(required)*, `--org-id`, `--location-id`, `--member-name`, `--phone-number`, `--order`, `--start`, `--max` |
+| `get-anonymous-rejection-settings-person` | `--person-id` *(required)*, `--org-id` |
+| `list-enabled-calling-services-person` | `--person-id` *(required)*, `--org-id` |
+| `get-simultaneous-ring-settings-person` | `--person-id` *(required)*, `--org-id` |
+| `get-simultaneous-ring-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
+| `get-person-outbound-billing-plan` | `--person-id` *(required)*, `--org-id` |
+| `list-voice-message-memberships` | — |
+| `get-answer-settings-person` | `--person-id` *(required)*, `--org-id` |
+| `get-available-preferred-endpoints-person` | `--person-id` *(required)*, `--org-id` |
+| `get-priority-alert-settings-person` | `--person-id` *(required)*, `--org-id` |
+| `get-priority-alert-criterion-settings-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
+| `get-sequential-ring-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
+| `get-voicemail-access-lines-person` | `--person-id` *(required)*, `--org-id` |
+| `get-message-summary-member-id` | `--member-id` *(required)*, `--org-id` |
+| `list-messages-member-id` | `--member-id` *(required)*, `--org-id` |
+| `list-voice-message-memberships-member-id` | `--member-id` *(required)*, `--org-id` |
+| `get-message-summary-me` | `--line-owner-id` |
+| `list-messages-me` | `--line-owner-id` |
+| `list-voice-message-memberships-me` | — |
 | `create-schedule-person` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-event-person-schedule` | `--person-id` *(required)*, `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `reset-voicemail-pin` | `--person-id` *(required)*, `--org-id`, `--body`, `--body-file` |
@@ -1290,6 +1442,12 @@ webex calling metrics get-call-quality-stats --help
 | `create-users-selective-reject-service` | `--person-id` *(required)*, `--org-id`, `--calls-from`, `--reject-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
 | `create-users-selective-forward-service` | `--person-id` *(required)*, `--org-id`, `--forward-to-phone-number`, `--send-to-voicemail-enabled`, `--calls-from`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--forward-enabled`, `--body`, `--body-file` |
 | `create-person-executive-filtering` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `create-simultaneous-ring-person` | `--person-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--ring-enabled`, `--body`, `--body-file` |
+| `create-priority-alert-criterion-person` | `--person-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
+| `mark-read-member-id` | `--member-id` *(required)*, `--org-id`, `--message-id`, `--body`, `--body-file` |
+| `mark-unread-member-id` | `--member-id` *(required)*, `--org-id`, `--message-id`, `--body`, `--body-file` |
+| `mark-read-me` | `--message-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `mark-unread-me` | `--message-id`, `--line-owner-id`, `--body`, `--body-file` |
 | `update-person-application-services-settings` | `--person-id` *(required)*, `--org-id`, `--ring-devices-for-click-to-dial-calls-enabled`, `--ring-devices-for-group-page-enabled`, `--ring-devices-for-call-park-enabled`, `--browser-client-enabled`, `--desktop-client-enabled`, `--tablet-client-enabled`, `--mobile-client-enabled`, `--body`, `--body-file` |
 | `update-barge-settings-person` | `--person-id` *(required)*, `--org-id`, `--enabled`, `--tone-enabled`, `--body`, `--body-file` |
 | `update-forward-person` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -1339,16 +1497,29 @@ webex calling metrics get-call-quality-stats --help
 | `update-person-executive-assistant-settings` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-person-executive-screening-settings` | `--person-id` *(required)*, `--org-id`, `--enabled`, `--alert-type`, `--alert-anywhere-location-enabled`, `--alert-mobility-location-enabled`, `--alert-shared-call-appearance-location-enabled`, `--body`, `--body-file` |
 | `update-timezone-announcement-language-settings-person` | `--person-id` *(required)*, `--org-id`, `--announcement-language`, `--time-zone`, `--body`, `--body-file` |
+| `update-executive-settings-person` | `--person-id` *(required)*, `--org-id`, `--type`, `--body`, `--body-file` |
+| `update-anonymous-rejection-settings-person` | `--person-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
+| `update-simultaneous-ring-settings-person` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-simultaneous-ring-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--ring-enabled`, `--body`, `--body-file` |
+| `update-person-outbound-billing-plan` | `--person-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
+| `update-answer-settings-person` | `--person-id` *(required)*, `--org-id`, `--preferred-answer-endpoint-id`, `--auto-answer-enabled`, `--is-preferred-endpoint-clearable-by-person`, `--body`, `--body-file` |
+| `update-priority-alert-settings-person` | `--person-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
+| `update-priority-alert-criterion-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
+| `update-voicemail-access-lines-person` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-schedule` | `--person-id` *(required)*, `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id` |
 | `delete-event-person-schedule` | `--person-id` *(required)*, `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--org-id` |
 | `delete-access-codes-person` | `--person-id` *(required)*, `--org-id` |
 | `delete-all-digit-patterns-person` | `--person-id` *(required)*, `--org-id` |
 | `delete-digit-pattern-person` | `--person-id` *(required)*, `--digit-pattern-id` *(required)*, `--org-id` |
-| `delete-message` | `--message-id` *(required)* |
+| `delete-message` | `--message-id` *(required)*, `--line-owner-id` |
 | `delete-users-selective-accept-service` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
 | `delete-users-selective-reject-service` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
 | `delete-users-selective-forward-service` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
 | `delete-person-executive-filtering` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
+| `delete-simultaneous-ring-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
+| `delete-priority-alert-criterion-person` | `--person-id` *(required)*, `--id` *(required)*, `--org-id` |
+| `delete-message-member-id` | `--member-id` *(required)*, `--message-id` *(required)*, `--org-id` |
+| `delete-message-me` | `--message-id` *(required)*, `--line-owner-id` |
 
 ### virtual-line-call
 
@@ -1371,7 +1542,7 @@ webex calling metrics get-call-quality-stats --help
 | `get-specified-digit-pattern-profile` | `--virtual-line-id` *(required)*, `--digit-pattern-id` *(required)*, `--org-id` |
 | `get-intercept-settings` | `--virtual-line-id` *(required)*, `--org-id` |
 | `get-agent-list-available-caller-ids` | `--virtual-line-id` *(required)*, `--org-id` |
-| `get-agent-caller-id` | `--virtual-line-id` *(required)* |
+| `get-agent-caller-id` | `--virtual-line-id` *(required)*, `--org-id` |
 | `get-voicemail` | `--virtual-line-id` *(required)*, `--org-id` |
 | `get-music-hold-settings` | `--virtual-line-id` *(required)*, `--org-id` |
 | `get-push-to-talk-settings` | `--virtual-line-id` *(required)*, `--org-id` |
@@ -1384,6 +1555,9 @@ webex calling metrics get-call-quality-stats --help
 | `get-ecbn-available-numbers` | `--virtual-line-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number`, `--owner-name` |
 | `get-intercept-available-numbers` | `--virtual-line-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number`, `--owner-name`, `--extension` |
 | `get-donotdisturb-settings` | `--virtual-line-id` *(required)*, `--org-id` |
+| `get-outbound-billing-plan` | `--virtual-line-id` *(required)*, `--org-id` |
+| `get-answer-settings` | `--virtual-line-id` *(required)*, `--org-id` |
+| `get-available-preferred-endpoints` | `--virtual-line-id` *(required)*, `--org-id` |
 | `create` | `--org-id`, `--first-name`, `--last-name`, `--location-id`, `--display-name`, `--phone-number`, `--extension`, `--caller-id-last-name`, `--caller-id-first-name`, `--caller-id-number`, `--body`, `--body-file` |
 | `create-access-codes` | `--virtual-line-id` *(required)*, `--org-id`, `--code`, `--description`, `--body`, `--body-file` |
 | `create-digit-pattern-profile` | `--virtual-line-id` *(required)*, `--org-id`, `--name`, `--pattern`, `--action`, `--transfer-enabled`, `--body`, `--body-file` |
@@ -1401,7 +1575,7 @@ webex calling metrics get-call-quality-stats --help
 | `update-digit-pattern-control-profile` | `--virtual-line-id` *(required)*, `--org-id`, `--use-custom-digit-patterns`, `--body`, `--body-file` |
 | `update-digit-pattern-profile` | `--virtual-line-id` *(required)*, `--digit-pattern-id` *(required)*, `--org-id`, `--name`, `--pattern`, `--action`, `--transfer-enabled`, `--body`, `--body-file` |
 | `update-intercept-settings` | `--virtual-line-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
-| `update-agent-caller-id` | `--virtual-line-id` *(required)*, `--selected-caller-id`, `--body`, `--body-file` |
+| `update-agent-caller-id` | `--virtual-line-id` *(required)*, `--org-id`, `--selected-caller-id`, `--body`, `--body-file` |
 | `update-voicemail` | `--virtual-line-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-voicemail-passcode` | `--virtual-line-id` *(required)*, `--org-id`, `--passcode`, `--body`, `--body-file` |
 | `update-music-hold-settings` | `--virtual-line-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -1410,6 +1584,8 @@ webex calling metrics get-call-quality-stats --help
 | `update-barge-settings` | `--virtual-line-id` *(required)*, `--org-id`, `--enabled`, `--tone-enabled`, `--body`, `--body-file` |
 | `update-privacy-settings` | `--virtual-line-id` *(required)*, `--org-id`, `--aa-extension-dialing-enabled`, `--aa-naming-dialing-enabled`, `--enable-phone-status-directory-privacy`, `--enable-phone-status-pickup-barge-in-privacy`, `--monitoring-agents`, `--body`, `--body-file` |
 | `update-donotdisturb-settings` | `--virtual-line-id` *(required)*, `--org-id`, `--enabled`, `--ring-splash-enabled`, `--body`, `--body-file` |
+| `update-outbound-billing-plan` | `--virtual-line-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
+| `update-answer-settings` | `--virtual-line-id` *(required)*, `--org-id`, `--preferred-answer-endpoint-id`, `--auto-answer-enabled`, `--is-preferred-endpoint-clearable-by-person`, `--body`, `--body-file` |
 | `delete` | `--virtual-line-id` *(required)*, `--org-id` |
 | `delete-access-codes` | `--virtual-line-id` *(required)*, `--org-id` |
 | `delete-all-digit-patterns-profile` | `--virtual-line-id` *(required)*, `--org-id` |
@@ -1459,13 +1635,19 @@ webex calling metrics get-call-quality-stats --help
 | `get-selective-forward` | `--workspace-id` *(required)*, `--id` *(required)*, `--org-id` |
 | `get-fax-available-numbers` | `--workspace-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
 | `get-secondary-available-numbers` | `--workspace-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
+| `get-available-speed-dials-monitoring` | `--workspace-id` *(required)*, `--org-id`, `--location-id`, `--member-name`, `--phone-number`, `--order`, `--start`, `--max` |
+| `get-available-members-monitoring` | `--workspace-id` *(required)*, `--org-id`, `--location-id`, `--member-name`, `--phone-number`, `--order`, `--start`, `--max` |
+| `get-outbound-billing-plan` | `--workspace-id` *(required)*, `--org-id` |
+| `get-answer-settings` | `--workspace-id` *(required)*, `--org-id` |
+| `get-available-preferred-endpoints` | `--workspace-id` *(required)*, `--org-id` |
+| `get-voicemail-access-lines` | `--workspace-id` *(required)*, `--org-id` |
 | `create-access-codes` | `--workspace-id` *(required)*, `--org-id`, `--code`, `--description`, `--body`, `--body-file` |
 | `create-digit-pattern` | `--workspace-id` *(required)*, `--org-id`, `--name`, `--pattern`, `--action`, `--transfer-enabled`, `--body`, `--body-file` |
 | `create-sequential-ring` | `--workspace-id` *(required)*, `--org-id`, `--calls-from`, `--ring-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
 | `create-simultaneous-ring` | `--workspace-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--ring-enabled`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
 | `create-selective-reject` | `--workspace-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--reject-enabled`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
 | `create-selective-accept` | `--workspace-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--accept-enabled`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
-| `create-priority-alert` | `--workspace-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--notification-enabled`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--body`, `--body-file` |
+| `create-priority-alert` | `--workspace-id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--notification-enabled`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--ring-pattern`, `--body`, `--body-file` |
 | `create-selective-forward` | `--workspace-id` *(required)*, `--org-id`, `--calls-from`, `--forward-to-phone-number`, `--destination-voicemail-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--numbers`, `--forward-enabled`, `--body`, `--body-file` |
 | `update-forward` | `--workspace-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-waiting-settings` | `--workspace-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
@@ -1499,9 +1681,12 @@ webex calling metrics get-call-quality-stats --help
 | `update-selective-accept-settings` | `--workspace-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
 | `update-selective-accept` | `--workspace-id` *(required)*, `--id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--accept-enabled`, `--body`, `--body-file` |
 | `update-priority-alert-settings` | `--workspace-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
-| `update-priority-alert` | `--workspace-id` *(required)*, `--id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--body`, `--body-file` |
+| `update-priority-alert` | `--workspace-id` *(required)*, `--id` *(required)*, `--org-id`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--calls-from`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--phone-numbers`, `--notification-enabled`, `--ring-pattern`, `--body`, `--body-file` |
 | `update-selective-forward-settings` | `--workspace-id` *(required)*, `--org-id`, `--enabled`, `--default-phone-number-to-forward`, `--ring-reminder-enabled`, `--destination-voicemail-enabled`, `--body`, `--body-file` |
 | `update-selective-forward` | `--workspace-id` *(required)*, `--id` *(required)*, `--org-id`, `--calls-from`, `--forward-to-phone-number`, `--destination-voicemail-enabled`, `--schedule-name`, `--schedule-type`, `--schedule-level`, `--anonymous-callers-enabled`, `--unavailable-callers-enabled`, `--numbers`, `--forward-enabled`, `--body`, `--body-file` |
+| `update-outbound-billing-plan` | `--workspace-id` *(required)*, `--org-id`, `--enabled`, `--body`, `--body-file` |
+| `update-answer-settings` | `--workspace-id` *(required)*, `--org-id`, `--preferred-answer-endpoint-id`, `--auto-answer-enabled`, `--body`, `--body-file` |
+| `update-voicemail-access-lines` | `--workspace-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-all-access-codes` | `--workspace-id` *(required)*, `--org-id` |
 | `delete-access-code` | `--workspace-id` *(required)*, `--access-code` *(required)*, `--org-id` |
 | `delete-all-digit-patterns` | `--workspace-id` *(required)*, `--org-id` |
@@ -1518,7 +1703,7 @@ webex calling metrics get-call-quality-stats --help
 | Command | Flags |
 |---|---|
 | `list` | `--org-id`, `--location-id`, `--workspace-location-id`, `--floor-id`, `--display-name`, `--capacity`, `--type`, `--start`, `--max`, `--calling`, `--supported-devices`, `--calendar`, `--device-hosted-meetings-enabled`, `--device-platform`, `--health-level`, `--include-devices`, `--include-capabilities`, `--planned-maintenance`, `--custom-attribute` |
-| `get` | `--workspace-id` *(required)*, `--include-devices` |
+| `get` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
 | `get-capabilities` | `--workspace-id` *(required)* |
 | `get-2` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
 | `create` | `--body` *(example in `--help`)*, `--body-file` |
@@ -1554,6 +1739,7 @@ webex calling metrics get-call-quality-stats --help
 | `barge` | `--target`, `--endpoint-id`, `--single-number-reach-phone-number`, `--line-owner-id`, `--body`, `--body-file` |
 | `update-clear-message-waiting-indicator` | `--id`, `--org-id`, `--action`, `--body`, `--body-file` |
 | `pull` | `--endpoint-id`, `--line-owner-id`, `--body`, `--body-file` |
+| `update-clear-message-waiting-indicator-member-id` | `--member-id` *(required)*, `--org-id`, `--action`, `--body`, `--body-file` |
 
 ### caller-reputation-provider
 
@@ -1589,6 +1775,7 @@ webex calling metrics get-call-quality-stats --help
 | `get-wrap-up-reason-settings` | `--location-id` *(required)*, `--queue-id` *(required)* |
 | `get-screen-pop-configuration` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
 | `list-available-agents` | `--location-id` *(required)*, `--org-id`, `--has-cx-essentials` |
+| `get-available-agents` | `--location-id`, `--org-id`, `--has-cx-essentials`, `--max`, `--start`, `--name`, `--phone-numbers`, `--order` |
 | `create-wrap-up-reason` | `--name`, `--description`, `--queues`, `--assign-all-queues-enabled`, `--body`, `--body-file` |
 | `validate-wrap-up-reason` | `--name`, `--body`, `--body-file` |
 | `update-wrap-up-reason` | `--wrapup-reason-id` *(required)*, `--name`, `--description`, `--queues-to-assign`, `--queues-to-unassign`, `--assign-all-queues-enabled`, `--unassign-all-queues-enabled`, `--body`, `--body-file` |
@@ -1601,5 +1788,101 @@ webex calling metrics get-call-quality-stats --help
 | Command | Flags |
 |---|---|
 | `get-call-quality-stats` | `--from`, `--to`, `--location`, `--last` |
+
+### ai-receptionist
+
+| Command | Flags |
+|---|---|
+| `list` | `--org-id`, `--max`, `--start`, `--location-id`, `--name`, `--phone-number`, `--agent-id` |
+| `list-templates` | `--org-id` |
+| `get-template` | `--template-id` *(required)*, `--org-id` |
+| `list-available-numbers` | `--location-id` *(required)*, `--org-id`, `--max`, `--start`, `--phone-number` |
+| `get` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id` |
+| `get-voices` | `--location-id` *(required)*, `--org-id` |
+| `list-intents` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id` |
+| `get-intent` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--intent-id` *(required)*, `--org-id` |
+| `list-knowledge-bases` | `--org-id`, `--max`, `--start`, `--name` |
+| `get-knowledge-base` | `--knowledge-base-id` *(required)*, `--org-id` |
+| `list-knowledge-base-documents` | `--knowledge-base-id` *(required)*, `--org-id`, `--max`, `--start` |
+| `get-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |
+| `get-url-document-sync-histories` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |
+| `get-knowledge-base-disclaimer` | `--org-id` |
+| `get-call-recording` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id` |
+| `get-session-limit` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id` |
+| `validate-country` | `--org-id`, `--country-code`, `--location-id`, `--body`, `--body-file` |
+| `validate` | `--location-id` *(required)*, `--org-id`, `--name`, `--body`, `--body-file` |
+| `create` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `create-intent` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `create-knowledge-base` | `--org-id`, `--name`, `--description`, `--body`, `--body-file` |
+| `create-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `upload-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--org-id` |
+| `download-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |
+| `validate-knowledge-base-document-website-url` | `--knowledge-base-id` *(required)*, `--org-id`, `--website-url`, `--body`, `--body-file` |
+| `trigger-manual-sync-website-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |
+| `accept-knowledge-base-disclaimer` | `--org-id`, `--acknowledgement-type`, `--body`, `--body-file` |
+| `update` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-intent` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--intent-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-knowledge-base` | `--knowledge-base-id` *(required)*, `--org-id`, `--name`, `--description`, `--body`, `--body-file` |
+| `update-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-call-recording` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update-session-limit` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `delete` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id` |
+| `delete-intent` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--intent-id` *(required)*, `--org-id` |
+| `delete-knowledge-base` | `--knowledge-base-id` *(required)*, `--org-id` |
+| `delete-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |
+
+### export-schedule-usage-jobs
+
+| Command | Flags |
+|---|---|
+| `list` | `--org-id`, `--start`, `--max` |
+| `get-status` | `--job-id` *(required)*, `--org-id` |
+| `list-errors` | `--job-id` *(required)*, `--org-id`, `--max` |
+| `create` | `--org-id`, `--body`, `--body-file` |
+| `pause` | `--job-id` *(required)*, `--org-id` |
+| `resume` | `--job-id` *(required)*, `--org-id` |
+
+### data-policies
+
+| Command | Flags |
+|---|---|
+| `get` | `--org-id` |
+| `list-regions` | `--org-id` |
+| `get-location` | `--location-id` *(required)*, `--org-id` |
+| `update` | `--org-id`, `--org-data-region`, `--body`, `--body-file` |
+| `update-location` | `--location-id` *(required)*, `--org-id`, `--location-data-region`, `--use-org-data-region-enabled`, `--body`, `--body-file` |
+
+### org-schedules
+
+| Command | Flags |
+|---|---|
+| `list-location` | `--org-id`, `--max`, `--start`, `--name`, `--type`, `--level`, `--location-id` |
+| `get` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id` |
+| `list-people-features` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--location-id`, `--max`, `--start` |
+| `get-event` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--org-id` |
+| `create-org-level` | `--org-id`, `--name`, `--type`, `--body`, `--body-file` |
+| `validate-name` | `--org-id`, `--name`, `--type`, `--body`, `--body-file` |
+| `validate-event-name` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--name`, `--body`, `--body-file` |
+| `create-event` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `update` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id`, `--name`, `--body`, `--body-file` |
+| `update-event` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+| `delete` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--org-id` |
+| `delete-event` | `--schedule-type` *(required)*, `--schedule-id` *(required)*, `--event-id` *(required)*, `--org-id` |
+
+### hot-desking-members
+
+| Command | Flags |
+|---|---|
+| `search-available` | `--person-id` *(required)*, `--org-id`, `--location-id`, `--max`, `--start`, `--member-name`, `--phone-number`, `--extension`, `--order` |
+| `get` | `--person-id` *(required)*, `--org-id` |
+| `update` | `--person-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
+
+### webhook-interest-registrations
+
+| Command | Flags |
+|---|---|
+| `get` | — |
+| `create` | `--body` *(example in `--help`)*, `--body-file` |
+| `delete` | — |
 
 <!-- codegen:end -->

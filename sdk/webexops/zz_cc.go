@@ -229,6 +229,7 @@ var ccOperations = []*Operation{
 	CcPutOrganizationByOrgidEntryPointById,
 	CcDeleteOrganizationByOrgidEntryPointById,
 	CcGetOrganizationByOrgidEntryPointByIdIncomingReferences,
+	CcPatchOrganizationByOrgidEntryPointById,
 	CcPostOrganizationByOrgidCadVariable,
 	CcPostOrganizationByOrgidCadVariableBulk,
 	CcGetOrganizationByOrgidCadVariableBulkExport,
@@ -417,7 +418,7 @@ var ccOperations = []*Operation{
 	CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceId,
 	CcPostAdminV1ApiPersonWorkspaceIdByWorkspaceId,
 	CcPostAdminV1ApiPersonMergeWorkspaceIdByWorkspaceIdPrimaryPersonIdByPrimaryPersonId,
-	ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_1,
+	CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId,
 	CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceId,
 	CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateNameByTemplateName,
 	CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceIdAliasesByAliases,
@@ -1832,7 +1833,7 @@ var CcGetOrganizationByOrgidV3ContactServiceQueue = &Operation{
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v3/contact-service-queue",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Specify a filter based on which the results will be fetched. All the fields are supported except: organizationId, queueSkillRequirements, xspVersion, createdTime, lastUpdatedTime \n\nThe examples below show some search queries\n- id==\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id!=\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id=in=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\n- id=out=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see  <a href=\"https://www.here.com/docs/bundle/data-client-library-developer-guide-java-scala/page/client/rsql.html\">this reference</a>. For a list of supported operators, see <a href=\"https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference\">this syntax guide</a>.\n\nNote: values to be used in the filter syntax should not contain spaces. If they do, please enclose them in quotes to apply the filter.\n"},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Specify a filter based on which the results will be fetched. All the fields are supported except: organizationId, queueSkillRequirements, xspVersion, createdTime, lastUpdatedTime \n\nExample: recordingMode==AUDIO_ONLY\n\nThe examples below show some search queries\n- id==\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id!=\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id=in=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\n- id=out=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see  <a href=\"https://www.here.com/docs/bundle/data-client-library-developer-guide-java-scala/page/client/rsql.html\">this reference</a>. For a list of supported operators, see <a href=\"https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference\">this syntax guide</a>.\n\nNote: values to be used in the filter syntax should not contain spaces. If they do, please enclose them in quotes to apply the filter.\n"},
 		{Name: "attributes", In: InQuery, Flag: "attributes", Usage: "Specify the attributes to be returned. By default, all attributes are returned along with the specified columns. All attributes are supported. except (callDistributionGroups,queueSkillRequirements,links)"},
 		{Name: "search", In: InQuery, Flag: "search", Usage: "Filter data based on the search keyword.Supported search columns(name, description)\n\nThe examples below show some search queries\n- \"Cisco\"\n- field==\"name\";value==\"Cisco\"\n- fields=in=(\"name\",\"description\");value==\"Cisco\"\n"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
@@ -1840,6 +1841,7 @@ var CcGetOrganizationByOrgidV3ContactServiceQueue = &Operation{
 		{Name: "desktopProfileFilter", In: InQuery, Flag: "desktop-profile-filter", Usage: "If set to true, the API will return only the data that the user has access to according to its Desktop Profile. If unspecified, the default value is false."},
 		{Name: "provisioningView", In: InQuery, Flag: "provisioning-view", Usage: "If set to true, the API will only return data that the user has access to, according to the User Profile. This query parameter is applicable only when desktopProfileFilter query parameter is false."},
 		{Name: "singleObjectResponse", In: InQuery, Flag: "single-object-response", Usage: "Specify whether to include array fields in the response. This query parameter should be used only when the response contains a single record. It is not supported for responses with multiple objects and throws an exception."},
+		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 }
@@ -1848,7 +1850,7 @@ var CcGetOrganizationByOrgidV3ContactServiceQueue = &Operation{
 var CcPostOrganizationByOrgidV2ContactServiceQueue = &Operation{
 	ID: "CcPostOrganizationByOrgidV2ContactServiceQueue", Area: "cc", Group: "contact-service-queue", Command: "create",
 	Summary:     "Create a new Contact Service Queue",
-	Description: "Create a new Contact Service Queue in a given organization.",
+	Description: "Create a new Contact Service Queue in a given organization. The recordingMode field is supported only for TELEPHONY queues and is returned only when wxcc_screen_recording is enabled.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/v2/contact-service-queue",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -1905,6 +1907,7 @@ var CcGetOrganizationByOrgidContactServiceQueueBySkillProfileIdById = &Operation
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "ID of this contact center resource."},
+		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "data"},
 }
@@ -1917,7 +1920,7 @@ var CcPostOrganizationByOrgidContactServiceQueueDeleteReference = &Operation{
 	Description: "Removes the references to the specified entities (such as teams, sites, or agents) from Contact Service Queues for a given organization.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/contact-service-queue/delete-reference",
 	Params: []Param{
-		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true},
+		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID for which to delete the Contact Service Queue references."},
 	},
 	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
 }
@@ -1961,6 +1964,7 @@ var CcGetOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Contact Service Queue."},
 		{Name: "agentsUpdatedInfo", In: InQuery, Flag: "agents-updated-info", Usage: "If `true`, returns the user details who has last updated the agents list in an agent based queue."},
+		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 }
 
@@ -1969,7 +1973,7 @@ var CcPutOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 	ID: "CcPutOrganizationByOrgidV2ContactServiceQueueById", Area: "cc", Group: "contact-service-queue", Command: "update",
 	Aliases:     []string{"update-id"},
 	Summary:     "Update specific Contact Service Queue by ID",
-	Description: "Update an existing Contact Service Queue by ID in a given organization.",
+	Description: "Update an existing Contact Service Queue by ID in a given organization. The recordingMode field is supported only for TELEPHONY queues and is returned only when wxcc_screen_recording is enabled.",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/v2/contact-service-queue/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -2016,10 +2020,11 @@ var CcGetOrganizationByOrgidV2ContactServiceQueueByUserIdByUseridAgentBasedQueue
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/contact-service-queue/by-user-id/{userid}/agent-based-queues",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "userid", In: InPath, Flag: "userid", Required: true},
+		{Name: "userid", In: InPath, Flag: "userid", Required: true, Usage: "ID of the user whose Contact Service Queues are being retrieved."},
 		{Name: "search", In: InQuery, Flag: "search", Usage: "Filter data based on the search keyword.Supported search columns(firstName, lastName, email)\n\nThe examples below show some search queries\n- \"Cisco\"\n- field==\"firstName\";value==\"Cisco\"\n- fields=in=(\"firstName\",\"lastName\");value==\"Cisco\"\n"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
+		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 }
@@ -2032,10 +2037,11 @@ var CcGetOrganizationByOrgidV2ContactServiceQueueByUserIdByUseridSkillBasedQueue
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/contact-service-queue/by-user-id/{userid}/skill-based-queues",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "userid", In: InPath, Flag: "userid", Required: true},
+		{Name: "userid", In: InPath, Flag: "userid", Required: true, Usage: "ID of the user whose Contact Service Queues are being retrieved."},
 		{Name: "search", In: InQuery, Flag: "search", Usage: "Filter data based on the search keyword.Supported search columns(firstName, lastName, email)\n\nThe examples below show some search queries\n- \"Cisco\"\n- field==\"firstName\";value==\"Cisco\"\n- fields=in=(\"firstName\",\"lastName\");value==\"Cisco\"\n"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
+		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 }
@@ -2048,10 +2054,11 @@ var CcGetOrganizationByOrgidV2ContactServiceQueueByUserIdByUseridTeamBasedQueues
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/contact-service-queue/by-user-id/{userid}/team-based-queues",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "userid", In: InPath, Flag: "userid", Required: true},
+		{Name: "userid", In: InPath, Flag: "userid", Required: true, Usage: "ID of the user whose Contact Service Queues are being retrieved."},
 		{Name: "search", In: InQuery, Flag: "search", Usage: "Filter data based on the search keyword.Supported search columns(firstName, lastName, email)\n\nThe examples below show some search queries\n- \"Cisco\"\n- field==\"firstName\";value==\"Cisco\"\n- fields=in=(\"firstName\",\"lastName\");value==\"Cisco\"\n"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
+		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 }
@@ -2865,19 +2872,22 @@ var CcGetOrganizationByOrgidDialPlanByIdIncomingReferences = &Operation{
 var CcGetOrganizationByOrgidV2EntryPoint = &Operation{
 	ID: "CcGetOrganizationByOrgidV2EntryPoint", Area: "cc", Group: "entry-point", Command: "list",
 	Summary:     "List Entry Point(s)",
-	Description: "Retrieve a list of Entry Point(s) in a given organization.\n Note: Array fields are removed from List API. If all fields are required please fetch Id's and use get-by-id API.",
+	Description: "Retrieve a list of Entry Points in a given organization.\n Note: Returning array fields in the List (Get All) API response is deprecated. To retrieve the complete resource with all fields, please use the Get-by-ID API instead.",
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/entry-point",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Specify a filter based on which the results will be fetched. All the fields are supported except: organizationId, xspVersion, createdTime, lastUpdatedTime \n\nThe examples below show some search queries\n- id==\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id!=\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id=in=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\n- id=out=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see  <a href=\"https://www.here.com/docs/bundle/data-client-library-developer-guide-java-scala/page/client/rsql.html\">this reference</a>. For a list of supported operators, see <a href=\"https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference\">this syntax guide</a>.\n\nNote: values to be used in the filter syntax should not contain space, and if so kindly bound it with quotes to apply filter.\n"},
-		{Name: "attributes", In: InQuery, Flag: "attributes", Usage: "Specify the attributes to be returned.Default all attributes are returned along with specified columns. All Attributes are supported except  (ccOneQueue, userIds, queueRankings, links) "},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Specify a filter based on which the results will be fetched. All the fields are supported except: organizationId, xspVersion, createdTime, lastUpdatedTime \n\nThe examples below show some search queries\n- id==\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id!=\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id=in=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\n- id=out=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see  <a href=\"https://www.here.com/docs/bundle/data-client-library-developer-guide-java-scala/page/client/rsql.html\">this reference</a>. For a list of supported operators, see <a href=\"https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference\">this syntax guide</a>.\n\nNote: values to be used in the filter syntax should not contain spaces. If they do, please enclose them in quotes to apply the filter.\n"},
+		{Name: "attributes", In: InQuery, Flag: "attributes", Usage: "Specify the attributes to be returned. By default, all attributes are returned along with the specified columns. All attributes are supported. except  (ccOneQueue, userIds, queueRankings, links) "},
 		{Name: "search", In: InQuery, Flag: "search", Usage: "Filter data based on the search keyword.Supported search columns(name, description)\n\nThe examples below show some search queries\n- \"Cisco\"\n- field==\"name\";value==\"Cisco\"\n- fields=in=(\"name\",\"description\");value==\"Cisco\"\n"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
-		{Name: "desktopProfileFilter", In: InQuery, Flag: "desktop-profile-filter", Usage: "If set to true, the API will return only the data that the user has access to according to its Desktop Profile. If set to false, the API will not check for Desktop Profile level access."},
-		{Name: "provisioningView", In: InQuery, Flag: "provisioning-view", Usage: "If set to true, the API will only return data that user has access to, according to User Profile. If set to false and desktopProfileFilter query parameter is not specified, the API will add user associated data, based on desktop. "},
-		{Name: "includeCount", In: InQuery, Flag: "include-count", Usage: "Enable the flag to get the count of DN-EP Mapping"},
-		{Name: "singleObjectResponse", In: InQuery, Flag: "single-object-response", Usage: "Specifiy whether to include array fields in the response, This query param should use only if the response contain single record, if we are using for multiple objects response query param not supported and throws an exception."},
+		{Name: "desktopProfileFilter", In: InQuery, Flag: "desktop-profile-filter", Usage: "If set to true, the API will return only the data that the user has access to according to its Desktop Profile. If unspecified, the default value is false."},
+		{Name: "provisioningView", In: InQuery, Flag: "provisioning-view", Usage: "If set to true, the API will only return data that the user has access to, according to the User Profile. This query parameter is applicable only when desktopProfileFilter query parameter is false."},
+		{Name: "includeCount", In: InQuery, Flag: "include-count", Usage: "Enable this flag to get the count of DN-EP mappings."},
+		{Name: "singleObjectResponse", In: InQuery, Flag: "single-object-response", Usage: "Specify whether to include array fields in the response. This query parameter should be used only when the response contains a single record. It is not supported for responses with multiple objects and throws an exception."},
+		{Name: "includeSystemInternal", In: InQuery, Flag: "include-system-internal", Usage: "Specify whether to include the system-internal entry point in the response."},
+		{Name: "includeCallBackEnabledEp", In: InQuery, Flag: "include-call-back-enabled-ep", Usage: "If set to true, the API response will include the callback-enabled entry point ID."},
+		{Name: "includeCustomChannelImageInfo", In: InQuery, Flag: "include-custom-channel-image-info", Usage: "If set to true, the response includes channelType, logoType, logoIconName, and url from the linked channel for each entry point"},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 }
@@ -2898,7 +2908,7 @@ var CcPostOrganizationByOrgidEntryPoint = &Operation{
 var CcPostOrganizationByOrgidEntryPointBulk = &Operation{
 	ID: "CcPostOrganizationByOrgidEntryPointBulk", Area: "cc", Group: "entry-point", Command: "bulk-save",
 	Summary:     "Bulk save Entry Point(s)",
-	Description: "Create, Update or delete Entry Point(s) in bulk in a given organization.",
+	Description: "Create, Update or delete Entry Points in bulk in a given organization.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/entry-point/bulk",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -2925,11 +2935,11 @@ var CcGetOrganizationByOrgidEntryPointBulkExport = &Operation{
 var CcPostOrganizationByOrgidEntryPointPurgeInactiveEntities = &Operation{
 	ID: "CcPostOrganizationByOrgidEntryPointPurgeInactiveEntities", Area: "cc", Group: "entry-point", Command: "purge-inactive",
 	Summary:     "Purge inactive Entry Point(s)",
-	Description: "Purge inactive Entry Point(s) older than the configured interval for a given organization.",
+	Description: "Purge inactive Entry Points older than the configured interval for a given organization.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/entry-point/purge-inactive-entities",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "nextStartId", In: InQuery, Flag: "next-start-id", Usage: "This is the entity ID from which items for the next purge batch with be selected."},
+		{Name: "nextStartId", In: InQuery, Flag: "next-start-id", Usage: "This is the entity ID from which items for the next purge batch will be selected."},
 	},
 }
 
@@ -2988,6 +2998,21 @@ var CcGetOrganizationByOrgidEntryPointByIdIncomingReferences = &Operation{
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
+}
+
+// CcPatchOrganizationByOrgidEntryPointById is "Partially update Entry Point by ID": PATCH /organization/{orgid}/entry-point/{id}.
+var CcPatchOrganizationByOrgidEntryPointById = &Operation{
+	ID: "CcPatchOrganizationByOrgidEntryPointById", Area: "cc", Group: "entry-point", Command: "patch-id",
+	Summary:     "Partially update Entry Point by ID",
+	Description: "Partially update Entry Point by ID in a given organization.",
+	Method:      "PATCH", Host: HostCC, Path: "/organization/{orgid}/entry-point/{id}",
+	Params: []Param{
+		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Entry Point."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "valueType", Flag: "value-type", Type: "string"},
+	}},
 }
 
 // CcPostOrganizationByOrgidCadVariable is "Create a new Global Variable": POST /organization/{orgid}/cad-variable.
@@ -3158,12 +3183,12 @@ var CcGetOrganizationByOrgidV2CadVariable = &Operation{
 var CcGetOrganizationByOrgidV2MultimediaProfile = &Operation{
 	ID: "CcGetOrganizationByOrgidV2MultimediaProfile", Area: "cc", Group: "multimedia-profile", Command: "list",
 	Summary:     "List Multimedia Profile(s)",
-	Description: "Retrieve a list of Multimedia Profile(s) in a given organization.",
+	Description: "Retrieve a list of Multimedia Profiles in a given organization.",
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/multimedia-profile",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Specify a filter based on which the results will be fetched. All the fields are supported except: organizationId, createdTime, lastUpdatedTime \n\nThe examples below show some search queries\n- id==\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id!=\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id=in=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\n- id=out=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see  <a href=\"https://www.here.com/docs/bundle/data-client-library-developer-guide-java-scala/page/client/rsql.html\">this reference</a>. For a list of supported operators, see <a href=\"https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference\">this syntax guide</a>.\n\nNote: values to be used in the filter syntax should not contain space, and if so kindly bound it with quotes to apply filter.\n"},
-		{Name: "attributes", In: InQuery, Flag: "attributes", Usage: "Specify the attributes to be returned.Default all attributes are returned along with specified columns. All Attributes are supported"},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Specify a filter based on which the results will be fetched. All the fields are supported except: organizationId, createdTime, lastUpdatedTime \n\nThe examples below show some search queries\n- id==\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id!=\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\"\n- id=in=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\n- id=out=(\"57efb0e6-5af0-4245-a67d-d3c5045cdb6e\",\"a421e0b2-732e-46f3-a057-39160a53afb9\")\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see  <a href=\"https://www.here.com/docs/bundle/data-client-library-developer-guide-java-scala/page/client/rsql.html\">this reference</a>. For a list of supported operators, see <a href=\"https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference\">this syntax guide</a>.\n\nNote: values to be used in the filter syntax should not contain spaces. If they do, please enclose them in quotes to apply the filter.\n"},
+		{Name: "attributes", In: InQuery, Flag: "attributes", Usage: "Specify the attributes to be returned. By default, all attributes are returned along with the specified columns. All attributes are supported."},
 		{Name: "search", In: InQuery, Flag: "search", Usage: "Filter data based on the search keyword.Supported search columns(name, description)\n\nThe examples below show some search queries\n- \"Cisco\"\n- field==\"name\";value==\"Cisco\"\n- fields=in=(\"name\",\"description\");value==\"Cisco\"\n"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
@@ -3187,7 +3212,7 @@ var CcPostOrganizationByOrgidMultimediaProfile = &Operation{
 var CcPostOrganizationByOrgidMultimediaProfileBulk = &Operation{
 	ID: "CcPostOrganizationByOrgidMultimediaProfileBulk", Area: "cc", Group: "multimedia-profile", Command: "bulk-save",
 	Summary:     "Bulk save Multimedia Profile(s)",
-	Description: "Create, Update or delete Multimedia Profile(s) in bulk in a given organization.",
+	Description: "Create, Update or delete Multimedia Profiles in bulk in a given organization.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/multimedia-profile/bulk",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -3213,11 +3238,11 @@ var CcGetOrganizationByOrgidMultimediaProfileBulkExport = &Operation{
 var CcPostOrganizationByOrgidMultimediaProfilePurgeInactiveEntities = &Operation{
 	ID: "CcPostOrganizationByOrgidMultimediaProfilePurgeInactiveEntities", Area: "cc", Group: "multimedia-profile", Command: "purge-inactive",
 	Summary:     "Purge inactive Multimedia Profile(s)",
-	Description: "Purge inactive Multimedia Profile(s) older than the configured interval for a given organization.",
+	Description: "Purge inactive Multimedia Profiles older than the configured interval for a given organization.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/multimedia-profile/purge-inactive-entities",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
-		{Name: "nextStartId", In: InQuery, Flag: "next-start-id", Usage: "This is the entity ID from which items for the next purge batch with be selected."},
+		{Name: "nextStartId", In: InQuery, Flag: "next-start-id", Usage: "This is the entity ID from which items for the next purge batch will be selected."},
 	},
 }
 
@@ -3666,7 +3691,7 @@ var CcGetOrganizationByOrgidV2Skill = &Operation{
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Defines the number of displayed page. The page number starts from 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
 		{Name: "singleObjectResponse", In: InQuery, Flag: "single-object-response", Usage: "Specify whether to include array fields in the response. This query parameter should be used only when the response contains a single record. It is not supported for responses with multiple objects and throws an exception."},
-		{Name: "include", In: InQuery, Flag: "include", Usage: "Fetch array fields on demand only. Supported array fields are enumSkillValues."},
+		{Name: "include", In: InQuery, Flag: "include", Usage: "Comma-separated array fields to include in the Get All response. Supported field: enumSkillValues."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 }
@@ -5211,7 +5236,7 @@ var CcPostV1MonitorByInteractionIdCoach = &Operation{
 var CcPostV2Tasks = &Operation{
 	ID: "CcPostV2Tasks", Area: "cc", Group: "tasks", Command: "create",
 	Summary:     "Create Task",
-	Description: "This feature is currently in Beta. Contact your Cisco team if you want access to this feature.\n\nCreates a new contact center task using the v2 task contract. The request body must include a `channelType` discriminator to select the task variant — `workItem` for structured form tasks, `customMessaging` for conversational messaging tasks, or `telephony` for voice tasks.\n\nOn success, returns a `201` response containing the task ID, which can be used to track the task lifecycle.\n\nRequires `cjp:task_write` OAuth scope. For partner-initiated inbound tasks (`workItem`, `customMessaging`), the `cjp:task_write` scope must be present in the partner application's access token. When an authenticated agent initiates an outdial (`telephony`) task, ensure the `cjp:task_write` scope is included in the agent's access token.",
+	Description: "Creates a new contact center task using the v2 task contract. The request body must include a `channelProperties.channelType` discriminator to select the task variant — `workItem` for structured form tasks, `customMessaging` for conversational messaging tasks, or `telephony` for voice tasks.\n\nOn success, returns a `202` response containing the task ID, which can be used to track the task lifecycle.\n\nFor partner-initiated inbound tasks (`workItem`, `customMessaging`), use an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope. When an authenticated agent initiates an outdial (`telephony`) task, ensure the `cjp:task_write` scope is included in the agent's access token.",
 	Method:      "POST", Host: HostCC, Path: "/v2/tasks",
 	Body: &Body{Example: "{\n  \"origin\": {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\"\n  },\n  \"destination\": {\n    \"id\": \"<string>\",\n    \"type\": \"<string>\"\n  },\n  \"channelType\": \"workItem\",\n  \"channel\": \"<string>\",\n  \"channelParams\": {\n    \"type\": \"work-item-form\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"text\": \"<string>\",\n      \"timestamp\": \"<long>\"\n    }\n  },\n  \"flowSettings\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\",\n    \"key_2\": \"<string>\",\n    \"key_3\": \"<string>\"\n  },\n  \"globalVariables\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
 }
@@ -5501,7 +5526,7 @@ var CcPostV2TasksByTaskIdMessages = &Operation{
 	ID: "CcPostV2TasksByTaskIdMessages", Area: "cc", Group: "tasks", Command: "append-message",
 	Aliases:     []string{"update-2"},
 	Summary:     "Append Task Message",
-	Description: "This feature is currently in Beta. Contact your Cisco team if you want access to this feature.\n\nAppends an inbound message to an existing `workItem` or `customMessaging` task. Use this API after the initial task has been created through Create Task. Requires `cjp:task_write` OAuth scope. For partner-initiated inbound message appends, the `cjp:task_write` scope must be present in the partner application's access token.\n\nOn success, returns a `202` response containing the append event identifier as `data.id`. Partners can use this identifier to correlate subsequent webhook delivery for the appended message.",
+	Description: "Appends an inbound Custom Messaging message or updates Work Item metadata for an existing task. Use this API after the initial task has been created through Create Task. Inbound message appends require an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope.\n\nOn success, returns a `202` response containing the append event identifier as `data.id`. Partners can use this identifier to correlate subsequent webhook delivery for the appended message.",
 	Method:      "POST", Host: HostCC, Path: "/v2/tasks/{taskId}/messages",
 	Params: []Param{
 		{Name: "taskId", In: InPath, Flag: "task-id", Required: true, Usage: "UUID of the existing task to which the message will be appended."},
@@ -5550,7 +5575,7 @@ var CcGetAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId = &Operation{
 	Description: "Get workspace details. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/workspace/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 }
 
@@ -5561,7 +5586,7 @@ var CcPutAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId = &Operation{
 	Description: "Update workspace by Id. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
 	Method:      "PUT", Host: HostCC, Path: "/admin/v1/api/workspace/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "description", Flag: "description", Type: "string"},
@@ -5576,7 +5601,7 @@ var CcDeleteAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId = &Operation{
 	Description: "Delete Workspace By Id. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
 	Method:      "DELETE", Host: HostCC, Path: "/admin/v1/api/workspace/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 }
 
@@ -5584,11 +5609,11 @@ var CcDeleteAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId = &Operation{
 var CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId = &Operation{
 	ID: "CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "get-template-searched-template-id",
 	Summary:     "Get A specific Template searched by template id",
-	Description: "Get Template details by template Id in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get Template details by template Id in JDS. \n\nRole and Scope: Requires id full admin role with cjp:config_write or cjp:config_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_write scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 }
 
@@ -5596,11 +5621,11 @@ var CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTempla
 var CcPutAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId = &Operation{
 	ID: "CcPutAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "update-profileviewtemplate",
 	Summary:     "Update existing ProfileViewTemplate",
-	Description: "Update existing Profile View Template in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Update existing Profile View Template in JDS. \n\nRole and Scope: Requires id full admin or any role with cjp:config_write scope.",
 	Method:      "PUT", Host: HostCC, Path: "/admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": [\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    },\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    }\n  ],\n  \"name\": \"<string>\"\n}"},
 }
@@ -5609,11 +5634,11 @@ var CcPutAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTempla
 var CcDeleteAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId = &Operation{
 	ID: "CcDeleteAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "delete-template-template-id",
 	Summary:     "Delete Template by template Id",
-	Description: "Delete Template By template id in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Delete Template By template id in JDS. \n\nRole and Scope: Requires id full admin or any role with cjp:config_write scope.",
 	Method:      "DELETE", Host: HostCC, Path: "/admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 }
 
@@ -5621,11 +5646,11 @@ var CcDeleteAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTem
 var CcDeleteAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operation{
 	ID: "CcDeleteAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId", Area: "cc", Group: "journey", Command: "delete-person-id",
 	Summary:     "Delete specific Person by id",
-	Description: "Delete Person Details searched by Person id in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Delete Person Details searched by Person id in JDS. \n\nRole and Scope: Requires id full admin or any role with cjp:config_write scope",
 	Method:      "DELETE", Host: HostCC, Path: "/admin/v1/api/person/workspace-id/{workspaceId}/person-id/{personId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Person ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
 }
 
@@ -5633,11 +5658,11 @@ var CcDeleteAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operat
 var CcPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operation{
 	ID: "CcPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId", Area: "cc", Group: "journey", Command: "create-remove-replace-person",
 	Summary:     "Add/Remove/Replace details of a Person.",
-	Description: "The Patch Api can be used to add/remove identities(email, phone, customerId) or replace firstName and lastName of an Individual. We support only add, replace and remove operations. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope. \n\nFor a more information on Patch Requests, see this  [JSON PATCH guide](https://jsonpatch.com)",
+	Description: "The Patch Api can be used to add/remove identities (email, phone, customerId, temporaryId, and socialId) or replace firstName and lastName of an Individual. We support only add, replace, and remove operations. \n\nFor more information on Patch Requests, see this [JSON PATCH guide](https://jsonpatch.com). \n\nRole and Scope: Requires id full admin role with cjp:config_write or any role with cjp:user or cjp:config_write scope.",
 	Method:      "PATCH", Host: HostCC, Path: "/admin/v1/api/person/workspace-id/{workspaceId}/person-id/{personId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Person ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
 	Body: &Body{Example: "[\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
 }
@@ -5646,11 +5671,11 @@ var CcPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operati
 var CcPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operation{
 	ID: "CcPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId", Area: "cc", Group: "journey", Command: "create-one-more-identities-person",
 	Summary:     "Add one/more Identities to a person",
-	Description: "This Patch Api can be used to add identities(email, phone, customerId) to a person. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope.",
+	Description: "This Patch Api can be used to add identities(email, phone, customerId) to a person.\n\nRole and Scope: Requires id full admin or any role with cjp:config_write scope.",
 	Method:      "PATCH", Host: HostCC, Path: "/admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Person ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "phone", Flag: "phone", Type: "[]string"},
@@ -5667,7 +5692,7 @@ var CcGetAdminV1ApiWxccSubscriptionWorkspaceIdByWorkspaceId = &Operation{
 	Description: "Get WXCC Subscription in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/wxcc-subscription/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 }
 
@@ -5678,7 +5703,7 @@ var CcPostAdminV1ApiWxccSubscriptionWorkspaceIdByWorkspaceId = &Operation{
 	Description: "Create WXCC Subscription in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/wxcc-subscription/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 }
 
@@ -5689,7 +5714,7 @@ var CcDeleteAdminV1ApiWxccSubscriptionWorkspaceIdByWorkspaceId = &Operation{
 	Description: "Delete WXCC Subscription in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
 	Method:      "DELETE", Host: HostCC, Path: "/admin/v1/api/wxcc-subscription/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 }
 
@@ -5700,7 +5725,7 @@ var CcGetAdminV1ApiWorkspace = &Operation{
 	Description: "Get All Workspaces. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/workspace",
 	Params: []Param{
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched. \n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched. \n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
 		{Name: "sortBy", In: InQuery, Flag: "sort-by", Usage: "Sort By Field"},
 		{Name: "sort", In: InQuery, Flag: "sort", Usage: "Sort direction"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Index of the page of results to be fetched.\n\nResults are returned in blocks of pageSize elements. This parameter specifies which page number to retrieve.The page numbering starts with 0."},
@@ -5713,7 +5738,7 @@ var CcGetAdminV1ApiWorkspace = &Operation{
 var ccPostAdminV1ApiWorkspace_1 = &Operation{
 	ID: "ccPostAdminV1ApiWorkspace_1", Area: "cc", Group: "journey", Command: "create-workspace",
 	Summary:     "Create Workspace",
-	Description: "Create Workspace in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
+	Description: "Create Workspace in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope.It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/workspace",
 	Params: []Param{
 		{Name: "organizationId", In: InQuery, Flag: "organization-id", OrgUUID: true, Usage: "Organization ID"},
@@ -5728,11 +5753,11 @@ var ccPostAdminV1ApiWorkspace_1 = &Operation{
 var CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId = &Operation{
 	ID: "CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "get-all-template",
 	Summary:     "Get All Template Details.",
-	Description: "Get Template details by Organization Id and workspaceId in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get Template details by Organization Id and workspaceId in JDS. \n\nRole and Scope: Requires id full admin role with cjp:config_write or cjp:config_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/profile-view-template/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched. \n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched. \n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
 		{Name: "sort", In: InQuery, Flag: "sort", Usage: "Sort direction"},
 		{Name: "sortBy", In: InQuery, Flag: "sort-by", Usage: "Sort By Field"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Index of the page of results to be fetched.\n\nResults are returned in blocks of pageSize elements. This parameter specifies which page number to retrieve.The page numbering starts with 0."},
@@ -5745,10 +5770,10 @@ var CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId = &Operation{
 var CcPostAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId = &Operation{
 	ID: "CcPostAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "create-template",
 	Summary:     "Create Template",
-	Description: "Creates a Profile View Template in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Creates a Profile View Template in JDS. \n\n **Role and Scope**: Requires id full admin or any role with cjp:config_write scope.\n\n **Template with single rule**: \n  ```\n  {\n    \"name\": \"ClosedCaller\",\n    \"attributes\": [\n      {\n        \"version\": \"0.1\",\n        \"event\": \"Closed Queue\",\n        \"metaDataType\": \"string\",\n        \"metaData\": \"category\",\n        \"limit\": 100,\n        \"displayName\": \"ClosedCaller\",\n        \"lookBackDurationType\": \"minutes\",\n        \"lookBackPeriod\": 5,\n        \"aggregationMode\": \"Count\",\n        \"rules\": {\n          \"logic\": \"SINGLE\",\n          \"condition\": \"Closed Queue,category,string,Value EQ Closed\"\n        },\n        \"widgetAttributes\": {\n          \"type\": \"table\"\n        },\n        \"verbose\": false\n      }\n    ]\n  }\n ```\n\n\n **Example Event:** \n  ```\n  {\n    \"id\": \"{{$guid}}\",\n    \"specversion\": \"1.0\",\n    \"type\": \"Closed Queue\",\n    \"source\": \"Voice%20Contact\",\n    \"identity\": \"jes@gmail.com\",\n    \"identitytype\": \"email\",\n    \"datacontenttype\": \"application/json\",\n    \"data\": {\n      \"Email\": \"jes@gmail.com\",\n      \"CallsQueuedNow\": \"Use GetQueueInfoNode Values\",\n      \"OldestCallTime\": \"Use GetQueueInfoNode Values\",\n      \"LoggedOnAgents\": \"Use GetQueueInfoNode Values\",\n      \"PIQ\": \"Use GetQueueInfoNode Values\",\n      \"EWT\": \"Use GetQueueInfoNode Values\",\n      \"category\": \"Closed\",\n      \"origin\": \"Past Due - 1st Notification\",\n      \"channelType\": \"QueueCall\",\n      \"channelBreakout\": \"voice\"\n    }\n  }\n  ```\n\n\n **Key components of the rule:** \n   * template.event: This refers to the specific event type you want to match (e.g., \"Closed Queue\").\n   * event.type: This refers to the actual event type present in the event data.\n   * event.data: This is the dictionary/object containing all the metadata associated with the event.\n   * template.rules.condition - category: This is the specific metadata field you want to compare within event.data.\n   * template.rules.condition - string: This indicates that the category metadata is a string type.\n   * template.rules.condition - Value EQ Closed: This defines the condition: the value of the category field (as a string) must be equal to \"Closed\".\n\n\n **Evaluation process:** \n  1. The rule checks if template.event matches the event.type in the incoming event.\n  2. If they match, the rule retrieves the value of the category field from event.data.\n  3. It then compares the value of category (treated as a string) to \"Closed\" using an equality operator (EQ).\n  4. If the values are equal, the condition evaluates to True and creates a progressive profile for the identity. Otherwise, it evaluates to False.\n  \n  The template has lookBackPeriod and lookBackDurationType which decide how long to look back for the calculation. In the above template, it fetches events triggered in the last 5 minutes and performs the aggregation mode on the data received from rules.\n  \n  * When the aggregation mode is Value, the profile result will have the value of the rule as the output.\n  * When the aggregation mode is Count, the profile will have the count of events with category closed in the past 5 minutes.\n  * When the aggregation mode is Distinct, the profile will have the value closed.\n  * When aggregation mode is Sum, the data type should be Integer or double and it will be the sum of all matching values in the last 5 minutes.\n  * When aggregation mode is Max, the data type should be Integer or double and it will be the max of all matching values in the last 5 minutes.\n  * When aggregation mode is Min, the data type should be Integer or double and it will be the min of all matching values in the last 5 minutes.\n  * When aggregation mode is Average, the data type should be Integer or double and it will be the average of all matching values in the last 5 minutes.\n\n\n **Example template with multiple rules :** \n  ```\n1. {\n2.   \"name\": \"sample-template-multi-condition\",\n3.   \"attributes\": [\n4.     {\n5.       \"version\": \"0.1\",\n6.       \"event\": \"Quote\",\n7.       \"metaDataType\": \"string\",\n8.       \"metaData\": \"email\",\n9.       \"limit\": 1,\n10.      \"displayName\": \"Email\",\n11.      \"lookBackDurationType\": \"days\",\n12.      \"lookBackPeriod\": 50,\n13.      \"aggregationMode\": \"Value\",\n14.      \"rules\": {\n15.        \"args\": [\n16.          \"Quote,isEV,string,Value EQ Yes\",\n17.          \"Quote,isEV,string,Value EQ No\",\n18.          {\n19.            \"args\": [\n20.              \"Quote,make,string,Value EQ Honda\",\n21.              \"Quote,model,string,Value EQ CR-V\"\n22.            ],\n23.            \"logic\": \"AND\"\n24.          }\n25.        ],\n26.        \"logic\": \"OR\"\n27.      },\n28.      \"widgetAttributes\": {\n29.        \"type\": \"table\"\n30.      },\n31.      \"verbose\": false\n32.    }\n33.  ]\n34. }\n  ```\n1. In the above template we have multiple rules.\n2. The arguments in line 20 and 21 are evaluated with logical AND condition.\n3. Then arguments in line 16 and 17 along with the result for 20 AND 21 are evaluated with logical OR (line 26).\n",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/profile-view-template/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": [\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    },\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    }\n  ],\n  \"name\": \"<string>\"\n}"},
 }
@@ -5757,12 +5782,12 @@ var CcPostAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId = &Operation{
 var CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceId = &Operation{
 	ID: "CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "get-all-person",
 	Summary:     "Get all or a specific Person Details",
-	Description: "Get Person Details in JDS. If personId is provided by query parameter, this returns the Person whose personId matches the parameter.\nIf not, this will return ALL the Persons within the organization and workspace. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get Person Details in JDS. If personId is provided by query parameter, this returns the Person whose personId matches the parameter.\nIf not, this will return ALL the Persons within the organization and workspace. \n\nRole and Scope: Requires id full admin role with cjp:config_write or cjp:config_read scope. Or it requires any role with cjp:user, cjp:config_write  or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/person/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "personId", In: InQuery, Flag: "person-id", Usage: "Person ID"},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched. \n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched. \n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
 		{Name: "sortBy", In: InQuery, Flag: "sort-by", Usage: "Sort By Field"},
 		{Name: "sort", In: InQuery, Flag: "sort", Usage: "Sort direction"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Index of the page of results to be fetched.\n\nResults are returned in blocks of pageSize elements. This parameter specifies which page number to retrieve. The page numbering starts with 0."},
@@ -5775,10 +5800,10 @@ var CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceId = &Operation{
 var CcPostAdminV1ApiPersonWorkspaceIdByWorkspaceId = &Operation{
 	ID: "CcPostAdminV1ApiPersonWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "create-person",
 	Summary:     "Create a Person",
-	Description: "Creates a Person in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "This API helps to create a Person in JDS.\n\nRole and Scope: Requires id full admin OR any role with cjp:config_write scope.",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/person/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "firstName", Flag: "first-name", Type: "string"},
@@ -5794,25 +5819,25 @@ var CcPostAdminV1ApiPersonWorkspaceIdByWorkspaceId = &Operation{
 var CcPostAdminV1ApiPersonMergeWorkspaceIdByWorkspaceIdPrimaryPersonIdByPrimaryPersonId = &Operation{
 	ID: "CcPostAdminV1ApiPersonMergeWorkspaceIdByWorkspaceIdPrimaryPersonIdByPrimaryPersonId", Area: "cc", Group: "journey", Command: "merges-identities-primary-identity",
 	Summary:     "Merges Identities to a Primary Identity.",
-	Description: "Merges one/more Identities to a **Primary** Individual in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Merges one/more Identities to a **Primary** Individual in JDS. \n\nRole and Scope: Requires id full admin role with cjp:config_write scope.",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/person/merge/workspace-id/{workspaceId}/primary-person-id/{primaryPersonId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "primaryPersonId", In: InPath, Flag: "primary-person-id", Required: true, Usage: "(Required) Primary Person ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "primaryPersonId", In: InPath, Flag: "primary-person-id", Required: true, Usage: "Primary Person ID"},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "personIdsToMerge", Flag: "person-ids-to-merge", Type: "[]string"},
 	}},
 }
 
-// ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_1 is "Creates or merges aliases to an Individual in JDS.": POST /admin/v1/api/person/merge-identities/workspace-id/{workspaceId}.
-var ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_1 = &Operation{
-	ID: "ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_1", Area: "cc", Group: "journey", Command: "creates-merges-aliases-individual-jds",
+// CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId is "Creates or merges aliases to an Individual in JDS.": POST /admin/v1/api/person/merge-identities/workspace-id/{workspaceId}.
+var CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId = &Operation{
+	ID: "CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "creates-merges-aliases-individual-jds",
 	Summary:     "Creates or merges aliases to an Individual in JDS.",
-	Description: "Merges one/more aliases in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "This API enables you to consolidate multiple customer identifiers into a single, unified profile effortlessly. By integrating it with your Flow Designer, you can automatically retrieve and merge customer identifiers from various systems, such as your CRM or other third-party tools. This integration ensures all relevant data is consolidated into one profile, enhancing personalization and streamlining customer interactions. \n\n**Adding a New Alias** - To associate an additional alias (e.g., a new phone number) with an existing customer profile, simply update the API with the new identifier while leaving the existing identifiers intact. The system will automatically merge the new alias into the current profile, maintaining a comprehensive view of the customer.\n\n**Removing an Alias** - If you need to delete an alias from a customer’s profile, set the override flag to true in your API request. Include only the identifiers you wish to retain in the payload. The system will remove any identifiers not included in the updated payload, keeping the profile streamlined and up-to-date.\n\nRole and Scope: Requires id full admin OR any role with cjp:config_write scope.",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/person/merge-identities/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "firstName", Flag: "first-name", Type: "string"},
@@ -5821,6 +5846,8 @@ var ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_1 = &Operation
 		{Name: "email", Flag: "email", Type: "[]string"},
 		{Name: "temporaryId", Flag: "temporary-id", Type: "[]string"},
 		{Name: "customerId", Flag: "customer-id", Type: "[]string"},
+		{Name: "override", Flag: "override", Type: "bool"},
+		{Name: "socialId", Flag: "social-id", Type: "[]string"},
 	}},
 }
 
@@ -5828,10 +5855,10 @@ var ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_1 = &Operation
 var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceId = &Operation{
 	ID: "CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "get-all-actions",
 	Summary:     "Get all Journey Actions",
-	Description: "Get all Journey Actions in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get all Journey Actions in JDS. \n\nRole and Scope: Requires id full admin or any role with cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "sortBy", In: InQuery, Flag: "sort-by", Usage: "Sort By Field"},
 		{Name: "sort", In: InQuery, Flag: "sort", Usage: "Sort direction"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Index of the page of results to be fetched.\n\nResults are returned in blocks of pageSize elements. This parameter specifies which page number to retrieve. The page numbering starts with 0."},
@@ -5844,11 +5871,11 @@ var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceId = &Operation{
 var CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateNameByTemplateName = &Operation{
 	ID: "CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateNameByTemplateName", Area: "cc", Group: "journey", Command: "get-template-searched-template-name",
 	Summary:     "Get A specific Template searched by template name",
-	Description: "Get Template details by template Name in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get Template details by template Name in JDS. \n\nRole and Scope: Requires id full admin role with cjp:config_write or cjp:config_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-name/{templateName}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "(Required) Template Name"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "Template Name"},
 	},
 }
 
@@ -5856,11 +5883,11 @@ var CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateNameByTemp
 var CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceIdAliasesByAliases = &Operation{
 	ID: "CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceIdAliasesByAliases", Area: "cc", Group: "journey", Command: "search-identity-aliases",
 	Summary:     "Search for an Identity via aliases",
-	Description: "Get one or more Person Details searched by aliases in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes. Multiple aliases should be separated by a comma.",
+	Description: "Get one or more Person Details searched by aliases in JDS. Multiple aliases should be separated by a comma.\n\nRole and Scope: Requires id full admin role with cjp:config_write or cjp:config_read scope. Or it requires any role with cjp:user, cjp:config_write  or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/person/workspace-id/{workspaceId}/aliases/{aliases}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "aliases", In: InPath, Flag: "aliases", Required: true, Usage: "(Required) Aliases to search for. Multiple aliases should be separated by a comma. \n\n In case the alias(es) contain(s) non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "aliases", In: InPath, Flag: "aliases", Required: true, Usage: "Aliases to search for. Multiple aliases should be separated by a comma. \n\n In case the alias(es) contain(s) non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
 		{Name: "sortBy", In: InQuery, Flag: "sort-by", Usage: "Sort By Field"},
 		{Name: "sort", In: InQuery, Flag: "sort", Usage: "Sort direction"},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Index of the page of results to be fetched.\n\nResults are returned in blocks of pageSize elements. This parameter specifies which page number to retrieve.The page numbering starts with 0."},
@@ -5873,11 +5900,11 @@ var CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceIdAliasesByAliases = &Operation{
 var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId = &Operation{
 	ID: "CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "get-all-actions-template",
 	Summary:     "Get all Journey Actions for a template",
-	Description: "Get all Journey Actions for a template in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get all Journey Actions for a template in JDS. \n\nRole and Scope: It requires id full admin or any role with cjp:config_read or cjp:config_write scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 }
 
@@ -5885,11 +5912,11 @@ var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId 
 var CcPostAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId = &Operation{
 	ID: "CcPostAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "create-action",
 	Summary:     "Create a new  Journey Action.",
-	Description: "Create a new Journey Action in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Create a new Journey Action in JDS. \n\n **Role and Scope**: It requires id full admin or any role with cjp:config_write scope.\n\n **Sample Input for Creating new Journey action**: \n  ```\n  {\n    \"name\": \"Closed Queue Action\",\n    \"cooldownPeriodInMinutes\": 1,\n    \"rules\": {\n      \"logic\": \"SINGLE\",\n      \"condition\": \"Closed Queue,category,string,Value GTE 2\"\n    },\n    \"actionTriggers\": [\n      {\n        \"type\": \"Webhook\",\n        \"webhookURL\": \"https://hooks.us.webexconnect.io/events/6M347NJ6\",\n        \"attributes\": {\n          \"httpverb\": \"post\",\n          \"requestbody\": \"{\\\"SMS\\\":\\\"12263762551\\\",\\\"callID\\\":\\\"\\\",\\\"MessageToSend\\\":\\\"Hello there!\\\"}\"\n        }\n      }\n    ],\n    \"isActive\": true\n  }\n ```\nThe action trigger's evaluation process is predicated on the progressive profile that has been established. \nIn this specific action trigger, the rule assessment verifies whether the progressive profile value from the prior template evaluation was in excess of 2. \nIf this condition is met, the webhook is subsequently activated.\n\n\nPrior to rule evaluation for actions, several conditions must be satisfied. \nFirstly, the event associated with the template must align with the rule event, which, in this case, is 'Closed Queue'. \nSecondly, the metadata assigned to the template must correspond with the metadata set by the rules, which in this context, is 'category'. \nThirdly, the aggregation mode of the template must be equivalent to the rules' aggregation mode, which is 'value' in this instance. \nFinally, the operator of the template's aggregation mode must match those defined for 'value'. \nIn this scenario, it is 'GTE' (greater than or equal), which is an accepted value for 'value'.\n",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"rules\": {\n    \"logic\": \"<string>\",\n    \"args\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"cooldownPeriodInMinutes\": \"<integer>\",\n  \"actionTriggers\": [\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    }\n  ],\n  \"isActive\": \"<boolean>\"\n}"},
 }
@@ -5898,12 +5925,12 @@ var CcPostAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId
 var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionNameByActionName = &Operation{
 	ID: "CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionNameByActionName", Area: "cc", Group: "journey", Command: "get-action-name",
 	Summary:     "Get specific Journey Action By Name",
-	Description: "Get specific Journey Action By Name in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get specific Journey Action By Name in JDS. \n\nRole and Scope:It requires id full admin or any role with cjp:config_read or cjp:config_write scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-name/{actionName}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
-		{Name: "actionName", In: InPath, Flag: "action-name", Required: true, Usage: "(Required) Action Name"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
+		{Name: "actionName", In: InPath, Flag: "action-name", Required: true, Usage: "Action Name"},
 	},
 }
 
@@ -5911,12 +5938,12 @@ var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdA
 var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId = &Operation{
 	ID: "CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId", Area: "cc", Group: "journey", Command: "get-action-actionid",
 	Summary:     "Get specific Journey Action By ActionId",
-	Description: "Get specific Journey Action By ActionId in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_read or cjp:config_write scopes",
+	Description: "Get specific Journey Action By ActionId in JDS. \n\nRole and Scope: It requires id full admin role with cjp:config_read or cjp:config_write scope.",
 	Method:      "GET", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-id/{actionId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
-		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "(Required) Action ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
+		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "Action ID"},
 	},
 }
 
@@ -5924,12 +5951,12 @@ var CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdA
 var CcPutAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId = &Operation{
 	ID: "CcPutAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId", Area: "cc", Group: "journey", Command: "update-action",
 	Summary:     "Update existing Journey Action.",
-	Description: "Update existing Journey Action in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Update existing Journey Action in JDS. \n\nRole and Scope: It requires id full admin or any role with cjp:config_write scope.",
 	Method:      "PUT", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-id/{actionId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
-		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "(Required) Action ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
+		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "Action ID"},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"rules\": {\n    \"logic\": \"<string>\",\n    \"args\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"cooldownPeriodInMinutes\": \"<integer>\",\n  \"actionTriggers\": [\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    }\n  ],\n  \"isActive\": \"<boolean>\"\n}"},
 }
@@ -5938,12 +5965,12 @@ var CcPutAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdA
 var CcDeleteAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId = &Operation{
 	ID: "CcDeleteAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId", Area: "cc", Group: "journey", Command: "delete-action-configuration-actionid",
 	Summary:     "Delete Journey Action configuration By ActionId.",
-	Description: "Delete Journey Action configuration By ActionId in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
+	Description: "Delete Journey Action configuration By ActionId in JDS. \n\nRole and Scope: It requires id full admin role with cjp:config_write scope.",
 	Method:      "DELETE", Host: HostCC, Path: "/admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-id/{actionId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
-		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "(Required) Action ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
+		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "Action ID"},
 	},
 }
 
@@ -5977,12 +6004,12 @@ var CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId
 var CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPersonIdTemplateIdByTemplateId = &Operation{
 	ID: "CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPersonIdTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "get-historic-profile-view",
 	Summary:     "Historic Progressive Profile View.",
-	Description: "Get Historic Progressive Profile View in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
+	Description: "Get Historic Progressive Profile View in JDS. \n\nRole and Scope: Requires id full admin role with cjds:admin_org_write or cjds:admin_org_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/progressive-profile-view/workspace-id/{workspaceId}/person-id/{personId}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Person ID"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 }
 
@@ -5993,9 +6020,9 @@ var CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTe
 	Description: "Get Historic Progressive Profile View in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/progressive-profile-view/workspace-id/{workspaceId}/identity/{identity}/template-name/{templateName}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "(Required) Identity"},
-		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "(Required) Template Name"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "Identity"},
+		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "Template Name"},
 	},
 }
 
@@ -6006,9 +6033,9 @@ var CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTe
 	Description: "Get Historic Progressive Profile View in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/progressive-profile-view/workspace-id/{workspaceId}/identity/{identity}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "(Required) identity"},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "identity"},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 }
 
@@ -6016,12 +6043,12 @@ var CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTe
 var CcGetV1ApiProgressiveProfileViewStreamWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName = &Operation{
 	ID: "CcGetV1ApiProgressiveProfileViewStreamWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName", Area: "cc", Group: "journey", Command: "stream-profile-views-template-name",
 	Summary:     "Stream Progressive profile Views By Template Name",
-	Description: "Real-time streaming enables API consumers to listen for Progressive profile Views as it created/updated as part of the Journey; these may be transformed, value-added/enriched, and ready to be consumed or forwarded to another destination. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
+	Description: "Real-time streaming enables API consumers to listen for Progressive profile Views as it created/updated as part of the Journey; these may be transformed, value-added/enriched, and ready to be consumed or forwarded to another destination. \n\nRole and Scope: Requires id full admin role with cjds:admin_org_write or cjds:admin_org_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/progressive-profile-view/stream/workspace-id/{workspaceId}/identity/{identity}/template-name/{templateName}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "(Required) Identity to search Progressive Profile View for. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
-		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "(Required) Template Name"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "Identity to search Progressive Profile View for. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
+		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "Template Name"},
 	},
 }
 
@@ -6029,12 +6056,12 @@ var CcGetV1ApiProgressiveProfileViewStreamWorkspaceIdByWorkspaceIdIdentityByIden
 var CcGetV1ApiProgressiveProfileViewStreamWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateIdByTemplateId = &Operation{
 	ID: "CcGetV1ApiProgressiveProfileViewStreamWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateIdByTemplateId", Area: "cc", Group: "journey", Command: "stream-profile-views",
 	Summary:     "Stream Progressive profile Views",
-	Description: "Real-time streaming enables API consumers to listen for Progressive profile Views as it created/updated as part of the Journey; these may be transformed, value-added/enriched, and ready to be consumed or forwarded to another destination. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
+	Description: "Real-time streaming enables API consumers to listen for Progressive profile Views as it created/updated as part of the Journey; these may be transformed, value-added/enriched, and ready to be consumed or forwarded to another destination. \n\nRole and Scope: Requires id full admin role with cjds:admin_org_write or cjds:admin_org_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/progressive-profile-view/stream/workspace-id/{workspaceId}/identity/{identity}/template-id/{templateId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "(Required) Identity to search Progressive Profile View for. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
-		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "(Required) Template ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "Identity to search Progressive Profile View for. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 }
 
@@ -6042,15 +6069,15 @@ var CcGetV1ApiProgressiveProfileViewStreamWorkspaceIdByWorkspaceIdIdentityByIden
 var CcGetV1ApiEventsWorkspaceIdByWorkspaceId = &Operation{
 	ID: "CcGetV1ApiEventsWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "get-historic-events",
 	Summary:     "Historic Journey Events",
-	Description: "Getting Historic Customer Journey Events from Pinot. These events are append-only, immutable data ledger that can be queried to retrieve snapshot of latest events that moment in time or historically to play-back events as they occurred to understand or analyze Journeys using ML/AI models. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes ",
+	Description: "Getting Historic Customer Journey Events from Pinot. These events are append-only, immutable data ledger that can be queried to retrieve snapshot of latest events that moment in time or historically to play-back events as they occurred to understand or analyze Journeys using ML/AI models. \n\nRole and Scope: Requires id full admin role with cjds:admin_org_write or cjds:admin_org_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/events/workspace-id/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "identity", In: InQuery, Flag: "identity", Usage: "Identity to search events for. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
 		{Name: "sortBy", In: InQuery, Flag: "sort-by", Usage: "sort By Field"},
 		{Name: "sort", In: InQuery, Flag: "sort", Usage: "sort direction"},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this  [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
-		{Name: "data", In: InQuery, Flag: "data", Usage: "Optional filter on data filed which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this  [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this  [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "data", In: InQuery, Flag: "data", Usage: "Optional filter on data filed which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this  [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
 		{Name: "page", In: InQuery, Flag: "page", Usage: "Index of the page of results to be fetched.\n\nResults are returned in blocks of pageSize elements. This parameter specifies which page number to retrieve.The page numbering starts with 0."},
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Number of items to be displayed on a page."},
 	},
@@ -6061,13 +6088,13 @@ var CcGetV1ApiEventsWorkspaceIdByWorkspaceId = &Operation{
 var CcGetV1ApiEventsStreamWorkspaceIdByWorkspaceIdIdentityByIdentity = &Operation{
 	ID: "CcGetV1ApiEventsStreamWorkspaceIdByWorkspaceIdIdentityByIdentity", Area: "cc", Group: "journey", Command: "stream-events-identity",
 	Summary:     "Stream Events By Identity",
-	Description: "Real-time streaming enables API consumers to listen for events as it arrives as part of the Journey; these may be transformed, value-added/enriched, and ready to be consumed or forwarded to another destination. Optionally accepts filter and data parameters slice/dice further. It  requires the appropriate cjds:admin_org_read or cjds:admin_org_write scopes or cjp:config_read or cjp:config_write scopes",
+	Description: "Real-time streaming enables API consumers to listen for events as it arrives as part of the Journey; these may be transformed, value-added/enriched, and ready to be consumed or forwarded to another destination. Optionally accepts filter and data parameters slice/dice further. \n\nRole and Scope: Requires id full admin role with cjds:admin_org_write or cjds:admin_org_read scope. Or requires any role with cjp:user, cjp:config_write or cjp:config_read scope.",
 	Method:      "GET", Host: HostCC, Path: "/v1/api/events/stream/workspace-id/{workspaceId}/identity/{identity}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "(Required) Person Identity. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
-		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this  [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
-		{Name: "data", In: InQuery, Flag: "data", Usage: "Optional filter on data filed which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/docs/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
+		{Name: "identity", In: InPath, Flag: "identity", Required: true, Usage: "Person Identity. \n\n In case the identity contains non-uri-encodable characters, eg: '+', '>' etc, you can URL-encode the same and then pass it as parameter."},
+		{Name: "filter", In: InQuery, Flag: "filter", Usage: "Optional filter which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this  [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
+		{Name: "data", In: InQuery, Flag: "data", Usage: "Optional filter on data filed which can be applied to the elements to be fetched.\n\nThis parameter uses the RSQL query syntax, a URI-friendly format for expressing criteria for filtering REST entities. For more information about RSQL in general, see [this reference](https://developer.here.com/documentation/data-client-library/dev_guide/client/rsql.html). For a list of supported operators, see this [syntax guide](https://github.com/perplexhub/rsql-jpa-specification#rsql-syntax-reference)."},
 	},
 }
 
@@ -6075,10 +6102,10 @@ var CcGetV1ApiEventsStreamWorkspaceIdByWorkspaceIdIdentityByIdentity = &Operatio
 var CcPostPublishV1ApiEvent = &Operation{
 	ID: "CcPostPublishV1ApiEvent", Area: "cc", Group: "journey", Command: "event-posting",
 	Summary:     "Journey Event Posting",
-	Description: "Journey Event Posting Api.API accepts events that describe what occurred, when, and by whom on every interaction across touch points and applications. Data Ingestion is based on Cloud Events specification for describing event data in a common way. API accepts data in the form of POST with support for Header based authorization. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
+	Description: "Journey Event Posting API accepts events that describe what occurred, when, and by whom on every interaction across touch points and applications. Data Ingestion is based on Cloud Events specification for describing event data in a common way. API accepts data in the form of POST with support for Header based authorization. \n\nRole and Scope: Requires id full admin role with cjds:admin_org_write or any role with cjp:config_write scope.",
 	Method:      "POST", Host: HostCC, Path: "/publish/v1/api/event",
 	Params: []Param{
-		{Name: "workspaceId", In: InQuery, Flag: "workspace-id", Usage: "(Required) Workspace ID"},
+		{Name: "workspaceId", In: InQuery, Flag: "workspace-id", Usage: "Workspace ID"},
 	},
 	Body: &Body{Example: "{\n  \"data\": {\n    \"agentId\": \"<string>\",\n    \"destination\": \"<string>\",\n    \"profileType\": \"<string>\",\n    \"currentState\": \"<string>\",\n    \"idleCodeId\": \"<string>\",\n    \"createdTime\": \"<string>\"\n  },\n  \"datacontenttype\": \"<string>\",\n  \"id\": \"<string>\",\n  \"identity\": \"<string>\",\n  \"identitytype\": \"<string>\",\n  \"source\": \"<string>\",\n  \"specversion\": \"<string>\",\n  \"type\": \"<string>\",\n  \"time\": \"<string>\",\n  \"previousidentity\": \"<string>\"\n}"},
 }
@@ -6134,7 +6161,7 @@ var CcGetV1OrganizationByOrgIdGetValidCampaignTimes = &Operation{
 var CcPostV1CapturesQuery = &Operation{
 	ID: "CcPostV1CapturesQuery", Area: "cc", Group: "captures", Command: "list",
 	Summary:     "List Captures",
-	Description: "Retrieve a list of Captures given a set of task IDs.\n\n### Captures Availability\n\nNot all tasks will have captures by default and they will be available based on the organization's configurations and retention policy. Querying closed tasks is recommended, as open tasks may return incomplete data.\n\nTranscripts retrieved through this API are post-interaction artifacts.\n- For voice, transcripts are available when at least one transcript based configuration/feature is enabled such as Auto CSAT, Agent Well Being, Call Drop Summary, Topics Analytics.\n\n- For digital channels such as Chat, Email, Social, Work Item, and Custom Messaging, transcripts are generated from the conversation messages. Please refer [guide for digital transcripts](/docs/guide-for-digital-transcripts) for more details\n\n### URL Expiry\n\nThe maximum duration of validity of pre signed URL or default value when no value is passed for urlExpiration is 60 minutes.\n\n### Authentication & Authorization\n\nThis API requires a valid bearer token. The caller must satisfy the scope and role requirements for one of the following:\n\n#### Service App\n- **Required Scope:** `cjp:config_read`\n- The `orgId` must be provided in the request body and must match the token's org.\n- For service app setup, refer to [Contact Center Service Apps](/docs/contact-center-service-apps).\n\n#### Org Admin\n- **Required Scopes:** `Identity:SCIM` and `Identity:Organization`\n- **Required Role (one of):** `id_full_admin`, `id_readonly_admin`, `cjp.admin`, or `atlas-portal.partner.provision_admin`\n- The user must belong to the organization being queried. If `orgId` is provided in the request body, it must match the token's org. If `orgId` is omitted, it is inferred from the token.\n\n#### Partner Admin\n- **Required Scope:** `Identity:SCIM` for the managed org\n- **Required Role:** `atlas-portal.partner.salesadmin`\n- The org ID must be included in the managed org list. This is accomplished by adding the org to the `Managed customer orgs` list in control hub.\n\n#### Supervisor\n- **Required Role:** `cjp.supervisor`\n- The user must belong to the organization being queried. If `orgId` is provided in the request body, it must match the token's org. If `orgId` is omitted, it is inferred from the token.\n\n**Note:** Please refer to the contact center setup documentation for the configuration details.\n\n",
+	Description: "Retrieve a list of Captures given a set of task IDs.\n\n### Captures Availability\n\nNot all tasks will have captures by default and they will be available based on the organization's configurations and retention policy. Querying closed tasks is recommended, as open tasks may return incomplete data.\n\nTranscripts retrieved through this API are post-interaction artifacts.\n- For voice transcripts are available when at least one transcript based configuration/feature is enabled such as Auto CSAT, Agent Well Being, Call Drop Summary, Topics Analytics, Real Time Transcription etc. Please refer the [guide to get started with the transcripts](/docs/guide-for-contact-center-transcripts).\n\n- For digital channels such as Chat, Email, Social, Work Item, and Custom Messaging, transcripts are generated from the conversation messages. Please refer [guide for digital transcripts](/docs/guide-for-digital-transcripts) for more details\n\n### URL Expiry\n\nThe maximum duration of validity of pre signed URL or default value when no value is passed for urlExpiration is 60 minutes.\n\n### Authentication & Authorization\n\nThis API requires a valid bearer token. The caller must satisfy the scope and role requirements for one of the following:\n\n#### Service App\n- **Required Scope:** `cjp:config_read`\n- The `orgId` must be provided in the request body and must match the token's org.\n- For service app setup, refer to [Contact Center Service Apps](/docs/contact-center-service-apps).\n\n#### Org Admin\n- **Required Scopes:** `Identity:SCIM` and `Identity:Organization`\n- **Required Role (one of):** `id_full_admin`, `id_readonly_admin`, `cjp.admin`, or `atlas-portal.partner.provision_admin`\n- The user must belong to the organization being queried. If `orgId` is provided in the request body, it must match the token's org. If `orgId` is omitted, it is inferred from the token.\n\n#### Partner Admin\n- **Required Scope:** `Identity:SCIM` for the managed org\n- **Required Role:** `atlas-portal.partner.salesadmin`\n- The org ID must be included in the managed org list. This is accomplished by adding the org to the `Managed customer orgs` list in control hub.\n\n#### Supervisor\n- **Required Role:** `cjp.supervisor`\n- The user must belong to the organization being queried. If `orgId` is provided in the request body, it must match the token's org. If `orgId` is omitted, it is inferred from the token.\n\n**Note:** Please refer to the contact center setup documentation for the configuration details.\n\n",
 	Method:      "POST", Host: HostCC, Path: "/v1/captures/query",
 	Body: &Body{Example: "{\n  \"query\": {\n    \"taskIds\": [\n      \"<uuid>\",\n      \"<uuid>\"\n    ],\n    \"orgId\": \"<string>\",\n    \"urlExpiration\": \"<integer>\",\n    \"includeSegments\": \"<boolean>\",\n    \"includeVARecordings\": \"<boolean>\",\n    \"includeScreenRecordings\": \"<boolean>\",\n    \"includeAllDigitalVersions\": \"<boolean>\"\n  }\n}"},
 }
@@ -6143,13 +6170,14 @@ var CcPostV1CapturesQuery = &Operation{
 var CcGetFlowStoreByOrgIdProjectByProjectIdFlowsByFlowIdExport = &Operation{
 	ID: "CcGetFlowStoreByOrgIdProjectByProjectIdFlowsByFlowIdExport", Area: "cc", Group: "flow", Command: "export-legacy",
 	Summary:     "Export a Flow or Subflow",
-	Description: "Returns the exported flow/subflow in response.\n\nScope: `cjp:config_read`. Roles: [`Organizational Full Admin`, `Supervisor`, `Contact Center Service Admin`, `User Admin`]",
+	Description: "**Deprecated.** Use the Flow export endpoint (`GET /flow-store/{orgId}/project/{projectId}/v2/flows/{flowId}:export`, operationId `exportFlowV2`) instead. The V1 Flow APIs operate on the raw FDL format and will continue to function but will not receive new features.\n\nReturns the exported flow/subflow in response, including associated channel metadata used to preserve channel-specific activity behavior during export and re-import.\n\nScope: `cjp:config_read`. Roles: [`Organizational Full Admin`, `Supervisor`, `Contact Center Service Admin`, `User Admin`]",
 	Method:      "GET", Host: HostCC, Path: "/flow-store/{orgId}/project/{projectId}/flows/{flowId}:export",
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
-		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true},
+		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "ID of the flow/subflow to export."},
 		{Name: "version", In: InQuery, Flag: "version", Usage: "Version ID. Possible values are 'draft', 'latest' or version ID like '64b92c004ccd9f3d1c680709'. Defaulted to 'latest'."},
+		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 	},
 }
 
@@ -6157,13 +6185,14 @@ var CcGetFlowStoreByOrgIdProjectByProjectIdFlowsByFlowIdExport = &Operation{
 var CcPostFlowStoreByOrgIdProjectByProjectIdFlowsImport = &Operation{
 	ID: "CcPostFlowStoreByOrgIdProjectByProjectIdFlowsImport", Area: "cc", Group: "flow", Command: "import-legacy",
 	Summary:     "Import a Flow or Subflow",
-	Description: "Returns the imported flow/subflow in response.\n\nScope: `cjp:config_write`. Roles: [`Organizational Full Admin`, `Supervisor`, `Contact Center Service Admin`, `User Admin`]",
+	Description: "**Deprecated.** Use the Flow import endpoint (`POST /flow-store/{orgId}/project/{projectId}/v2/flows:import`, operationId `importFlowV2`) instead. The V1 Flow APIs operate on the raw FDL format and will continue to function but will not receive new features.\n\nReturns the imported flow/subflow in response.\n\nScope: `cjp:config_write`. Roles: [`Organizational Full Admin`, `Supervisor`, `Contact Center Service Admin`, `User Admin`]",
 	Method:      "POST", Host: HostCC, Path: "/flow-store/{orgId}/project/{projectId}/flows:import",
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
 		{Name: "overwrite", In: InQuery, Flag: "overwrite", Usage: "Determines whether to overwrite the existing flow or not. Possible values: yes/no."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
+		{Name: "associatedRcs", In: InQuery, Flag: "associated-rcs", Usage: "IDs of Resource Collections to associate with the imported flow."},
 	},
 	Upload: &Upload{Parts: []Part{
 		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the flow in the legacy format, as flow export-legacy writes it"},
@@ -6201,7 +6230,7 @@ var CcPostByOrgIdProjectByProjectIdFlowsByFlowIdPublish = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
-		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true},
+		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "ID of the flow/subflow to publish."},
 		{Name: "skipValidation", In: InQuery, Flag: "skip-validation", Usage: "If true, the flow's pre-publish validation is skipped. Use with care."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 		{Name: "TrackingId", In: InHeader, Flag: "tracking-id", Usage: "ID for tracking."},
@@ -6221,7 +6250,7 @@ var CcPostByOrgIdProjectByProjectIdFlowsByFlowIdLock = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
-		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true},
+		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "Flow ID."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 	},
 }
@@ -6235,7 +6264,7 @@ var CcPostByOrgIdProjectByProjectIdFlowsByFlowIdUnlock = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
-		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true},
+		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "Flow ID."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 	},
 }
@@ -6323,7 +6352,7 @@ var CcGetByOrgIdProjectByProjectIdV2FlowsByFlowIdValidate = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
-		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true},
+		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "Flow ID."},
 		{Name: "versionId", In: InQuery, Flag: "version-id", Usage: "Version to validate. Use 'draft' for the current draft, or a specific version ObjectId."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 	},
@@ -6338,7 +6367,7 @@ var CcGetByOrgIdProjectByProjectIdV2FlowsByFlowIdExport = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
-		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true},
+		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "Flow ID."},
 		{Name: "version", In: InQuery, Flag: "version", Usage: "Version to export. Use 'latest' for the most recent published version, 'draft' for the working copy, or a specific version ObjectId."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 	},
@@ -7655,7 +7684,7 @@ var CcPostV1ByOrgIdFunctionsByIdUnlock = &Operation{
 	Method:      "POST", Host: HostCC, Path: "/v1/{orgId}/functions/{id}:unlock",
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
-		{Name: "id", In: InPath, Flag: "id", Required: true},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Custom function ID."},
 	},
 }
 
@@ -7667,7 +7696,7 @@ var CcPostV1ByOrgIdFunctionsByIdLock = &Operation{
 	Method:      "POST", Host: HostCC, Path: "/v1/{orgId}/functions/{id}:lock",
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
-		{Name: "id", In: InPath, Flag: "id", Required: true},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Custom function ID."},
 	},
 }
 
@@ -7692,7 +7721,7 @@ var CcPostV1ByOrgIdFunctionsByIdPublish = &Operation{
 	Method:      "POST", Host: HostCC, Path: "/v1/{orgId}/functions/{id}:publish",
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
-		{Name: "id", In: InPath, Flag: "id", Required: true},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Custom function ID."},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "tags", Flag: "tags", Type: "[]string"},
@@ -7708,7 +7737,7 @@ var CcPostV1ByOrgIdFunctionsByIdExport = &Operation{
 	Method:      "POST", Host: HostCC, Path: "/v1/{orgId}/functions/{id}:export",
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
-		{Name: "id", In: InPath, Flag: "id", Required: true},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Custom function ID."},
 		{Name: "versionOrTag", In: InQuery, Flag: "version-or-tag", Usage: "Version number or publish tag of the source code to export. If omitted, the latest published version is exported."},
 	},
 }
@@ -8035,7 +8064,7 @@ var CcGetV1UsageReportsResourceTypes = &Operation{
 var CcPostV1UsageReports = &Operation{
 	ID: "CcPostV1UsageReports", Area: "cc", Group: "usage-reports", Command: "create",
 	Summary:     "Create usage report",
-	Description: "Creates a new usage report for the specified organization, resource type,\nand date range. The report is generated asynchronously in the background.\n\nA single **usage report (reportId)** is always created for each request.\nDepending on the requested date range, the report may contain **one or more\nreport files**, each representing a sub-range of the overall time period.\n\nWhen the requested date range spans **more than 30 days**, the overall range\nis **automatically split by natural calendar months**, and **multiple report\nfiles** are generated under the same report.\n\n**Examples:**\n\n- Requested range: `2025-12-23` ~ `2026-03-20`\n  - Generated result:\n    - Report ID: single report\n    - Report files:\n      - `2025-12-23` ~ `2025-12-31`\n      - `2026-01-01` ~ `2026-01-31`\n      - `2026-02-01` ~ `2026-02-28`\n      - `2026-03-01` ~ `2026-03-20`\n\n- Requested range: `2025-12-23` ~ `2026-01-21`\n  - Generated result:\n    - Report ID: single report\n    - Report files:\n      - `2025-12-23` ~ `2026-01-21`\n\n**Important Notes:**\n- Only one usage report can be processed at a time for the same organization.\n  If there is an ongoing report, new report creation requests will be rejected.\n",
+	Description: "Creates a new usage report for the specified organization, resource type,\nand date range. The report is generated asynchronously in the background.\n\nA single **usage report (reportId)** is always created for each request.\nDepending on the requested date range, the report may contain **one or more\nreport files**, each representing a sub-range of the overall time period.\n\nWhen the requested date range spans **more than 30 days**, the overall range\nis **automatically split by natural calendar months**, and **multiple report\nfiles** are generated under the same report.\n\n**Examples:**\n\n- Requested range: **`2025-12-23`** ~ **`2026-03-20`**\n  - Generated result:\n    - Report ID: single report\n    - Report files:\n      - **`2025-12-23`** ~ **`2025-12-31`**\n      - **`2026-01-01`** ~ **`2026-01-31`**\n      - **`2026-02-01`** ~ **`2026-02-28`**\n      - **`2026-03-01`** ~ **`2026-03-20`**\n- Requested range: **`2025-12-23`** ~ **`2026-01-21`**\n  - Generated result:\n    - Report ID: single report\n    - Report files:\n      - **`2025-12-23`** ~ **`2026-01-21`**\n\n**Concurrent file-generation limit:**\n\n- The concurrency check is calculated by **report file**, not by usage report or `reportId`.\n- Each item in `reportFiles[]` requires a separate file-generation task and counts as one\n  active task while it is `queued` or `in progress`. Tasks in terminal states no longer\n  count toward the limit.\n- At request time, the service counts all active report-file generation tasks for the same\n  organization across all reports. A report with four active files and another report with\n  three active files count as **7 active tasks**, not 2 reports.\n- The service checks the existing active task count **before creating the new report**.\n  If this count is below 10, the request passes this concurrency check even when the new\n  report creates enough files to bring the total above 10. The new report's files are\n  not added to the count used for this check.\n\n**Example:**\n\n- Requested range: **`2025-01-01`** ~ **`2025-12-31`**\n  - Existing active file-generation tasks: **0**\n  - Generated result:\n    - Request: **accepted**\n    - Report ID: single report\n    - Report files: **12 monthly report files**, one per calendar month\n    - File-generation tasks created: **12**\n    - Active tasks after creation: **12**, exceeding the threshold of 10\n  - Subsequent report creation requests:\n    - Existing active tasks **10 or more**: rejected with **HTTP 429**\n    - Existing active tasks **below 10**: allowed by the concurrency check\n",
 	Method:      "POST", Host: HostCC, Path: "/v1/usage-reports",
 	Body: &Body{Fields: []BodyField{
 		{Name: "resourceType", Flag: "resource-type", Type: "string"},
@@ -8798,7 +8827,7 @@ var CcPostApiV1KbDocumentsByDocumentIdApproveIngestion = &Operation{
 var CcPostAdminV1ApiWorkspace = &Operation{
 	ID: "CcPostAdminV1ApiWorkspace", Area: "cc", Group: "journey", Command: "",
 	Summary:     "Create Workspace",
-	Description: "Create Workspace in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
+	Description: "Create Workspace in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope.It requires the appropriate cjds:admin_org_write or cjp:config_write scopes",
 	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/workspace",
 	Params: []Param{
 		{Name: "organizationId", In: InQuery, Flag: "organization-id", OrgUUID: true, Usage: "Organization ID"},
@@ -8806,27 +8835,5 @@ var CcPostAdminV1ApiWorkspace = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "name", Flag: "name", Type: "string"},
-	}},
-}
-
-// CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId is "Creates or merges aliases to an Individual in JDS.": POST /admin/v1/api/person/merge-identities/workspace-id/{workspaceId}.
-// It has the parameters of every listing of the route, and is not a CLI command.
-var CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId = &Operation{
-	ID: "CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId", Area: "cc", Group: "journey", Command: "",
-	Summary:     "Creates or merges aliases to an Individual in JDS.",
-	Description: "Merges one/more aliases in JDS. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope",
-	Method:      "POST", Host: HostCC, Path: "/admin/v1/api/person/merge-identities/workspace-id/{workspaceId}",
-	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "firstName", Flag: "first-name", Type: "string"},
-		{Name: "lastName", Flag: "last-name", Type: "string"},
-		{Name: "phone", Flag: "phone", Type: "[]string"},
-		{Name: "email", Flag: "email", Type: "[]string"},
-		{Name: "temporaryId", Flag: "temporary-id", Type: "[]string"},
-		{Name: "customerId", Flag: "customer-id", Type: "[]string"},
-		{Name: "override", Flag: "override", Type: "bool"},
-		{Name: "socialId", Flag: "social-id", Type: "[]string"},
 	}},
 }

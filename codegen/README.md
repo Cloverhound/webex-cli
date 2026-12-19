@@ -4,6 +4,10 @@ Run `make codegen` from the repository root to extract API specifications, gener
 
 Generated files in the six command area packages must not be edited by hand. Change `generate_cli.py` for generation behavior or use `custom_*.go` with the generator skip lists for handwritten request implementations.
 
+## OpenAPI specs
+
+`download_specs.py` fetches Cisco's OpenAPI specs from `public-spec/` of github.com/webex/webex-openapi-specs into `openapi/`, all at one commit, which `openapi/SOURCE.json` records; `make download` takes the newest. `extract_api_spec.py` combines them with the collections route by route: Postman names and groups the commands, OpenAPI gives the descriptions and adds parameters, headers and body fields, and a route only OpenAPI has becomes a new command. Nothing a collection gives is removed, so existing flags stay. `compare_sources.py` reports where the two sources differ.
+
 ## Supplemental collections
 
 APIs that Cisco has not published in Postman are described by hand in [`supplemental/`](supplemental/README.md). Each one joins the downloaded collection its `info.name` names and is regenerated with it, while `make download` leaves the folder alone. A route that a downloaded collection also documents is taken from the download.

@@ -295,6 +295,8 @@ webex device hot-desk delete-session --session-id <id>
 | Command | Flags |
 |---|---|
 | `list-sessions` | `--org-id`, `--person-id`, `--workspace-id` |
+| `get-session` | `--session-id` *(required)* |
+| `create-session` | `--workspace-id`, `--person-id`, `--session-end-time`, `--body`, `--body-file` |
 | `delete-session` | `--session-id` *(required)* |
 
 ### workspace-locations
@@ -331,7 +333,7 @@ webex device hot-desk delete-session --session-id <id>
 | Command | Flags |
 |---|---|
 | `list` | `--org-id`, `--location-id`, `--workspace-location-id`, `--floor-id`, `--display-name`, `--capacity`, `--type`, `--start`, `--max`, `--calling`, `--supported-devices`, `--calendar`, `--device-hosted-meetings-enabled`, `--device-platform`, `--health-level`, `--include-devices`, `--include-capabilities`, `--planned-maintenance`, `--custom-attribute` |
-| `get` | `--workspace-id` *(required)*, `--include-devices` |
+| `get` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
 | `get-capabilities` | `--workspace-id` *(required)* |
 | `get-2` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
 | `create` | `--body` *(example in `--help`)*, `--body-file` |

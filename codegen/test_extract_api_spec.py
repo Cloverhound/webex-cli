@@ -4,7 +4,10 @@ import os
 import tempfile
 import unittest
 
-from extract_api_spec import example_list, extract_endpoint, load_collections
+from extract_api_outline import dedup_commands
+from extract_api_spec import (
+    add_openapi_operations, example_list, extract_endpoint, load_collections, merge_openapi,
+)
 
 
 def collection(name, folders):
@@ -122,6 +125,102 @@ class ExampleListTest(unittest.TestCase):
     def test_first_success_example_is_used(self):
         self.assertEqual(example_list([{'code': 400, 'body': '{"errors": []}'},
                                        {'code': 200, 'body': '{"items": []}'}]), {'items': 'items'})
+
+
+def spec(paths, schemas=None):
+    return {'openapi': '3.0.0', 'paths': paths, 'components': {'schemas': schemas or {}}}
+
+
+def postman_endpoint(method, path, command, query=(), body=None):
+    return {'original_name': command, 'command': command, 'aliases': [], 'method': method, 'path': path,
+            'version': 0, 'path_params': [{'name': s.split('}')[0], 'description': ''} for s in path.split('{')[1:]],
+            'query_params': [{'name': q, 'description': ''} for q in query],
+            'body_fields': body or [], 'complex_body': False, 'has_body': body is not None,
+            'description': '', 'scopes': [], 'response_code': 200, 'example_list': None, 'extra_headers': []}
+
+
+class OpenAPIMergeTest(unittest.TestCase):
+    """How a route both sources have takes its request from OpenAPI."""
+
+    def test_openapi_adds_and_describes_without_removing_or_retyping(self):
+        pm = postman_endpoint('PUT', '/things/{thingId}', 'update', query=['legacy'],
+                              body=[{'name': 'name', 'type': 'string'}, {'name': 'count', 'type': 'string'}])
+        doc = spec({'/things/{thingId}': {'put': {
+            'description': 'Updates a thing.',
+            'parameters': [{'name': 'thingId', 'in': 'path', 'description': 'The thing.'},
+                           {'name': 'orgId', 'in': 'query', 'description': 'The org.'},
+                           {'name': 'thingDTO', 'in': 'query', 'schema': {'type': 'object'}}],
+            'requestBody': {'content': {'application/json': {'schema': {'type': 'object', 'properties': {
+                'name': {'type': 'string'}, 'count': {'type': 'integer'}, 'enabled': {'type': 'boolean'}}}}}},
+        }}})
+        additions, tags = merge_openapi('Webex Cloud Calling', [{'endpoints': [pm]}], doc)
+        self.assertEqual(additions, [])
+        self.assertEqual(pm['description'], 'Updates a thing.')
+        self.assertEqual(pm['path_params'][0]['description'], 'The thing.')
+        self.assertEqual([q['name'] for q in pm['query_params']], ['legacy', 'orgId'])
+        self.assertEqual(pm['body_fields'], [{'name': 'name', 'type': 'string'}, {'name': 'count', 'type': 'string'},
+                                             {'name': 'enabled', 'type': 'bool'}])
+
+    def test_contact_center_adds_no_other_version_of_a_route(self):
+        pm = postman_endpoint('GET', '/organization/{orgid}/v2/team', 'list')
+        pm['version'] = 2
+        doc = spec({'/organization/{orgid}/team': {'get': {}},
+                    '/organization/{orgid}/team/{id}': {'patch': {}}})
+        additions, _ = merge_openapi('Webex Contact Center', [{'endpoints': [pm]}], doc)
+        self.assertEqual([(e['method'], e['path']) for _, e in additions], [('PATCH', '/organization/{orgid}/team/{id}')])
+
+
+class OpenAPIAdditionsTest(unittest.TestCase):
+    """Where an operation only OpenAPI has goes, and what it is called."""
+
+    def folders(self):
+        return [
+            {'group': 'call-controls', 'original_folders': ['Call Controls'], 'aliases': [], 'endpoints': [
+                postman_endpoint('POST', '/telephony/calls/hold', 'hold')]},
+            {'group': 'call-controls-for-me', 'original_folders': [], 'aliases': [], 'endpoints': [
+                postman_endpoint('POST', '/telephony/calls/members/me/dial', 'dial')]},
+            {'group': 'voicemail', 'original_folders': ['Voice Messages'], 'aliases': [], 'endpoints': [
+                postman_endpoint('GET', '/telephony/voiceMessages', 'list-messages')]},
+        ]
+
+    def add(self, folders, operations, tags=None):
+        additions = [(tag, postman_endpoint(method, path, summary)) for tag, method, path, summary in operations]
+        add_openapi_operations('Webex Cloud Calling', folders, additions, tags or {})
+        return {(f['group'], e['command']): (e['method'], e['path']) for f in folders for e in f['endpoints']}
+
+    def test_names_never_replace_existing_ones(self):
+        commands = self.add(self.folders(), [
+            ('Call Controls', 'POST', '/telephony/calls/members/{memberId}/hold', 'Hold'),
+            ('Voice Messages', 'GET', '/telephony/voiceMessages/members/me/voiceMessages', 'List Messages'),
+            ('Voice Messages', 'GET', '/telephony/voiceMessages/other', 'List Messages'),
+        ], tags={'GET /telephony/voiceMessages': 'Voice Messages'})
+        self.assertEqual(commands[('call-controls', 'hold')], ('POST', '/telephony/calls/hold'))
+        self.assertEqual(commands[('call-controls', 'hold-member-id')][1], '/telephony/calls/members/{memberId}/hold')
+        self.assertEqual(commands[('voicemail', 'list-messages-me')][1], '/telephony/voiceMessages/members/me/voiceMessages')
+        self.assertEqual(commands[('voicemail', 'list-messages-2')][1], '/telephony/voiceMessages/other')
+
+    def test_a_path_prefix_places_the_users_own_call_controls(self):
+        commands = self.add(self.folders(), [('Call Controls', 'POST', '/telephony/calls/members/me/hold', 'Hold')])
+        self.assertEqual(commands[('call-controls-for-me', 'hold')][1], '/telephony/calls/members/me/hold')
+
+    def test_a_new_tag_is_a_new_group_and_a_known_route_is_not_added(self):
+        folders = self.folders()
+        commands = self.add(folders, [('Webhook Interest Registrations', 'GET', '/telephony/webhookInterestRegistrations', 'Get'),
+                                      ('Call Controls', 'POST', '/telephony/calls/hold', 'Hold')])
+        self.assertIn(('webhook-interest-registrations', 'get'), commands)
+        self.assertEqual(len(folders[0]['endpoints']), 1)
+
+
+class DedupCommandsTest(unittest.TestCase):
+    def names(self, commands):
+        return [e['command'] for e in dedup_commands([{'command': c} for c in commands])]
+
+    def test_a_repeated_name_gets_a_number(self):
+        self.assertEqual(self.names(['get', 'get', 'get']), ['get', 'get-2', 'get-3'])
+
+    def test_the_number_given_is_never_a_name_in_use(self):
+        # Two merged folders that both list "get" and "get-2".
+        self.assertEqual(self.names(['get', 'get-2', 'get', 'get-2']), ['get', 'get-2', 'get-3', 'get-2-2'])
 
 
 if __name__ == '__main__':

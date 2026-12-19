@@ -5,6 +5,7 @@ build:
 
 download:
 	cd codegen && python3 download_collections.py
+	cd codegen && python3 download_specs.py
 
 codegen:
 	cd codegen && python3 extract_api_spec.py

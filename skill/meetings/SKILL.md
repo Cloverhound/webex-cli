@@ -285,6 +285,7 @@ Service apps with group meeting access can use `meetings list-group`, `meetings 
 | `admit` | `--body` *(example in `--help`)*, `--body-file` |
 | `call-out-sip` | `--address`, `--display-name`, `--meeting-id`, `--meeting-number`, `--address-type`, `--invitation-correlation-id`, `--body`, `--body-file` |
 | `cancel-calling-out-sip` | `--participant-id`, `--body`, `--body-file` |
+| `control-closed-captions` | `--action`, `--meeting-id`, `--meeting-number`, `--web-link`, `--device-url`, `--participant-id`, `--body`, `--body-file` |
 | `update` | `--participant-id` *(required)*, `--muted`, `--admit`, `--expel`, `--body`, `--body-file` |
 
 ### meeting-polls

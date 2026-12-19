@@ -779,10 +779,10 @@ var MessagingDeleteWebhooksByWebhookId = &Operation{
 var MessagingGetHdsTestResultsNodesByNodeIdNetworkTest = &Operation{
 	ID: "MessagingGetHdsTestResultsNodesByNodeIdNetworkTest", Area: "messaging", Group: "hds", Command: "get-test-results-node",
 	Summary:     "Get test results for HDS node",
-	Description: "Get the latest results of the network tests triggered for a single HDS node. The test results are generated as part of the Network Test execution on the node. The network tests include the Bandwidth Test, DNS Resolution Test, and HTTPS Connectivity Test.\n The results from the latest test run are provided, covering up to the past 90 days if available.\nTo obtain the Node ID needed for this API, use the [Get cluster details API](</docs/api/v1/hds/get-cluster-details>)",
+	Description: "Get the latest results of the network tests triggered for a single Hybrid Data Security node. The test results are generated as part of the Network Test execution on the node. The network tests include the Bandwidth Test, DNS Resolution Test, and HTTPS Connectivity Test.\n The results from the latest test run are provided, covering up to the past 90 days if available.\nTo obtain the Node ID needed for this API, use the [Get cluster details API](</docs/api/v1/hds/get-cluster-details>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/testResults/nodes/{nodeId}/networkTest",
 	Params: []Param{
-		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the HDS node."},
+		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the Hybrid Data Security node."},
 		{Name: "triggerType", In: InQuery, Flag: "trigger-type", Usage: "Trigger type."},
 	},
 }
@@ -791,10 +791,10 @@ var MessagingGetHdsTestResultsNodesByNodeIdNetworkTest = &Operation{
 var MessagingGetHdsClustersByClusterId = &Operation{
 	ID: "MessagingGetHdsClustersByClusterId", Area: "messaging", Group: "hds", Command: "get-cluster",
 	Summary:     "Get cluster details",
-	Description: "Retrieve details for a specific HDS cluster, such as the cluster name, cluster status, upgrade schedule, and HDS nodes in the cluster.\nTo obtain the Cluster ID needed for this API, use the [Get organization details API](</docs/api/v1/hds/get-organization-details>)",
+	Description: "Retrieve details for a specific Hybrid Data Security cluster, such as the cluster name, cluster status, upgrade schedule, and Hybrid Data Security nodes in the cluster.\nTo obtain the Cluster ID needed for this API, use the [Get organization details API](</docs/api/v1/hds/get-organization-details>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/clusters/{clusterId}",
 	Params: []Param{
-		{Name: "clusterId", In: InPath, Flag: "cluster-id", Required: true, Usage: "Unique ID of the HDS cluster."},
+		{Name: "clusterId", In: InPath, Flag: "cluster-id", Required: true, Usage: "Unique ID of the Hybrid Data Security cluster."},
 	},
 }
 
@@ -802,10 +802,10 @@ var MessagingGetHdsClustersByClusterId = &Operation{
 var MessagingGetHdsOrganizationsByOrganizationId = &Operation{
 	ID: "MessagingGetHdsOrganizationsByOrganizationId", Area: "messaging", Group: "hds", Command: "get-org",
 	Summary:     "Get organization details",
-	Description: "Retrieve details for an HDS organization, such as the organization name, type of organization.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
+	Description: "Retrieve details for an Hybrid Data Security organization, such as the organization name, type of organization.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/organizations/{organizationId}",
 	Params: []Param{
-		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the HDS organization."},
+		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the Hybrid Data Security organization."},
 	},
 }
 
@@ -813,10 +813,10 @@ var MessagingGetHdsOrganizationsByOrganizationId = &Operation{
 var MessagingGetHdsNodesByNodeId = &Operation{
 	ID: "MessagingGetHdsNodesByNodeId", Area: "messaging", Group: "hds", Command: "get-node",
 	Summary:     "Get node details",
-	Description: "Retrieve details for a specific HDS node, such as host name, release version, proxy details, deployment and build type, availability details, etc.\nTo obtain the Node ID needed for this API, use the [Get cluster details API](</docs/api/v1/hds/get-cluster-details>)",
+	Description: "Retrieve details for a specific Hybrid Data Security node, such as host name, release version, proxy details, deployment and build type, availability details, etc.\nTo obtain the Node ID needed for this API, use the [Get cluster details API](</docs/api/v1/hds/get-cluster-details>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/nodes/{nodeId}",
 	Params: []Param{
-		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the HDS node"},
+		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the Hybrid Data Security node"},
 	},
 }
 
@@ -846,10 +846,10 @@ var MessagingGetHdsOrganizationsByOrganizationIdMultiTenant = &Operation{
 var MessagingGetHdsClustersByClusterIdAvailability = &Operation{
 	ID: "MessagingGetHdsClustersByClusterIdAvailability", Area: "messaging", Group: "hds", Command: "get-availability-cluster",
 	Summary:     "Get availability details for HDS cluster",
-	Description: "Get the availability details for an HDS cluster, where each segment specifies the start and end times, as well as the number of online, offline, and total nodes within that segment.\nTo obtain the Cluster ID needed for this API, use the [Get organization details API](</docs/api/v1/hds/get-organization-details>)",
+	Description: "Get the availability details for an Hybrid Data Security cluster, where each segment specifies the start and end times, as well as the number of online, offline, and total nodes within that segment.\nTo obtain the Cluster ID needed for this API, use the [Get organization details API](</docs/api/v1/hds/get-organization-details>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/clusters/{clusterId}/availability",
 	Params: []Param{
-		{Name: "clusterId", In: InPath, Flag: "cluster-id", Required: true, Usage: "Unique ID of the HDS cluster."},
+		{Name: "clusterId", In: InPath, Flag: "cluster-id", Required: true, Usage: "Unique ID of the Hybrid Data Security cluster."},
 		{Name: "from", In: InQuery, Flag: "from", Usage: "The start date and time of the requested data in any [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) compliant format. The 'from' value cannot be later than the 'to' value, and it cannot be more than 1 day older than the current date and time."},
 		{Name: "to", In: InQuery, Flag: "to", Usage: "The end date and time of the requested data in any [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) compliant format."},
 	},
@@ -861,10 +861,10 @@ var MessagingGetHdsOrganizationsByOrganizationIdDatabase = &Operation{
 	ID: "MessagingGetHdsOrganizationsByOrganizationIdDatabase", Area: "messaging", Group: "hds", Command: "get-database-config-org",
 	Aliases:     []string{"get-database-org-2"},
 	Summary:     "Get database details for the HDS organization",
-	Description: "Retrieve details of database information for an HDS organization, such as database type and version used.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
+	Description: "Retrieve details of database information for an Hybrid Data Security organization, such as database type and version used.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/organizations/{organizationId}/database",
 	Params: []Param{
-		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the HDS organization"},
+		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the Hybrid Data Security organization"},
 	},
 }
 
@@ -873,10 +873,10 @@ var MessagingGetHdsOrganizationsByOrganizationIdTenants = &Operation{
 	ID: "MessagingGetHdsOrganizationsByOrganizationIdTenants", Area: "messaging", Group: "hds", Command: "list-tenants-org",
 	Aliases:     []string{"get-multi-tenant-org-2"},
 	Summary:     "Get Multi-Tenant HDS organization details",
-	Description: "Retrieve details of Multi-Tenant HDS organization such as Organization Name and ID, CMK state and state of Tenants Organizations.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
+	Description: "Retrieve details of Multi-Tenant Hybrid Data Security organization such as Organization Name and ID, CMK state and state of Tenants Organizations.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/organizations/{organizationId}/tenants",
 	Params: []Param{
-		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the HDS organization."},
+		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the Hybrid Data Security organization."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "tenants", OmitEmpty: true},
 }
@@ -885,10 +885,10 @@ var MessagingGetHdsOrganizationsByOrganizationIdTenants = &Operation{
 var MessagingGetHdsClustersByClusterIdNodes = &Operation{
 	ID: "MessagingGetHdsClustersByClusterIdNodes", Area: "messaging", Group: "hds", Command: "list-nodes-cluster",
 	Summary:     "List nodes for an HDS cluster",
-	Description: "Retrieve a list of all nodes for a specific HDS cluster, including availability, proxy details, deployment type, and release version.\nTo obtain the Cluster ID needed for this API, use the [List clusters for an HDS organization API](</docs/api/v1/hds/list-hds-organization-clusters>)",
+	Description: "Retrieve a list of all nodes for a specific Hybrid Data Security cluster, including availability, proxy details, deployment type, and release version.\nTo obtain the Cluster ID needed for this API, use the [List clusters for an Hybrid Data Security organization API](</docs/api/v1/hds/list-hds-organization-clusters>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/clusters/{clusterId}/nodes",
 	Params: []Param{
-		{Name: "clusterId", In: InPath, Flag: "cluster-id", Required: true, Usage: "Unique ID of the HDS cluster."},
+		{Name: "clusterId", In: InPath, Flag: "cluster-id", Required: true, Usage: "Unique ID of the Hybrid Data Security cluster."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "nodes", OmitEmpty: true},
 }
@@ -897,10 +897,10 @@ var MessagingGetHdsClustersByClusterIdNodes = &Operation{
 var MessagingGetHdsOrganizationsByOrganizationIdClusters = &Operation{
 	ID: "MessagingGetHdsOrganizationsByOrganizationIdClusters", Area: "messaging", Group: "hds", Command: "list-clusters-org",
 	Summary:     "List clusters for an HDS organization",
-	Description: "Retrieve a list of all clusters for a specific HDS organization, including cluster status, release channel, and upgrade schedule details.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
+	Description: "Retrieve a list of all clusters for a specific Hybrid Data Security organization, including cluster status, release channel, and upgrade schedule details.\nTo obtain the Organization ID needed for this API, use the [Organizations API](</docs/api/v1/organizations/list-organizations>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/organizations/{organizationId}/clusters",
 	Params: []Param{
-		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the HDS organization."},
+		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the Hybrid Data Security organization."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "clusters", OmitEmpty: true},
 }
@@ -909,10 +909,10 @@ var MessagingGetHdsOrganizationsByOrganizationIdClusters = &Operation{
 var MessagingGetHdsNodesByNodeIdAlarms = &Operation{
 	ID: "MessagingGetHdsNodesByNodeIdAlarms", Area: "messaging", Group: "hds", Command: "get-alarms-node",
 	Summary:     "Get alarms for an HDS node",
-	Description: "Returns the alarm details for a single HDS node for the provided time range (last 24 hours).\nTo obtain the Node ID needed for this API, use the [List nodes for an HDS cluster API](</docs/api/v1/hds/list-hds-cluster-nodes>)",
+	Description: "Returns the alarm details for a single Hybrid Data Security node for the provided time range (last 24 hours).\nTo obtain the Node ID needed for this API, use the [List nodes for an Hybrid Data Security cluster API](</docs/api/v1/hds/list-hds-cluster-nodes>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/nodes/{nodeId}/alarms",
 	Params: []Param{
-		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the HDS node."},
+		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the Hybrid Data Security node."},
 		{Name: "from", In: InQuery, Flag: "from", Usage: "The start date and time of the requested data in any [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) compliant format."},
 		{Name: "to", In: InQuery, Flag: "to", Usage: "The end date and time of the requested data in any [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) compliant format."},
 	},
@@ -923,10 +923,10 @@ var MessagingGetHdsNodesByNodeIdAlarms = &Operation{
 var MessagingGetHdsNodesByNodeIdResourceUsage = &Operation{
 	ID: "MessagingGetHdsNodesByNodeIdResourceUsage", Area: "messaging", Group: "hds", Command: "get-usage-node",
 	Summary:     "Get resource usage for an HDS node",
-	Description: "Retrieve CPU, memory, and disk resource usage details for a specific HDS node over the requested time range.\nTo obtain the Node ID needed for this API, use the [List nodes for an HDS cluster API](</docs/api/v1/hds/list-hds-cluster-nodes>)",
+	Description: "Retrieve CPU, memory, and disk resource usage details for a specific Hybrid Data Security node over the requested time range.\nTo obtain the Node ID needed for this API, use the [List nodes for an Hybrid Data Security cluster API](</docs/api/v1/hds/list-hds-cluster-nodes>)",
 	Method:      "GET", Host: HostWebex, Path: "/hds/nodes/{nodeId}/resourceUsage",
 	Params: []Param{
-		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the HDS node."},
+		{Name: "nodeId", In: InPath, Flag: "node-id", Required: true, Usage: "Unique ID of the Hybrid Data Security node."},
 		{Name: "from", In: InQuery, Flag: "from", Usage: "The start date and time of the requested data in any [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) compliant format."},
 		{Name: "to", In: InQuery, Flag: "to", Usage: "The end date and time of the requested data in any [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) compliant format."},
 	},

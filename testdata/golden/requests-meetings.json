@@ -3928,6 +3928,64 @@
   ]
  },
  {
+  "command": "meetings participants control-closed-captions",
+  "variant": "all-flags",
+  "args": [
+   "--action=s-action",
+   "--device-url=s-device-url",
+   "--meeting-id=s-meeting-id",
+   "--meeting-number=s-meeting-number",
+   "--participant-id=s-participant-id",
+   "--web-link=s-web-link"
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/meetingParticipants/closeCaptionControls",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"s-action\",\"deviceUrl\":\"s-device-url\",\"meetingId\":\"s-meeting-id\",\"meetingNumber\":\"s-meeting-number\",\"participantId\":\"s-participant-id\",\"webLink\":\"s-web-link\"}"
+   }
+  ]
+ },
+ {
+  "command": "meetings participants control-closed-captions",
+  "variant": "required",
+  "args": null,
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/meetingParticipants/closeCaptionControls",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "meetings participants control-closed-captions",
+  "variant": "body",
+  "args": [
+   "--body={\"golden\":true}"
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/meetingParticipants/closeCaptionControls",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"golden\":true}"
+   }
+  ]
+ },
+ {
   "command": "meetings participants get-meeting",
   "variant": "all-flags",
   "args": [

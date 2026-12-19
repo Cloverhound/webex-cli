@@ -23,6 +23,21 @@ NAMING_OVERRIDES = {
             ('call-controls-for-me', 'list', ()),
         ('call-controls', 'GET', '/telephony/calls/members/me/calls/{callId}'):
             ('call-controls-for-me', 'get', ()),
+        # Routes only the OpenAPI specs have.
+        ('call-controls-for-me', 'POST', '/telephony/calls/members/me/retrieve'):
+            ('call-controls-for-me', 'retrieve', ()),
+        ('call-controls', 'POST', '/telephony/calls/members/{memberId}/retrieve'):
+            ('call-controls', 'retrieve-member-id', ()),
+        ('data-policies', 'GET', '/telephony/config/locations/{locationId}/dataPolicies'):
+            ('data-policies', 'get-location', ()),
+        ('data-policies', 'PUT', '/telephony/config/locations/{locationId}/dataPolicies'):
+            ('data-policies', 'update-location', ()),
+        ('data-policies', 'GET', '/telephony/config/dataPolicies/regions'):
+            ('data-policies', 'list-regions', ()),
+        ('user-call', 'GET', '/telephony/config/people/{personId}/executive'):
+            ('user-call', 'get-executive-settings-person', ()),
+        ('user-call', 'PUT', '/telephony/config/people/{personId}/executive'):
+            ('user-call', 'update-executive-settings-person', ()),
     },
     'Webex Contact Center': {
         ('flow', 'GET', '/flow-store/{orgId}/project/{projectId}/flows/{flowId}:export'): ('flow', 'export-legacy', ()),
@@ -344,6 +359,13 @@ RELEASED_ID_ALIASES = {
 
 # Place user-facing commands by product while retaining upstream collections.
 COLLECTION_MOVES = {("Webex Admin", "metrics"): "Webex Cloud Calling"}
+
+# The group a route only the OpenAPI specs have joins, by the start of its path,
+# where its tag would put it elsewhere. Commands for the signed-in user's own
+# calls are in call-controls-for-me, as the overrides above place them.
+OPENAPI_ROUTE_GROUPS = {
+    "Webex Cloud Calling": {"/telephony/calls/members/me/": "call-controls-for-me"},
+}
 
 # Drop these duplicate source requests in favor of the listed unprefixed request.
 # Preserve the replacement request's body and query contract (not just its URL).

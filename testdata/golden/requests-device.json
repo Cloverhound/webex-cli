@@ -4048,6 +4048,61 @@
   ]
  },
  {
+  "command": "device hot-desk create-session",
+  "variant": "all-flags",
+  "args": [
+   "--person-id=s-person-id",
+   "--session-end-time=s-session-end-time",
+   "--workspace-id=s-workspace-id"
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/hotdesk/sessions",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"personId\":\"s-person-id\",\"sessionEndTime\":\"s-session-end-time\",\"workspaceId\":\"s-workspace-id\"}"
+   }
+  ]
+ },
+ {
+  "command": "device hot-desk create-session",
+  "variant": "required",
+  "args": null,
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/hotdesk/sessions",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "device hot-desk create-session",
+  "variant": "body",
+  "args": [
+   "--body={\"golden\":true}"
+  ],
+  "requests": [
+   {
+    "method": "POST",
+    "url": "https://webexapis.com/v1/hotdesk/sessions",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"golden\":true}"
+   }
+  ]
+ },
+ {
   "command": "device hot-desk delete-session",
   "variant": "all-flags",
   "args": [
@@ -4073,6 +4128,58 @@
   "requests": [
    {
     "method": "DELETE",
+    "url": "https://webexapis.com/v1/hotdesk/sessions/s-session-id",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "device hot-desk get-session",
+  "variant": "all-flags",
+  "args": [
+   "--session-id=s-session-id"
+  ],
+  "requests": [
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/v1/hotdesk/sessions/s-session-id",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "device hot-desk get-session",
+  "variant": "required",
+  "args": [
+   "--session-id=s-session-id"
+  ],
+  "requests": [
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/v1/hotdesk/sessions/s-session-id",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "device hot-desk get-session",
+  "variant": "paginate",
+  "args": [
+   "--session-id=s-session-id",
+   "--paginate"
+  ],
+  "requests": [
+   {
+    "method": "GET",
     "url": "https://webexapis.com/v1/hotdesk/sessions/s-session-id",
     "headers": {
      "Accept": "application/json",
@@ -5468,13 +5575,14 @@
   "command": "device workspaces get",
   "variant": "all-flags",
   "args": [
+   "--include-capabilities=s-include-capabilities",
    "--include-devices=s-include-devices",
    "--workspace-id=s-workspace-id"
   ],
   "requests": [
    {
     "method": "GET",
-    "url": "https://webexapis.com/v1/workspaces/s-workspace-id?includeDevices=s-include-devices",
+    "url": "https://webexapis.com/v1/workspaces/s-workspace-id?includeCapabilities=s-include-capabilities&includeDevices=s-include-devices",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"

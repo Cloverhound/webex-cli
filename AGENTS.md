@@ -8,7 +8,7 @@ A CLI for Webex Admin, Calling, Contact Center, Devices, Meetings, and Messaging
 - `sdk/` — the Go SDK other programs import; see below
 - `config/` — configuration logic shared by programs above the SDK; empty so far (see its `doc.go`)
 - `pkg/` — deprecated forwarders to `sdk/`, so programs written against releases before v0.19.0 still build
-- `codegen/` — Python scripts that generate the operation table (`sdk/webexops`) from Postman collections
+- `codegen/` — Python scripts that generate the operation table (`sdk/webexops`) from Cisco's Postman collections and OpenAPI specs
 - `cmd/admin/`, `cmd/calling/`, `cmd/cc/`, `cmd/device/`, `cmd/meetings/`, `cmd/messaging/` — each area's `commands.go` builds its commands from the operation table (`internal/apicmd`)
 - `cmd/*.go` — handwritten root/area/auth/config/MCP entrypoints
 - `cmd/mcp/` — MCP server (stdio or loopback HTTP)
@@ -28,7 +28,7 @@ make refresh
 # Regenerate from existing committed collections:
 make codegen && make build
 
-# Download collections only:
+# Download collections and OpenAPI specs only:
 make download
 
 # Rewrite the golden files after an intended change to commands or requests:
@@ -65,13 +65,15 @@ and the generator skip lists when the request itself needs handwritten handling.
 
 When a live call shows API behaviour the collection leaves out or gets wrong, such as a field another field needs or a body its example does not show, add a note to `codegen/operation_notes.py`. Notes are keyed by route; `make codegen` adds each one to the operation's `Notes`, its `--help` and the skill's Command Reference, and warns about a note whose route is gone. Keep a note to one command; workflows that join commands go in the skill's handwritten guidance.
 
-No API key is required — collections are fetched from the Webex Public Workspace via Postman's public gateway (`codegen/download_collections.py`).
+No API key is required — collections are fetched from the Webex Public Workspace via Postman's public gateway (`codegen/download_collections.py`), and the OpenAPI specs from `public-spec/` of github.com/webex/webex-openapi-specs (`codegen/download_specs.py`) at one commit, recorded in `codegen/openapi/SOURCE.json`.
+
+The two sources are combined route by route (`codegen/openapi_spec.py`, `enrich` in `extract_api_spec.py`). Postman names and groups every command it has, and keeps its summary, list example and body example. For a route both have, OpenAPI gives the descriptions and adds the query parameters, headers and body fields Postman lacks; nothing Postman has is removed or retyped, so an existing flag never changes. A route only OpenAPI has becomes a command in the group most routes of its tag are in, or a new group named for its tag, and never takes an existing command's name. A route only Postman has stays. Contact Center keeps one version of a route across both sources. `codegen/compare_sources.py` reports where the sources differ; the weekly PR includes its summary.
 
 `--paginate` reads each list as `codegen/paging.py` says: each API family's paging, derived from the endpoint's parameters and example response. `codegen/paging_overrides.json` holds only endpoints whose live paging differs from that derivation, each measured against a live organization. `make codegen` warns about a list whose item field is unknown and about an override that matches its derivation or that no command uses. Measure a new list before overriding it, and keep the override file to corrections.
 
 APIs missing from those collections are described by hand in `codegen/supplemental/`, which downloads never touch. Each file joins the downloaded collection its `info.name` names, and a route the download also documents is taken from the download. The private AI Agent Studio routes behind `cc ai-agent*` live there; see `codegen/supplemental/README.md` before adding to them.
 
-A weekly GitHub Actions workflow (`.github/workflows/update-collections.yml`) downloads collections, regenerates commands and skills, and opens or updates a PR. It also has `workflow_dispatch`. If GitHub has disabled it for inactivity, re-enable it under Actions after merging workflow fixes.
+A weekly GitHub Actions workflow (`.github/workflows/update-collections.yml`) downloads collections and specs, regenerates commands and skills, and opens or updates a PR. It also has `workflow_dispatch`. If GitHub has disabled it for inactivity, re-enable it under Actions after merging workflow fixes.
 
 ## Build
 
@@ -125,7 +127,9 @@ gh release edit v0.X.0 --title "v0.X.0" --notes "## Improvements
 - `internal/aiagent/` — The private-API notice, and `sdk/aiagent` with this run's login and hosts
 - `codegen/supplemental/` — Hand-maintained Postman collections for APIs not in Cisco's collections
 - `codegen/extract_api_outline.py` — Postman → normalized CLI names
-- `codegen/extract_api_spec.py` — Postman → enriched API spec (params, body fields)
+- `codegen/extract_api_spec.py` — Postman and OpenAPI → enriched API spec (params, body fields)
+- `codegen/openapi_spec.py` — reads the OpenAPI specs in `codegen/openapi/` as endpoints
+- `codegen/download_specs.py` / `codegen/compare_sources.py` — fetch the specs at one commit; report where they and the collections differ
 - `codegen/generate_cli.py` — API spec → operation table (`sdk/webexops/zz_*.go`) and its forwarders (`pkg/webexops/zz_forward.go`)
 - `codegen/generate_skills.py` — API spec → Command Reference blocks in `skill/<area>/SKILL.md`
 - `codegen/diff_spec.py` — Changelog between two spec snapshots (used by the weekly workflow)

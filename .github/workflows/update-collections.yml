@@ -1,4 +1,4 @@
-name: Update Postman Collections
+name: Update Postman Collections and OpenAPI Specs
 
 on:
   schedule:
@@ -31,7 +31,9 @@ jobs:
           python3 codegen/extract_api_spec.py
           cp codegen/api_spec.json /tmp/old_spec.json
 
-      - name: Download collections
+      - name: Download collections and specs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: make download
 
       - name: Run codegen
@@ -46,7 +48,9 @@ jobs:
         run: make golden
 
       - name: Generate changelog
-        run: python3 codegen/diff_spec.py /tmp/old_spec.json codegen/api_spec.json > /tmp/spec_diff.md
+        run: |
+          python3 codegen/diff_spec.py /tmp/old_spec.json codegen/api_spec.json > /tmp/spec_diff.md
+          python3 codegen/compare_sources.py > /tmp/sources.md
 
       - name: Create or update PR
         env:
@@ -62,17 +66,21 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git commit -m "Update Postman collections and regenerate CLI commands"
+          git commit -m "Update Postman collections and OpenAPI specs, and regenerate CLI commands"
           git push -f origin "$BRANCH"
 
           {
             echo "## Summary"
             echo
-            echo "Automated update of Postman collections and regenerated CLI commands and skill docs."
+            echo "Automated update of the Postman collections and the OpenAPI specs ($(jq -r .commit codegen/openapi/SOURCE.json | cut -c1-7)), with regenerated CLI commands and skill docs."
             echo
             echo "## API Changes"
             echo
             cat /tmp/spec_diff.md
+            echo
+            echo "## Postman and OpenAPI"
+            echo
+            cat /tmp/sources.md
           } > /tmp/pr_body.md
 
           PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
@@ -80,7 +88,7 @@ jobs:
             gh pr edit "$PR" --body-file /tmp/pr_body.md
           else
             gh pr create \
-              --title "Update Postman collections" \
+              --title "Update Postman collections and OpenAPI specs" \
               --body-file /tmp/pr_body.md \
               --head "$BRANCH" \
               --base main

@@ -144,14 +144,14 @@ func TestRequestRefusesArgumentsItCannotSend(t *testing.T) {
 }
 
 func TestARouteListedWithDifferentRequestsTakesEveryListingsParameters(t *testing.T) {
-	r := request(t, CallingGetWorkspacesByWorkspaceId, Args{Params: map[string]string{
-		"workspaceId": "w", "includeDevices": "true", "includeCapabilities": "true",
-	}})
-	if r.URL != "https://w/v1/workspaces/w?includeCapabilities=true&includeDevices=true" {
+	// One listing of this route has the organizationId query parameter and the
+	// other does not.
+	r := request(t, CcPostAdminV1ApiWorkspace, Args{Params: map[string]string{"organizationId": testUUID}})
+	if r.URL != "https://cc/admin/v1/api/workspace?organizationId="+testUUID {
 		t.Fatalf("URL %s", r.URL)
 	}
-	for _, op := range Operations("calling") {
-		if op == CallingGetWorkspacesByWorkspaceId {
+	for _, op := range Operations("cc") {
+		if op == CcPostAdminV1ApiWorkspace {
 			t.Fatal("the combined operation is listed as a CLI command")
 		}
 	}
