@@ -97,6 +97,9 @@ var MessagingPostAttachmentActions = &Operation{
 	Description: "Create a new attachment action.",
 	Method:      "POST", Host: HostWebex, Path: "/attachment/actions",
 	Body: &Body{Example: "{\n  \"type\": \"submit\",\n  \"messageId\": \"<string>\",\n  \"inputs\": {\n    \"Name\": \"<string>\",\n    \"Url\": \"<string>\",\n    \"Email\": \"<string>\",\n    \"Tel\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"type", "messageId", "inputs"},
+	},
 }
 
 // MessagingGetAttachmentActionsById is "Get Attachment Action Details": GET /attachment/actions/{id}.
@@ -136,6 +139,9 @@ var MessagingPostRoomLinkedFolders = &Operation{
 		{Name: "itemId", Flag: "item-id", Type: "string"},
 		{Name: "defaultFolder", Flag: "default-folder", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"roomId", "contentUrl", "displayName", "driveId", "itemId", "defaultFolder"},
+	},
 }
 
 // MessagingGetRoomLinkedFoldersById is "Get ECM Folder Details": GET /room/linkedFolders/{id}.
@@ -166,6 +172,9 @@ var MessagingPutRoomLinkedFoldersById = &Operation{
 		{Name: "itemId", Flag: "item-id", Type: "string"},
 		{Name: "defaultFolder", Flag: "default-folder", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"roomId", "contentUrl", "displayName", "driveId", "itemId", "defaultFolder"},
+	},
 }
 
 // MessagingDeleteRoomLinkedFoldersById is "Unlink an ECM linked folder": DELETE /room/linkedFolders/{id}.
@@ -196,6 +205,7 @@ var MessagingGetEvents = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "items", OmitEmpty: true},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // MessagingGetEventsByEventId is "Get Event Details": GET /events/{eventId}.
@@ -207,6 +217,7 @@ var MessagingGetEventsByEventId = &Operation{
 	Params: []Param{
 		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The unique identifier for the event."},
 	},
+	OtherOrgs: true,
 }
 
 // MessagingGetMemberships is "List Memberships": GET /memberships.
@@ -236,6 +247,9 @@ var MessagingPostMemberships = &Operation{
 		{Name: "personEmail", Flag: "person-email", Type: "string"},
 		{Name: "isModerator", Flag: "is-moderator", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"roomId"},
+	},
 }
 
 // MessagingGetMembershipsByMembershipId is "Get Membership Details": GET /memberships/{membershipId}.
@@ -262,6 +276,9 @@ var MessagingPutMembershipsByMembershipId = &Operation{
 		{Name: "isModerator", Flag: "is-moderator", Type: "bool"},
 		{Name: "isRoomHidden", Flag: "is-room-hidden", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"isModerator", "isRoomHidden"},
+	},
 }
 
 // MessagingDeleteMembershipsByMembershipId is "Delete a Membership": DELETE /memberships/{membershipId}.
@@ -321,6 +338,9 @@ var MessagingPutMessagesByMessageId = &Operation{
 		{Name: "text", Flag: "text", Type: "string"},
 		{Name: "markdown", Flag: "markdown", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"roomId"},
+	},
 }
 
 // MessagingGetMessagesByMessageId is "Get Message Details": GET /messages/{messageId}.
@@ -375,7 +395,11 @@ var MessagingPostPeople = &Operation{
 		{Name: "callingData", In: InQuery, Flag: "calling-data", Usage: "Include Webex Calling user details in the response."},
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details and returning only the ID in the response when successful. If unsuccessful the response will have optional error details."},
 	},
-	Body: &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"emails"},
+	},
 }
 
 // MessagingGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -403,6 +427,9 @@ var MessagingPutPeopleByPersonId = &Operation{
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details in the response. If unsuccessful the response will have optional error details."},
 	},
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"nickName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"loginEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName"},
+	},
 }
 
 // MessagingDeletePeopleByPersonId is "Delete a Person": DELETE /people/{personId}.
@@ -450,6 +477,9 @@ var MessagingPostRoomTabs = &Operation{
 		{Name: "contentUrl", Flag: "content-url", Type: "string"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"roomId", "contentUrl", "displayName"},
+	},
 }
 
 // MessagingGetRoomTabsById is "Get Room Tab Details": GET /room/tabs/{id}.
@@ -477,6 +507,9 @@ var MessagingPutRoomTabsById = &Operation{
 		{Name: "contentUrl", Flag: "content-url", Type: "string"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"roomId", "contentUrl", "displayName"},
+	},
 }
 
 // MessagingDeleteRoomTabsById is "Delete a Room Tab": DELETE /room/tabs/{id}.
@@ -524,6 +557,9 @@ var MessagingPostRooms = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "isAnnouncementOnly", Flag: "is-announcement-only", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"title"},
+	},
 }
 
 // MessagingGetRoomsByRoomId is "Get Room Details": GET /rooms/{roomId}.
@@ -556,6 +592,9 @@ var MessagingPutRoomsByRoomId = &Operation{
 		{Name: "isAnnouncementOnly", Flag: "is-announcement-only", Type: "bool"},
 		{Name: "isReadOnly", Flag: "is-read-only", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"title"},
+	},
 }
 
 // MessagingDeleteRoomsByRoomId is "Delete a Room": DELETE /rooms/{roomId}.
@@ -605,6 +644,9 @@ var MessagingPostTeamMemberships = &Operation{
 		{Name: "personEmail", Flag: "person-email", Type: "string"},
 		{Name: "isModerator", Flag: "is-moderator", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"teamId"},
+	},
 }
 
 // MessagingGetTeamMembershipsByMembershipId is "Get Team Membership Details": GET /team/memberships/{membershipId}.
@@ -630,6 +672,9 @@ var MessagingPutTeamMembershipsByMembershipId = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "isModerator", Flag: "is-moderator", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"isModerator"},
+	},
 }
 
 // MessagingDeleteTeamMembershipsByMembershipId is "Delete a Team Membership": DELETE /team/memberships/{membershipId}.
@@ -665,6 +710,9 @@ var MessagingPostTeams = &Operation{
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "description", Flag: "description", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // MessagingGetTeamsByTeamId is "Get Team Details": GET /teams/{teamId}.
@@ -692,6 +740,9 @@ var MessagingPutTeamsByTeamId = &Operation{
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "description", Flag: "description", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // MessagingDeleteTeamsByTeamId is "Delete a Team": DELETE /teams/{teamId}.
@@ -733,6 +784,9 @@ var MessagingPostWebhooks = &Operation{
 		{Name: "secret", Flag: "secret", Type: "string"},
 		{Name: "ownedBy", Flag: "owned-by", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "targetUrl", "resource", "event"},
+	},
 }
 
 // MessagingGetWebhooksByWebhookId is "Get Webhook Details": GET /webhooks/{webhookId}.
@@ -762,6 +816,9 @@ var MessagingPutWebhooksByWebhookId = &Operation{
 		{Name: "ownedBy", Flag: "owned-by", Type: "string"},
 		{Name: "status", Flag: "status", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "targetUrl"},
+	},
 }
 
 // MessagingDeleteWebhooksByWebhookId is "Delete a Webhook": DELETE /webhooks/{webhookId}.
@@ -840,6 +897,7 @@ var MessagingGetHdsOrganizationsByOrganizationIdMultiTenant = &Operation{
 	Params: []Param{
 		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the HDS organization."},
 	},
+	OtherOrgs: true,
 }
 
 // MessagingGetHdsClustersByClusterIdAvailability is "Get availability details for HDS cluster": GET /hds/clusters/{clusterId}/availability.
@@ -876,7 +934,8 @@ var MessagingGetHdsOrganizationsByOrganizationIdTenants = &Operation{
 	Params: []Param{
 		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the Hybrid Data Security organization."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "tenants", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single, Items: "tenants", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // MessagingGetHdsClustersByClusterIdNodes is "List nodes for an HDS cluster": GET /hds/clusters/{clusterId}/nodes.

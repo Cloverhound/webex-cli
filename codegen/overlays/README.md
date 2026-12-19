@@ -1,0 +1,73 @@
+# API facts
+
+Cisco's OpenAPI specs and Postman collections describe routes, parameters and example bodies. They leave out, or get wrong, behaviour that every program calling Webex has to know: where the organization really goes, which content type a write takes, how to clear a field. Each such fact is recorded here once, against the route or schema it is about, with the evidence it was found on.
+
+Each file is an [OpenAPI Overlay 1.0](https://spec.openapis.org/overlay/v1.0.0.html) document for the spec file its `extends` names, in `codegen/openapi/`. `codegen/overlays.py` applies it before `extract_api_spec.py` combines the spec with the collections. Codegen records each fact on the route's `*Operation` in `sdk/webexops`, and writes the facts `webexapi.Client.Send` acts on for every request into `sdk/webexapi/zz_facts.go`.
+
+## Actions
+
+```json
+{
+  "target": "$.paths['/people'].post",
+  "description": "Creating a person takes the organization only as orgId in the body.",
+  "update": {"x-webex-org-in-body": true},
+  "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+}
+```
+
+- One action sets one fact and carries the evidence for it.
+- A target is `$` followed by names (`.name` or `['name']`) and array indexes: one node, never a wildcard, filter or `..`.
+- `update` merges into the node: objects key by key, any other value replaced. `remove: true` deletes the node.
+- A target that matches nothing stops codegen. When Cisco renames or removes a route, move or delete its facts.
+- A route only Postman has is in the spec as an empty operation under Postman's path, so a fact can name it the same way. A Postman path that matches a spec path apart from parameter names goes under the spec's path.
+
+## Evidence
+
+```json
+"x-webex-evidence": {
+  "kind": "live-probe",
+  "date": "2026-12-20",
+  "org": "dev",
+  "probe": "probes/calling-clear-with-null.sh",
+  "observed": "PUT with \"\" answered 400; PUT with null answered 204 and cleared the field"
+}
+```
+
+- `kind`: `live-probe` (a live test), `docs` (Cisco documentation; `source` is its URL) or `production` (seen in real use).
+- `date`: when the fact was last confirmed.
+- `source` or `probe`: where it was found, such as the PR that measured it, or the script in `probes/` that tests it.
+- `org`: for a probe, the test organization it was run in, by label, or a list of them: `dev` or `partner`. Organizations are never named or identified here. When organizations disagree, `observed` says what each answered.
+- `observed`: briefly, the statuses and error text seen, without IDs, names or other tenant data.
+
+A probe sources `probes/common.sh` and runs the CLI through its `wx`, which names `--user "$WEBEX_PROBE_USER"` and `--organization "$WEBEX_PROBE_ORG"` on every call and refuses to run with `WEBEX_TOKEN` or `WEBEX_REFRESH_TOKEN` set, so a probe writes only to the organization given. It writes only to objects it creates, named `zz-probe-…`, deletes them when it exits, even when it fails, and reports a delete that fails. Every check fails the probe unless Webex answers as the fact says, error text included.
+
+## Facts about sending a request
+
+`Send` and `Operation.Request` act on these.
+
+| Fact | On | Meaning | `Operation` field |
+|---|---|---|---|
+| `x-webex-org-in-body: true` | operation | The write takes the organization only as `orgId` in its JSON body; `Send` adds it when the body has none. | `OrgInBody` |
+| `x-webex-content-type: "<type>"` | operation | The type the body is sent as, tested live. Without one, the JSON type the spec documents is used, else `application/json`. | `ContentType` |
+| `x-webex-accept: "<types>"` | operation | The `Accept` header, where the response types the spec gives lead to the wrong one. | `Accept` |
+| `x-webex-org-in-answer: "other-orgs"` | GET operation | The answer rightly names other organizations, so it is not checked against the one the request names. | `OtherOrgs` |
+| `x-webex-org-in-answer: ["<path>", ...]` | GET operation | Where the answer names its organization, besides the `orgId` fields always read: field names separated by `/` (SCIM's contain dots), with `[]` for each item of a list, such as `Resources[]/meta/organizationId`. | `OrgFields` |
+| `x-webex-errors: {"<name>": {...}}` | `$` | An answer Webex gives for an object that is gone (`"means": "gone"`) or for a route that does not exist (`"means": "no-route"`), by `status` and the text its body `contains` or `startsWith`, case ignored. `APIError.MaybeGone` reads them. | — |
+| `x-webex-body-in-query: "<parameter>"` | operation | The spec gives the JSON body as this object-typed query parameter. Codegen stops on an object-typed query parameter no fact names. | — |
+| `x-webex-notes: "<text>"` | operation | What a caller needs to know that the sources leave out, in one paragraph, for `--help` and the skill's Command Reference. | `Notes` |
+
+## Facts about bodies
+
+These are recorded on `Operation` for callers that build bodies, such as Studio; nothing in the SDK acts on them. Codegen reads them from the JSON body schema of each write, with the spec's own `required` and `readOnly`, into `Operation.BodyFacts`. A field's path is its names separated by `/`, with `[]` for each item of a list, such as `overrides[]/type`; the paths of a body that is itself a list start with `[]/`.
+
+| Fact | On | Meaning | Go |
+|---|---|---|---|
+| `required: [...]` | schema | The fields a write needs. An update replaces the whole list, so a fact that adds a field repeats the spec's list with it. | `BodyFacts.Required` |
+| `readOnly: true` | schema property | Reads return the field; a write must not send it. | `FieldFacts.ReadOnly` |
+| `nullable: false` | schema property | A write must not send null; send the empty value or leave the field out. | `FieldFacts.NotNull` |
+| `x-webex-clear: "either" \| "never"` | schema property | How the value is removed: `either` null or `""` removes it; `never` means it cannot be removed, because Webex refuses both or answers success and keeps the value. | `FieldFacts.Clear` |
+| `x-webex-write-enum: [...]` | schema property | The values a write accepts, when fewer than the `enum` that reads return. | `FieldFacts.WriteEnum` |
+| `x-webex-required-when: [{"field", "in", "required"}]` | operation | Fields a write needs when another field has one of the values in `in`. | `BodyFacts.RequiredWhen` |
+| `x-webex-put: "keep-omitted"` | PUT operation | A field the body leaves out keeps its value. | `Operation.Put` |
+
+Add a value or a new key only with a fact that needs it, tested live.

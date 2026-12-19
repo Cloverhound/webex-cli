@@ -15,6 +15,7 @@ import glob
 import os
 import re
 import openapi_spec
+import overlays
 from naming_overrides import (
     NAMING_OVERRIDES, GROUP_ALIASES, COLLECTION_MOVES, SUPERSEDED_ROUTES, RELEASED_ID_ALIASES,
     OPENAPI_ROUTE_GROUPS,
@@ -629,7 +630,7 @@ def enrich(pm, oas):
         pm['body_fields'] += [dict(f) for f in oas['body_fields'] if f['name'].lower() not in ours]
     if pm.get('example_list') is None and oas.get('example_list') is not None:
         pm['example_list'] = oas['example_list']
-    for key in ('form', 'accept'):
+    for key in ('form', 'accept', 'content_type', 'facts', 'body_facts'):
         if key in oas:
             pm[key] = oas[key]
 
@@ -644,6 +645,10 @@ def merge_openapi(name, folders, doc):
     is_cc = 'contact center' in name.lower()
     operations = {}
     for tag, ep in openapi_spec.operations(doc):
+        unknown = [p for p in ep.get('object_query', []) if p != ep.get('facts', {}).get('x-webex-body-in-query')]
+        if unknown:
+            raise SystemExit(f"{name} {ep['method']} {ep['path']}: the query parameter {unknown[0]} is an object; "
+                             'say what it is with x-webex-body-in-query in codegen/overlays')
         operations.setdefault(openapi_spec.route_key(ep['method'], ep['path']), (tag, ep))
     tags = {}
     versions = {}
@@ -653,11 +658,15 @@ def merge_openapi(name, folders, doc):
             versions.setdefault(dedup_version_key(dict(pm, path=key.split(' ', 1)[1])), pm['version'])
             if key in operations:
                 tag, oas = operations[key]
+                if oas.get('stub'):
+                    if 'facts' in oas:
+                        pm['facts'] = oas['facts']
+                    continue
                 enrich(pm, oas)
                 tags[key] = tag
     additions = []
     for key, (tag, ep) in operations.items():
-        if key in tags:
+        if key in tags or ep.get('stub'):
             continue
         if is_cc:
             kept = versions.get(dedup_version_key(dict(ep, path=key.split(' ', 1)[1])))
@@ -772,6 +781,8 @@ def main():
     openapi_only = {}
     for name, raw_folders in collections.items():
         doc = openapi_spec.load(name)
+        if doc:
+            overlays.prepare(doc, openapi_spec.SPEC_FILES[name], [ep for f in raw_folders for ep in f['endpoints']])
         openapi_only[name] = merge_openapi(name, raw_folders, doc) if doc else ([], {})
         folders = merge_folders(raw_folders)
         result[name] = apply_naming_overrides(name, folders)

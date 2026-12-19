@@ -4,16 +4,18 @@
 Reads the enriched API spec and writes one sdk/webexops/zz_<area>.go file per
 collection, plus zz_areas.go, which lists them. internal/apicmd builds the CLI's
 commands from the table. It also writes pkg/webexops/zz_forward.go, which keeps
-the import path of releases before v0.19.0 working.
+the import path of releases before v0.19.0 working, and sdk/webexapi/zz_facts.go,
+the facts from codegen/overlays that webexapi acts on for every request.
 """
 
 import json
 import os
 import re
 import subprocess
+import overlays
 import paging
 from naming_overrides import GROUP_ALIASES, GROUP_DESCRIPTIONS
-from operation_notes import note_for, unused_notes
+from openapi_spec import SPEC_FILES
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CLI_DIR = os.path.dirname(SCRIPT_DIR)  # repo root (parent of codegen/)
@@ -23,6 +25,7 @@ SPEC_PATH = os.path.join(SCRIPT_DIR, "api_spec.json")
 NAMES_PATH = os.path.join(SCRIPT_DIR, "operation_names.json")
 OPS_DIR = os.path.join(CLI_DIR, "sdk", "webexops")
 FORWARD_PATH = os.path.join(CLI_DIR, "pkg", "webexops", "zz_forward.go")
+FACTS_PATH = os.path.join(CLI_DIR, "sdk", "webexapi", "zz_facts.go")
 
 # Collection name → (CLI area, default host, is_calling)
 COLLECTIONS = {
@@ -315,22 +318,13 @@ def go_identifier(*names):
     return ''.join(w[0].upper() + w[1:] for w in words)
 
 
-# CC API paths where --from/--to expect epoch milliseconds (not ISO 8601).
-# Routes whose body Webex takes only as another type than application/json,
-# measured live: these answer 415 or "Unsupported Content-Type header" to JSON.
-# The collections' Content-Type headers are not used, since some are wrong:
-# PATCH /meetings/{meetingId} claims json-patch+json but takes JSON.
-BODY_CONTENT_TYPES = {
-    ('PATCH', '/deviceConfigurations'): 'application/json-patch+json',
-    ('PATCH', '/devices/{deviceId}'): 'application/json-patch+json',
-}
-
 # Path parameters whose values are several segments, by route. Webex refuses an
 # escaped slash (%2F) in the path with 400 before reading the request.
 PATH_PARAMS_WITH_SLASHES = {
     '/telephony/config/media/urls/{s3Path}': {'s3Path'},
 }
 
+# CC API paths where --from/--to expect epoch milliseconds (not ISO 8601).
 EPOCH_MS_PATHS = {
     "/v1/queues/statistics",
     "/v1/agents/statistics",
@@ -468,21 +462,174 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
     if {'from', 'to'} <= {p['name'] for p in query_params}:
         time_range = 'TimeEpochMs' if path in EPOCH_MS_PATHS else 'TimeISO'
 
+    facts = ep.get('facts', {})
+    # A tested fact wins over the type the spec documents.
+    content_type = facts.get('x-webex-content-type') or ep.get('content_type') or ''
+    org_in_answer = facts.get('x-webex-org-in-answer')
     return {
         'command': ep['command'], 'aliases': ep.get('aliases') or [],
         'summary': ep.get('original_name', ep['command']), 'description': ep.get('description', ''),
-        'notes': note_for(collection_name, method, path),
+        'notes': facts.get('x-webex-notes', ''),
         'method': method, 'host': host, 'path': path, 'params': params, 'body': body, 'upload': upload,
         'bodyExample': ep.get('body_example', '') if body is not None else '',
         'paging': paging_literal(ep, host, paging_overrides), 'timeRange': time_range,
-        # The usage report DELETE returns a non-JSON deletion acknowledgement.
-        # Restricting Accept to application/json causes the service to reject it
-        # with HTTP 406.
-        'accept': ep.get('accept') or ('*/*' if method == 'DELETE' and path == '/v1/usage-reports/{reportId}' else ''),
-        'contentType': BODY_CONTENT_TYPES.get((method, path), ''),
+        'accept': facts.get('x-webex-accept') or ep.get('accept') or '',
+        'contentType': '' if content_type == 'application/json' else content_type,
+        'orgInBody': bool(facts.get('x-webex-org-in-body')),
+        'otherOrgs': org_in_answer == 'other-orgs',
+        'orgFields': org_in_answer if isinstance(org_in_answer, list) else [],
+        'put': put_mode(ep, facts),
+        'bodyFacts': body_facts_of(ep, facts) if body is not None else None,
         'redact': redacts_secrets(collection_name, ep['path']),
         'private': is_private_api(collection_name, ep['path']),
     }
+
+
+# Go constants for the values of x-webex-put and x-webex-clear.
+PUT_MODES = {'keep-omitted': 'PutKeepOmitted'}
+CLEARS = {'either': 'ClearEither', 'never': 'ClearNever'}
+
+
+def put_mode(ep, facts):
+    """The Go constant for an endpoint's x-webex-put, or ''."""
+    mode = facts.get('x-webex-put')
+    if mode is None:
+        return ''
+    if mode not in PUT_MODES:
+        raise SystemExit(f"{ep['method']} {ep['path']}: x-webex-put {mode!r} is not one of {', '.join(PUT_MODES)}")
+    return PUT_MODES[mode]
+
+
+def body_facts_of(ep, facts):
+    """An endpoint's body facts, with x-webex-required-when, or None when there
+    are none."""
+    found = ep.get('body_facts', {})
+    when = facts.get('x-webex-required-when', [])
+    for field in found.get('fields', []):
+        if field.get('clear') and field['clear'] not in CLEARS:
+            raise SystemExit(f"{ep['method']} {ep['path']}: x-webex-clear {field['clear']!r} on {field['path']} "
+                             f"is not one of {', '.join(CLEARS)}")
+    if not (found.get('required') or found.get('fields') or when):
+        return None
+    return {'required': found.get('required', []), 'fields': found.get('fields', []), 'requiredWhen': when}
+
+
+def go_strings(values):
+    return '[]string{' + ', '.join(go_string(v) for v in values) + '}'
+
+
+def body_facts_literal(facts):
+    """The &BodyFacts{...} lines of an operation literal."""
+    lines = ['\tBodyFacts: &BodyFacts{']
+    if facts['required']:
+        lines.append(f'\t\tRequired: {go_strings(facts["required"])},')
+    if facts['requiredWhen']:
+        lines.append('\t\tRequiredWhen: []RequiredWhen{')
+        for w in facts['requiredWhen']:
+            lines.append(f'\t\t\t{{Field: {go_string(w["field"])}, In: {go_strings(w["in"])}, '
+                         f'Required: {go_strings(w["required"])}}},')
+        lines.append('\t\t},')
+    if facts['fields']:
+        lines.append('\t\tFields: []FieldFacts{')
+        for f in facts['fields']:
+            parts = [f'Path: {go_string(f["path"])}']
+            if f.get('readOnly'):
+                parts.append('ReadOnly: true')
+            if f.get('notNull'):
+                parts.append('NotNull: true')
+            if f.get('clear'):
+                parts.append(f'Clear: {CLEARS[f["clear"]]}')
+            if f.get('writeEnum'):
+                parts.append(f'WriteEnum: {go_strings(f["writeEnum"])}')
+            lines.append('\t\t\t{' + ', '.join(parts) + '},')
+        lines.append('\t\t},')
+    return lines + ['\t},']
+
+
+# The routes of the facts webexapi.Client.Send acts on, gathered from every
+# operation: webexapi gets them as served paths, since it sends requests that no
+# operation describes too.
+ORG_IN_BODY_ROUTES = set()
+OTHER_ORG_ROUTES = set()
+ORG_FIELD_ROUTES = {}
+
+
+def served_route(method, path):
+    """A route as webexapi matches it: the method and the path's segments without
+    a leading v1, each path parameter written *."""
+    segments = path.strip('/').split('/')
+    if segments and segments[0] == 'v1':
+        segments = segments[1:]
+    out = []
+    for s in segments:
+        if re.fullmatch(r'\{[^}]+\}', s):
+            out.append('*')
+        elif '{' in s:
+            raise SystemExit(f'{method} {path}: a fact on a route whose segment {s} is part parameter '
+                             'cannot be matched by webexapi')
+        else:
+            out.append(s)
+    return method, tuple(out)
+
+
+def record_route_facts(op):
+    if not (op['orgInBody'] or op['otherOrgs'] or op['orgFields']):
+        return
+    route = served_route(op['method'], op['path'])
+    if op['orgInBody']:
+        ORG_IN_BODY_ROUTES.add(route)
+    if op['otherOrgs']:
+        OTHER_ORG_ROUTES.add(route)
+    if op['orgFields']:
+        if ORG_FIELD_ROUTES.setdefault(route, op['orgFields']) != op['orgFields']:
+            raise SystemExit(f"{op['method']} {op['path']}: two specs give its answer different org fields")
+
+
+def generate_facts_file(errors):
+    """Go source for sdk/webexapi's tables of the facts Send acts on. errors are
+    the known error answers, by name."""
+    def routes(name, comment, entries):
+        lines = [comment, f'var {name} = []route{{']
+        for method, segments in sorted(entries):
+            lines.append(f'\t{{{go_string(method)}, []string{{' + ', '.join(go_string(s) for s in segments) + '}},')
+        return lines + ['}', '']
+
+    lines = ['// Code generated by codegen/generate_cli.py from codegen/overlays; DO NOT EDIT.', '',
+             'package webexapi', '']
+    lines += routes('orgInBodyRoutes', '// orgInBodyRoutes take the organization a write is for only in the body.',
+                    ORG_IN_BODY_ROUTES)
+    lines += routes('otherOrgRoutes', '// otherOrgRoutes are reads whose answers rightly name other organizations.',
+                    OTHER_ORG_ROUTES)
+    lines += ['// orgFieldRoutes are reads whose answers name their organization in these fields.',
+              'var orgFieldRoutes = []orgFieldRoute{']
+    for (method, segments), fields in sorted(ORG_FIELD_ROUTES.items()):
+        lines.append(f'\t{{route{{{go_string(method)}, []string{{' + ', '.join(go_string(s) for s in segments) + '}}, '
+                     '[]string{' + ', '.join(go_string(f) for f in fields) + '}},')
+    lines += ['}', '', '// knownErrors are the answers Webex is known to give for an object that is gone, and for',
+              '// a route that does not exist.', 'var knownErrors = []knownError{']
+    for name, e in sorted(errors.items(), key=lambda kv: (kv[1]['status'], kv[0])):
+        fields = [f"Status: {e['status']}"]
+        if e.get('contains'):
+            fields.append(f"Contains: {go_string(e['contains'].lower())}")
+        if e.get('startsWith'):
+            fields.append(f"StartsWith: {go_string(e['startsWith'].lower())}")
+        if e['means'] == 'no-route':
+            fields.append('NoRoute: true')
+        elif e['means'] != 'gone':
+            raise SystemExit(f"x-webex-errors {name}: means must be gone or no-route")
+        lines.append(f'\t{{{", ".join(fields)}}}, // {name}')
+    lines.append('}')
+    return '\n'.join(lines) + '\n'
+
+
+def document_errors():
+    """The known error answers of every overlay, by name."""
+    errors = {}
+    for spec_file in SPEC_FILES.values():
+        for name, e in overlays.document_facts(spec_file).get('x-webex-errors', {}).items():
+            if errors.setdefault(name, e) != e:
+                raise SystemExit(f'x-webex-errors {name} differs between overlays; give each its own name')
+    return errors
 
 
 def route_word(segment):
@@ -652,6 +799,16 @@ def operation_literal(op_id, area, group, op):
         lines.append(f'\tAccept: {go_string(op["accept"])},')
     if op['contentType']:
         lines.append(f'\tContentType: {go_string(op["contentType"])},')
+    if op['orgInBody']:
+        lines.append('\tOrgInBody: true,')
+    if op['otherOrgs']:
+        lines.append('\tOtherOrgs: true,')
+    if op['orgFields']:
+        lines.append('\tOrgFields: []string{' + ', '.join(go_string(f) for f in op['orgFields']) + '},')
+    if op['put']:
+        lines.append(f'\tPut: {op["put"]},')
+    if op['bodyFacts']:
+        lines.extend(body_facts_literal(op['bodyFacts']))
     if op['redact']:
         lines.append('\tRedact: true,')
     if op['private']:
@@ -694,6 +851,7 @@ def generate_area_file(area, collection_name, host, is_calling, groups, paging_o
     for (group, ep), op_id in zip(kept, op_ids):
         host_of = resolve_base_url(collection_name, ep['path'], host)
         op = operation(ep, collection_name, host_of, is_calling, paging_overrides)
+        record_route_facts(op)
         ops.append(op)
         if op_id[0].isupper():
             names[op_id] = f"{op['method']} {op['path']}"
@@ -782,16 +940,18 @@ def main():
         f.write(generate_areas_file(sorted(areas)))
     with open(FORWARD_PATH, 'w') as f:
         f.write(generate_forwards_file(sources))
+    with open(FACTS_PATH, 'w') as f:
+        f.write(generate_facts_file(document_errors()))
     with open(NAMES_PATH, 'w') as f:
         json.dump(dict(sorted(names.items())), f, indent=1)
         f.write('\n')
 
     print("\nRunning gofmt...")
-    result = subprocess.run(['gofmt', '-w', OPS_DIR, FORWARD_PATH], capture_output=True, text=True)
+    result = subprocess.run(['gofmt', '-w', OPS_DIR, FORWARD_PATH, FACTS_PATH], capture_output=True, text=True)
     if result.returncode != 0:
         print(f"gofmt error: {result.stderr}")
     else:
-        print("  gofmt sdk/webexops/ pkg/webexops/ OK")
+        print("  gofmt sdk/webexops/ pkg/webexops/ sdk/webexapi/zz_facts.go OK")
 
     if UNPAGED_LISTS:
         print("\nWARNING: --paginate is off for these lists, whose item field neither the collection nor")
@@ -814,13 +974,6 @@ def main():
         print("commands send none. Add each to UPLOADS in codegen/generate_cli.py, or to SKIP_COMMANDS:")
         for collection_name, method, path in sorted(set(UNDESCRIBED_FORMS)):
             print(f"  {collection_name}: {method} {path}")
-    orphaned = unused_notes(spec)
-    if orphaned:
-        print("\nWARNING: no endpoint has the route of these codegen/operation_notes.py notes. Move each")
-        print("to its route's new path, or remove it:")
-        for route in orphaned:
-            print(f"  {route}")
-
     print("\nDone. Run 'go build ./...' to verify.")
 
 

@@ -197,6 +197,60 @@ def placeholder(doc, schema, depth=0):
     return {'integer': '<integer>', 'number': '<integer>', 'boolean': '<boolean>'}.get(kind, '<string>')
 
 
+def body_facts(doc, schema):
+    """What a JSON body schema says about its fields, with codegen/overlays'
+    facts applied: the paths of the fields a write needs, and the fields that are
+    read-only, must not be null, have a way to clear them, or take fewer values
+    on a write than reads return. A path is field names separated by /, with []
+    for each item of a list, as webexops writes it."""
+    required, fields = [], []
+
+    def names_required(schema):
+        """The names a schema and its allOf members require."""
+        return [n for m in [schema] + [resolve(doc, m) for m in schema.get('allOf', [])] for n in m.get('required', [])]
+
+    def walk(node, prefix, depth, seen):
+        ref = node.get('$ref') if isinstance(node, dict) else None
+        if depth > 8 or (ref is not None and ref in seen):
+            return
+        seen = seen | {ref} if ref is not None else seen
+        node = resolve(doc, node)
+        members = [node] + [resolve(doc, m) for m in node.get('allOf', [])]
+        names = names_required(node)
+        choices = [names_required(resolve(doc, c)) for c in node.get('oneOf') or node.get('anyOf') or []]
+        if choices:
+            names += [n for n in choices[0] if all(n in c for c in choices[1:])]
+        # A name with * stands for several, such as externalAttribute1 to 15,
+        # which a path cannot name.
+        required.extend(prefix + n for n in dict.fromkeys(names) if '*' not in n)
+        for m in members:
+            for name, prop in m.get('properties', {}).items():
+                if '*' in name:
+                    continue
+                target = resolve(doc, prop)
+                facts = {}
+                if prop.get('readOnly') or target.get('readOnly'):
+                    facts['readOnly'] = True
+                if prop.get('nullable', target.get('nullable')) is False:
+                    facts['notNull'] = True
+                for key, out in (('x-webex-clear', 'clear'), ('x-webex-write-enum', 'writeEnum')):
+                    if key in prop or key in target:
+                        facts[out] = prop.get(key, target.get(key))
+                if facts:
+                    fields.append(dict(path=prefix + name, **facts))
+                if target.get('type') == 'array':
+                    walk(target.get('items', {}), f'{prefix}{name}[]/', depth + 1, seen)
+                elif object_properties(doc, target) or target.get('allOf'):
+                    walk(prop, f'{prefix}{name}/', depth + 1, seen)
+
+    if schema is not None:
+        if resolve(doc, schema).get('type') == 'array':
+            walk(resolve(doc, schema).get('items', {}), '[]/', 0, frozenset())
+        else:
+            walk(schema, '', 0, frozenset())
+    return {'required': required, 'fields': fields}
+
+
 # ── Operations ───────────────────────────────────────────────────────
 
 def parameters(doc, op, path_item):
@@ -220,6 +274,16 @@ def json_body_schema(doc, op):
         if is_json(media_type):
             return media.get('schema', {})
     return None
+
+
+def documented_content_type(doc, op):
+    """The JSON type the spec documents for the request body when that is not
+    application/json itself, such as application/json-patch+json; else None."""
+    content = resolve(doc, op.get('requestBody', {})).get('content', {})
+    types = [t.split(';')[0].strip() for t in content]
+    if not types or 'application/json' in types:
+        return None
+    return next((t for t in types if is_json(t)), None)
 
 
 def is_form_only(doc, op):
@@ -292,12 +356,15 @@ def endpoint(doc, path, method, op, path_item):
             path_params.append({'name': name, 'description': ''})
             declared.add(name)
     # Some Contact Center writes document their JSON body as one object-typed query
-    # parameter; Webex takes it as the body, so it is no query flag.
+    # parameter. It is no query flag; x-webex-body-in-query says what it is.
+    object_query = [p['name'] for p in params if p['in'] == 'query' and is_object_schema(doc, p.get('schema', {}))]
     query_params = [{'name': p['name'], 'description': p.get('description', '')}
-                    for p in params if p['in'] == 'query' and not is_object_schema(doc, p.get('schema', {}))]
+                    for p in params if p['in'] == 'query' and p['name'] not in object_query]
     extra_headers = [{'name': p['name'], 'description': p.get('description', '')}
                      for p in params if p['in'] == 'header' and p['name'].lower() not in STANDARD_HEADERS]
     schema = json_body_schema(doc, op)
+    if schema is None and op.get('x-webex-body-in-query') in object_query:
+        schema = next(p.get('schema', {}) for p in params if p['name'] == op['x-webex-body-in-query'])
     fields, complex_body = body_fields(doc, schema) if schema is not None else ([], False)
     description = op.get('description') or ''
     codes = sorted(int(c) for c in op.get('responses', {}) if c.isdigit() and c.startswith('2'))
@@ -325,13 +392,32 @@ def endpoint(doc, path, method, op, path_item):
     accept = response_accept(doc, op)
     if accept:
         ep['accept'] = accept
+    content_type = documented_content_type(doc, op)
+    if content_type:
+        ep['content_type'] = content_type
+    if object_query:
+        ep['object_query'] = object_query
+    facts = body_facts(doc, schema)
+    if facts['required'] or facts['fields']:
+        ep['body_facts'] = facts
     return ep
 
 
 def operations(doc):
-    """Every operation in a spec, as (tag, endpoint), in document order."""
+    """Every operation in a spec, as (tag, endpoint), in document order. An
+    endpoint carries its operation's facts from codegen/overlays as facts, and a
+    route only Postman has, which the spec holds only for its facts, is marked
+    stub."""
     for path, path_item in doc.get('paths', {}).items():
         for method in HTTP_METHODS:
             op = path_item.get(method)
-            if op is not None:
-                yield (op.get('tags') or [''])[0], endpoint(doc, path, method, op, path_item)
+            if op is None:
+                continue
+            facts = {k: v for k, v in op.items() if k.startswith('x-webex-') and k != 'x-webex-source'}
+            if op.get('x-webex-source') == 'postman':
+                ep = {'method': method.upper(), 'path': path, 'stub': True}
+            else:
+                ep = endpoint(doc, path, method, op, path_item)
+            if facts:
+                ep['facts'] = facts
+            yield (op.get('tags') or [''])[0], ep

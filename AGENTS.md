@@ -19,7 +19,7 @@ A CLI for Webex Admin, Calling, Contact Center, Devices, Meetings, and Messaging
 
 ## Code Generation Pipeline
 
-The generated `sdk/webexops/zz_*.go` files and `pkg/webexops/zz_forward.go` must not be edited by hand. Change `codegen/generate_cli.py`, `internal/apicmd` (how operations become commands), or a `custom_*.go` file instead.
+The generated `sdk/webexops/zz_*.go` files, `sdk/webexapi/zz_facts.go` and `pkg/webexops/zz_forward.go` must not be edited by hand. Change `codegen/generate_cli.py`, `internal/apicmd` (how operations become commands), or a `custom_*.go` file instead.
 
 ```bash
 # Full pipeline (download + generate operations + generate skills + build):
@@ -53,7 +53,7 @@ Each operation's Go name is built from its area, method and path (`CcGetOrganiza
 
 Codegen classifies every parameter whose name looks like an org ID (`ORG_ID_FORMS` in `codegen/generate_cli.py`): the org UUID or the base64 Webex org ID. It stops on one it cannot classify.
 
-The SDK returns what Webex answers and says what it means; it does not pace requests and never retries a 5xx. `webexapi.Client.Send` makes two organization checks, keyed by route in `sdk/webexapi/org.go`: a read whose URL names an organization fails with `WrongOrgError` when the answer names another (`otherOrgRoutes` lists the routes whose answers rightly do), and `orgInBodyRoutes` get `orgId` in their JSON body. Add a route to either table only from a live answer. `APIError.MaybeGone` holds the answers Webex gives for an object that is gone; add a shape only from a live answer too.
+The SDK returns what Webex answers and says what it means; it does not pace requests and never retries a 5xx. `webexapi.Client.Send` makes two organization checks (`sdk/webexapi/org.go`): a read whose URL names an organization fails with `WrongOrgError` when the answer names another, and a write that takes the organization only in its body gets `orgId` there. `APIError.MaybeGone` reports the answers Webex gives for an object that is gone. The routes and answers these use are facts in `codegen/overlays`, generated into `sdk/webexapi/zz_facts.go` so that every caller of `Send` gets them, and recorded on each `*Operation` too.
 
 Dependencies point one way. `sdk/` imports only the standard library and itself — never `internal/`, `cmd/`, cobra or the keyring; `config/` imports only `sdk/`, the standard library and itself; the CLI imports both. `sdk/imports_test.go` and `config/imports_test.go` enforce it, since Go would allow these imports within one module. A third-party dependency for `sdk/` or `config/` needs a decision and an entry in that test. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
 
@@ -63,7 +63,7 @@ For command naming exceptions, edit `codegen/naming_overrides.py`; see
 overrides feed both generated commands and skill references. Use `custom_*.go`
 and the generator skip lists when the request itself needs handwritten handling.
 
-When a live call shows API behaviour the collection leaves out or gets wrong, such as a field another field needs or a body its example does not show, add a note to `codegen/operation_notes.py`. Notes are keyed by route; `make codegen` adds each one to the operation's `Notes`, its `--help` and the skill's Command Reference, and warns about a note whose route is gone. Keep a note to one command; workflows that join commands go in the skill's handwritten guidance.
+When a live call shows API behaviour that neither source describes or that one gets wrong, record it as a fact in `codegen/overlays/` (see its README): one OpenAPI Overlay per spec, one action per fact, each with `x-webex-evidence`. Test a fact live before adding it, with a probe script in `codegen/overlays/probes/` that writes only to `zz-probe-` objects and deletes them. A note for `--help` and the skill's Command Reference is the fact `x-webex-notes`; keep it to one command, since workflows that join commands go in the skill's handwritten guidance. A body's content type is a tested fact when there is one, else the type the spec documents. Codegen stops on a fact whose route is gone or that has no evidence.
 
 No API key is required — collections are fetched from the Webex Public Workspace via Postman's public gateway (`codegen/download_collections.py`), and the OpenAPI specs from `public-spec/` of github.com/webex/webex-openapi-specs (`codegen/download_specs.py`) at one commit, recorded in `codegen/openapi/SOURCE.json`.
 
@@ -129,8 +129,9 @@ gh release edit v0.X.0 --title "v0.X.0" --notes "## Improvements
 - `codegen/extract_api_outline.py` — Postman → normalized CLI names
 - `codegen/extract_api_spec.py` — Postman and OpenAPI → enriched API spec (params, body fields)
 - `codegen/openapi_spec.py` — reads the OpenAPI specs in `codegen/openapi/` as endpoints
+- `codegen/overlays/` / `codegen/overlays.py` — API facts with their evidence, and how they are applied to the specs
 - `codegen/download_specs.py` / `codegen/compare_sources.py` — fetch the specs at one commit; report where they and the collections differ
-- `codegen/generate_cli.py` — API spec → operation table (`sdk/webexops/zz_*.go`) and its forwarders (`pkg/webexops/zz_forward.go`)
+- `codegen/generate_cli.py` — API spec → operation table (`sdk/webexops/zz_*.go`), its forwarders (`pkg/webexops/zz_forward.go`) and the facts `Send` acts on (`sdk/webexapi/zz_facts.go`)
 - `codegen/generate_skills.py` — API spec → Command Reference blocks in `skill/<area>/SKILL.md`
 - `codegen/diff_spec.py` — Changelog between two spec snapshots (used by the weekly workflow)
 

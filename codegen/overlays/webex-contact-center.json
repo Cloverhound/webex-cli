@@ -1,0 +1,150 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Contact Center API facts", "version": "1"},
+  "extends": "webex-contact-center.json",
+  "actions": [
+    {
+      "target": "$.paths['/v1/usage-reports/{reportId}'].delete",
+      "description": "The deletion acknowledgement is not JSON; Webex answers 406 when Accept is only application/json.",
+      "update": {"x-webex-accept": "*/*"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-10-09", "source": "PR #10"}
+    },
+    {
+      "target": "$.paths['/admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}'].patch",
+      "description": "Adding identities to a journey person takes the documented JSON Patch type, though the body is a plain object.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "partner", "probe": "probes/journey-person-patch.sh",
+                           "observed": "application/json-patch+json: 200. application/json: 400 \"application/json media type is not supported. Supported media types are application/json-patch+json\""}
+    },
+    {
+      "target": "$.paths['/admin/v1/api/person/workspace-id/{workspaceId}/person-id/{personId}'].patch",
+      "description": "Changing a journey person takes a JSON Patch document.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "partner", "probe": "probes/journey-person-patch.sh",
+                           "observed": "application/json-patch+json: 200. application/json: 400 \"application/json media type is not supported\""}
+    },
+    {
+      "target": "$.paths['/admin/v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}'].patch",
+      "description": "Removing identities from a journey person takes the documented JSON Patch type; the body is a list of the identities.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "partner", "probe": "probes/journey-person-patch.sh",
+                           "observed": "application/json-patch+json with [\"<identity>\"]: 200. application/json: 400 \"application/json media type is not supported\""}
+    },
+    {
+      "target": "$.paths['/v1/{orgId}/functions/{id}'].get",
+      "description": "A function's detail names its organization in fnMetadata.",
+      "update": {"x-webex-org-in-answer": ["fnMetadata/orgId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
+                           "observed": "fnMetadata.orgId is the org UUID; the answer has no top-level orgId"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/entry-point'].post",
+      "description": "A chat, email or social entry point needs its Webex Connect asset and org type.",
+      "update": {"x-webex-required-when": [{"field": "channelType", "in": ["CHAT", "EMAIL", "SOCIAL_CHANNEL"], "required": ["assetId", "imiOrgType"]}]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-entry-point-digital.sh",
+                           "observed": "400 \"[assetId: should not be null or blank., imiOrgType: invalid value. Should have a valid value.]\" for each of the three channels"}
+    },
+    {
+      "target": "$.components.schemas.OverrideDTO.properties.type",
+      "description": "Reads can return UNSELECTED, but a write takes only WORKING_HOURS or NON_WORKING_HOURS.",
+      "update": {"x-webex-write-enum": ["WORKING_HOURS", "NON_WORKING_HOURS"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
+                           "observed": "UNSELECTED: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
+    },
+    {
+      "target": "$.components.schemas.OverrideDTO",
+      "description": "Each override needs its type on a write; the spec's list repeated with type added.",
+      "update": {"required": ["name", "workingHours", "type"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
+                           "observed": "no type: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
+    },
+    {
+      "target": "$.components.schemas.MultimediaProfileDTO",
+      "description": "A multimedia profile write needs manuallyAssignable; the spec's list repeated with it added.",
+      "update": {"required": ["active", "blendingMode", "blendingModeEnabled", "chat", "email", "name", "social", "telephony", "manuallyAssignable"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-multimedia-profile.sh",
+                           "observed": "create and update without it: 400 \"Manually Assignable missing for the multimedia Profile type\"; pauseAndResume is not needed"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue/{id}'].put.requestBody.content['application/json'].schema['$ref']",
+      "description": "The update's body is the shared queue schema with the restriction below, which create does not have.",
+      "remove": true,
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-skill-requirements.sh",
+                           "observed": "create with queueSkillRequirements null: 200"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue/{id}'].put.requestBody.content['application/json'].schema",
+      "description": "A queue update with queueSkillRequirements null fails with 500; [] or leaving it out works. Create accepts null.",
+      "update": {"allOf": [{"$ref": "#/components/schemas/ContactServiceQueueDTO"},
+                           {"properties": {"queueSkillRequirements": {"nullable": false}}}]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-skill-requirements.sh",
+                           "observed": "PUT with null: 500 \"Processing failed. If the issues persists please contact Cisco Support Team\"; [] and omitted: 200; create with null: 200"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/team'].post",
+      "description": "The spec gives the team as the object query parameter teamDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "teamDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/team/{id}'].put",
+      "description": "The spec gives the team as the object query parameter teamDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "teamDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/agent-profile'].post",
+      "description": "The spec gives the profile as the object query parameter agentProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "agentProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/agent-profile/{id}'].put",
+      "description": "The spec gives the profile as the object query parameter agentProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "agentProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill-profile'].post",
+      "description": "The spec gives the profile as the object query parameter skillProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "skillProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill-profile/{id}'].put",
+      "description": "The spec gives the profile as the object query parameter skillProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "skillProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/user'].get",
+      "description": "When a newly licensed agent appears, and what it lacks.",
+      "update": {"x-webex-notes": "A user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/user/{id}'].get",
+      "description": "The user record has no organizationId.",
+      "update": {"x-webex-notes": "The record has no `organizationId` field, unlike most Contact Center objects."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/user/{id}'].put",
+      "description": "What an update of a user needs.",
+      "update": {"x-webex-notes": "Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills` replaces all of the user's dynamic skills. Each entry is a `skillId` with the value field of its skill's type: `proficiencyValue`, `booleanValue`, `textValue` or `enumSkillValues`."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$",
+      "description": "Contact Center answers a gone object with a 404 such as {\"error\":{\"key\":\"404\",\"reason\":\"Not Found\"}}.",
+      "update": {"x-webex-errors": {"not-found": {"status": 404, "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "Contact Center refuses a resource by ID that is gone: \"... does not allow access to resource (cc_user) with id: [...]\".",
+      "update": {"x-webex-errors": {"no-access-to-resource": {"status": 403, "contains": "does not allow access to resource", "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    }
+  ]
+}

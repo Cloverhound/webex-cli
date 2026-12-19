@@ -17182,7 +17182,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"customerId\":[\"s-customer-id-1\",\"s-customer-id-2\"],\"email\":[\"s-email-1\",\"s-email-2\"],\"phone\":[\"s-phone-1\",\"s-phone-2\"],\"temporaryId\":[\"s-temporary-id-1\",\"s-temporary-id-2\"]}"
    }
@@ -17221,7 +17221,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"golden\":true}"
    }
@@ -17340,7 +17340,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"golden\":true}"
    }
@@ -19272,7 +19272,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"customerId\":[\"s-customer-id-1\",\"s-customer-id-2\"],\"email\":[\"s-email-1\",\"s-email-2\"],\"phone\":[\"s-phone-1\",\"s-phone-2\"],\"temporaryId\":[\"s-temporary-id-1\",\"s-temporary-id-2\"]}"
    }
@@ -19311,7 +19311,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"golden\":true}"
    }
@@ -19430,7 +19430,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"golden\":true}"
    }
@@ -19551,7 +19551,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"golden\":true}"
    }

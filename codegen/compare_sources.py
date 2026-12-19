@@ -16,6 +16,7 @@ import os
 import re
 
 import openapi_spec
+import overlays
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -117,13 +118,29 @@ def openapi_routes(doc):
     return routes, rules
 
 
-def compare(postman_dir, spec_dir):
+def untested_content_types(doc, overlay):
+    """The routes whose body is sent as the type the spec documents, with no
+    tested x-webex-content-type in the overlay, as 'METHOD path: type'."""
+    tested = set()
+    for action in (overlay or {}).get('actions', []):
+        if 'x-webex-content-type' in action.get('update', {}):
+            keys = overlays.parse_target(action['target'])
+            if len(keys) == 3 and keys[0] == 'paths':
+                tested.add((keys[2], keys[1]))
+    return [f'{method.upper()} {path}: {content_type}'
+            for path, item in doc.get('paths', {}).items() for method in openapi_spec.HTTP_METHODS
+            if method in item and (method, path) not in tested
+            and (content_type := openapi_spec.documented_content_type(doc, item[method]))]
+
+
+def compare(postman_dir, spec_dir, overlay_dir=overlays.OVERLAY_DIR):
     report = {}
     for path in sorted(glob.glob(os.path.join(postman_dir, '*.postman_collection.json'))):
         name, postman = postman_routes(path)
         doc = openapi_spec.load(name, spec_dir)
         if doc is None:
             continue
+        untested = untested_content_types(doc, overlays.load(openapi_spec.SPEC_FILES[name], overlay_dir))
         oas, rules = openapi_routes(doc)
         shared = sorted(set(postman) & set(oas))
         differences = []
@@ -141,6 +158,7 @@ def compare(postman_dir, spec_dir):
             'deprecated_in_openapi': sum(1 for v in oas.values() if v['deprecated']),
             'rule_keywords': dict(rules.most_common()),
             'differences': differences,
+            'untested_content_types': untested,
         }
     return report
 
@@ -155,6 +173,11 @@ def markdown(report):
         if r['only_postman']:
             lines += ['', f'<details><summary>{name}: routes only Postman has ({len(r["only_postman"])})</summary>', '']
             lines += [f'- `{k}`' for k in r['only_postman']] + ['', '</details>']
+    untested = [(name, route) for name, r in report.items() for route in r['untested_content_types']]
+    if untested:
+        lines += ['', 'Bodies sent as the type the spec documents, which no live test has confirmed '
+                      '(add `x-webex-content-type` in `codegen/overlays` once tested):', '']
+        lines += [f'- {name}: `{route}`' for name, route in untested]
     return '\n'.join(lines)
 
 

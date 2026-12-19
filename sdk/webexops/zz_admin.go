@@ -382,6 +382,9 @@ var AdminPostIdentityOrganizationsByOrgIdActionsGetDomainVerificationToken = &Op
 	Body: &Body{Fields: []BodyField{
 		{Name: "domain", Flag: "domain", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"domain"},
+	},
 }
 
 // AdminPostIdentityOrganizationsByOrgIdActionsVerifyDomain is "Verify Domain": POST /identity/organizations/{orgId}/actions/verifyDomain.
@@ -398,6 +401,9 @@ var AdminPostIdentityOrganizationsByOrgIdActionsVerifyDomain = &Operation{
 		{Name: "claimDomain", Flag: "claim-domain", Type: "bool"},
 		{Name: "reserveDomain", Flag: "reserve-domain", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"domain"},
+	},
 }
 
 // AdminPostIdentityOrganizationsByOrgIdActionsClaimDomain is "Claim Domain": POST /identity/organizations/{orgId}/actions/claimDomain.
@@ -410,6 +416,9 @@ var AdminPostIdentityOrganizationsByOrgIdActionsClaimDomain = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, OrgUUID: true, Usage: "The Webex Identity-assigned organization identifier for a user's organization."},
 	},
 	Body: &Body{Example: "{\n  \"data\": [\n    {\n      \"domain\": \"<string>\"\n    },\n    {\n      \"domain\": \"<string>\"\n    }\n  ],\n  \"forceDomainClaim\": \"<boolean>\",\n  \"claimDomainOnly\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"data[]/domain"},
+	},
 }
 
 // AdminPostIdentityOrganizationsByOrgIdActionsUnverifyDomain is "Unverify Domain": POST /identity/organizations/{orgId}/actions/unverifyDomain.
@@ -425,6 +434,9 @@ var AdminPostIdentityOrganizationsByOrgIdActionsUnverifyDomain = &Operation{
 		{Name: "domain", Flag: "domain", Type: "string"},
 		{Name: "removePending", Flag: "remove-pending", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"domain"},
+	},
 }
 
 // AdminPostIdentityOrganizationsByOrgIdActionsUnclaimDomain is "Unclaim Domain": POST /identity/organizations/{orgId}/actions/unclaimDomain.
@@ -439,6 +451,9 @@ var AdminPostIdentityOrganizationsByOrgIdActionsUnclaimDomain = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "domain", Flag: "domain", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"domain"},
+	},
 }
 
 // AdminGetIdentityOrganizationsByOrgId is "Get an organization": GET /identity/organizations/{orgId}.
@@ -466,6 +481,9 @@ var AdminPatchIdentityOrganizationsByOrgId = &Operation{
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 		{Name: "preferredLanguage", Flag: "preferred-language", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "displayName"},
+	},
 }
 
 // AdminPostIdentityOrganizationsByOrgIdUsersByUserIdActionsGenerateOtp is "Generate OTP": POST /identity/organizations/{orgId}/users/{userId}/actions/generateOtp.
@@ -495,6 +513,9 @@ var AdminPatchIdentityOrganizationsByOrgIdAuthenticationConfig = &Operation{
 		{Name: "RememberMyLoginIdDuration", Flag: "remember-my-login-id-duration", Type: "int64"},
 		{Name: "mfaEnabled", Flag: "mfa-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas"},
+	},
 }
 
 // AdminPatchIdentityOrganizationsByOrgIdPasswordPolicy is "Update Organization Password Policy": PATCH /identity/organizations/{orgId}/passwordPolicy.
@@ -517,6 +538,9 @@ var AdminPatchIdentityOrganizationsByOrgIdPasswordPolicy = &Operation{
 		{Name: "maxPasswordAge", Flag: "max-password-age", Type: "string"},
 		{Name: "notAcceptableStrings", Flag: "not-acceptable-strings", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "minimumNumeric", "minimumCapAlpha", "minimumLowAlpha", "minimumSpecial", "minimumLength", "historyCount", "maxPasswordAge"},
+	},
 }
 
 // AdminGetEvents is "List Events": GET /events.
@@ -536,6 +560,7 @@ var AdminGetEvents = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "items", OmitEmpty: true},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // AdminGetEventsByEventId is "Get Event Details": GET /events/{eventId}.
@@ -547,6 +572,7 @@ var AdminGetEventsByEventId = &Operation{
 	Params: []Param{
 		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The unique identifier for the event."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminPostGroups is "Create a Group": POST /groups.
@@ -556,6 +582,9 @@ var AdminPostGroups = &Operation{
 	Description: "Create a new group for a given organization. The group may optionally be created with group members.",
 	Method:      "POST", Host: HostWebex, Path: "/groups",
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"displayName\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"members\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\"\n    }\n  ],\n  \"urn:scim:schemas:extension:cisco:webexidentity:2.0:Group\": {\n    \"usage\": \"<string>\",\n    \"owners\": [\n      {\n        \"value\": \"<string>\"\n      },\n      {\n        \"value\": \"<string>\"\n      }\n    ],\n    \"inheritances\": [\n      {\n        \"type\": \"role\",\n        \"value\": \"<string>\",\n        \"nested\": \"<boolean>\",\n        \"locationId\": \"<string>\",\n        \"scope\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      },\n      {\n        \"type\": \"role\",\n        \"value\": \"<string>\",\n        \"nested\": \"<boolean>\",\n        \"locationId\": \"<string>\",\n        \"scope\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    ],\n    \"managedBy\": [\n      {\n        \"orgId\": \"<string>\",\n        \"type\": \"<string>\",\n        \"id\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"type\": \"<string>\",\n        \"id\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "displayName"},
+	},
 }
 
 // AdminGetGroups is "List and Search Groups": GET /groups.
@@ -587,6 +616,9 @@ var AdminPatchGroupsByGroupId = &Operation{
 		{Name: "groupId", In: InPath, Flag: "group-id", Required: true, Usage: "A unique identifier for the group."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"remove\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"op\": \"replace\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "Operations", "Operations[]/op"},
+	},
 }
 
 // AdminGetGroupsByGroupId is "Get Group Details": GET /groups/{groupId}.
@@ -636,6 +668,9 @@ var AdminPostGuestsToken = &Operation{
 		{Name: "subject", Flag: "subject", Type: "string"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"subject", "displayName"},
+	},
 }
 
 // AdminGetGuestsCount is "Get Guest Count": GET /guests/count.
@@ -767,7 +802,11 @@ var AdminPatchLicensesUsers = &Operation{
 	Description: "Assign licenses and attendee `siteUrls` to existing users. Only an admin can assign licenses. Only existing users can be assigned a license. Assign meeting licenses to users outside your organization (Status will be pending until the user accepts the invite)\n\nAt least one of the following body parameters is required to assign license to the user: `email`, `personId`. For Calling license assignment, properties `phoneNumber` or `extension` are required. If `phoneNumber` is not provided then `locationId` is mandatory.\n\nWhen assigning licenses and attendee siteUrls to a user who does not belong to the organization, the licenses and siteUrls remain in pending state until the user accepts them. The `pendingLicenses` and `pendingSiteUrls` are part of the response.",
 	Notes:       "Each license is given by its ID: `{\"email\": \"<email>\", \"licenses\": [{\"id\": \"<license ID>\", \"operation\": \"add\"}]}`. An organization can have more than one subscription of a license, each with its own license ID. The response can still list the user's old licenses, so read the person back to confirm the change.",
 	Method:      "PATCH", Host: HostWebex, Path: "/licenses/users",
-	Body: &Body{Example: "{\n  \"email\": \"<string>\",\n  \"personId\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"licenses\": [\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    }\n  ],\n  \"siteUrls\": [\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    },\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    }\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"email\": \"<string>\",\n  \"personId\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"licenses\": [\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    }\n  ],\n  \"siteUrls\": [\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    },\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    }\n  ]\n}"},
+	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"licenses[]/id", "siteUrls[]/siteUrl", "siteUrls[]/accountType"},
+	},
 }
 
 // AdminGetMeetingQualities is "Get Meeting Qualities": GET /meeting/qualities.
@@ -794,6 +833,9 @@ var AdminPostContactsOrganizationsByOrgIdContacts = &Operation{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Webex Identity assigned organization identifier for the user's organization or the organization he manages."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": \"<string>\",\n  \"source\": \"CH\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"companyName\": \"<string>\",\n  \"title\": \"<string>\",\n  \"address\": \"<string>\",\n  \"avatarURL\": \"<string>\",\n  \"primaryContactMethod\": \"PHONE\",\n  \"emails\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"other\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"home\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"phoneNumbers\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"fax\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"mobile\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"sipAddresses\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"personal-room\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"personal-room\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"ims\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"xmpp-fed-jid\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"microsoft-sip-uri\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"groupIds\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "source", "sipAddresses[]/value"},
+	},
 }
 
 // AdminGetContactsOrganizationsByOrgIdContactsByContactId is "Get a Contact": GET /contacts/organizations/{orgId}/contacts/{contactId}.
@@ -819,6 +861,9 @@ var AdminPatchContactsOrganizationsByOrgIdContactsByContactId = &Operation{
 		{Name: "contactId", In: InPath, Flag: "contact-id", Required: true, Usage: "The contact ID."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": \"<string>\",\n  \"source\": \"Webex4Broadworks\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"companyName\": \"<string>\",\n  \"title\": \"<string>\",\n  \"address\": \"<string>\",\n  \"avatarURL\": \"<string>\",\n  \"primaryContactMethod\": \"SIPADDRESS\",\n  \"emails\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"work\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"room\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"phoneNumbers\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"mobile\",\n      \"primary\": \"<boolean>\",\n      \"operation\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"fax\",\n      \"primary\": \"<boolean>\",\n      \"operation\": \"<string>\"\n    }\n  ],\n  \"sipAddresses\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"enterprise\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"personal-room\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"ims\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"gtalk\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"yahoo\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"groupIds\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "source", "sipAddresses[]/value"},
+	},
 }
 
 // AdminDeleteContactsOrganizationsByOrgIdContactsByContactId is "Delete a Contact": DELETE /contacts/organizations/{orgId}/contacts/{contactId}.
@@ -860,6 +905,9 @@ var AdminPostContactsOrganizationsByOrgIdContactsBulk = &Operation{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Webex Identity assigned organization identifier for the user's organization or the organization he manages."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": \"<string>\",\n  \"contacts\": [\n    {\n      \"source\": \"CH\",\n      \"contactId\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"firstName\": \"<string>\",\n      \"lastName\": \"<string>\",\n      \"companyName\": \"<string>\",\n      \"title\": \"<string>\",\n      \"address\": \"<string>\",\n      \"avatarURL\": \"<string>\",\n      \"primaryContactMethod\": \"SIPADDRESS\",\n      \"emails\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"room\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"home\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"phoneNumbers\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"pager\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"other\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"sipAddresses\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"personal-room\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"personal-room\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"ims\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"msn\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"microsoft-sip-uri\",\n          \"primary\": \"<boolean>\"\n        }\n      ]\n    },\n    {\n      \"source\": \"Webex4Broadworks\",\n      \"contactId\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"firstName\": \"<string>\",\n      \"lastName\": \"<string>\",\n      \"companyName\": \"<string>\",\n      \"title\": \"<string>\",\n      \"address\": \"<string>\",\n      \"avatarURL\": \"<string>\",\n      \"primaryContactMethod\": \"SIPADDRESS\",\n      \"emails\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"work\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"home\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"phoneNumbers\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"work\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"mobile\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"sipAddresses\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"cloud-calling\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"cloud-calling\",\n          \"primary\": \"<boolean>\"\n        }\n      ],\n      \"ims\": [\n        {\n          \"value\": \"<string>\",\n          \"type\": \"xmpp-fed-jid\",\n          \"primary\": \"<boolean>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"type\": \"aim\",\n          \"primary\": \"<boolean>\"\n        }\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "contacts", "contacts[]/source", "contacts[]/sipAddresses[]/value"},
+	},
 }
 
 // AdminPostContactsOrganizationsByOrgIdContactsBulkDelete is "Bulk Delete Contacts": POST /contacts/organizations/{orgId}/contacts/bulk/delete.
@@ -875,6 +923,9 @@ var AdminPostContactsOrganizationsByOrgIdContactsBulkDelete = &Operation{
 		{Name: "schemas", Flag: "schemas", Type: "string"},
 		{Name: "objectIds", Flag: "object-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "objectIds"},
+	},
 }
 
 // AdminGetOrganizations is "List Organizations": GET /organizations.
@@ -883,7 +934,8 @@ var AdminGetOrganizations = &Operation{
 	Summary:     "List Organizations",
 	Description: "List all organizations visible by your account. The results will not be [paginated](/docs/basics#pagination).",
 	Method:      "GET", Host: HostWebex, Path: "/organizations",
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // AdminGetOrganizationsByOrgId is "Get Organization Details": GET /organizations/{orgId}.
@@ -917,6 +969,7 @@ var AdminGetPartnerOrganizations = &Operation{
 	Params: []Param{
 		{Name: "managedBy", In: InQuery, Flag: "managed-by", Usage: "List customer orgs associated with this person ID."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminGetPartnerOrganizationsByOrgIdPartnerAdmins is "Get all partner admins assigned to a customer": GET /partner/organizations/{orgId}/partnerAdmins.
@@ -928,6 +981,7 @@ var AdminGetPartnerOrganizationsByOrgIdPartnerAdmins = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "List partner admins associated with this customer org ID."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerOrganizationsByOrgIdPartnerAdminByPersonIdAssign is "Assign partner admin to a customer": POST /partner/organizations/{orgId}/partnerAdmin/{personId}/assign.
@@ -981,6 +1035,7 @@ var AdminGetPartnerReports = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Single},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerReports is "Create a Report": POST /partner/reports.
@@ -998,6 +1053,9 @@ var AdminPostPartnerReports = &Operation{
 		{Name: "endDate", Flag: "end-date", Type: "string"},
 		{Name: "regionId", Flag: "region-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"templateId", "startDate", "endDate"},
+	},
 }
 
 // AdminGetPartnerReportsByReportId is "Get Report Details": GET /partner/reports/{reportId}.
@@ -1010,6 +1068,7 @@ var AdminGetPartnerReportsByReportId = &Operation{
 		{Name: "reportId", In: InPath, Flag: "report-id", Required: true, Usage: "The unique identifier for the report."},
 		{Name: "onBehalfOfSubPartnerOrgId", In: InQuery, Flag: "on-behalf-of-sub-partner-org-id", Usage: "The encoded organization ID for the sub partner."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminDeletePartnerReportsByReportId is "Delete a Report": DELETE /partner/reports/{reportId}.
@@ -1033,7 +1092,8 @@ var AdminGetPartnerReportsTemplates = &Operation{
 	Params: []Param{
 		{Name: "onBehalfOfSubPartnerOrgId", In: InQuery, Flag: "on-behalf-of-sub-partner-org-id", Usage: "The encoded organization ID for the sub partner."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single},
+	OtherOrgs: true,
 }
 
 // AdminGetPeople is "List People": GET /people.
@@ -1066,7 +1126,11 @@ var AdminPostPeople = &Operation{
 		{Name: "callingData", In: InQuery, Flag: "calling-data", Usage: "Include Webex Calling user details in the response."},
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details and returning only the ID in the response when successful. If unsuccessful the response will have optional error details."},
 	},
-	Body: &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"emails"},
+	},
 }
 
 // AdminGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -1094,6 +1158,9 @@ var AdminPutPeopleByPersonId = &Operation{
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details in the response. If unsuccessful the response will have optional error details."},
 	},
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"nickName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"loginEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName"},
+	},
 }
 
 // AdminDeletePeopleByPersonId is "Delete a Person": DELETE /people/{personId}.
@@ -1281,6 +1348,9 @@ var AdminPostRecordingsSoftDelete = &Operation{
 		{Name: "recordingIds", Flag: "recording-ids", Type: "[]string"},
 		{Name: "siteUrl", Flag: "site-url", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"recordingIds"},
+	},
 }
 
 // AdminPostRecordingsRestore is "Restore Recordings from Recycle Bin": POST /recordings/restore.
@@ -1470,6 +1540,9 @@ var AdminPostReports = &Operation{
 		{Name: "siteList", Flag: "site-list", Type: "string"},
 		{Name: "timeZone", Flag: "time-zone", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"templateId"},
+	},
 }
 
 // AdminGetReportsByReportId is "Get Report Details": GET /reports/{reportId}.
@@ -1537,6 +1610,9 @@ var AdminPutResourceGroupMembershipsByResourceGroupMembershipId = &Operation{
 		{Name: "personOrgId", Flag: "person-org-id", Type: "string"},
 		{Name: "status", Flag: "status", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"resourceGroupId", "licenseId", "personId", "personOrgId", "status"},
+	},
 }
 
 // AdminGetResourceGroupMembershipsV2 is "List Resource Group Memberships V2": GET /resourceGroup/memberships/v2.
@@ -1609,6 +1685,9 @@ var AdminPostIdentityScimByOrgIdV2Bulk = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, OrgUUID: true, Usage: "Webex Identity assigned organization identifier for user's organization."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"failOnErrors\": \"<number>\",\n  \"operations\": [\n    {\n      \"method\": \"POST\",\n      \"path\": \"<string>\",\n      \"data\": \"<string>\",\n      \"bulkId\": \"<string>\"\n    },\n    {\n      \"method\": \"PATCH\",\n      \"path\": \"<string>\",\n      \"data\": \"<string>\",\n      \"bulkId\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "failOnErrors", "operations", "operations[]/method", "operations[]/path"},
+	},
 }
 
 // AdminPostIdentityScimByOrgIdV2Groups is "Create a group": POST /identity/scim/{orgId}/v2/Groups.
@@ -1621,6 +1700,9 @@ var AdminPostIdentityScimByOrgIdV2Groups = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, OrgUUID: true, Usage: "The ID of the organization to which this group belongs. If not specified, the organization ID from the OAuth token is used."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"displayName\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"members\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\"\n    }\n  ],\n  \"urn:scim:schemas:extension:cisco:webexidentity:2.0:Group\": {\n    \"usage\": \"<string>\",\n    \"owners\": [\n      {\n        \"value\": \"<string>\"\n      },\n      {\n        \"value\": \"<string>\"\n      }\n    ],\n    \"inheritances\": [\n      {\n        \"type\": \"role\",\n        \"value\": \"<string>\",\n        \"nested\": \"<boolean>\",\n        \"locationId\": \"<string>\",\n        \"scope\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      },\n      {\n        \"type\": \"role\",\n        \"value\": \"<string>\",\n        \"nested\": \"<boolean>\",\n        \"locationId\": \"<string>\",\n        \"scope\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    ],\n    \"managedBy\": [\n      {\n        \"orgId\": \"<string>\",\n        \"type\": \"<string>\",\n        \"id\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"type\": \"<string>\",\n        \"id\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "displayName"},
+	},
 }
 
 // AdminGetIdentityScimByOrgIdV2Groups is "Search groups": GET /identity/scim/{orgId}/v2/Groups.
@@ -1641,7 +1723,8 @@ var AdminGetIdentityScimByOrgIdV2Groups = &Operation{
 		{Name: "includeMembers", In: InQuery, Flag: "include-members", Usage: "Default \"false\". If false, no members returned."},
 		{Name: "memberType", In: InQuery, Flag: "member-type", Usage: "Filter the members by member type. Sample data: `user`, `machine`, `group`."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	Paging:    &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	OrgFields: []string{"Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"},
 }
 
 // AdminGetIdentityScimByOrgIdV2GroupsByGroupId is "Get a group": GET /identity/scim/{orgId}/v2/Groups/{groupId}.
@@ -1655,6 +1738,7 @@ var AdminGetIdentityScimByOrgIdV2GroupsByGroupId = &Operation{
 		{Name: "groupId", In: InPath, Flag: "group-id", Required: true, Usage: "A unique identifier for the group."},
 		{Name: "excludedAttributes", In: InQuery, Flag: "excluded-attributes", Usage: "Attributes to be excluded from the return."},
 	},
+	OrgFields: []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"},
 }
 
 // AdminPutIdentityScimByOrgIdV2GroupsByGroupId is "Update a group with PUT": PUT /identity/scim/{orgId}/v2/Groups/{groupId}.
@@ -1668,6 +1752,9 @@ var AdminPutIdentityScimByOrgIdV2GroupsByGroupId = &Operation{
 		{Name: "groupId", In: InPath, Flag: "group-id", Required: true, Usage: "A unique identifier for the group."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"displayName\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"members\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\"\n    }\n  ],\n  \"urn:scim:schemas:extension:cisco:webexidentity:2.0:Group\": {\n    \"usage\": \"<string>\",\n    \"owners\": [\n      {\n        \"value\": \"<string>\"\n      },\n      {\n        \"value\": \"<string>\"\n      }\n    ],\n    \"inheritances\": [\n      {\n        \"type\": \"location_role\",\n        \"value\": \"<string>\",\n        \"nested\": \"<boolean>\",\n        \"locationId\": \"<string>\",\n        \"scope\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      },\n      {\n        \"type\": \"location_role\",\n        \"value\": \"<string>\",\n        \"nested\": \"<boolean>\",\n        \"locationId\": \"<string>\",\n        \"scope\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    ],\n    \"managedBy\": [\n      {\n        \"orgId\": \"<string>\",\n        \"type\": \"<string>\",\n        \"id\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"type\": \"<string>\",\n        \"id\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "displayName"},
+	},
 }
 
 // AdminPatchIdentityScimByOrgIdV2GroupsByGroupId is "Update a group with PATCH": PATCH /identity/scim/{orgId}/v2/Groups/{groupId}.
@@ -1681,6 +1768,9 @@ var AdminPatchIdentityScimByOrgIdV2GroupsByGroupId = &Operation{
 		{Name: "groupId", In: InPath, Flag: "group-id", Required: true, Usage: "A unique identifier for the group."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"remove\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"op\": \"replace\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "Operations", "Operations[]/op"},
+	},
 }
 
 // AdminDeleteIdentityScimByOrgIdV2GroupsByGroupId is "Delete a group": DELETE /identity/scim/{orgId}/v2/Groups/{groupId}.
@@ -1721,6 +1811,9 @@ var AdminPostIdentityScimByOrgIdV2Users = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, OrgUUID: true, Usage: "Webex Identity assigned organization identifier for user's organization."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"userName\": \"<string>\",\n  \"userType\": \"room\",\n  \"title\": \"<string>\",\n  \"active\": \"<boolean>\",\n  \"roles\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\",\n      \"display\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\",\n      \"display\": \"<string>\"\n    }\n  ],\n  \"preferredLanguage\": \"<string>\",\n  \"locale\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"profileUrl\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"nickName\": \"<string>\",\n  \"name\": {\n    \"givenName\": \"<string>\",\n    \"familyName\": \"<string>\",\n    \"middleName\": \"<string>\",\n    \"honorificPrefix\": \"<string>\",\n    \"honorificSuffix\": \"<string>\"\n  },\n  \"phoneNumbers\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"other\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"home\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"photos\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"resizable\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"thumbnail\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    }\n  ],\n  \"emails\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"home\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"room\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"urn:ietf:params:scim:schemas:extension:enterprise:2.0:User\": {\n    \"costCenter\": \"<string>\",\n    \"organization\": \"<string>\",\n    \"division\": \"<string>\",\n    \"department\": \"<string>\",\n    \"employeeNumber\": \"<string>\",\n    \"manager\": {\n      \"value\": \"<string>\"\n    }\n  },\n  \"urn:scim:schemas:extension:cisco:webexidentity:2.0:User\": {\n    \"accountStatus\": \"transient\",\n    \"sipAddresses\": [\n      {\n        \"value\": \"<string>\",\n        \"type\": \"enterprise\",\n        \"display\": \"<string>\",\n        \"primary\": \"<boolean>\"\n      },\n      {\n        \"value\": \"<string>\",\n        \"type\": \"enterprise\",\n        \"display\": \"<string>\",\n        \"primary\": \"<boolean>\"\n      }\n    ],\n    \"managedOrgs\": [\n      {\n        \"orgId\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ],\n    \"managedGroups\": [\n      {\n        \"orgId\": \"<string>\",\n        \"groupId\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"groupId\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ],\n    \"extensionAttribute*\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"externalAttribute*\": [\n      {\n        \"source\": \"<string>\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"source\": \"<string>\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "userName", "userType", "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User/manager/value", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/accountStatus", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/sipAddresses[]/value", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedOrgs[]/orgId", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedOrgs[]/role", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedGroups[]/orgId", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedGroups[]/groupId", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedGroups[]/role"},
+	},
 }
 
 // AdminGetIdentityScimByOrgIdV2Users is "Search users": GET /identity/scim/{orgId}/v2/Users.
@@ -1742,7 +1835,8 @@ var AdminGetIdentityScimByOrgIdV2Users = &Operation{
 		{Name: "includeGroupDetails", In: InQuery, Flag: "include-group-details", Usage: "Define whether the group information with details needs to be returned. The default is false."},
 		{Name: "groupUsageTypes", In: InQuery, Flag: "group-usage-types", Usage: "Returns groups with details of the specified group type."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	Paging:    &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	OrgFields: []string{"Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"},
 }
 
 // AdminGetIdentityScimByOrgIdV2UsersByUserId is "Get a user": GET /identity/scim/{orgId}/v2/Users/{userId}.
@@ -1755,6 +1849,7 @@ var AdminGetIdentityScimByOrgIdV2UsersByUserId = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, OrgUUID: true, Usage: "Webex Identity assigned organization identifier for user's organization."},
 		{Name: "userId", In: InPath, Flag: "user-id", Required: true, Usage: "Webex Identity assigned user identifier."},
 	},
+	OrgFields: []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"},
 }
 
 // AdminPutIdentityScimByOrgIdV2UsersByUserId is "Update a user with PUT": PUT /identity/scim/{orgId}/v2/Users/{userId}.
@@ -1768,6 +1863,9 @@ var AdminPutIdentityScimByOrgIdV2UsersByUserId = &Operation{
 		{Name: "userId", In: InPath, Flag: "user-id", Required: true, Usage: "Webex Identity assigned user identifier."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"userName\": \"<string>\",\n  \"userType\": \"room\",\n  \"title\": \"<string>\",\n  \"active\": \"<boolean>\",\n  \"roles\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\",\n      \"display\": \"<string>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"<string>\",\n      \"display\": \"<string>\"\n    }\n  ],\n  \"preferredLanguage\": \"<string>\",\n  \"locale\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"profileUrl\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"nickName\": \"<string>\",\n  \"phoneNumbers\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"fax\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"fax\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"photos\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"thumbnail\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"resizable\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    }\n  ],\n  \"emails\": [\n    {\n      \"value\": \"<string>\",\n      \"type\": \"work\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"type\": \"work\",\n      \"display\": \"<string>\",\n      \"primary\": \"<boolean>\"\n    }\n  ],\n  \"urn:ietf:params:scim:schemas:extension:enterprise:2.0:User\": {\n    \"costCenter\": \"<string>\",\n    \"organization\": \"<string>\",\n    \"division\": \"<string>\",\n    \"department\": \"<string>\",\n    \"employeeNumber\": \"<string>\",\n    \"manager\": {\n      \"value\": \"<string>\"\n    }\n  },\n  \"urn:scim:schemas:extension:cisco:webexidentity:2.0:User\": {\n    \"accountStatus\": \"fraud_transient\",\n    \"sipAddresses\": [\n      {\n        \"value\": \"<string>\",\n        \"type\": \"enterprise\",\n        \"display\": \"<string>\",\n        \"primary\": \"<boolean>\"\n      },\n      {\n        \"value\": \"<string>\",\n        \"type\": \"enterprise\",\n        \"display\": \"<string>\",\n        \"primary\": \"<boolean>\"\n      }\n    ],\n    \"managedOrgs\": [\n      {\n        \"orgId\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ],\n    \"managedGroups\": [\n      {\n        \"orgId\": \"<string>\",\n        \"groupId\": \"<string>\",\n        \"role\": \"<string>\"\n      },\n      {\n        \"orgId\": \"<string>\",\n        \"groupId\": \"<string>\",\n        \"role\": \"<string>\"\n      }\n    ],\n    \"extensionAttribute*\": [\n      \"<string>\",\n      \"<string>\"\n    ],\n    \"externalAttribute*\": [\n      {\n        \"source\": \"<string>\",\n        \"value\": \"<string>\"\n      },\n      {\n        \"source\": \"<string>\",\n        \"value\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "userName", "userType", "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User/manager/value", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/accountStatus", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/sipAddresses[]/value", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedOrgs[]/orgId", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedOrgs[]/role", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedGroups[]/orgId", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedGroups[]/groupId", "urn:scim:schemas:extension:cisco:webexidentity:2.0:User/managedGroups[]/role"},
+	},
 }
 
 // AdminPatchIdentityScimByOrgIdV2UsersByUserId is "Update a user with PATCH": PATCH /identity/scim/{orgId}/v2/Users/{userId}.
@@ -1781,6 +1879,9 @@ var AdminPatchIdentityScimByOrgIdV2UsersByUserId = &Operation{
 		{Name: "userId", In: InPath, Flag: "user-id", Required: true, Usage: "Webex Identity assigned user identifier."},
 	},
 	Body: &Body{Example: "{\n  \"schemas\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"replace\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"op\": \"remove\",\n      \"path\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"schemas", "Operations", "Operations[]/op"},
+	},
 }
 
 // AdminDeleteIdentityScimByOrgIdV2UsersByUserId is "Delete a user": DELETE /identity/scim/{orgId}/v2/Users/{userId}.
@@ -1857,6 +1958,7 @@ var AdminGetPartnerTags = &Operation{
 	Params: []Param{
 		{Name: "type", In: InQuery, Flag: "type", Usage: "List tags associated with an organization."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerTagsOrganizationsByOrgIdAssignTags is "Create or Replace existing customer tags with the provided ones": POST /partner/tags/organizations/{orgId}/assignTags.
@@ -1869,6 +1971,9 @@ var AdminPostPartnerTagsOrganizationsByOrgIdAssignTags = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "The unique identifier for the customer organization."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"name\": \"<string>\",\n      \"description\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"description\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"tags[]/name"},
+	},
 }
 
 // AdminGetPartnerTagsOrganizationsByOrgId is "Get customer organization's tags": GET /partner/tags/organizations/{orgId}.
@@ -1880,6 +1985,7 @@ var AdminGetPartnerTagsOrganizationsByOrgId = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "Fetch all customers and associated tags for the customer."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminGetPartnerTagsOrganizations is "Fetch all customers for a given set of tags": GET /partner/tags/organizations.
@@ -1892,7 +1998,8 @@ var AdminGetPartnerTagsOrganizations = &Operation{
 		{Name: "tags", In: InQuery, Flag: "tags", Usage: "A comma separated list of tags to filter by."},
 		{Name: "max", In: InQuery, Flag: "max", Usage: "Value must be between 1 and 100, inclusive."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionIdAssignTags is "Create or Replace existing subscription tags with the provided ones": POST /partner/tags/organizations/{orgId}/subscriptions/{subscriptionId}/assignTags.
@@ -1906,6 +2013,9 @@ var AdminPostPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionIdAssignT
 		{Name: "subscriptionId", In: InPath, Flag: "subscription-id", Required: true, Usage: "The unique identifier for the subscription."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"name\": \"<string>\",\n      \"description\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"description\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"tags[]/name"},
+	},
 }
 
 // AdminGetPartnerTagsSubscriptions is "Subscription List on a given tag name or a set of tags": GET /partner/tags/subscriptions.
@@ -1918,7 +2028,8 @@ var AdminGetPartnerTagsSubscriptions = &Operation{
 		{Name: "tags", In: InQuery, Flag: "tags", Usage: "A comma separated list of tags to filter by."},
 		{Name: "max", In: InQuery, Flag: "max", Usage: "Value must be between 1 and 100, inclusive."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // AdminGetPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionId is "Fetch a Subscription": GET /partner/tags/organizations/{orgId}/subscriptions/{subscriptionId}.
@@ -1931,6 +2042,7 @@ var AdminGetPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionId = &Oper
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "The unique identifier for the customer organization."},
 		{Name: "subscriptionId", In: InPath, Flag: "subscription-id", Required: true, Usage: "The unique identifier for the subscription."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminGetWorkspaceLocations is "List Workspace Locations": GET /workspaceLocations.
@@ -1964,6 +2076,9 @@ var AdminPostWorkspaceLocations = &Operation{
 		{Name: "cityName", Flag: "city-name", Type: "string"},
 		{Name: "notes", Flag: "notes", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "address", "countryCode", "latitude", "longitude"},
+	},
 }
 
 // AdminGetWorkspaceLocationsByLocationId is "Get a Workspace Location Details": GET /workspaceLocations/{locationId}.
@@ -1996,6 +2111,9 @@ var AdminPutWorkspaceLocationsByLocationId = &Operation{
 		{Name: "cityName", Flag: "city-name", Type: "string"},
 		{Name: "notes", Flag: "notes", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "address", "countryCode", "latitude", "longitude"},
+	},
 }
 
 // AdminDeleteWorkspaceLocationsByLocationId is "Delete a Workspace Location": DELETE /workspaceLocations/{locationId}.
@@ -2034,6 +2152,9 @@ var AdminPostWorkspaceLocationsByLocationIdFloors = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // AdminGetWorkspaceLocationsByLocationIdFloorsByFloorId is "Get a Workspace Location Floor Details": GET /workspaceLocations/{locationId}/floors/{floorId}.
@@ -2062,6 +2183,9 @@ var AdminPutWorkspaceLocationsByLocationIdFloorsByFloorId = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // AdminDeleteWorkspaceLocationsByLocationIdFloorsByFloorId is "Delete a Workspace Location Floor": DELETE /workspaceLocations/{locationId}/floors/{floorId}.
@@ -2188,6 +2312,9 @@ var AdminPostApplicationsByApplicationIdToken = &Operation{
 		{Name: "clientSecret", Flag: "client-secret", Type: "string"},
 		{Name: "targetOrgId", Flag: "target-org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"clientId", "clientSecret", "targetOrgId"},
+	},
 }
 
 // AdminPostLivemonitoringLiveMeetingsByCountry is "Get Live Meeting metrics categorized by Country": POST /livemonitoring/liveMeetingsByCountry.

@@ -154,6 +154,7 @@ class OpenAPIMergeTest(unittest.TestCase):
                            {'name': 'thingDTO', 'in': 'query', 'schema': {'type': 'object'}}],
             'requestBody': {'content': {'application/json': {'schema': {'type': 'object', 'properties': {
                 'name': {'type': 'string'}, 'count': {'type': 'integer'}, 'enabled': {'type': 'boolean'}}}}}},
+            'x-webex-body-in-query': 'thingDTO',
         }}})
         additions, tags = merge_openapi('Webex Cloud Calling', [{'endpoints': [pm]}], doc)
         self.assertEqual(additions, [])
@@ -162,6 +163,11 @@ class OpenAPIMergeTest(unittest.TestCase):
         self.assertEqual([q['name'] for q in pm['query_params']], ['legacy', 'orgId'])
         self.assertEqual(pm['body_fields'], [{'name': 'name', 'type': 'string'}, {'name': 'count', 'type': 'string'},
                                              {'name': 'enabled', 'type': 'bool'}])
+
+    def test_an_object_query_parameter_without_a_fact_stops_codegen(self):
+        doc = spec({'/things': {'post': {'parameters': [{'name': 'thingDTO', 'in': 'query', 'schema': {'type': 'object'}}]}}})
+        with self.assertRaisesRegex(SystemExit, 'x-webex-body-in-query'):
+            merge_openapi('Webex Contact Center', [{'endpoints': []}], doc)
 
     def test_contact_center_adds_no_other_version_of_a_route(self):
         pm = postman_endpoint('GET', '/organization/{orgid}/v2/team', 'list')

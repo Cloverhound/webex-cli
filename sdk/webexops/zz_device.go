@@ -150,6 +150,9 @@ var DevicePutTelephonyConfigDevicesByDeviceIdMembers = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify members on the device in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"port\": \"<number>\",\n      \"id\": \"<string>\",\n      \"primaryOwner\": \"<boolean>\",\n      \"lineType\": \"SHARED_CALL_APPEARANCE\",\n      \"lineWeight\": \"<number>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"t38FaxCompressionEnabled\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    },\n    {\n      \"port\": \"<number>\",\n      \"id\": \"<string>\",\n      \"primaryOwner\": \"<boolean>\",\n      \"lineType\": \"PRIMARY\",\n      \"lineWeight\": \"<number>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"t38FaxCompressionEnabled\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/port", "members[]/id", "members[]/primaryOwner", "members[]/lineType", "members[]/lineWeight", "members[]/hotlineEnabled", "members[]/hotlineDestination", "members[]/allowCallDeclineEnabled"},
+	},
 }
 
 // DeviceGetTelephonyConfigDevicesByDeviceIdAvailableMembers is "Search Members": GET /telephony/config/devices/{deviceId}/availableMembers.
@@ -210,6 +213,9 @@ var DevicePutTelephonyConfigDevicesByDeviceIdSettings = &Operation{
 		{Name: "deviceModel", In: InQuery, Flag: "device-model", Usage: "The model type of the device. The corresponding device model display name sometimes called the product name, can also be used to specify the model."},
 	},
 	Body: &Body{Example: "{\n  \"customizations\": {\n    \"ata\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"CUSTOM\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ataDtmfMode\": \"STRICT\",\n      \"ataDtmfMethod\": \"AVT\",\n      \"cdpEnabled\": \"<boolean>\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"qosEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"webAccessEnabled\": \"<boolean>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"snmp\": {\n        \"enabled\": \"<boolean>\",\n        \"trustedIP\": \"<string>\",\n        \"getCommunity\": \"<string>\",\n        \"setCommunity\": \"<string>\",\n        \"snmpV3Enabled\": \"<boolean>\"\n      }\n    },\n    \"mpp\": {\n      \"pnacEnabled\": \"<boolean>\",\n      \"audioCodecPriority\": {\n        \"selection\": \"REGIONAL\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"backlightTimer\": \"FIVE_MIN\",\n      \"background\": {\n        \"image\": \"CUSTOM_BACKGROUND\",\n        \"customUrl\": \"<string>\"\n      },\n      \"cdpEnabled\": \"<boolean>\",\n      \"defaultLoggingLevel\": \"DEBUGGING\",\n      \"dndServicesEnabled\": \"<boolean>\",\n      \"acd\": {\n        \"enabled\": \"<boolean>\",\n        \"displayCallqueueAgentSoftkeys\": \"LAST_PAGE\"\n      },\n      \"shortInterdigitTimer\": \"<number>\",\n      \"longInterdigitTimer\": \"<number>\",\n      \"lineKeyLabelFormat\": \"PERSON_EXTENSION\",\n      \"lineKeyLEDPattern\": \"PRESET_1\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"mppUserWebAccessEnabled\": \"<boolean>\",\n      \"multicast\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"enhancedMulticast\": {\n        \"multicastList\": [\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          },\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          }\n        ],\n        \"xmlAppUrl\": \"<string>\"\n      },\n      \"offHookTimer\": \"<number>\",\n      \"phoneLanguage\": \"ARABIC\",\n      \"poeMode\": \"NORMAL\",\n      \"qosEnabled\": \"<boolean>\",\n      \"screenTimeout\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"usbPortsEnabled\": \"<boolean>\",\n      \"usbPorts\": {\n        \"enabled\": \"<boolean>\",\n        \"sideUsbEnabled\": \"<boolean>\",\n        \"rearUsbEnabled\": \"<boolean>\"\n      },\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\",\n        \"pcPort\": \"<number>\"\n      },\n      \"wifiNetwork\": {\n        \"enabled\": \"<boolean>\",\n        \"authenticationMethod\": \"PSK\",\n        \"ssidName\": \"<string>\",\n        \"userId\": \"<string>\"\n      },\n      \"callHistory\": \"LOCAL_CALL_HISTORY\",\n      \"contacts\": \"XSI_DIRECTORY\",\n      \"webexMeetingsEnabled\": \"<boolean>\",\n      \"volumeSettings\": {\n        \"ringerVolume\": \"<number>\",\n        \"speakerVolume\": \"<number>\",\n        \"handsetVolume\": \"<number>\",\n        \"headsetVolume\": \"<number>\",\n        \"eHookEnabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"cfExpandedSoftKey\": \"ONLY_THE_CALL_FORWARD_ALL\",\n      \"httpProxy\": {\n        \"mode\": \"MANUAL\",\n        \"autoDiscoveryEnabled\": \"<boolean>\",\n        \"host\": \"<string>\",\n        \"port\": \"<string>\",\n        \"packUrl\": \"<string>\",\n        \"authSettingsEnabled\": \"<boolean>\",\n        \"username\": \"<string>\",\n        \"password\": \"<string>\"\n      },\n      \"bluetooth\": {\n        \"enabled\": \"<boolean>\",\n        \"mode\": \"BOTH\"\n      },\n      \"passThroughPortEnabled\": \"<boolean>\",\n      \"userPasswordOverrideEnabled\": \"<boolean>\",\n      \"activeCallFocusEnabled\": \"<boolean>\",\n      \"peerFirmwareEnabled\": \"<boolean>\",\n      \"noiseCancellation\": {\n        \"enabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"voiceFeedbackAccessibilityEnabled\": \"<boolean>\",\n      \"dialAssistEnabled\": \"<boolean>\",\n      \"callsPerLine\": \"<number>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"missedCallNotificationEnabled\": \"<boolean>\",\n      \"softKeyLayout\": {\n        \"softKeyMenu\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"psk\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        },\n        \"softKeyMenuDefaults\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"pskDefaults\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        }\n      },\n      \"backgroundImage8875\": \"BLUE_LIGHT\",\n      \"backlightTimer68XX78XX\": \"THIRTY_SEC\",\n      \"allowMonitorLinesEnabled\": \"<boolean>\",\n      \"displayNameFormat\": \"PERSON_LAST_THEN_FIRST_NAME\",\n      \"iceEnabled\": \"<boolean>\"\n    },\n    \"wifi\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"<string>\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ldap\": {\n        \"enabled\": \"<boolean>\",\n        \"serverAddress\": \"<string>\",\n        \"serverPort\": \"<number>\",\n        \"commSecurityType\": \"SSL\",\n        \"bindDn\": \"<string>\",\n        \"bindPw\": \"<string>\",\n        \"baseDn\": \"<string>\",\n        \"primaryEmailAttribute\": \"<string>\",\n        \"alternateEmailAttribute\": \"<string>\"\n      },\n      \"webAccess\": {\n        \"enabled\": \"<boolean>\",\n        \"password\": \"<string>\"\n      },\n      \"phoneSecurityPwd\": \"<string>\"\n    }\n  },\n  \"customEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"customizations", "customEnabled", "customizations/ata/audioCodecPriority", "customizations/ata/ataDtmfMode", "customizations/ata/ataDtmfMethod", "customizations/ata/cdpEnabled", "customizations/ata/lldpEnabled", "customizations/ata/qosEnabled", "customizations/ata/vlan", "customizations/ata/webAccessEnabled", "customizations/ata/nightlyResyncEnabled", "customizations/ata/snmp", "customizations/ata/audioCodecPriority/selection", "customizations/ata/audioCodecPriority/primary", "customizations/ata/audioCodecPriority/secondary", "customizations/ata/audioCodecPriority/tertiary", "customizations/ata/vlan/enabled", "customizations/ata/vlan/value", "customizations/ata/snmp/enabled", "customizations/ata/snmp/trustedIP", "customizations/ata/snmp/getCommunity", "customizations/ata/snmp/setCommunity", "customizations/ata/snmp/snmpV3Enabled", "customizations/mpp/pnacEnabled", "customizations/mpp/audioCodecPriority", "customizations/mpp/backlightTimer", "customizations/mpp/background", "customizations/mpp/cdpEnabled", "customizations/mpp/defaultLoggingLevel", "customizations/mpp/dndServicesEnabled", "customizations/mpp/acd", "customizations/mpp/shortInterdigitTimer", "customizations/mpp/longInterdigitTimer", "customizations/mpp/lineKeyLabelFormat", "customizations/mpp/lineKeyLEDPattern", "customizations/mpp/lldpEnabled", "customizations/mpp/mppUserWebAccessEnabled", "customizations/mpp/multicast", "customizations/mpp/enhancedMulticast", "customizations/mpp/offHookTimer", "customizations/mpp/phoneLanguage", "customizations/mpp/poeMode", "customizations/mpp/qosEnabled", "customizations/mpp/screenTimeout", "customizations/mpp/usbPortsEnabled", "customizations/mpp/usbPorts", "customizations/mpp/vlan", "customizations/mpp/wifiNetwork", "customizations/mpp/callHistory", "customizations/mpp/contacts", "customizations/mpp/webexMeetingsEnabled", "customizations/mpp/volumeSettings", "customizations/mpp/cfExpandedSoftKey", "customizations/mpp/httpProxy", "customizations/mpp/bluetooth", "customizations/mpp/passThroughPortEnabled", "customizations/mpp/userPasswordOverrideEnabled", "customizations/mpp/activeCallFocusEnabled", "customizations/mpp/peerFirmwareEnabled", "customizations/mpp/noiseCancellation", "customizations/mpp/voiceFeedbackAccessibilityEnabled", "customizations/mpp/dialAssistEnabled", "customizations/mpp/callsPerLine", "customizations/mpp/nightlyResyncEnabled", "customizations/mpp/missedCallNotificationEnabled", "customizations/mpp/softKeyLayout", "customizations/mpp/backgroundImage8875", "customizations/mpp/backlightTimer68XX78XX", "customizations/mpp/allowMonitorLinesEnabled", "customizations/mpp/audioCodecPriority/selection", "customizations/mpp/audioCodecPriority/primary", "customizations/mpp/audioCodecPriority/secondary", "customizations/mpp/audioCodecPriority/tertiary", "customizations/mpp/acd/enabled", "customizations/mpp/acd/displayCallqueueAgentSoftkeys", "customizations/mpp/enhancedMulticast/multicastList", "customizations/mpp/enhancedMulticast/multicastList[]/hostAndPort", "customizations/mpp/enhancedMulticast/multicastList[]/hasXmlAppUrl", "customizations/mpp/screenTimeout/enabled", "customizations/mpp/screenTimeout/value", "customizations/mpp/usbPorts/enabled", "customizations/mpp/usbPorts/sideUsbEnabled", "customizations/mpp/usbPorts/rearUsbEnabled", "customizations/mpp/vlan/enabled", "customizations/mpp/wifiNetwork/enabled", "customizations/mpp/wifiNetwork/authenticationMethod", "customizations/mpp/wifiNetwork/ssidName", "customizations/mpp/wifiNetwork/userId", "customizations/mpp/volumeSettings/ringerVolume", "customizations/mpp/volumeSettings/speakerVolume", "customizations/mpp/volumeSettings/handsetVolume", "customizations/mpp/volumeSettings/headsetVolume", "customizations/mpp/volumeSettings/eHookEnabled", "customizations/mpp/volumeSettings/allowEndUserOverrideEnabled", "customizations/mpp/httpProxy/mode", "customizations/mpp/httpProxy/autoDiscoveryEnabled", "customizations/mpp/bluetooth/enabled", "customizations/mpp/noiseCancellation/enabled", "customizations/mpp/noiseCancellation/allowEndUserOverrideEnabled", "customizations/mpp/softKeyLayout/softKeyMenu", "customizations/mpp/softKeyLayout/psk", "customizations/mpp/softKeyLayout/softKeyMenuDefaults", "customizations/mpp/softKeyLayout/pskDefaults", "customizations/mpp/softKeyLayout/softKeyMenu/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedHeldKeyList", "customizations/mpp/softKeyLayout/psk/psk1", "customizations/mpp/softKeyLayout/psk/psk4", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedHeldKeyList", "customizations/mpp/softKeyLayout/pskDefaults/psk1", "customizations/mpp/softKeyLayout/pskDefaults/psk4", "customizations/wifi/audioCodecPriority", "customizations/wifi/ldap", "customizations/wifi/webAccess", "customizations/wifi/phoneSecurityPwd", "customizations/wifi/audioCodecPriority/selection", "customizations/wifi/audioCodecPriority/primary", "customizations/wifi/audioCodecPriority/secondary", "customizations/wifi/audioCodecPriority/tertiary", "customizations/wifi/ldap/enabled", "customizations/wifi/webAccess/enabled", "customizations/wifi/webAccess/password"},
+	},
 }
 
 // DeviceGetTelephonyConfigLocationsByLocationIdDevicesSettings is "Get Location Device Settings": GET /telephony/config/locations/{locationId}/devices/settings.
@@ -249,6 +255,9 @@ var DevicePutTelephonyConfigDevicesByDeviceId = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "sipPassword", Flag: "sip-password", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"sipPassword"},
+	},
 }
 
 // DeviceGetTelephonyConfigPeopleByPersonIdDevices is "Get Person Devices": GET /telephony/config/people/{personId}/devices.
@@ -274,6 +283,9 @@ var DevicePutTelephonyConfigPeopleByPersonIdDevicesSettingsHoteling = &Operation
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the person belongs."},
 	},
 	Body: &Body{Example: "{\n  \"hoteling\": {\n    \"enabled\": \"<boolean>\",\n    \"limitGuestUse\": \"<boolean>\",\n    \"guestHoursLimit\": \"<number>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"hoteling", "hoteling/enabled"},
+	},
 }
 
 // DeviceGetTelephonyConfigWorkspacesByWorkspaceIdDevices is "Get Workspace Devices": GET /telephony/config/workspaces/{workspaceId}/devices.
@@ -303,6 +315,9 @@ var DevicePutTelephonyConfigWorkspacesByWorkspaceIdDevices = &Operation{
 		{Name: "limitGuestUse", Flag: "limit-guest-use", Type: "bool"},
 		{Name: "guestHoursLimit", Flag: "guest-hours-limit", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // DeviceGetTelephonyConfigSupportedDevices is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
@@ -340,6 +355,9 @@ var DevicePostTelephonyConfigDevicesLineKeyTemplates = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the line key template belongs."},
 	},
 	Body: &Body{Example: "{\n  \"templateName\": \"<string>\",\n  \"deviceModel\": \"<string>\",\n  \"lineKeys\": [\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"CLOSED\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    },\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"SHARED_LINE\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    }\n  ],\n  \"userReorderEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"templateName", "deviceModel", "lineKeys", "lineKeys[]/lineKeyIndex", "lineKeys[]/lineKeyType", "lineKeys[]/sharedLineIndex"},
+	},
 }
 
 // DeviceGetTelephonyConfigDevicesLineKeyTemplates is "Read the list of Line Key Templates": GET /telephony/config/devices/lineKeyTemplates.
@@ -377,6 +395,9 @@ var DevicePutTelephonyConfigDevicesLineKeyTemplatesByTemplateId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify a line key template for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"lineKeys\": [\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"SPEED_DIAL\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    },\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"OPEN\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    }\n  ],\n  \"userReorderEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"lineKeys", "lineKeys[]/lineKeyIndex", "lineKeys[]/lineKeyType", "lineKeys[]/sharedLineIndex"},
+	},
 }
 
 // DeviceDeleteTelephonyConfigDevicesLineKeyTemplatesByTemplateId is "Delete a Line Key Template": DELETE /telephony/config/devices/lineKeyTemplates/{templateId}.
@@ -401,6 +422,9 @@ var DevicePostTelephonyConfigDevicesActionsPreviewApplyLineKeyTemplateInvoke = &
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Preview Line Key Template for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"action\": \"APPLY_TEMPLATE\",\n  \"templateId\": \"<string>\",\n  \"locationIds\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDevicesWithCustomLayout\": \"<boolean>\",\n  \"includeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"advisoryTypes\": {\n    \"moreSharedAppearancesEnabled\": \"<boolean>\",\n    \"fewSharedAppearancesEnabled\": \"<boolean>\",\n    \"moreMonitorAppearancesEnabled\": \"<boolean>\",\n    \"moreCPEAppearancesEnabled\": \"<boolean>\",\n    \"moreModeManagementAppearancesEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action", "templateId"},
+	},
 }
 
 // DevicePostTelephonyConfigJobsDevicesApplyLineKeyTemplate is "Apply a Line Key Template": POST /telephony/config/jobs/devices/applyLineKeyTemplate.
@@ -413,6 +437,9 @@ var DevicePostTelephonyConfigJobsDevicesApplyLineKeyTemplate = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply Line Key Template for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"action\": \"APPLY_TEMPLATE\",\n  \"templateId\": \"<string>\",\n  \"locationIds\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDevicesWithCustomLayout\": \"<boolean>\",\n  \"includeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"advisoryTypes\": {\n    \"moreSharedAppearancesEnabled\": \"<boolean>\",\n    \"fewSharedAppearancesEnabled\": \"<boolean>\",\n    \"moreMonitorAppearancesEnabled\": \"<boolean>\",\n    \"moreCPEAppearancesEnabled\": \"<boolean>\",\n    \"moreModeManagementAppearancesEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action", "templateId"},
+	},
 }
 
 // DeviceGetTelephonyConfigJobsDevicesApplyLineKeyTemplate is "Get List of Apply Line Key Template jobs": GET /telephony/config/jobs/devices/applyLineKeyTemplate.
@@ -485,6 +512,9 @@ var DevicePostTelephonyConfigDevicesActionsValidateMacsInvoke = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "macs", Flag: "macs", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"macs"},
+	},
 }
 
 // DevicePostTelephonyConfigJobsDevicesCallDeviceSettings is "Change Device Settings Across Organization Or Location Job": POST /telephony/config/jobs/devices/callDeviceSettings.
@@ -497,6 +527,9 @@ var DevicePostTelephonyConfigJobsDevicesCallDeviceSettings = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply change device settings for all the devices under this organization."},
 	},
 	Body: &Body{Example: "{\n  \"locationId\": \"<string>\",\n  \"locationCustomizationsEnabled\": \"<boolean>\",\n  \"customizations\": {\n    \"ata\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"CUSTOM\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ataDtmfMode\": \"STRICT\",\n      \"ataDtmfMethod\": \"INBAND\",\n      \"cdpEnabled\": \"<boolean>\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"qosEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"webAccessEnabled\": \"<boolean>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"snmp\": {\n        \"enabled\": \"<boolean>\",\n        \"trustedIP\": \"<string>\",\n        \"getCommunity\": \"<string>\",\n        \"setCommunity\": \"<string>\",\n        \"snmpV3Enabled\": \"<boolean>\"\n      }\n    },\n    \"dect\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"CUSTOM\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"cdpEnabled\": \"<boolean>\",\n      \"dect6825HandsetEmergencyNumber\": \"<string>\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"multicast\": \"<string>\",\n      \"qosEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"webAccessEnabled\": \"<boolean>\",\n      \"nightlyResyncEnabled\": \"<boolean>\"\n    },\n    \"mpp\": {\n      \"pnacEnabled\": \"<boolean>\",\n      \"audioCodecPriority\": {\n        \"selection\": \"<string>\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"backlightTimer\": \"FIVE_MIN\",\n      \"background\": {\n        \"image\": \"CUSTOM_BACKGROUND\",\n        \"customUrl\": \"<string>\"\n      },\n      \"cdpEnabled\": \"<boolean>\",\n      \"defaultLoggingLevel\": \"DEBUGGING\",\n      \"dndServicesEnabled\": \"<boolean>\",\n      \"acd\": {\n        \"enabled\": \"<boolean>\",\n        \"displayCallqueueAgentSoftkeys\": \"LAST_PAGE\"\n      },\n      \"shortInterdigitTimer\": \"<number>\",\n      \"longInterdigitTimer\": \"<number>\",\n      \"lineKeyLabelFormat\": \"PERSON_FIRST_THEN_LAST_NAME\",\n      \"lineKeyLEDPattern\": \"PRESET_1\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"mppUserWebAccessEnabled\": \"<boolean>\",\n      \"multicast\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"enhancedMulticast\": {\n        \"multicastList\": [\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          },\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          }\n        ],\n        \"xmlAppUrl\": \"<string>\"\n      },\n      \"offHookTimer\": \"<number>\",\n      \"phoneLanguage\": \"GREEK\",\n      \"poeMode\": \"NORMAL\",\n      \"qosEnabled\": \"<boolean>\",\n      \"screenTimeout\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"usbPortsEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\",\n        \"pcPort\": \"<number>\"\n      },\n      \"wifiNetwork\": {\n        \"enabled\": \"<boolean>\",\n        \"authenticationMethod\": \"NONE\",\n        \"ssidName\": \"<string>\",\n        \"userId\": \"<string>\"\n      },\n      \"callHistory\": \"WEBEX_UNIFIED_CALL_HISTORY\",\n      \"contacts\": \"XSI_DIRECTORY\",\n      \"webexMeetingsEnabled\": \"<boolean>\",\n      \"volumeSettings\": {\n        \"ringerVolume\": \"<number>\",\n        \"speakerVolume\": \"<number>\",\n        \"handsetVolume\": \"<number>\",\n        \"headsetVolume\": \"<number>\",\n        \"eHookEnabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"cfExpandedSoftKey\": \"ALL_CALL_FORWARDS\",\n      \"httpProxy\": {\n        \"mode\": \"AUTO\",\n        \"autoDiscoveryEnabled\": \"<boolean>\",\n        \"host\": \"<string>\",\n        \"port\": \"<string>\",\n        \"packUrl\": \"<string>\",\n        \"authSettingsEnabled\": \"<boolean>\",\n        \"username\": \"<string>\",\n        \"password\": \"<string>\"\n      },\n      \"bluetooth\": {\n        \"enabled\": \"<boolean>\",\n        \"mode\": \"PHONE\",\n        \"PHONE\": \"<string>\",\n        \"HANDS_FREE\": \"<string>\",\n        \"BOTH\": \"<string>\"\n      },\n      \"passThroughPortEnabled\": \"<boolean>\",\n      \"userPasswordOverrideEnabled\": \"<boolean>\",\n      \"activeCallFocusEnabled\": \"<boolean>\",\n      \"peerFirmwareEnabled\": \"<boolean>\",\n      \"noiseCancellation\": {\n        \"enabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"voiceFeedbackAccessibilityEnabled\": \"<boolean>\",\n      \"dialAssistEnabled\": \"<boolean>\",\n      \"callsPerLine\": \"<number>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"missedCallNotificationEnabled\": \"<boolean>\",\n      \"softKeyLayout\": {\n        \"softKeyMenu\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"psk\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        },\n        \"softKeyMenuDefaults\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"pskDefaults\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        }\n      },\n      \"backgroundImage8875\": \"VIOLET_DARK\",\n      \"backlightTimer68XX78XX\": \"TWENTY_SEC\",\n      \"allowMonitorLinesEnabled\": \"<boolean>\",\n      \"displayNameFormat\": \"PERSON_FIRST_THEN_LAST_NAME\",\n      \"iceEnabled\": \"<boolean>\"\n    },\n    \"wifi\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"CUSTOM\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ldap\": {\n        \"enabled\": \"<boolean>\",\n        \"serverAddress\": \"<string>\",\n        \"serverPort\": \"<number>\",\n        \"commSecurityType\": \"SSL\",\n        \"bindDn\": \"<string>\",\n        \"bindPw\": \"<string>\",\n        \"baseDn\": \"<string>\",\n        \"primaryEmailAttribute\": \"<string>\",\n        \"alternateEmailAttribute\": \"<string>\"\n      },\n      \"webAccess\": {\n        \"enabled\": \"<boolean>\",\n        \"password\": \"<string>\"\n      },\n      \"phoneSecurityPwd\": \"<string>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"customizations/ata/audioCodecPriority", "customizations/ata/ataDtmfMode", "customizations/ata/ataDtmfMethod", "customizations/ata/cdpEnabled", "customizations/ata/lldpEnabled", "customizations/ata/qosEnabled", "customizations/ata/vlan", "customizations/ata/webAccessEnabled", "customizations/ata/nightlyResyncEnabled", "customizations/ata/snmp", "customizations/ata/audioCodecPriority/selection", "customizations/ata/audioCodecPriority/primary", "customizations/ata/audioCodecPriority/secondary", "customizations/ata/audioCodecPriority/tertiary", "customizations/ata/vlan/enabled", "customizations/ata/vlan/value", "customizations/ata/snmp/enabled", "customizations/ata/snmp/trustedIP", "customizations/ata/snmp/getCommunity", "customizations/ata/snmp/setCommunity", "customizations/ata/snmp/snmpV3Enabled", "customizations/dect/audioCodecPriority", "customizations/dect/cdpEnabled", "customizations/dect/dect6825HandsetEmergencyNumber", "customizations/dect/lldpEnabled", "customizations/dect/multicast", "customizations/dect/qosEnabled", "customizations/dect/vlan", "customizations/dect/webAccessEnabled", "customizations/dect/nightlyResyncEnabled", "customizations/dect/audioCodecPriority/selection", "customizations/dect/audioCodecPriority/primary", "customizations/dect/audioCodecPriority/secondary", "customizations/dect/audioCodecPriority/tertiary", "customizations/dect/vlan/enabled", "customizations/dect/vlan/value", "customizations/mpp/pnacEnabled", "customizations/mpp/audioCodecPriority", "customizations/mpp/backlightTimer", "customizations/mpp/background", "customizations/mpp/cdpEnabled", "customizations/mpp/defaultLoggingLevel", "customizations/mpp/dndServicesEnabled", "customizations/mpp/acd", "customizations/mpp/shortInterdigitTimer", "customizations/mpp/longInterdigitTimer", "customizations/mpp/lineKeyLabelFormat", "customizations/mpp/lineKeyLEDPattern", "customizations/mpp/lldpEnabled", "customizations/mpp/mppUserWebAccessEnabled", "customizations/mpp/multicast", "customizations/mpp/enhancedMulticast", "customizations/mpp/offHookTimer", "customizations/mpp/phoneLanguage", "customizations/mpp/poeMode", "customizations/mpp/qosEnabled", "customizations/mpp/screenTimeout", "customizations/mpp/usbPortsEnabled", "customizations/mpp/vlan", "customizations/mpp/wifiNetwork", "customizations/mpp/callHistory", "customizations/mpp/contacts", "customizations/mpp/webexMeetingsEnabled", "customizations/mpp/volumeSettings", "customizations/mpp/cfExpandedSoftKey", "customizations/mpp/httpProxy", "customizations/mpp/bluetooth", "customizations/mpp/passThroughPortEnabled", "customizations/mpp/userPasswordOverrideEnabled", "customizations/mpp/activeCallFocusEnabled", "customizations/mpp/peerFirmwareEnabled", "customizations/mpp/noiseCancellation", "customizations/mpp/voiceFeedbackAccessibilityEnabled", "customizations/mpp/dialAssistEnabled", "customizations/mpp/callsPerLine", "customizations/mpp/nightlyResyncEnabled", "customizations/mpp/missedCallNotificationEnabled", "customizations/mpp/softKeyLayout", "customizations/mpp/backgroundImage8875", "customizations/mpp/backlightTimer68XX78XX", "customizations/mpp/allowMonitorLinesEnabled", "customizations/mpp/audioCodecPriority/selection", "customizations/mpp/audioCodecPriority/primary", "customizations/mpp/audioCodecPriority/secondary", "customizations/mpp/audioCodecPriority/tertiary", "customizations/mpp/acd/enabled", "customizations/mpp/acd/displayCallqueueAgentSoftkeys", "customizations/mpp/enhancedMulticast/multicastList", "customizations/mpp/enhancedMulticast/multicastList[]/hostAndPort", "customizations/mpp/enhancedMulticast/multicastList[]/hasXmlAppUrl", "customizations/mpp/screenTimeout/enabled", "customizations/mpp/screenTimeout/value", "customizations/mpp/vlan/enabled", "customizations/mpp/wifiNetwork/enabled", "customizations/mpp/wifiNetwork/authenticationMethod", "customizations/mpp/wifiNetwork/ssidName", "customizations/mpp/wifiNetwork/userId", "customizations/mpp/volumeSettings/ringerVolume", "customizations/mpp/volumeSettings/speakerVolume", "customizations/mpp/volumeSettings/handsetVolume", "customizations/mpp/volumeSettings/headsetVolume", "customizations/mpp/volumeSettings/eHookEnabled", "customizations/mpp/volumeSettings/allowEndUserOverrideEnabled", "customizations/mpp/httpProxy/mode", "customizations/mpp/httpProxy/autoDiscoveryEnabled", "customizations/mpp/httpProxy/host", "customizations/mpp/httpProxy/port", "customizations/mpp/httpProxy/packUrl", "customizations/mpp/httpProxy/authSettingsEnabled", "customizations/mpp/httpProxy/username", "customizations/mpp/httpProxy/password", "customizations/mpp/bluetooth/enabled", "customizations/mpp/bluetooth/mode", "customizations/mpp/noiseCancellation/enabled", "customizations/mpp/noiseCancellation/allowEndUserOverrideEnabled", "customizations/mpp/softKeyLayout/softKeyMenu", "customizations/mpp/softKeyLayout/psk", "customizations/mpp/softKeyLayout/softKeyMenuDefaults", "customizations/mpp/softKeyLayout/pskDefaults", "customizations/mpp/softKeyLayout/softKeyMenu/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedHeldKeyList", "customizations/mpp/softKeyLayout/psk/psk1", "customizations/mpp/softKeyLayout/psk/psk4", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedHeldKeyList", "customizations/mpp/softKeyLayout/pskDefaults/psk1", "customizations/mpp/softKeyLayout/pskDefaults/psk4", "customizations/wifi/audioCodecPriority", "customizations/wifi/ldap", "customizations/wifi/webAccess", "customizations/wifi/phoneSecurityPwd", "customizations/wifi/audioCodecPriority/selection", "customizations/wifi/audioCodecPriority/primary", "customizations/wifi/audioCodecPriority/secondary", "customizations/wifi/audioCodecPriority/tertiary", "customizations/wifi/ldap/enabled", "customizations/wifi/ldap/serverAddress", "customizations/wifi/ldap/serverPort", "customizations/wifi/ldap/commSecurityType", "customizations/wifi/ldap/bindDn", "customizations/wifi/ldap/bindPw", "customizations/wifi/ldap/baseDn", "customizations/wifi/ldap/primaryEmailAttribute", "customizations/wifi/ldap/alternateEmailAttribute", "customizations/wifi/webAccess/enabled", "customizations/wifi/webAccess/password"},
+	},
 }
 
 // DeviceGetTelephonyConfigJobsDevicesCallDeviceSettings is "List Change Device Settings Jobs": GET /telephony/config/jobs/devices/callDeviceSettings.
@@ -562,6 +595,9 @@ var DevicePutTelephonyConfigDevicesByDeviceIdLayout = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify a device layout for the device in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"layoutMode\": \"DEFAULT\",\n  \"userReorderEnabled\": \"<boolean>\",\n  \"lineKeys\": [\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"SPEED_DIAL\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    },\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"MODE_MANAGEMENT\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    }\n  ],\n  \"kemModuleType\": \"KEM_18_KEYS\",\n  \"kemKeys\": [\n    {\n      \"kemModuleIndex\": \"<number>\",\n      \"kemKeyIndex\": \"<number>\",\n      \"kemKeyType\": \"SHARED_LINE\",\n      \"sharedLineIndex\": \"<number>\",\n      \"kemKeyLabel\": \"<string>\",\n      \"kemKeyValue\": \"<string>\"\n    },\n    {\n      \"kemModuleIndex\": \"<number>\",\n      \"kemKeyIndex\": \"<number>\",\n      \"kemKeyType\": \"CLOSED\",\n      \"sharedLineIndex\": \"<number>\",\n      \"kemKeyLabel\": \"<string>\",\n      \"kemKeyValue\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"layoutMode", "lineKeys[]/lineKeyIndex", "lineKeys[]/lineKeyType", "lineKeys[]/sharedLineIndex", "kemKeys[]/kemModuleIndex", "kemKeys[]/kemKeyIndex", "kemKeys[]/kemKeyType", "kemKeys[]/sharedLineIndex"},
+	},
 }
 
 // DevicePostTelephonyConfigJobsDevicesRebuildPhones is "Rebuild Phones Configuration": POST /telephony/config/jobs/devices/rebuildPhones.
@@ -576,6 +612,9 @@ var DevicePostTelephonyConfigJobsDevicesRebuildPhones = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "locationId", Flag: "location-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"locationId"},
+	},
 }
 
 // DeviceGetTelephonyConfigJobsDevicesRebuildPhones is "List Rebuild Phones Jobs": GET /telephony/config/jobs/devices/rebuildPhones.
@@ -639,6 +678,9 @@ var DevicePutTelephonyConfigPeopleByPersonIdDevicesSettings = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "compression", Flag: "compression", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"compression"},
+	},
 }
 
 // DeviceGetTelephonyConfigWorkspacesByWorkspaceIdDevicesSettings is "Get Device Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/devices/settings.
@@ -666,6 +708,9 @@ var DevicePutTelephonyConfigWorkspacesByWorkspaceIdDevicesSettings = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "compression", Flag: "compression", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"compression"},
+	},
 }
 
 // DeviceGetTelephonyConfigDevicesBackgroundImages is "Read the List of Background Images": GET /telephony/config/devices/backgroundImages.
@@ -690,6 +735,9 @@ var DeviceDeleteTelephonyConfigDevicesBackgroundImages = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Deletes the list of images in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"backgroundImages\": [\n    {\n      \"fileName\": \"<string>\",\n      \"forceDelete\": \"<boolean>\"\n    },\n    {\n      \"fileName\": \"<string>\",\n      \"forceDelete\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"backgroundImages", "backgroundImages[]/fileName"},
+	},
 }
 
 // DevicePostTelephonyConfigDevicesByDeviceIdActionsBackgroundImageUploadInvoke is "Upload a Device Background Image": POST /telephony/config/devices/{deviceId}/actions/backgroundImageUpload/invoke.
@@ -837,6 +885,9 @@ var DevicePutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the device belongs."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"SET\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"SET\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"tags[]/tag", "tags[]/action"},
+	},
 }
 
 // DevicePostTelephonyConfigJobsDevicesDynamicDeviceSettings is "Updates dynamic Device Settings Across Organization Or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
@@ -849,6 +900,9 @@ var DevicePostTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply update device dynamic settings for all the devices under this organization."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"familyOrModelDisplayName\": \"<string>\",\n      \"tag\": \"<string>\",\n      \"action\": \"CLEAR\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"locationId\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"tags", "tags[]/familyOrModelDisplayName", "tags[]/tag", "tags[]/action"},
+	},
 }
 
 // DeviceGetTelephonyConfigJobsDevicesDynamicDeviceSettings is "List dynamic device Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
@@ -967,6 +1021,9 @@ var DevicePostDevices = &Operation{
 		{Name: "personId", Flag: "person-id", Type: "string"},
 		{Name: "password", Flag: "password", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mac", "model"},
+	},
 }
 
 // DeviceGetDevicesByDeviceId is "Get Device Details": GET /devices/{deviceId}.
@@ -1063,6 +1120,9 @@ var DevicePostHotdeskSessions = &Operation{
 		{Name: "personId", Flag: "person-id", Type: "string"},
 		{Name: "sessionEndTime", Flag: "session-end-time", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"workspaceId", "personId"},
+	},
 }
 
 // DeviceGetHotdeskSessionsBySessionId is "Get Session": GET /hotdesk/sessions/{sessionId}.
@@ -1107,6 +1167,9 @@ var DevicePostWorkspaceLocations = &Operation{
 		{Name: "cityName", Flag: "city-name", Type: "string"},
 		{Name: "notes", Flag: "notes", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "address", "countryCode", "latitude", "longitude"},
+	},
 }
 
 // DeviceGetWorkspaceLocationsByLocationId is "Get a Workspace Location Details": GET /workspaceLocations/{locationId}.
@@ -1139,6 +1202,9 @@ var DevicePutWorkspaceLocationsByLocationId = &Operation{
 		{Name: "cityName", Flag: "city-name", Type: "string"},
 		{Name: "notes", Flag: "notes", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "address", "countryCode", "latitude", "longitude"},
+	},
 }
 
 // DeviceDeleteWorkspaceLocationsByLocationId is "Delete a Workspace Location": DELETE /workspaceLocations/{locationId}.
@@ -1177,6 +1243,9 @@ var DevicePostWorkspaceLocationsByLocationIdFloors = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // DeviceGetWorkspaceLocationsByLocationIdFloorsByFloorId is "Get a Workspace Location Floor Details": GET /workspaceLocations/{locationId}/floors/{floorId}.
@@ -1205,6 +1274,9 @@ var DevicePutWorkspaceLocationsByLocationIdFloorsByFloorId = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // DeviceDeleteWorkspaceLocationsByLocationIdFloorsByFloorId is "Delete a Workspace Location Floor": DELETE /workspaceLocations/{locationId}/floors/{floorId}.
@@ -1265,6 +1337,9 @@ var DevicePostWorkspacesByWorkspaceIdPersonalize = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "email", Flag: "email", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"email"},
+	},
 }
 
 // DeviceGetWorkspacesByWorkspaceIdPersonalizationTask is "Get Personalization Task": GET /workspaces/{workspaceId}/personalizationTask.
@@ -1314,7 +1389,11 @@ var DevicePostWorkspaces = &Operation{
 	Summary:     "Create a Workspace",
 	Description: "Create a workspace.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type`, `notes` and `hotdeskingStatus` parameters are optional, and omitting them will result in the creation of a workspace without these values set, or set to their default. A `locationId` must be provided when the `floorId` is set. Calendar and calling can also be set for a new workspace. Omitting them will default to free calling and no calendaring. The `orgId` parameter can only be used by admin users of another organization (such as partners).\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations), [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias) and [licenses](/docs/api/v1/licenses).\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When creating a `webexCalling` workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, it is possible to set the `licenses` field with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If no licenses are supplied, the oldest suitable one from the active subscriptions will be automaticaly applied.\n\n* When creating a hot desk only workspace, `phoneNumber` and `extension` fields are not applicable. Furthermore, `deviceHostedMeetingsEnabled`, and `calendar` services are not applicable. If any of these fields are provided the API will return an error. The `calling` type is `webexCalling`.\n\n* Enabling Enhanced AI requires `calling.type` to be `webexCalling` with a Professional workspace license. Common Area, Hotdesk Only, and other calling types are not supported. To enable Enhanced AI, set `enhancedAI.enabled` to `true`. Specify an Enhanced AI license in `enhancedAI.license`, or omit `license` to automatically select a license from the oldest suitable subscription with available capacity. Omitting `enhancedAI` creates the workspace without Enhanced AI.",
 	Method:      "POST", Host: HostWebex, Path: "/workspaces",
-	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"other\",\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"freeCalling\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"off\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"supportedDevices\": \"phones\",\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
+	Body:      &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"other\",\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"freeCalling\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"off\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"supportedDevices\": \"phones\",\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
+	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "enhancedAI/enabled"},
+	},
 }
 
 // DeviceGetWorkspacesByWorkspaceId is "Get Workspace Details": GET /workspaces/{workspaceId}.
@@ -1340,6 +1419,9 @@ var DevicePutWorkspacesByWorkspaceId = &Operation{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
 	},
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"meetingRoom\",\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"none\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"on\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enhancedAI/enabled"},
+	},
 }
 
 // DeviceDeleteWorkspacesByWorkspaceId is "Delete a Workspace": DELETE /workspaces/{workspaceId}.
@@ -1387,6 +1469,9 @@ var DevicePostXapiCommandByCommandName = &Operation{
 		{Name: "commandName", In: InPath, Flag: "command-name", Required: true, Usage: "Command to execute on the Webex RoomOS Device."},
 	},
 	Body: &Body{Example: "{\n  \"deviceId\": \"<string>\",\n  \"arguments\": {\n    \"Level\": \"<number>\"\n  },\n  \"body\": {\n    \"Booking\": {\n      \"Id\": \"<string>\",\n      \"Title\": \"<string>\",\n      \"Protocol\": \"<string>\",\n      \"Time\": {\n        \"StartTime\": \"<string>\",\n        \"Duration\": \"<number>\"\n      },\n      \"Organizer\": {\n        \"Name\": \"<string>\"\n      },\n      \"Number\": \"<string>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"deviceId", "arguments"},
+	},
 }
 
 // DeviceGetXapiSchema is "Query Schema": GET /xapi/schema.
@@ -1430,6 +1515,9 @@ var DevicePostLocations = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create a location common attribute for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"preferredLanguage\": \"<string>\",\n  \"announcementLanguage\": \"<string>\",\n  \"address\": {\n    \"address1\": \"<string>\",\n    \"city\": \"<string>\",\n    \"state\": \"<string>\",\n    \"postalCode\": \"<string>\",\n    \"country\": \"<string>\",\n    \"address2\": \"<string>\"\n  },\n  \"latitude\": \"<string>\",\n  \"longitude\": \"<string>\",\n  \"notes\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "timeZone", "preferredLanguage", "announcementLanguage", "address", "address/address1", "address/city", "address/state", "address/postalCode", "address/country"},
+	},
 }
 
 // DeviceGetLocationsByLocationId is "Get Location Details": GET /locations/{locationId}.
@@ -1494,6 +1582,9 @@ var DevicePostLocationsByLocationIdFloors = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // DeviceGetLocationsByLocationIdFloorsByFloorId is "Get Location Floor Details": GET /locations/{locationId}/floors/{floorId}.
@@ -1522,6 +1613,9 @@ var DevicePutLocationsByLocationIdFloorsByFloorId = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // DeviceDeleteLocationsByLocationIdFloorsByFloorId is "Delete a Location Floor": DELETE /locations/{locationId}/floors/{floorId}.

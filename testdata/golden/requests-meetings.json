@@ -3158,7 +3158,7 @@
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
+     "Content-Type": "application/json-patch+json"
     },
     "body": "{\"golden\":true}"
    }

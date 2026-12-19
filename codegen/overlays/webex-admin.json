@@ -1,0 +1,137 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Admin API facts", "version": "1"},
+  "extends": "webex-admin.json",
+  "actions": [
+    {
+      "target": "$.paths['/people'].post",
+      "description": "Creating a person takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/licenses/users'].patch",
+      "description": "Assigning licenses takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/licenses/users'].patch",
+      "description": "How licenses are given, and what the response leaves out.",
+      "update": {"x-webex-notes": "Each license is given by its ID: `{\"email\": \"<email>\", \"licenses\": [{\"id\": \"<license ID>\", \"operation\": \"add\"}]}`. An organization can have more than one subscription of a license, each with its own license ID. The response can still list the user's old licenses, so read the person back to confirm the change."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$.paths['/organizations'].get",
+      "description": "The organizations the login manages.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/events'].get",
+      "description": "Compliance events can belong to any organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/events/{eventId}'].get",
+      "description": "Compliance events can belong to any organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/organizations'].get",
+      "description": "A partner's customer organizations.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/organizations/{orgId}/partnerAdmins'].get",
+      "description": "A customer's partner administrators belong to the partner organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/reports'].get",
+      "description": "Partner reports cover the partner's customers.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/reports/{reportId}'].get",
+      "description": "Partner reports cover the partner's customers.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/reports/templates'].get",
+      "description": "Partner report templates belong to the partner.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/tags'].get",
+      "description": "Partner tags belong to the partner.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/tags/organizations'].get",
+      "description": "The partner's customers and their tags.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/tags/organizations/{orgId}'].get",
+      "description": "A customer's tags, set by the partner.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/tags/subscriptions'].get",
+      "description": "The partner's customers' subscriptions and their tags.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/tags/organizations/{orgId}/subscriptions/{subscriptionId}'].get",
+      "description": "A customer's subscription tags, set by the partner.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/identity/scim/{orgId}/v2/Users'].get",
+      "description": "Each SCIM user names its organization in the Cisco extension's meta.",
+      "update": {"x-webex-org-in-answer": ["Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
+                           "observed": "Resources[].<extension>.meta.organizationId is the org UUID; the user's own meta has no organization"}
+    },
+    {
+      "target": "$.paths['/identity/scim/{orgId}/v2/Users/{userId}'].get",
+      "description": "A SCIM user names its organization in the Cisco extension's meta.",
+      "update": {"x-webex-org-in-answer": ["urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
+                           "observed": "<extension>.meta.organizationId is the org UUID"}
+    },
+    {
+      "target": "$.paths['/identity/scim/{orgId}/v2/Groups'].get",
+      "description": "Each SCIM group names its organization in the Cisco extension's meta.",
+      "update": {"x-webex-org-in-answer": ["Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
+                           "observed": "Resources[].<extension>.meta.organizationId is the org UUID"}
+    },
+    {
+      "target": "$.paths['/identity/scim/{orgId}/v2/Groups/{groupId}'].get",
+      "description": "A SCIM group names its organization in the Cisco extension's meta.",
+      "update": {"x-webex-org-in-answer": ["urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/org-in-answer.sh",
+                           "observed": "<extension>.meta.organizationId is the org UUID"}
+    },
+    {
+      "target": "$",
+      "description": "A 400 that says an ID does not exist.",
+      "update": {"x-webex-errors": {"does-not-exist": {"status": 400, "contains": "does not exist", "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    }
+  ]
+}

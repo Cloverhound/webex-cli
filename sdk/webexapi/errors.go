@@ -2,7 +2,6 @@ package webexapi
 
 import (
 	"fmt"
-	"net/http"
 	"net/url"
 	"regexp"
 	"strings"
@@ -25,19 +24,30 @@ func (e *APIError) Error() string {
 // route that does not exist, a 403 with the bare HTML page some Calling routes
 // send or Contact Center's refusal of a resource by ID, and a 400 that says an ID
 // is not valid or not found. It changes nothing; read the object to be sure.
+//
+// The answers are knownErrors, from codegen/overlays.
 func (e *APIError) MaybeGone() bool {
-	body := strings.ToLower(string(e.Body))
-	switch e.Status {
-	case http.StatusNotFound:
-		return !strings.Contains(body, "no static resource")
-	case http.StatusForbidden:
-		return strings.HasPrefix(strings.TrimSpace(body), "<!doctype html") ||
-			strings.Contains(body, "does not allow access to resource")
-	case http.StatusBadRequest:
-		return strings.Contains(body, "is not a valid id") || strings.Contains(body, "not found") ||
-			strings.Contains(body, "does not exist")
+	body := strings.TrimSpace(strings.ToLower(string(e.Body)))
+	gone := false
+	for _, k := range knownErrors {
+		if k.Status != e.Status || !strings.Contains(body, k.Contains) || !strings.HasPrefix(body, k.StartsWith) {
+			continue
+		}
+		if k.NoRoute {
+			return false
+		}
+		gone = true
 	}
-	return false
+	return gone
+}
+
+// knownError is an answer Webex gives: its status, and text its lower-cased body
+// contains or starts with, when given. NoRoute means the route does not exist, so
+// the answer says nothing of the object; otherwise the object is gone.
+type knownError struct {
+	Status               int
+	Contains, StartsWith string
+	NoRoute              bool
 }
 
 // RateLimitError is a 429 that was not retried further, because of MaxRetries or
