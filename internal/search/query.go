@@ -22,7 +22,7 @@ const (
 var ResultsKey = map[QueryType]string{
 	QueryTask:             "tasks",
 	QueryTaskDetails:      "tasks",
-	QueryTaskLegDetails:   "tasks",
+	QueryTaskLegDetails:   "taskLegs",
 	QueryAgentSession:     "agentSessions",
 	QueryFlowInteractions: "interactions",
 	QueryFlowTraceEvents:  "traces",

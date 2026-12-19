@@ -153,7 +153,7 @@ webex calling auto-attendant delete --location-id <id> --auto-attendant-id <id>
 webex calling numbers get-phone-org [--location-id <id>] [--phone-number <num>] [--state <state>] [--paginate]
 
 # Add/remove numbers from a location
-webex calling numbers create-phone-location --location-id <id> --body '{"phoneNumbers":[{"number":"+15555551234"}]}'
+webex calling numbers create-phone-location --location-id <id> --body '{"phoneNumbers":["+15555551234"],"numberType":"DID","state":"ACTIVE"}'
 webex calling numbers delete-phone-location --location-id <id> --body '{...}'
 
 # Validate before adding

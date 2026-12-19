@@ -64720,11 +64720,6 @@
     "usage": "Page size (for flow queries)"
    },
    {
-    "name": "queue-id",
-    "type": "string",
-    "usage": "Filter by queue ID"
-   },
-   {
     "name": "status",
     "type": "string",
     "usage": "Filter by status: new, parked, connected, ended"
@@ -64755,13 +64750,8 @@
   "path": "webex cc search flow-interactions",
   "use": "flow-interactions",
   "short": "Query flow execution metadata",
-  "long": "Query flow execution summaries showing which flows ran and their outcomes.\n\nFields, under interactions { }: interactionId, flowId, flowVersionId,\n  entryPointName, lastExecutedActivity, mainFlowActivities, mainFlowLinks,\n  eventFlowActivities, eventFlowLinks, flowStartTime, flowEndTime, status, tagId\nPaging, under pageInfo { }: pageSize, currentPage, totalPages, totalRecords\n\n--filter can match interactionId, flowId, flowVersionId, flowStartTime and\ntagId, combined with and, or and not. --channel, --direction, --status,\n--agent-id and --queue-id do not apply to flow queries.\n\nWithout --paginate, this returns the first page: --page-size items, or 20.\n\nExamples:\n  webex cc search flow-interactions --last 24h --filter '{\"interactionId\":{\"equals\":\"task-uuid\"}}'\n  webex cc search flow-interactions --last 7d --page-size 100",
+  "long": "Query flow execution summaries showing which flows ran and their outcomes.\n\nFields, under interactions { }: interactionId, flowId, flowVersionId,\n  entryPointName, lastExecutedActivity, mainFlowActivities, mainFlowLinks,\n  eventFlowActivities, eventFlowLinks, flowStartTime, flowEndTime, status, tagId\nPaging, under pageInfo { }: pageSize, currentPage, totalPages, totalRecords\n\n--filter can match interactionId, flowId, flowVersionId, flowStartTime and\ntagId, combined with and, or and not. --channel, --direction and --status do\nnot apply to flow queries.\n\nWithout --paginate, this returns the first page: --page-size items, or 20.\n\nExamples:\n  webex cc search flow-interactions --last 24h --filter '{\"interactionId\":{\"equals\":\"task-uuid\"}}'\n  webex cc search flow-interactions --last 7d --page-size 100",
   "flags": [
-   {
-    "name": "agent-id",
-    "type": "string",
-    "usage": "Filter by agent/owner ID"
-   },
    {
     "name": "aggregate",
     "type": "stringSlice",
@@ -64838,11 +64828,6 @@
     "usage": "Page size (for flow queries)"
    },
    {
-    "name": "queue-id",
-    "type": "string",
-    "usage": "Filter by queue ID"
-   },
-   {
     "name": "status",
     "type": "string",
     "usage": "Filter by status: new, parked, connected, ended"
@@ -64873,13 +64858,8 @@
   "path": "webex cc search flow-trace",
   "use": "flow-trace",
   "short": "Query granular flow trace events",
-  "long": "Query per-activity flow trace records showing individual activity inputs,\noutputs, outcomes, and variable changes.\n\nFields, under traces { }: interactionId, flowId, flowVersionId, activityName,\n  activityProcessId, nextActivityProcessId, nextLinkProcessId, outcome,\n  activityInputs {name value}, activityOutput {name type value},\n  modifiedFlowVariables {name type value}, flowStartTime, flowEndTime\nPaging, under pageInfo { }: pageSize, currentPage, totalPages, totalRecords\n\n--filter can match interactionId, flowId and flowVersionId, combined with and,\nor and not. --channel, --direction, --status, --agent-id and --queue-id do not\napply to flow queries.\n\nWithout --paginate, this returns the first page: --page-size items, or 10.\n\nExamples:\n  webex cc search flow-trace --last 24h --filter '{\"interactionId\":{\"equals\":\"task-uuid\"}}' --paginate\n  webex cc search flow-trace --last 7d --page-size 500",
+  "long": "Query per-activity flow trace records showing individual activity inputs,\noutputs, outcomes, and variable changes.\n\nFields, under traces { }: interactionId, flowId, flowVersionId, activityName,\n  activityProcessId, nextActivityProcessId, nextLinkProcessId, outcome,\n  activityInputs {name value}, activityOutput {name type value},\n  modifiedFlowVariables {name type value}, flowStartTime, flowEndTime\nPaging, under pageInfo { }: pageSize, currentPage, totalPages, totalRecords\n\n--filter can match interactionId, flowId and flowVersionId, combined with and,\nor and not. --channel, --direction and --status do not apply to flow queries.\n\nWithout --paginate, this returns the first page: --page-size items, or 10.\n\nExamples:\n  webex cc search flow-trace --last 24h --filter '{\"interactionId\":{\"equals\":\"task-uuid\"}}' --paginate\n  webex cc search flow-trace --last 7d --page-size 500",
   "flags": [
-   {
-    "name": "agent-id",
-    "type": "string",
-    "usage": "Filter by agent/owner ID"
-   },
    {
     "name": "aggregate",
     "type": "stringSlice",
@@ -64954,11 +64934,6 @@
     "type": "int",
     "default": "0",
     "usage": "Page size (for flow queries)"
-   },
-   {
-    "name": "queue-id",
-    "type": "string",
-    "usage": "Filter by queue ID"
    },
    {
     "name": "status",
@@ -65181,7 +65156,7 @@
   "path": "webex cc search task-leg-details",
   "use": "task-leg-details",
   "short": "Query per-leg/per-queue breakdown of tasks",
-  "long": "Query per-leg breakdown of task interactions. Each leg represents the\ncontact's interaction with a specific queue or agent.\n\nKey fields: id, taskId, status, channelType, direction, origin, destination,\n  entryPoint {id name}, queue {id name}, owner {id name}, site {id name},\n  callLegType (main/consult/conference), handleType (short/abandoned/normal/dequeued),\n  isTaskLegHandled, isWithinServiceLevel, connectedDuration, holdDuration,\n  queueDuration, wrapupDuration\n\nExamples:\n  webex cc search task-leg-details --last 24h\n  webex cc search task-leg-details --last 7d --queue-id UUID\n  webex cc search task-leg-details --last 7d --channel telephony",
+  "long": "Query per-leg breakdown of task interactions. Each leg represents the\ncontact's interaction with a specific queue or agent.\n\nKey fields: id, taskId, status, channelType, direction, origin, destination,\n  entryPoint {id name}, queue {id name}, owner {id name}, site {id name},\n  callLegType (main/consult/conference), handleType (short/abandoned/normal/dequeued),\n  isTaskLegHandled, isWithinServiceLevel, connectedDuration, holdDuration,\n  wrapupDuration, ringingDuration\n\nExamples:\n  webex cc search task-leg-details --last 24h\n  webex cc search task-leg-details --last 7d --queue-id UUID\n  webex cc search task-leg-details --last 7d --channel telephony",
   "flags": [
    {
     "name": "agent-id",

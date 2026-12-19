@@ -62,7 +62,7 @@ webex device devices create-mac-address --body '{
 webex device devices create-activation-code --body '{"workspaceId":"<id>"}'
 
 # Modify tags on a device
-webex device devices update-tags --device-id <id> --body '{"op":"add","tags":["lobby"]}'
+webex device devices update-tags --device-id <id> --body '[{"op":"replace","path":"tags","value":["lobby"]}]'
 ```
 
 ## Workspaces
@@ -116,12 +116,12 @@ webex device device-configurations list --device-id <id> --key "Audio.Ultrasound
 webex device device-configurations list --device-id <id> --key "Conference.MaxReceiveCallRate"
 
 # Update configurations
-webex device device-configurations update --device-id <id> --body '{
-  "items": [
-    {"key": "Audio.Ultrasound.MaxVolume", "value": "70"}
-  ]
-}'
+webex device device-configurations update --device-id <id> --body '[
+  {"op": "replace", "path": "Audio.Ultrasound.MaxVolume/sources/configured/value", "value": 70}
+]'
 ```
+
+Both update commands take a JSON Patch list, which the CLI sends as `application/json-patch+json`. `update-tags` replaces the whole tag list.
 
 **Key path syntax:**
 - Absolute: `Conference.MaxReceiveCallRate`

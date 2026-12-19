@@ -295,6 +295,15 @@ def go_identifier(*names):
 
 
 # CC API paths where --from/--to expect epoch milliseconds (not ISO 8601).
+# Routes whose body Webex takes only as another type than application/json,
+# measured live: these answer 415 or "Unsupported Content-Type header" to JSON.
+# The collections' Content-Type headers are not used, since some are wrong:
+# PATCH /meetings/{meetingId} claims json-patch+json but takes JSON.
+BODY_CONTENT_TYPES = {
+    ('PATCH', '/deviceConfigurations'): 'application/json-patch+json',
+    ('PATCH', '/devices/{deviceId}'): 'application/json-patch+json',
+}
+
 EPOCH_MS_PATHS = {
     "/v1/queues/statistics",
     "/v1/agents/statistics",
@@ -439,6 +448,7 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
         # This endpoint returns a non-JSON deletion acknowledgement. Restricting
         # Accept to application/json causes the service to reject it with HTTP 406.
         'accept': '*/*' if method == 'DELETE' and path == '/v1/usage-reports/{reportId}' else '',
+        'contentType': BODY_CONTENT_TYPES.get((method, path), ''),
         'redact': redacts_secrets(collection_name, ep['path']),
         'private': is_private_api(collection_name, ep['path']),
     }
@@ -607,6 +617,8 @@ def operation_literal(op_id, area, group, op):
         lines.append(f'\tTimeRange: {op["timeRange"]},')
     if op['accept']:
         lines.append(f'\tAccept: {go_string(op["accept"])},')
+    if op['contentType']:
+        lines.append(f'\tContentType: {go_string(op["contentType"])},')
     if op['redact']:
         lines.append('\tRedact: true,')
     if op['private']:

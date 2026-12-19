@@ -301,7 +301,8 @@ webex cc search flow-trace --last 24h --paginate \
   --fields 'traces { activityName outcome } pageInfo { totalRecords }'
 ```
 
-- Flow queries return their records under `traces` (flow-trace) or `interactions` (flow-interactions). `--filter` matches only `interactionId`, `flowId` and `flowVersionId` (and `flowStartTime` and `tagId` for interactions); `--channel`, `--direction`, `--status`, `--agent-id` and `--queue-id` do not apply to them.
+- Flow queries return their records under `traces` (flow-trace) or `interactions` (flow-interactions). `--filter` matches only `interactionId`, `flowId` and `flowVersionId` (and `flowStartTime` and `tagId` for interactions); `--channel`, `--direction` and `--status` do not apply to them, and they have no `--agent-id` or `--queue-id`.
+- `task-leg-details` returns its records under `taskLegs`, and the others under `tasks` or `agentSessions`. `--queue-id` filters `tasks` and `task-details` by the last queue and `task-leg-details` by each leg's queue; `agent-sessions` has `--agent-id` but no `--queue-id`.
 - With `--paginate`, `--fields` must include the paging fields: `pageInfo { totalRecords }` for flow queries, `pageInfo { hasNextPage endCursor }` for the others.
 
 ## Audio Files
