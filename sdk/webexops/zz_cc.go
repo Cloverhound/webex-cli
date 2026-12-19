@@ -3520,7 +3520,6 @@ var CcDeleteOrganizationByOrgidOutdialAniByOutDialAniIdEntryById = &Operation{
 // CcGetOrganizationByOrgidV2OutdialAniByOutDialAniIdEntry is "List Outdial ANI Entries": GET /organization/{orgid}/v2/outdial-ani/{outDialAniId}/entry.
 var CcGetOrganizationByOrgidV2OutdialAniByOutDialAniIdEntry = &Operation{
 	ID: "CcGetOrganizationByOrgidV2OutdialAniByOutDialAniIdEntry", Area: "cc", Group: "outdial-ani", Command: "list-entries-for-ani",
-	Aliases:     []string{"list-entry-2"},
 	Summary:     "List Outdial ANI Entries",
 	Description: "Retrieve a list of Outdial ANI Entries in a given organization.",
 	Method:      "GET", Host: HostCC, Path: "/organization/{orgid}/v2/outdial-ani/{outDialAniId}/entry",
@@ -6627,7 +6626,6 @@ var CcPostOrganizationByOrgidV2AgentPersonalGreeting = &Operation{
 // CcPostOrganizationByOrgidAgentPersonalGreetingDeleteReference is "Delete references of an agent from greeting files": POST /organization/{orgid}/agent-personal-greeting/delete-reference.
 var CcPostOrganizationByOrgidAgentPersonalGreetingDeleteReference = &Operation{
 	ID: "CcPostOrganizationByOrgidAgentPersonalGreetingDeleteReference", Area: "cc", Group: "agent-personal-greeting-files", Command: "delete-references",
-	Aliases:     []string{"delete-references-1"},
 	Summary:     "Delete references of an agent from greeting files",
 	Description: "Removes all references of the specified agent (ciUserId) from greeting files in the given organization. Typically invoked when an agent is deleted or unassigned. in a given organization.",
 	Method:      "POST", Host: HostCC, Path: "/organization/{orgid}/agent-personal-greeting/delete-reference",

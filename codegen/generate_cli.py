@@ -325,6 +325,12 @@ BODY_CONTENT_TYPES = {
     ('PATCH', '/devices/{deviceId}'): 'application/json-patch+json',
 }
 
+# Path parameters whose values are several segments, by route. Webex refuses an
+# escaped slash (%2F) in the path with 400 before reading the request.
+PATH_PARAMS_WITH_SLASHES = {
+    '/telephony/config/media/urls/{s3Path}': {'s3Path'},
+}
+
 EPOCH_MS_PATHS = {
     "/v1/queues/statistics",
     "/v1/agents/statistics",
@@ -409,6 +415,7 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
         params.append({
             'name': p.get('_api_name', p['name']), 'in': 'InPath', 'flag': flag_for(p['name'], camel_to_kebab(p['name'])),
             'usage': p.get('description', ''), 'required': True, 'orgUUID': org_uuid(p),
+            'slashes': p['name'] in PATH_PARAMS_WITH_SLASHES.get(path, ()),
         })
     for p in query_params:
         params.append({
@@ -608,6 +615,8 @@ def operation_literal(op_id, area, group, op):
                 fields.append('Required: true')
             if p.get('orgUUID'):
                 fields.append('OrgUUID: true')
+            if p.get('slashes'):
+                fields.append('Slashes: true')
             if p.get('usage'):
                 fields.append(f'Usage: {go_string(p["usage"])}')
             lines.append('\t\t{' + ', '.join(fields) + '},')

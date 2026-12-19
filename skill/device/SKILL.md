@@ -190,8 +190,6 @@ webex device hot-desk delete-session --session-id <id>
 
 4. **`create-activation-code` vs `create-mac-address`** — activation codes are used for zero-touch provisioning (device calls home and registers). MAC address creation is for adding a known device by hardware address.
 
-5. **`workspaces get` vs `get-2`** — `get-2` uses a different API path that may return additional attributes. Both accept `--workspace-id`.
-
 <!-- codegen:start -->
 ## Command Reference
 

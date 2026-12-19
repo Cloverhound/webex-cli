@@ -37,7 +37,7 @@ The refresh tables below contain **103 previous-to-current mappings**, followed 
 | Previous full command | Source | Current full command | What it does | Previous spelling still works? |
 | --- | --- | --- | --- | --- |
 | `webex cc agent-personal-greeting-files create-v2-api` | Before refresh | `webex cc agent-personal-greeting-files create` | Create a new Greeting File in a given organization. | Yes — alias |
-| `webex cc agent-personal-greeting-files delete-references-1` | Before refresh | `webex cc agent-personal-greeting-files delete-references` | Removes all references of the specified agent (ciUserId) from greeting files in the given organization. | Yes — alias |
+| `webex cc agent-personal-greeting-files delete-references-1` | Before refresh | `webex cc agent-personal-greeting-files delete-references` | Removes all references of the specified agent (ciUserId) from greeting files in the given organization. | No — use the new command |
 | `webex cc agent-personal-greeting-files get-id-v2-api` | Before refresh | `webex cc agent-personal-greeting-files get` | Retrieve an existing Greeting File by ID in a given organization. | Yes — alias |
 | `webex cc agent-personal-greeting-files update-id-v2-api` | Before refresh | `webex cc agent-personal-greeting-files update` | Update an existing Greeting File by ID in a given organization. | Yes — alias |
 | `webex cc agent-personal-greeting-files delete-id-v2-api` | Before refresh | `webex cc agent-personal-greeting-files delete` | Delete an existing Greeting File by ID in a given organization. | Yes — alias |
@@ -137,7 +137,7 @@ Live monitoring sessions moved from `call-monitoring` to `call-monitor`, and the
 | `webex cc outdial-ani list-entry` | Before refresh | `webex cc outdial-ani list-entries` | Retrieve a list of Outdial ANI Entries in a given organization. | Yes — alias |
 | `webex cc outdial-ani bulk-save-entry` | Before refresh | `webex cc outdial-ani bulk-save-entries` | Create, Update or delete Outdial ANI Entries in bulk for an Address Book in a given organization. | Yes — alias |
 | `webex cc outdial-ani list-entries-2` | Generated collection | `webex cc outdial-ani list-entries-for-ani` | List outbound caller-ID (ANI) entries belonging to a specified outdial ANI ID. | No — use the new command |
-| `webex cc outdial-ani list-entry-2` | Before refresh | `webex cc outdial-ani list-entries-for-ani` | List outbound caller-ID (ANI) entries belonging to a specified outdial ANI ID. | Yes — alias |
+| `webex cc outdial-ani list-entry-2` | Before refresh | `webex cc outdial-ani list-entries-for-ani` | List outbound caller-ID (ANI) entries belonging to a specified outdial ANI ID. | No — use the new command |
 
 ## cc tasks
 
@@ -285,7 +285,7 @@ The ID remains a parameter: `get --id`, `delete --id`, `patch --id`, and `update
 
 ## Numbered names
 
-A collection can give one name to several requests in a group; extraction numbers the repeats (`-2`, `-3`). A repeat that sends the same request as an earlier listing is no longer a command of its own: use the command without the number, which carries the fuller documentation of the listings. The repeats that are other requests now have names of their own. No numbered name is kept as an alias. Three requests that were listed under two names each keep the clearer one: `call-settings-for-me get-personal-assistant` and `update-personal-assistant` (not `get-my-…`/`update-my-…`), and `device-call update-dynamic-settings` and `update-dynamic-settings-across-org-location` in both `calling` and `device` (not `update-specified-settings`/`updates-dynamic-settings-across-org-location`).
+A collection can give one name to several requests in a group; extraction numbers the repeats (`-2`, `-3`). A repeat that sends the same request as an earlier listing is no longer a command of its own: use the command without the number, which carries the fuller documentation of the listings. The repeats that are other requests now have names of their own. No numbered name is kept as an alias. Four requests that were listed under two names each keep the clearer one: `call-settings-for-me get-personal-assistant` and `update-personal-assistant` (not `get-my-…`/`update-my-…`), and `device-call update-dynamic-settings` and `update-dynamic-settings-across-org-location` in both `calling` and `device` (not `update-specified-settings`/`updates-dynamic-settings-across-org-location`).
 
 | Previous command | Current command |
 | --- | --- |
@@ -301,10 +301,15 @@ A collection can give one name to several requests in a group; extraction number
 | `webex calling call-settings-for-me get-user-executive-filtering-2` | `webex calling call-settings-for-me get-user-executive-filtering-criteria` |
 | `webex calling call-settings-for-me update-user-executive-filtering-2` | `webex calling call-settings-for-me update-user-executive-filtering-criteria` |
 | `webex calling call-settings-for-me get-priority-alert-2` | `webex calling call-settings-for-me get-priority-alert-criteria` |
+| `webex calling call-settings-for-me get-priority-alert-2-2` | `webex calling call-settings-for-me get-priority-alert-criteria` |
 | `webex calling call-settings-for-me get-selective-accept-user-2` | `webex calling call-settings-for-me get-selective-accept-user-criteria` |
+| `webex calling call-settings-for-me get-selective-accept-user-2-2` | `webex calling call-settings-for-me get-selective-accept-user-criteria` |
 | `webex calling call-settings-for-me get-selective-reject-user-2` | `webex calling call-settings-for-me get-selective-reject-user-criteria` |
+| `webex calling call-settings-for-me get-selective-reject-user-2-2` | `webex calling call-settings-for-me get-selective-reject-user-criteria` |
 | `webex calling call-settings-for-me get-sequential-ring-user-2` | `webex calling call-settings-for-me get-sequential-ring-user-criteria` |
+| `webex calling call-settings-for-me get-sequential-ring-user-2-2` | `webex calling call-settings-for-me get-sequential-ring-user-criteria` |
 | `webex calling call-settings-for-me update-sequential-ring-user-2` | `webex calling call-settings-for-me update-sequential-ring-user-criteria` |
+| `webex calling call-settings-for-me update-sequential-ring-user-2-2` | `webex calling call-settings-for-me update-sequential-ring-user-criteria` |
 | `webex calling call-settings-for-me get-my-simultaneous-ring-2` | `webex calling call-settings-for-me get-my-simultaneous-ring-criteria` |
 | `webex calling call-settings-for-me update-my-simultaneous-ring-2` | `webex calling call-settings-for-me update-my-simultaneous-ring-criteria` |
 | `webex calling user-call get-person-executive-filtering-settings-2` | `webex calling user-call get-person-executive-filtering-criteria` |

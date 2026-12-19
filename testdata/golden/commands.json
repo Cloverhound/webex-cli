@@ -54924,9 +54924,6 @@
  {
   "path": "webex cc agent-personal-greeting-files delete-references",
   "use": "delete-references",
-  "aliases": [
-   "delete-references-1"
-  ],
   "short": "Delete references of an agent from greeting files",
   "long": "Removes all references of the specified agent (ciUserId) from greeting files in the given organization. Typically invoked when an agent is deleted or unassigned. in a given organization.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"references\": {\n      \"key_0\": \"<string>\"\n    }\n  }",
   "flags": [
@@ -70966,9 +70963,6 @@
  {
   "path": "webex cc outdial-ani list-entries-for-ani",
   "use": "list-entries-for-ani",
-  "aliases": [
-   "list-entry-2"
-  ],
   "short": "List Outdial ANI Entries",
   "long": "Retrieve a list of Outdial ANI Entries in a given organization.",
   "flags": [

@@ -221,16 +221,16 @@ func searchResponse(hasNextPage bool) string {
 // listItemFields are the item fields of the paged lists. A list that reads its
 // items from another field gets one page.
 var listItemFields = []string{
-	"agents", "announcements", "assistants", "autoAttendants", "backgroundImages", "baseStations",
-	"callParkExtensions", "callParks", "callPickups", "campaigns", "clusters", "data", "dectNetworks",
-	"devices", "dialPatterns", "dialPlans", "directories", "endpoints", "eventCategories",
-	"eventThresholds", "features", "groups", "handsets", "hosts", "huntGroups", "items",
-	"langsAndRuntimes", "languages", "lineKeyTemplates", "locationPaging", "locations", "members",
-	"nodes", "numbers", "operatingModes", "phoneNumbers", "playlists", "queues", "resources",
-	"Resources", "result", "routeGroups", "routeIdentities", "routeLists", "schedules",
-	"specifications", "supervisors", "tenants", "translationPatterns", "trunks", "trunkTypes",
-	"virtualExtensionRanges", "virtualExtensions", "virtualLines", "voicemailGroups", "voices",
-	"wrapupReasons",
+	"agents", "aiReceptionists", "announcements", "assistants", "autoAttendants", "backgroundImages",
+	"baseStations", "callParkExtensions", "callParks", "callPickups", "campaigns", "clusters", "data",
+	"dectNetworks", "devices", "dialPatterns", "dialPlans", "directories", "documents", "endpoints",
+	"eventCategories", "eventThresholds", "features", "groups", "handsets", "hosts", "huntGroups",
+	"items", "knowledgeBases", "langsAndRuntimes", "languages", "lineKeyTemplates", "locationPaging",
+	"locations", "members", "nodes", "numbers", "operatingModes", "phoneNumbers", "playlists",
+	"queues", "resources", "Resources", "result", "routeGroups", "routeIdentities", "routeLists",
+	"schedules", "specifications", "supervisors", "tenants", "translationPatterns", "trunks",
+	"trunkTypes", "usedBy", "virtualExtensionRanges", "virtualExtensions", "virtualLines",
+	"voicemailGroups", "voices", "wrapupReasons",
 }
 
 // goldenAudioFile is the upload commands' sample --file, made in each run's

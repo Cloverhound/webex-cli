@@ -213,6 +213,20 @@ func TestAQueryParameterCanBeSentMoreThanOnce(t *testing.T) {
 	}
 }
 
+func TestAPathParameterOfSeveralSegmentsKeepsItsSlashes(t *testing.T) {
+	op := &Operation{Method: "GET", Path: "/media/urls/{s3Path}/{id}", Params: []Param{
+		{Name: "s3Path", In: InPath, Flag: "s3-path", Slashes: true},
+		{Name: "id", In: InPath, Flag: "id"},
+	}}
+	got := request(t, op, Args{Params: map[string]string{"s3Path": "tmp/a b?", "id": "x/y"}}).URL
+	if got != "https://w/v1/media/urls/tmp/a%20b%3F/x%2Fy" {
+		t.Fatalf("URL %s", got)
+	}
+	if !CallingGetTelephonyConfigMediaUrlsByS3Path.Params[0].Slashes {
+		t.Fatalf("%s: s3Path does not keep its slashes", CallingGetTelephonyConfigMediaUrlsByS3Path.ID)
+	}
+}
+
 func TestOrgParametersThatTakeTheUUIDAreMarked(t *testing.T) {
 	for _, op := range append(Operations("cc"), AdminGetContactsOrganizationsByOrgIdContactsSearch) {
 		for _, p := range op.Params {

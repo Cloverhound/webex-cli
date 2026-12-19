@@ -44,6 +44,12 @@ class NamingOverridesTest(unittest.TestCase):
                         e['command'] = 'upstream-renamed-99'
             self.assertEqual(self.resolved(area), apply_naming_overrides(area, folders))
 
+    def test_no_override_keeps_a_numbered_alias(self):
+        numbered = [(area, group, alias) for area, overrides in NAMING_OVERRIDES.items()
+                    for group, _, aliases in overrides.values() for alias in aliases
+                    if alias.rsplit('-', 1)[-1].isdigit()]
+        self.assertEqual(numbered, [])
+
     def test_voice_resume_keeps_its_original_meaning(self):
         area = 'Webex Contact Center'
         self.assertEqual(self.command(area, 'tasks', 'resume')['path'], '/v1/tasks/{taskId}/unhold')

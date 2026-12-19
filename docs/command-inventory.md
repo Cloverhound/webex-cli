@@ -255,7 +255,7 @@ Counts cover the normalized spec; handwritten commands and codegen exclusions ca
 | `webex cc address-book update-id` | Alias for `webex cc address-book update` |
 | `webex cc agent-personal-greeting-files create-v2-api` | Alias for `webex cc agent-personal-greeting-files create` |
 | `webex cc agent-personal-greeting-files delete-id-v2-api` | Alias for `webex cc agent-personal-greeting-files delete` |
-| `webex cc agent-personal-greeting-files delete-references-1` | Alias for `webex cc agent-personal-greeting-files delete-references` |
+| `webex cc agent-personal-greeting-files delete-references-1` | Removed; use `webex cc agent-personal-greeting-files delete-references` |
 | `webex cc agent-personal-greeting-files get-id-v2-api` | Alias for `webex cc agent-personal-greeting-files get` |
 | `webex cc agent-personal-greeting-files patch-id-v2-api` | Alias for `webex cc agent-personal-greeting-files patch` |
 | `webex cc agent-personal-greeting-files update-id-v2-api` | Alias for `webex cc agent-personal-greeting-files update` |
@@ -320,7 +320,7 @@ Counts cover the normalized spec; handwritten commands and codegen exclusions ca
 | `webex cc outdial-ani delete-id` | Alias for `webex cc outdial-ani delete` |
 | `webex cc outdial-ani get-id` | Alias for `webex cc outdial-ani get` |
 | `webex cc outdial-ani list-entry` | Alias for `webex cc outdial-ani list-entries` |
-| `webex cc outdial-ani list-entry-2` | Alias for `webex cc outdial-ani list-entries-for-ani` |
+| `webex cc outdial-ani list-entry-2` | Removed; use `webex cc outdial-ani list-entries-for-ani` |
 | `webex cc outdial-ani update-id` | Alias for `webex cc outdial-ani update` |
 | `webex cc overrides delete-id` | Alias for `webex cc overrides delete` |
 | `webex cc overrides get-id` | Alias for `webex cc overrides get` |

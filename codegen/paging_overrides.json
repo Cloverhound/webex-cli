@@ -7,7 +7,6 @@
   "GET /telephony/config/jobs/updateRoutingPrefix": {"mode": "link", "size": "max", "items": "items", "omitEmpty": true},
   "GET /telephony/config/premisePstn/routeGroups/{routeGroupId}/usageDialPlan": {"mode": "link", "size": "max", "items": "dialPlans", "omitEmpty": true},
   "GET /telephony/config/premisePstn/routeGroups/{routeGroupId}/usageRouteList": {"mode": "link", "size": "max", "items": "routeLists", "omitEmpty": true},
-  "GET /telephony/config/supportedDevices": {"mode": "single", "items": "devices", "omitEmpty": true},
   "GET /telephony/config/redSky/complianceStatus": null,
   "GET /deviceConfigurations": null,
   "GET /hybrid/clusters": {"mode": "single", "items": ""},

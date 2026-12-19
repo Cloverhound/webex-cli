@@ -127,7 +127,7 @@ NAMING_OVERRIDES = {
         ('outdial-ani', 'POST', '/organization/{orgid}/outdial-ani/{outDialAniId}/entry/bulk'):
             ('outdial-ani', 'bulk-save-entries', ('bulk-save-entry',)),
         ('outdial-ani', 'GET', '/organization/{orgid}/v2/outdial-ani/{outDialAniId}/entry'):
-            ('outdial-ani', 'list-entries-for-ani', ('list-entry-2',)),
+            ('outdial-ani', 'list-entries-for-ani', ()),
         ('call-monitoring', 'POST', '/v1/monitor'):
             ('call-monitor', 'create', ('create-request',)),
         ('call-monitoring', 'POST', '/v1/monitor/{taskId}/bargeIn'):
@@ -175,7 +175,7 @@ NAMING_OVERRIDES = {
         ('agent-personal-greeting-files', 'POST', '/organization/{orgid}/v2/agent-personal-greeting'):
             ('agent-personal-greeting-files', 'create', ('create-v2-api',)),
         ('agent-personal-greeting-files', 'POST', '/organization/{orgid}/agent-personal-greeting/delete-reference'):
-            ('agent-personal-greeting-files', 'delete-references', ('delete-references-1',)),
+            ('agent-personal-greeting-files', 'delete-references', ()),
         ('agent-personal-greeting-files', 'GET', '/organization/{orgid}/v2/agent-personal-greeting/{id}'):
             ('agent-personal-greeting-files', 'get-id', ('get-id-v2-api',)),
         ('agent-personal-greeting-files', 'PUT', '/organization/{orgid}/v2/agent-personal-greeting/{id}'):

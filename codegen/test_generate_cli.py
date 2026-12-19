@@ -153,6 +153,19 @@ class UsageReportNegotiationTest(unittest.TestCase):
                          'application/octet-stream, application/json')
 
 
+class PathSlashesTest(unittest.TestCase):
+    def test_only_a_media_path_keeps_its_slashes(self):
+        media = {'command': 'get-media-download-url', 'method': 'GET', 'path': '/telephony/config/media/urls/{s3Path}',
+                 'path_params': [{'name': 's3Path'}]}
+        op = operation(dict(media), 'Webex Cloud Calling', 'webex', True)
+        self.assertEqual([p.get('slashes') for p in op['params']], [True])
+        self.assertIn('{Name: "s3Path", In: InPath, Flag: "s3-path", Required: true, Slashes: true}',
+                      area_file('calling', 'Webex Cloud Calling', 'webex', True, 'announcement-repository', [media]))
+        other = operation({'command': 'get', 'method': 'GET', 'path': '/things/{thingId}', 'path_params': [{'name': 'thingId'}]},
+                          'Webex Cloud Calling', 'webex', True)
+        self.assertFalse(other['params'][0].get('slashes'))
+
+
 class BodyContentTypeTest(unittest.TestCase):
     def test_only_measured_routes_send_another_body_type(self):
         for method, path, expected in [

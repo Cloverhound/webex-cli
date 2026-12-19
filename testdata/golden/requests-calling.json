@@ -1038,9 +1038,16 @@
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
     }
+   },
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/golden-next?golden_page=2",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
    }
-  ],
-  "error": "incomplete list: /telephony/config/aiReceptionists: it links to another page after an empty one"
+  ]
  },
  {
   "command": "calling ai-receptionist list-available-numbers",
@@ -1211,9 +1218,16 @@
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
     }
+   },
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/golden-next?golden_page=2",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
    }
-  ],
-  "error": "incomplete list: /telephony/config/knowledgeBases/{knowledgeBaseId}/documents: it links to another page after an empty one"
+  ]
  },
  {
   "command": "calling ai-receptionist list-knowledge-bases",
@@ -1263,9 +1277,16 @@
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
     }
+   },
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/golden-next?golden_page=2",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
    }
-  ],
-  "error": "incomplete list: /telephony/config/knowledgeBases: it links to another page after an empty one"
+  ]
  },
  {
   "command": "calling ai-receptionist list-templates",
@@ -42350,9 +42371,16 @@
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
     }
+   },
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/golden-next?golden_page=2",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
    }
-  ],
-  "error": "incomplete list: /telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/usage: it links to another page after an empty one"
+  ]
  },
  {
   "command": "calling location-schedules promote-org-scope",
@@ -45956,9 +45984,16 @@
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
     }
+   },
+   {
+    "method": "GET",
+    "url": "https://webexapis.com/golden-next?golden_page=2",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
    }
-  ],
-  "error": "incomplete list: /telephony/config/schedules/{scheduleType}/{scheduleId}/usage: it links to another page after an empty one"
+  ]
  },
  {
   "command": "calling org-schedules update",

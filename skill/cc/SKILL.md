@@ -282,7 +282,7 @@ webex cc channel create --body '{"name":"Returns","channelType":"WORK_ITEM","log
 webex cc channel update --id <id> --body-file channel.json --logo-file logo.png
 ```
 
-For task controls, `unhold` (alias `resume`) resumes a held voice call; `pause-digital` and `resume-digital` handle paused non-real-time digital tasks. `append-message` retains `update-2` as an alias. Queue lookups use `list-agent-based`, `list-skill-based`, `list-team-based`, `list-by-skill-profile`, `list-by-dynamic-skills`, and `list-by-user-skill-profile`; pass IDs as flags. Whisper coaching is beta. The refresh also adds conference-participant removal, campaign-time lookup, and contact closure across a campaign chain.
+For task controls, `unhold` (alias `resume`) resumes a held voice call; `pause-digital` and `resume-digital` handle paused non-real-time digital tasks. Queue lookups use `list-agent-based`, `list-skill-based`, `list-team-based`, `list-by-skill-profile`, `list-by-dynamic-skills`, and `list-by-user-skill-profile`; pass IDs as flags. Whisper coaching is beta. The refresh also adds conference-participant removal, campaign-time lookup, and contact closure across a campaign chain.
 
 ## Search (GraphQL)
 
@@ -679,7 +679,7 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 | `get` (aliases: `get-id`) | `--id` *(required)* |
 | `list-references` | `--id` *(required)*, `--type`, `--page`, `--page-size` |
 | `get-entry-id` | `--out-dial-ani-id` *(required)*, `--id` *(required)* |
-| `list-entries-for-ani` (aliases: `list-entry-2`) | `--out-dial-ani-id` *(required)*, `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
+| `list-entries-for-ani` | `--out-dial-ani-id` *(required)*, `--filter`, `--attributes`, `--search`, `--page`, `--page-size` |
 | `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `create-entry` | `--out-dial-ani-id` *(required)*, `--name`, `--number`, `--organization-id`, `--id`, `--version`, `--default-anientry`, `--created-time`, `--last-updated-time`, `--body`, `--body-file` |
@@ -1021,7 +1021,7 @@ Group aliases: `flows`.
 | `get` (aliases: `get-id`, `get-id-v2-api`) | `--id` *(required)*, `--include-url` |
 | `list` | `--filter`, `--search`, `--attributes`, `--page`, `--page-size`, `--include-agent-details` |
 | `create` (aliases: `create-v2-api`) | `--body` *(example in `--help`)*, `--body-file` |
-| `delete-references` (aliases: `delete-references-1`) | `--body` *(example in `--help`)*, `--body-file` |
+| `delete-references` | `--body` *(example in `--help`)*, `--body-file` |
 | `update` (aliases: `update-id`, `update-id-v2-api`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `patch` (aliases: `patch-id`, `patch-id-v2-api`) | `--id` *(required)*, `--attribute-tag`, `--greeting-purpose-id`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`, `delete-id-v2-api`) | `--id` *(required)* |
