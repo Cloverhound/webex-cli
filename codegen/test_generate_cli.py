@@ -5,6 +5,7 @@ import re
 import tempfile
 import unittest
 
+import generate_cli
 from generate_cli import (generate_area_file, generate_forwards_file, go_string, load_names, operation,
                           resolve_base_url)
 
@@ -107,6 +108,26 @@ class UploadTest(unittest.TestCase):
                         'extra_headers': [{'name': 'Content-Length'}]}, 'Webex Contact Center', 'cc', False)
         self.assertEqual([p['name'] for p in op['params']], ['orgId', 'projectId'])
 
+    def test_voicemail_greetings_and_knowledge_base_documents_upload_a_file(self):
+        for path in ('/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/upload/invoke',
+                     '/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/actions/uploadNoAnswerGreeting/invoke',
+                     '/telephony/config/locations/{locationId}/queues/{queueId}/voicemail/actions/uploadNoAnswerGreeting/invoke',
+                     '/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/actions/uploadNoAnswerGreeting/invoke'):
+            with self.subTest(path=path):
+                op = operation({'command': 'upload', 'method': 'POST', 'path': path, 'form': True,
+                                'path_params': [{'name': s.split('}')[0]} for s in path.split('{')[1:]]},
+                               'Webex Cloud Calling', 'webex', True)
+                self.assertEqual([(p['name'], p['kind'], p['flag'], p['required']) for p in op['upload']],
+                                 [('file', 'PartFile', 'file', True)])
+
+    def test_a_form_with_no_upload_entry_is_reported(self):
+        generate_cli.UNDESCRIBED_FORMS.clear()
+        operation({'command': 'upload', 'method': 'POST', 'path': '/things/upload', 'form': True},
+                  'Webex Cloud Calling', 'webex', True)
+        operation({'command': 'create', 'method': 'POST', 'path': '/things', 'has_body': True},
+                  'Webex Cloud Calling', 'webex', True)
+        self.assertEqual(generate_cli.UNDESCRIBED_FORMS, [('Webex Cloud Calling', 'POST', '/things/upload')])
+
     def test_a_part_flag_another_flag_uses_stops_codegen(self):
         ep = {'command': 'upload', 'method': 'POST', 'path': '/v1/{orgId}/functions:import',
               'path_params': [{'name': 'orgId'}], 'query_params': [{'name': 'file'}]}
@@ -124,6 +145,12 @@ class UsageReportNegotiationTest(unittest.TestCase):
             with self.subTest(method=method, path=path):
                 endpoint = {'command': 'example', 'method': method, 'path': path}
                 self.assertEqual(operation(endpoint, 'Webex Contact Center', 'cc', False)['accept'], expected)
+
+    def test_a_route_sends_the_accept_its_endpoint_gives(self):
+        endpoint = {'command': 'download', 'method': 'POST', 'path': '/files/{fileId}/download',
+                    'accept': 'application/octet-stream, application/json'}
+        self.assertEqual(operation(endpoint, 'Webex Cloud Calling', 'webex', True)['accept'],
+                         'application/octet-stream, application/json')
 
 
 class BodyContentTypeTest(unittest.TestCase):

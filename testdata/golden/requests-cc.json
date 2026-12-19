@@ -14349,7 +14349,7 @@
   ]
  },
  {
-  "command": "cc entry-point patch-id",
+  "command": "cc entry-point patch",
   "variant": "all-flags",
   "args": [
    "--id=s-id",
@@ -14369,7 +14369,7 @@
   ]
  },
  {
-  "command": "cc entry-point patch-id",
+  "command": "cc entry-point patch",
   "variant": "required",
   "args": [
    "--id=s-id"
@@ -14386,7 +14386,7 @@
   ]
  },
  {
-  "command": "cc entry-point patch-id",
+  "command": "cc entry-point patch",
   "variant": "body",
   "args": [
    "--id=s-id",
@@ -28837,7 +28837,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/v1/usage-reports/s-file-id/download",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -28854,7 +28854,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/v1/usage-reports/s-file-id/download",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -28872,7 +28872,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/v1/usage-reports/s-file-id/download",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }

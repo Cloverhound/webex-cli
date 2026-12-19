@@ -3002,7 +3002,7 @@ var CcGetOrganizationByOrgidEntryPointByIdIncomingReferences = &Operation{
 
 // CcPatchOrganizationByOrgidEntryPointById is "Partially update Entry Point by ID": PATCH /organization/{orgid}/entry-point/{id}.
 var CcPatchOrganizationByOrgidEntryPointById = &Operation{
-	ID: "CcPatchOrganizationByOrgidEntryPointById", Area: "cc", Group: "entry-point", Command: "patch-id",
+	ID: "CcPatchOrganizationByOrgidEntryPointById", Area: "cc", Group: "entry-point", Command: "patch",
 	Summary:     "Partially update Entry Point by ID",
 	Description: "Partially update Entry Point by ID in a given organization.",
 	Method:      "PATCH", Host: HostCC, Path: "/organization/{orgid}/entry-point/{id}",
@@ -8118,6 +8118,7 @@ var CcGetV1UsageReportsByFileIdDownload = &Operation{
 	Params: []Param{
 		{Name: "fileId", In: InPath, Flag: "file-id", Required: true, Usage: "ID of the specific report file to download. Use fileId, not reportId."},
 	},
+	Accept: "application/octet-stream, application/json",
 }
 
 // CcPutV1DataUpdateExternal is "Update Task Global Variables": PUT /v1/data/updateExternal.

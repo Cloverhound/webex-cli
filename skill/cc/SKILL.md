@@ -637,7 +637,7 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 | `bulk-save` | `--body` *(example in `--help`)*, `--body-file` |
 | `purge-inactive` | `--next-start-id` |
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
-| `patch-id` | `--id` *(required)*, `--value-type`, `--body`, `--body-file` |
+| `patch` | `--id` *(required)*, `--value-type`, `--body`, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
 ### global-variables

@@ -427,7 +427,7 @@
     "method": "POST",
     "url": "https://webexapis.com/v1/telephony/config/knowledgeBases/s-knowledge-base-id/documents/s-document-id/actions/download/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -445,7 +445,7 @@
     "method": "POST",
     "url": "https://webexapis.com/v1/telephony/config/knowledgeBases/s-knowledge-base-id/documents/s-document-id/actions/download/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -1700,6 +1700,7 @@
   "command": "calling ai-receptionist upload-knowledge-base-document",
   "variant": "all-flags",
   "args": [
+   "--file=golden.wav",
    "--knowledge-base-id=s-knowledge-base-id"
   ],
   "requests": [
@@ -1708,8 +1709,10 @@
     "url": "https://webexapis.com/v1/telephony/config/knowledgeBases/s-knowledge-base-id/documents/actions/upload/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -1717,6 +1720,7 @@
   "command": "calling ai-receptionist upload-knowledge-base-document",
   "variant": "required",
   "args": [
+   "--file=golden.wav",
    "--knowledge-base-id=s-knowledge-base-id"
   ],
   "requests": [
@@ -1725,8 +1729,10 @@
     "url": "https://webexapis.com/v1/telephony/config/knowledgeBases/s-knowledge-base-id/documents/actions/upload/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -4499,6 +4505,7 @@
   "variant": "all-flags",
   "args": [
    "--auto-attendant-id=s-auto-attendant-id",
+   "--file=golden.wav",
    "--location-id=s-location-id"
   ],
   "requests": [
@@ -4507,8 +4514,10 @@
     "url": "https://webexapis.com/v1/telephony/config/locations/s-location-id/autoAttendants/s-auto-attendant-id/voicemail/actions/uploadNoAnswerGreeting/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -4517,6 +4526,7 @@
   "variant": "required",
   "args": [
    "--auto-attendant-id=s-auto-attendant-id",
+   "--file=golden.wav",
    "--location-id=s-location-id"
   ],
   "requests": [
@@ -4525,8 +4535,10 @@
     "url": "https://webexapis.com/v1/telephony/config/locations/s-location-id/autoAttendants/s-auto-attendant-id/voicemail/actions/uploadNoAnswerGreeting/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -13077,6 +13089,7 @@
   "command": "calling call-queue upload-voicemail-no-answer-greeting",
   "variant": "all-flags",
   "args": [
+   "--file=golden.wav",
    "--location-id=s-location-id",
    "--queue-id=s-queue-id"
   ],
@@ -13086,8 +13099,10 @@
     "url": "https://webexapis.com/v1/telephony/config/locations/s-location-id/queues/s-queue-id/voicemail/actions/uploadNoAnswerGreeting/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -13095,6 +13110,7 @@
   "command": "calling call-queue upload-voicemail-no-answer-greeting",
   "variant": "required",
   "args": [
+   "--file=golden.wav",
    "--location-id=s-location-id",
    "--queue-id=s-queue-id"
   ],
@@ -13104,8 +13120,10 @@
     "url": "https://webexapis.com/v1/telephony/config/locations/s-location-id/queues/s-queue-id/voicemail/actions/uploadNoAnswerGreeting/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -38799,6 +38817,7 @@
   "command": "calling hunt-group upload-voicemail-no-answer-greeting",
   "variant": "all-flags",
   "args": [
+   "--file=golden.wav",
    "--hunt-group-id=s-hunt-group-id",
    "--location-id=s-location-id"
   ],
@@ -38808,8 +38827,10 @@
     "url": "https://webexapis.com/v1/telephony/config/locations/s-location-id/huntGroups/s-hunt-group-id/voicemail/actions/uploadNoAnswerGreeting/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },
@@ -38817,6 +38838,7 @@
   "command": "calling hunt-group upload-voicemail-no-answer-greeting",
   "variant": "required",
   "args": [
+   "--file=golden.wav",
    "--hunt-group-id=s-hunt-group-id",
    "--location-id=s-location-id"
   ],
@@ -38826,8 +38848,10 @@
     "url": "https://webexapis.com/v1/telephony/config/locations/s-location-id/huntGroups/s-hunt-group-id/voicemail/actions/uploadNoAnswerGreeting/invoke?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "multipart/form-data; boundary=golden-boundary"
+    },
+    "body": "--golden-boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"golden.wav\"\r\nContent-Type: audio/wav\r\n\r\nRIFF golden audio\r\n--golden-boundary--\r\n"
    }
   ]
  },

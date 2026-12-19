@@ -644,6 +644,7 @@ var AdminGetGuestsCount = &Operation{
 	Summary:     "Get Guest Count",
 	Description: "To retrieve the number of guests, the scopes `guest-issuer:read` or `guest-issuer:write` are needed.",
 	Method:      "GET", Host: HostWebex, Path: "/guests/count",
+	Accept: "text/plain, application/json",
 }
 
 // AdminGetV1AnalyticsMessagingMetricsDailyTotals is "Historical Data related to Messaging": GET /v1/analytics/messagingMetrics/dailyTotals.

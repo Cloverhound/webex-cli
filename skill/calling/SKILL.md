@@ -860,7 +860,7 @@ webex calling metrics get-call-quality-stats --help
 | `create` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-selective-forward-rule` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `switch-mode-call-forward` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body`, `--body-file` |
-| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id` |
+| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--file` *(required)* |
 | `update` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-call-forward` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-selective-forward-rule` | `--location-id` *(required)*, `--auto-attendant-id` *(required)*, `--rule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -940,7 +940,7 @@ webex calling metrics get-call-quality-stats --help
 | `create-supervisor-customer-assist` | `--org-id`, `--has-cx-essentials`, `--body` *(example in `--help`)*, `--body-file` |
 | `switch-mode-forward` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body`, `--body-file` |
 | `create-dnis` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--name`, `--phone-number`, `--extension`, `--ring-pattern`, `--body`, `--body-file` |
-| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id` |
+| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--file` *(required)* |
 | `update` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-forward` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-selective-forward-rule` | `--location-id` *(required)*, `--queue-id` *(required)*, `--rule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -1036,7 +1036,7 @@ webex calling metrics get-call-quality-stats --help
 | `create` | `--location-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-selective-forward-rule` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `switch-mode-call-forward` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body`, `--body-file` |
-| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id` |
+| `upload-voicemail-no-answer-greeting` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--file` *(required)* |
 | `update` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-call-forward` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-selective-forward-rule` | `--location-id` *(required)*, `--hunt-group-id` *(required)*, `--rule-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -1749,7 +1749,7 @@ webex calling metrics get-call-quality-stats --help
 | `create-intent` | `--location-id` *(required)*, `--ai-receptionist-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `create-knowledge-base` | `--org-id`, `--name`, `--description`, `--body`, `--body-file` |
 | `create-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
-| `upload-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--org-id` |
+| `upload-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--org-id`, `--file` *(required)* |
 | `download-knowledge-base-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |
 | `validate-knowledge-base-document-website-url` | `--knowledge-base-id` *(required)*, `--org-id`, `--website-url`, `--body`, `--body-file` |
 | `trigger-manual-sync-website-document` | `--knowledge-base-id` *(required)*, `--document-id` *(required)*, `--org-id` |

@@ -166,8 +166,8 @@ func TestUploadCommandsTakeEachPartAsAFlag(t *testing.T) {
 			}
 		}
 	}
-	if uploads != 7 {
-		t.Errorf("%d uploads in the table, want 7", uploads)
+	if uploads != 11 {
+		t.Errorf("%d uploads in the table, want 11", uploads)
 	}
 }
 

@@ -1681,7 +1681,7 @@
     "method": "GET",
     "url": "https://webexapis.com/v1/guests/count",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "text/plain, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -1696,7 +1696,7 @@
     "method": "GET",
     "url": "https://webexapis.com/v1/guests/count",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "text/plain, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -1713,7 +1713,7 @@
     "method": "GET",
     "url": "https://webexapis.com/v1/guests/count",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "text/plain, application/json",
      "Authorization": "Bearer golden-token"
     }
    }

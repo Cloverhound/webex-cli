@@ -629,6 +629,9 @@ def enrich(pm, oas):
         pm['body_fields'] += [dict(f) for f in oas['body_fields'] if f['name'].lower() not in ours]
     if pm.get('example_list') is None and oas.get('example_list') is not None:
         pm['example_list'] = oas['example_list']
+    for key in ('form', 'accept'):
+        if key in oas:
+            pm[key] = oas[key]
 
 
 def merge_openapi(name, folders, doc):
@@ -636,7 +639,8 @@ def merge_openapi(name, folders, doc):
 
     Returns the operations Postman does not have, as (tag, endpoint), and the
     tag of each route both have. Contact Center keeps one version of a route, so
-    an operation for another version of a route Postman has is not added."""
+    an operation for another version of a route Postman has is not added, and of
+    a route only OpenAPI has only the latest version is."""
     is_cc = 'contact center' in name.lower()
     operations = {}
     for tag, ep in openapi_spec.operations(doc):
@@ -663,6 +667,12 @@ def merge_openapi(name, folders, doc):
                           "the collection's; the collection's is kept")
                 continue
         additions.append((tag, ep))
+    if is_cc:
+        latest = {}
+        for _, ep in additions:
+            vkey = dedup_version_key(ep)
+            latest[vkey] = max(latest.get(vkey, ep['version']), ep['version'])
+        additions = [(tag, ep) for tag, ep in additions if ep['version'] == latest[dedup_version_key(ep)]]
     return additions, tags
 
 
@@ -674,9 +684,11 @@ def add_openapi_operations(name, folders, additions, tags):
     OPENAPI_ROUTE_GROUPS gives its path, else the group its tag names, else the
     group that most routes of its tag are in; a tag with none of these becomes
     a group of its own, and an untagged operation joins the group of the route
-    that shares most of its path. NAMING_OVERRIDES can name it. Its command
-    name never replaces an existing one: a name already taken gets -me or
-    -member-id when its path has that segment, else a number."""
+    that shares most of its path, else a group named for its first segment.
+    NAMING_OVERRIDES can name it, and get-id and its like lose the -id as they
+    do for Postman's routes. Its command name never replaces an existing one: a
+    name already taken gets -me or -member-id when its path has that segment,
+    else a number."""
     group_of = {}
     for folder in folders:
         for ep in folder['endpoints']:
@@ -697,6 +709,13 @@ def add_openapi_operations(name, folders, additions, tags):
                 best, length = folder, shared
         return best
 
+    def new_folder(group, original):
+        folder = {'group': group, 'original_folders': [original], 'endpoints': [],
+                  'aliases': GROUP_ALIASES.get(name, {}).get(group, [])}
+        folders.append(folder)
+        by_group[group] = folder
+        return folder
+
     overrides = NAMING_OVERRIDES.get(name, {})
     route_groups = OPENAPI_ROUTE_GROUPS.get(name, {})
     for tag, ep in additions:
@@ -711,18 +730,21 @@ def add_openapi_operations(name, folders, additions, tags):
         elif tag in votes:
             folder = by_group[votes[tag].most_common(1)[0][0]]
         elif tag:
-            folder = {'group': group, 'original_folders': [tag], 'endpoints': [],
-                      'aliases': GROUP_ALIASES.get(name, {}).get(group, [])}
-            folders.append(folder)
-            by_group[group] = folder
+            folder = new_folder(group, tag)
         else:
             folder = nearest(ep['path'])
+            if folder is None:
+                first = ep['path'].strip('/').split('/')[0]
+                group = resolve_folder(normalize_folder(first))
+                folder = by_group.get(group) or new_folder(group, first)
         override = overrides.get((folder['group'], ep['method'], ep['path']))
         if override:
             group, command, aliases = override
             folder = by_group[group]
         else:
             command, aliases = normalize_endpoint(ep['original_name'], folder['group']), ()
+        if command in ('get-id', 'delete-id', 'patch-id', 'update-id'):
+            command = command[:-3]
         taken = {n for e in folder['endpoints'] for n in [e['command'], *e.get('aliases', [])]}
         segments = ep['path'].split('/')
         candidates = [command] + [f'{command}-{suffix}' for segment, suffix in (('me', 'me'), ('{memberId}', 'member-id'))

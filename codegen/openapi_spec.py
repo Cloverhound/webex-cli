@@ -139,8 +139,9 @@ def placeholder(doc, schema, depth=0):
     schema = resolve(doc, schema)
     if depth > 6:
         return {}
+    # Beside an object's own properties, oneOf and anyOf only constrain them.
     for key in ('oneOf', 'anyOf'):
-        if schema.get(key):
+        if schema.get(key) and not object_properties(doc, schema):
             return placeholder(doc, schema[key][0], depth + 1)
     if is_object_schema(doc, schema):
         return {name: placeholder(doc, prop, depth + 1)
@@ -171,13 +172,35 @@ def parameters(doc, op, path_item):
     return list(merged.values())
 
 
+def is_json(media_type):
+    return media_type.split(';')[0].strip().endswith('json')
+
+
 def json_body_schema(doc, op):
     """The request body's JSON schema, or None when it has no JSON body."""
     content = resolve(doc, op.get('requestBody', {})).get('content', {})
     for media_type, media in content.items():
-        if media_type.split(';')[0].strip().endswith('json'):
+        if is_json(media_type):
             return media.get('schema', {})
     return None
+
+
+def is_form_only(doc, op):
+    """Whether the request body can only be sent as a multipart form."""
+    content = resolve(doc, op.get('requestBody', {})).get('content', {})
+    return any(t.startswith('multipart/') for t in content) and not any(is_json(t) for t in content)
+
+
+def response_accept(doc, op):
+    """The Accept header for a route whose successful responses name only types
+    other than JSON, such as a file's bytes or plain text; else None. Webex
+    refuses such a route with 406 for application/json alone and for */*, and
+    answers a failure with a vaguer status when JSON is not accepted too."""
+    types = [t.split(';')[0].strip() for code, response in op.get('responses', {}).items() if code.startswith('2')
+             for t in resolve(doc, response).get('content', {})]
+    if not types or any(is_json(t) or t == '*/*' for t in types):
+        return None
+    return ', '.join(dict.fromkeys(types + ['application/json']))
 
 
 def response_list(doc, op):
@@ -260,6 +283,11 @@ def endpoint(doc, path, method, op, path_item):
     }
     if complex_body:
         ep['body_example'] = json.dumps(placeholder(doc, schema), indent=2, ensure_ascii=False)
+    if is_form_only(doc, op):
+        ep['form'] = True
+    accept = response_accept(doc, op)
+    if accept:
+        ep['accept'] = accept
     return ep
 
 

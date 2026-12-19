@@ -8288,6 +8288,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendant
 		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique identifier for the Auto Attendant."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Upload voicemail greeting for this organization."},
 	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the greeting, a .wav file"},
+	}},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsFaxMessageAvailableNumbers is "Read Auto Attendant Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/autoAttendants/faxMessage/availableNumbers.
@@ -9489,6 +9492,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailActio
 		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique identifier for the Call Queue."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Upload voicemail greeting for this organization."},
 	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the greeting, a .wav file"},
+	}},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesFaxMessageAvailableNumbers is "Read Call Queue Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/queues/faxMessage/availableNumbers.
@@ -10343,6 +10349,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicem
 		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique identifier for the Hunt Group."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Upload voicemail greeting for this organization."},
 	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the greeting, a .wav file"},
+	}},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsFaxMessageAvailableNumbers is "Read Hunt Group Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/huntGroups/faxMessage/availableNumbers.
@@ -18566,6 +18575,9 @@ var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsUpl
 		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the document: a .pdf, .txt, .docx, .xlsx, .xls or .csv file of at most 10 MB"},
+	}},
 }
 
 // CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId is "Get Knowledge Base Document Details": GET /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}.
@@ -18619,6 +18631,7 @@ var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocument
 		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Unique identifier for the document."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
+	Accept: "application/octet-stream, application/json",
 }
 
 // CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsValidateUrlInvoke is "Validate Knowledge Base Document Website URL": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/validateUrl/invoke.
@@ -19031,7 +19044,7 @@ var CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId 
 		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The unique identifier of the event to modify"},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization from which to retrieve, update, or delete the schedule event."},
 	},
-	Body: &Body{Example: "\"<string>\""},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    },\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<integer>\",\n      \"month\": \"JANUARY\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"SUNDAY\",\n      \"week\": \"FIRST\",\n      \"month\": \"JANUARY\"\n    }\n  }\n}"},
 }
 
 // CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Delete an Organization Schedule Event": DELETE /telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
@@ -19059,7 +19072,7 @@ var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents = &Opera
 		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Identifier of the organization schedule receiving the event."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the schedule belongs."},
 	},
-	Body: &Body{Example: "{\n  \"allDayEnabled\": false\n}"},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\"\n  }\n}"},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers is "Search Available Hot Desking Members": GET /telephony/config/people/{personId}/features/hotDesking/availableMembers.

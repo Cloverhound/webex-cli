@@ -4,6 +4,7 @@ import os
 import tempfile
 import unittest
 
+import openapi_spec
 from extract_api_outline import dedup_commands
 from extract_api_spec import (
     add_openapi_operations, example_list, extract_endpoint, load_collections, merge_folders,
@@ -170,6 +171,58 @@ class OpenAPIMergeTest(unittest.TestCase):
         additions, _ = merge_openapi('Webex Contact Center', [{'endpoints': [pm]}], doc)
         self.assertEqual([(e['method'], e['path']) for _, e in additions], [('PATCH', '/organization/{orgid}/team/{id}')])
 
+    def test_contact_center_adds_one_version_of_a_route_only_openapi_has(self):
+        doc = spec({'/organization/{orgid}/v1/spaces': {'get': {}},
+                    '/organization/{orgid}/v2/spaces': {'get': {}},
+                    '/organization/{orgid}/rooms': {'get': {}}})
+        additions, _ = merge_openapi('Webex Contact Center', [{'endpoints': []}], doc)
+        self.assertEqual([e['path'] for _, e in additions],
+                         ['/organization/{orgid}/v2/spaces', '/organization/{orgid}/rooms'])
+
+    def test_a_form_upload_records_its_form_on_the_route(self):
+        pm = postman_endpoint('POST', '/things/{thingId}/upload', 'upload')
+        doc = spec({'/things/{thingId}/upload': {'post': {'requestBody': {'content': {
+            'multipart/form-data': {'schema': {'type': 'object', 'properties': {'file': {'type': 'string', 'format': 'binary'}}}}}}}}})
+        merge_openapi('Webex Cloud Calling', [{'endpoints': [pm]}], doc)
+        self.assertTrue(pm['form'])
+
+
+class OpenAPIEndpointTest(unittest.TestCase):
+    """What an endpoint read from an OpenAPI operation says about its request."""
+
+    def endpoint(self, op):
+        return next(ep for _, ep in openapi_spec.operations(spec({'/things': {'post': op}})))
+
+    def test_a_composed_body_example_keeps_the_objects_own_fields(self):
+        props = {'name': {'type': 'string'}, 'tags': {'type': 'array', 'items': {'type': 'object', 'properties': {}}}}
+        for key, first in (('oneOf', {'properties': {'allDay': {'type': 'boolean'}}}), ('anyOf', {'type': 'string'})):
+            with self.subTest(key=key):
+                ep = self.endpoint({'requestBody': {'content': {'application/json': {'schema': {
+                    'type': 'object', 'properties': props, key: [first, {'required': ['name']}]}}}}})
+                self.assertEqual(json.loads(ep['body_example']), {'name': '<string>', 'tags': [{}]})
+
+    def test_a_composition_of_other_schemas_shows_the_first(self):
+        ep = self.endpoint({'requestBody': {'content': {'application/json': {'schema': {'oneOf': [
+            {'type': 'object', 'properties': {'a': {'type': 'array', 'items': {'type': 'string'}}}},
+            {'type': 'object', 'properties': {'b': {'type': 'string'}}}]}}}}})
+        self.assertEqual(json.loads(ep['body_example']), {'a': ['<string>']})
+
+    def test_a_response_of_only_other_types_than_json_accepts_those_types_and_json(self):
+        for content, accept in ((['application/octet-stream'], 'application/octet-stream, application/json'),
+                                (['text/plain', 'text/csv'], 'text/plain, text/csv, application/json'),
+                                (['application/json'], None), (['*/*'], None),
+                                (['application/json', 'text/csv'], None), ([], None)):
+            with self.subTest(content=content):
+                ep = self.endpoint({'responses': {'200': {'content': {t: {} for t in content}}, '400': {
+                    'content': {'application/json': {}}}}})
+                self.assertEqual(ep.get('accept'), accept)
+
+    def test_only_a_body_that_is_only_a_form_is_marked(self):
+        form = {'schema': {'type': 'object', 'properties': {'file': {'type': 'string', 'format': 'binary'}}}}
+        self.assertTrue(self.endpoint({'requestBody': {'content': {'multipart/form-data': form}}})['form'])
+        both = self.endpoint({'requestBody': {'content': {'application/json': form, 'multipart/form-data': form}}})
+        self.assertNotIn('form', both)
+
 
 class OpenAPIAdditionsTest(unittest.TestCase):
     """Where an operation only OpenAPI has goes, and what it is called."""
@@ -210,6 +263,17 @@ class OpenAPIAdditionsTest(unittest.TestCase):
                                       ('Call Controls', 'POST', '/telephony/calls/hold', 'Hold')])
         self.assertIn(('webhook-interest-registrations', 'get'), commands)
         self.assertEqual(len(folders[0]['endpoints']), 1)
+
+    def test_an_untagged_operation_no_route_resembles_is_a_group_of_its_first_segment(self):
+        folders = self.folders()
+        commands = self.add(folders, [('', 'GET', '/brandnew/{id}', 'Get Brand New')])
+        self.assertEqual(commands[('brandnew', 'get-brand')], ('GET', '/brandnew/{id}'))
+
+    def test_a_redundant_id_name_is_shortened(self):
+        commands = self.add(self.folders(), [('Voice Messages', 'PATCH', '/telephony/voiceMessages/{id}',
+                                              'Partially update Voicemail by ID')],
+                            tags={'GET /telephony/voiceMessages': 'Voice Messages'})
+        self.assertEqual(commands[('voicemail', 'patch')], ('PATCH', '/telephony/voiceMessages/{id}'))
 
 
 class DedupCommandsTest(unittest.TestCase):

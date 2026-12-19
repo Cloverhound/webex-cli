@@ -7062,6 +7062,12 @@
   "long": "Upload a document to a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. Supported file types include PDF, TXT, DOCX, XLSX, XLS, and CSV.\n\n**Authentication:** Integration and service app tokens are not supported.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for multipart POST. This API can be utilized using other tools that support multipart POST, such as Postman.",
   "flags": [
    {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the document: a .pdf, .txt, .docx, .xlsx, .xls or .csv file of at most 10 MB",
+    "required": true
+   },
+   {
     "name": "help",
     "shorthand": "h",
     "type": "bool",
@@ -9082,6 +9088,12 @@
     "name": "auto-attendant-id",
     "type": "string",
     "usage": "Unique identifier for the Auto Attendant.",
+    "required": true
+   },
+   {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the greeting, a .wav file",
     "required": true
    },
    {
@@ -15315,6 +15327,12 @@
   "short": "Upload the Voicemail No Answer Greeting for a Call Queue",
   "long": "Upload the Voicemail No Answer Greeting for a Call Queue.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nYour request will need to be a `multipart/form-data` request rather than JSON, using the `audio/wav` Content-Type.\n\nUploading a call queue's voicemail no answer greeting requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
   "flags": [
+   {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the greeting, a .wav file",
+    "required": true
+   },
    {
     "name": "help",
     "shorthand": "h",
@@ -32010,6 +32028,12 @@
   "long": "Upload the Voicemail No Answer Greeting for a Hunt Group.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nYour request will need to be a `multipart/form-data` request rather than JSON, using the `audio/wav` Content-Type.\n\nUploading a hunt group's voicemail no answer greeting requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
   "flags": [
    {
+    "name": "file",
+    "type": "string",
+    "usage": "Path to the greeting, a .wav file",
+    "required": true
+   },
+   {
     "name": "help",
     "shorthand": "h",
     "type": "bool",
@@ -36839,7 +36863,7 @@
   "path": "webex calling org-schedules create-event",
   "use": "create-event",
   "short": "Create an Event in an Organization Schedule",
-  "long": "Creates an event in an organization-level schedule and returns its identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nCreating an organization schedule event requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"allDayEnabled\": false\n  }",
+  "long": "Creates an event in an organization-level schedule and returns its identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nCreating an organization schedule event requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"startDate\": \"<string>\",\n    \"endDate\": \"<string>\",\n    \"startTime\": \"<string>\",\n    \"endTime\": \"<string>\",\n    \"allDayEnabled\": \"<boolean>\",\n    \"recurrence\": {\n      \"recurForEver\": \"<boolean>\",\n      \"recurEndDate\": \"<string>\"\n    }\n  }",
   "flags": [
    {
     "name": "body",
@@ -37211,7 +37235,7 @@
   "path": "webex calling org-schedules update-event",
   "use": "update-event",
   "short": "Update an Organization Schedule Event",
-  "long": "Updates an event in an organization-level schedule and returns its identifier. Omitted fields are left unchanged.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nManaging an organization schedule event requires full administrator access, or delegated organization schedule access with `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  \"<string>\"",
+  "long": "Updates an event in an organization-level schedule and returns its identifier. Omitted fields are left unchanged.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nManaging an organization schedule event requires full administrator access, or delegated organization schedule access with `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"startDate\": \"<string>\",\n    \"endDate\": \"<string>\",\n    \"startTime\": \"<string>\",\n    \"endTime\": \"<string>\",\n    \"allDayEnabled\": \"<boolean>\",\n    \"recurrence\": {\n      \"recurForEver\": \"<boolean>\",\n      \"recurEndDate\": \"<string>\",\n      \"recurWeekly\": {\n        \"sunday\": \"<boolean>\",\n        \"monday\": \"<boolean>\",\n        \"tuesday\": \"<boolean>\",\n        \"wednesday\": \"<boolean>\",\n        \"thursday\": \"<boolean>\",\n        \"friday\": \"<boolean>\",\n        \"saturday\": \"<boolean>\"\n      },\n      \"recurYearlyByDate\": {\n        \"dayOfMonth\": \"<integer>\",\n        \"month\": \"JANUARY\"\n      },\n      \"recurYearlyByDay\": {\n        \"day\": \"SUNDAY\",\n        \"week\": \"FIRST\",\n        \"month\": \"JANUARY\"\n      }\n    }\n  }",
   "flags": [
    {
     "name": "body",
@@ -64730,8 +64754,8 @@
   ]
  },
  {
-  "path": "webex cc entry-point patch-id",
-  "use": "patch-id",
+  "path": "webex cc entry-point patch",
+  "use": "patch",
   "short": "Partially update Entry Point by ID",
   "long": "Partially update Entry Point by ID in a given organization.",
   "flags": [
@@ -64750,7 +64774,7 @@
     "shorthand": "h",
     "type": "bool",
     "default": "false",
-    "usage": "help for patch-id"
+    "usage": "help for patch"
    },
    {
     "name": "id",
