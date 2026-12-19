@@ -8,7 +8,7 @@
    {
     "name": "cc-region",
     "type": "string",
-    "usage": "Contact Center data center: us1, eu1, eu2, anz1, ca1, jp1, sg1, in1 (default: the organization's saved region, else us1)",
+    "usage": "Contact Center data center: us1, eu1, eu2, anz1, ca1, jp1, sg1, in1 (default: the organization's saved region, else found and saved)",
     "persistent": true
    },
    {

@@ -2,7 +2,10 @@ package webexapi
 
 import (
 	"fmt"
+	"net/http"
+	"net/url"
 	"regexp"
+	"strings"
 )
 
 // APIError is a response with a status of 400 or more. Body is the response body
@@ -15,6 +18,26 @@ type APIError struct {
 
 func (e *APIError) Error() string {
 	return fmt.Sprintf("API error %d: %s", e.Status, truncate(string(e.Body), 500))
+}
+
+// MaybeGone reports whether the error may mean the object the request named no
+// longer exists, from the answers Webex is known to give for one: any 404 but a
+// route that does not exist, a 403 with the bare HTML page some Calling routes
+// send or Contact Center's refusal of a resource by ID, and a 400 that says an ID
+// is not valid or not found. It changes nothing; read the object to be sure.
+func (e *APIError) MaybeGone() bool {
+	body := strings.ToLower(string(e.Body))
+	switch e.Status {
+	case http.StatusNotFound:
+		return !strings.Contains(body, "no static resource")
+	case http.StatusForbidden:
+		return strings.HasPrefix(strings.TrimSpace(body), "<!doctype html") ||
+			strings.Contains(body, "does not allow access to resource")
+	case http.StatusBadRequest:
+		return strings.Contains(body, "is not a valid id") || strings.Contains(body, "not found") ||
+			strings.Contains(body, "does not exist")
+	}
+	return false
 }
 
 // RateLimitError is a 429 that was not retried further, because of MaxRetries or
@@ -44,6 +67,22 @@ type WrongRegionError struct {
 }
 
 func (e *WrongRegionError) Unwrap() error { return e.err }
+
+// Region is the data region from Regions whose hosts include Endpoint, or empty
+// when Endpoint is none of them. Regions that share a host give the first.
+func (e *WrongRegionError) Region() string {
+	endpoint, err := url.Parse(e.Endpoint)
+	if err != nil || endpoint.Host == "" {
+		return ""
+	}
+	for _, region := range Regions {
+		host, _ := url.Parse(AnalyticsCallingHost(region))
+		if strings.EqualFold(host.Host, endpoint.Host) {
+			return region
+		}
+	}
+	return ""
+}
 
 // RedirectError is a 3xx. Redirects are never followed, so the request did not
 // reach what it asked for. It unwraps to the *APIError.

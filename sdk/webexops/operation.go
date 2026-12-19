@@ -10,6 +10,7 @@ package webexops
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -244,6 +245,9 @@ type Args struct {
 	// AllowEmptyPath sends a path parameter with no value as its {name}, as the
 	// CLI does for an empty flag. Without it, a missing path value is an error.
 	AllowEmptyPath bool
+
+	// Org is the organization the call is for; see webexapi.Request's Org.
+	Org string
 }
 
 // Request is the request that sends an operation with its arguments. Arguments
@@ -256,7 +260,7 @@ func (op *Operation) Request(hosts webexapi.Hosts, args Args) (webexapi.Request,
 	}
 	return webexapi.Request{
 		Method: l.Method, URL: webexapi.WithQuery(l.URL, l.Query), Body: l.Body,
-		ContentType: l.ContentType, Header: l.Header, Redact: l.Redact,
+		ContentType: l.ContentType, Header: l.Header, Redact: l.Redact, Org: args.Org,
 	}, nil
 }
 
@@ -373,7 +377,16 @@ func Call(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Ope
 	if resp != nil && op.Redact {
 		resp.Body = aiagent.RedactSecrets(resp.Body)
 	}
-	return resp, err
+	return resp, named(op, err)
+}
+
+// named gives a *webexapi.WrongOrgError the operation's ID.
+func named(op *Operation, err error) error {
+	var wrongOrg *webexapi.WrongOrgError
+	if errors.As(err, &wrongOrg) {
+		wrongOrg.Operation = op.ID
+	}
+	return err
 }
 
 // All reads every page of an operation's list and returns its items, checked
@@ -392,7 +405,7 @@ func All(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Oper
 			items[i] = aiagent.RedactSecrets(items[i])
 		}
 	}
-	return items, err
+	return items, named(op, err)
 }
 
 type area struct {

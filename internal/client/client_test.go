@@ -2,13 +2,17 @@ package client
 
 import (
 	"bytes"
+	"context"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 
 	"github.com/Cloverhound/webex-cli/internal/config"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 func TestReadOnlyBlocksWritesBeforeSending(t *testing.T) {
@@ -54,6 +58,44 @@ func TestReadOnlyBlocksWritesBeforeSending(t *testing.T) {
 	config.SetReadOnly(false)
 	if _, _, err := Do(NewRequest(srv.URL, "DELETE", "/things/1")); err != nil {
 		t.Fatalf("DELETE outside read-only mode: %v", err)
+	}
+}
+
+func TestDryRunShowsTheBodyAsSent(t *testing.T) {
+	config.SetDryRun(true)
+	defer config.SetDryRun(false)
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stderr := os.Stderr
+	os.Stderr = w
+	_, err = API("/people", "").Send(context.Background(), webexapi.Request{
+		Method: "POST", URL: "https://webexapis.com/v1/people", Org: "6ab1d2c4-0000-4000-8000-00000000c1d0", Body: []byte(`{"emails":["a@example.com"]}`),
+	})
+	os.Stderr = stderr
+	w.Close()
+	out, _ := io.ReadAll(r)
+	if !errors.Is(err, ErrDryRun) || !strings.Contains(string(out), `Body: {"orgId":"Y2lz`) {
+		t.Fatalf("err %v, output:\n%s", err, out)
+	}
+}
+
+func TestAWrongRegionErrorNamesTheRegionToUse(t *testing.T) {
+	cases := map[string]string{
+		`{"message":"use https://analytics-calling-eu.webexapis.com"}`: "rerun with --region eu (or save it: webex config set region eu)",
+		`{"message":"wrong region"}`:                                   "rerun with --region <us|ca|eu|eun|in|au>",
+	}
+	for body, want := range cases {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusUnavailableForLegalReasons)
+			w.Write([]byte(body))
+		}))
+		_, _, err := Do(NewRequest(srv.URL, "GET", "/cdr_feed"))
+		srv.Close()
+		if err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: err = %v, want it to say %q", body, err, want)
+		}
 	}
 }
 

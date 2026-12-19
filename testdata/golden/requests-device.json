@@ -5426,7 +5426,7 @@
      "Authorization": "Bearer golden-token",
      "Content-Type": "application/json"
     },
-    "body": "{\"golden\":true}"
+    "body": "{\"orgId\":\"Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA\",\"golden\":true}"
    }
   ]
  },

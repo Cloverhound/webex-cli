@@ -153,15 +153,6 @@ func (r *Request) header() http.Header {
 	return h
 }
 
-// logBody is how diagnostics show the body: a multipart body's summary, never
-// its bytes.
-func (r *Request) logBody() string {
-	if r.bodySummary != "" {
-		return r.bodySummary
-	}
-	return r.bodyRaw
-}
-
 func (r *Request) body() []byte {
 	if r.bodyBytes != nil {
 		return r.bodyBytes
