@@ -54,6 +54,7 @@ var meetingsOperations = []*Operation{
 	MeetingsPostMeetingParticipantsAdmit,
 	MeetingsPostMeetingParticipantsCallout,
 	MeetingsPostMeetingParticipantsCancelCallout,
+	MeetingsPostMeetingParticipantsCloseCaptionControls,
 	MeetingsGetMeetingsPolls,
 	MeetingsGetMeetingsPollResults,
 	MeetingsGetMeetingsPollsByPollIdQuestionsByQuestionIdRespondents,
@@ -308,7 +309,7 @@ var MeetingsPostMeetingInvitees = &Operation{
 
 // MeetingsPostMeetingInviteesBulkInsert is "Create Meeting Invitees": POST /meetingInvitees/bulkInsert.
 var MeetingsPostMeetingInviteesBulkInsert = &Operation{
-	ID: "MeetingsPostMeetingInviteesBulkInsert", Area: "meetings", Group: "invitees", Command: "create-meeting-2",
+	ID: "MeetingsPostMeetingInviteesBulkInsert", Area: "meetings", Group: "invitees", Command: "bulk-create",
 	Summary:     "Create Meeting Invitees",
 	Description: "* Invite people to attend a meeting in bulk.\n\n* Identify each invitee by the email address of each item in the `items` of the request body.\n\n* Each invitee should have a unique `email`.\n\n* This API limits the maximum size of `items` in the request body to 100.\n\n* The `sendEmail` parameter for each invitee is `true` by default and the meeting emails will be sent to the invitee's `email`. Please set `sendEmail` to `false` to prevent an invitee from receiving emails.",
 	Method:      "POST", Host: HostWebex, Path: "/meetingInvitees/bulkInsert",
@@ -442,7 +443,7 @@ var MeetingsPutMeetingParticipantsByParticipantId = &Operation{
 var MeetingsPostMeetingParticipantsAdmit = &Operation{
 	ID: "MeetingsPostMeetingParticipantsAdmit", Area: "meetings", Group: "participants", Command: "admit",
 	Summary:     "Admit Participants",
-	Description: "Admit multiple participants to a meeting in progress.\n\nThis API limits the maximum size of `items` in the request body to 100.\n\nEach `participantId` of `items` in the request body should have the same prefix of `meetingId`.",
+	Description: "To admit participants into a live meeting or its breakout sessions in bulk. If `breakoutSessionId` is null for all the requested participants, they are admitted into the main session of the meeting. If `breakoutSessionId` is not null for all the requested participants, they are admitted into the breakout sessions specified by each `breakoutSessionId`. It's not allowed that some requested participants have `breakoutSessionId` and the others haven't.\n\nThis API limits the maximum size of `items` in the request body to 100.\n\nEach `participantId` of `items` in the request body should have the same prefix of `meetingId`.",
 	Method:      "POST", Host: HostWebex, Path: "/meetingParticipants/admit",
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"participantId\": \"<string>\",\n      \"breakoutSessionId\": \"<string>\"\n    },\n    {\n      \"participantId\": \"<string>\",\n      \"breakoutSessionId\": \"<string>\"\n    }\n  ]\n}"},
 }
@@ -470,6 +471,22 @@ var MeetingsPostMeetingParticipantsCancelCallout = &Operation{
 	Description: "Cancel the call to a SIP participant before the ringing on the invited SIP device stops. The ringing on the invited SIP device stops in 30 seconds if there is no response.\n\nIf a user invoking the API is not a [Service App](/docs/service-apps), the user must join the meeting before invoking the API. If a user is a [Service App](/docs/service-apps), the service app can invoke the API without joining the meeting. In both cases, the normal user or the service app that invokes the API must be the meeting host or cohost. If the meeting is created by the service app on behalf of the real host, the service app cannot use the admin on behalf function to invoke this API. Instead the host or cohost must execute the action.\n\nThe authenticated user calling this API must have the `meeting:participants_write` scope.",
 	Method:      "POST", Host: HostWebex, Path: "/meetingParticipants/cancelCallout",
 	Body: &Body{Fields: []BodyField{
+		{Name: "participantId", Flag: "participant-id", Type: "string"},
+	}},
+}
+
+// MeetingsPostMeetingParticipantsCloseCaptionControls is "Control Participant Closed Captions": POST /meetingParticipants/closeCaptionControls.
+var MeetingsPostMeetingParticipantsCloseCaptionControls = &Operation{
+	ID: "MeetingsPostMeetingParticipantsCloseCaptionControls", Area: "meetings", Group: "participants", Command: "control-closed-captions",
+	Summary:     "Control Participant Closed Captions",
+	Description: "Starts or stops closed captions for a participant of an **in-progress** meeting on behalf of a 3rd-party integration app. When `action` is `start`, the participant's closed captions are turned on and meeting participants are notified with both audio and visual announcements that the participant is using a 3rd-party integration app to get closed-caption data. When `action` is `stop`, the participant's closed captions are turned off and participants are notified accordingly. Participants can see which users are using a 3rd-party integration app.\n\nRequires a token with scope `meeting:participants_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/meetingParticipants/closeCaptionControls",
+	Body: &Body{Fields: []BodyField{
+		{Name: "action", Flag: "action", Type: "string"},
+		{Name: "meetingId", Flag: "meeting-id", Type: "string"},
+		{Name: "meetingNumber", Flag: "meeting-number", Type: "string"},
+		{Name: "webLink", Flag: "web-link", Type: "string"},
+		{Name: "deviceUrl", Flag: "device-url", Type: "string"},
 		{Name: "participantId", Flag: "participant-id", Type: "string"},
 	}},
 }

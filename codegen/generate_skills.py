@@ -37,9 +37,9 @@ SKIP_COMMANDS = {
     "Webex Cloud Calling": {
         "announcement-repository": {
             "upload-binary-greeting",
-            "upload-binary-greeting-2",
+            "upload-binary-greeting-location",
             "update-binary-greeting",
-            "update-binary-greeting-2",
+            "update-binary-greeting-location",
         },
         "user-call": {
             "update-intercept-greeting-person",

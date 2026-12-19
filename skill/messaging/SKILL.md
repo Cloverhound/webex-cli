@@ -383,8 +383,8 @@ Group aliases: `hybrid-data-security`.
 | `get-database-org` | `--organization-id` *(required)* |
 | `get-multi-tenant-org` | `--organization-id` *(required)* |
 | `get-availability-cluster` | `--cluster-id` *(required)*, `--from`, `--to`, `--last` |
-| `get-database-config-org` (aliases: `get-database-org-2`) | `--organization-id` *(required)* |
-| `list-tenants-org` (aliases: `get-multi-tenant-org-2`) | `--organization-id` *(required)* |
+| `get-database-config-org` | `--organization-id` *(required)* |
+| `list-tenants-org` | `--organization-id` *(required)* |
 | `list-nodes-cluster` | `--cluster-id` *(required)* |
 | `list-clusters-org` | `--organization-id` *(required)* |
 | `get-alarms-node` | `--node-id` *(required)*, `--from`, `--to`, `--last` |

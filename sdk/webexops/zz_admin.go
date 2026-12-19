@@ -644,6 +644,7 @@ var AdminGetGuestsCount = &Operation{
 	Summary:     "Get Guest Count",
 	Description: "To retrieve the number of guests, the scopes `guest-issuer:read` or `guest-issuer:write` are needed.",
 	Method:      "GET", Host: HostWebex, Path: "/guests/count",
+	Accept: "text/plain, application/json",
 }
 
 // AdminGetV1AnalyticsMessagingMetricsDailyTotals is "Historical Data related to Messaging": GET /v1/analytics/messagingMetrics/dailyTotals.
@@ -1025,7 +1026,7 @@ var AdminDeletePartnerReportsByReportId = &Operation{
 
 // AdminGetPartnerReportsTemplates is "List Report Templates": GET /partner/reports/templates.
 var AdminGetPartnerReportsTemplates = &Operation{
-	ID: "AdminGetPartnerReportsTemplates", Area: "admin", Group: "partner-reports-templates", Command: "list-2",
+	ID: "AdminGetPartnerReportsTemplates", Area: "admin", Group: "partner-reports-templates", Command: "list-templates",
 	Summary:     "List Report Templates",
 	Description: "List report templates. Report templates are available for use with the Partner Reports API.\n\nTo access this endpoint, you must use an administrator token with `spark-admin:reports_read` and `identity:people_read` [scopes](/docs/integrations#scopes). The authenticated user must be a Partner full administrator or Partner read-only administrator of the organization.",
 	Method:      "GET", Host: HostWebex, Path: "/partner/reports/templates",

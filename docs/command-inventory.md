@@ -4,7 +4,7 @@ Changes introduced by the Postman collection refresh. Added names include rename
 
 ## Change classification
 
-**201 added**, **91 modified**, **106 renamed**, **0 deleted**. Added counts include renamed commands. Renamed entries retain aliases; deleted entries would mean the CLI spelling is no longer available. This refresh has no deleted spellings after compatibility aliases are accounted for. Modified entries include method, route, parameters, body, headers, and documentation changes.
+**201 added**, **91 modified**, **106 renamed**, **0 deleted**. Added counts include renamed commands. Renamed entries retain aliases, except numbered collision names (`update-2`), which were later removed; deleted entries would mean the CLI spelling is no longer available. Modified entries include method, route, parameters, body, headers, and documentation changes.
 
 ## Coverage
 
@@ -255,7 +255,7 @@ Counts cover the normalized spec; handwritten commands and codegen exclusions ca
 | `webex cc address-book update-id` | Alias for `webex cc address-book update` |
 | `webex cc agent-personal-greeting-files create-v2-api` | Alias for `webex cc agent-personal-greeting-files create` |
 | `webex cc agent-personal-greeting-files delete-id-v2-api` | Alias for `webex cc agent-personal-greeting-files delete` |
-| `webex cc agent-personal-greeting-files delete-references-1` | Alias for `webex cc agent-personal-greeting-files delete-references` |
+| `webex cc agent-personal-greeting-files delete-references-1` | Removed; use `webex cc agent-personal-greeting-files delete-references` |
 | `webex cc agent-personal-greeting-files get-id-v2-api` | Alias for `webex cc agent-personal-greeting-files get` |
 | `webex cc agent-personal-greeting-files patch-id-v2-api` | Alias for `webex cc agent-personal-greeting-files patch` |
 | `webex cc agent-personal-greeting-files update-id-v2-api` | Alias for `webex cc agent-personal-greeting-files update` |
@@ -320,7 +320,7 @@ Counts cover the normalized spec; handwritten commands and codegen exclusions ca
 | `webex cc outdial-ani delete-id` | Alias for `webex cc outdial-ani delete` |
 | `webex cc outdial-ani get-id` | Alias for `webex cc outdial-ani get` |
 | `webex cc outdial-ani list-entry` | Alias for `webex cc outdial-ani list-entries` |
-| `webex cc outdial-ani list-entry-2` | Alias for `webex cc outdial-ani list-entries-for-ani` |
+| `webex cc outdial-ani list-entry-2` | Removed; use `webex cc outdial-ani list-entries-for-ani` |
 | `webex cc outdial-ani update-id` | Alias for `webex cc outdial-ani update` |
 | `webex cc overrides delete-id` | Alias for `webex cc overrides delete` |
 | `webex cc overrides get-id` | Alias for `webex cc overrides get` |
@@ -338,7 +338,7 @@ Counts cover the normalized spec; handwritten commands and codegen exclusions ca
 | `webex cc skill-profile get-id` | Alias for `webex cc skill-profile get` |
 | `webex cc skill-profile update-id` | Alias for `webex cc skill-profile update` |
 | `webex cc tasks resume` | Alias for `webex cc tasks unhold` |
-| `webex cc tasks update-2` | Alias for `webex cc tasks append-message` |
+| `webex cc tasks update-2` | Removed; use `webex cc tasks append-message` |
 | `webex cc team delete-id` | Alias for `webex cc team delete` |
 | `webex cc team get-id` | Alias for `webex cc team get` |
 | `webex cc team update-id` | Alias for `webex cc team update` |
@@ -459,8 +459,8 @@ Counts cover the normalized spec; handwritten commands and codegen exclusions ca
 
 | Previous command | Status |
 | --- | --- |
-| `webex messaging hds get-database-org-2` | Alias for `webex messaging hds get-database-config-org` |
-| `webex messaging hds get-multi-tenant-org-2` | Alias for `webex messaging hds list-tenants-org` |
+| `webex messaging hds get-database-org-2` | Removed; use `webex messaging hds get-database-config-org` |
+| `webex messaging hds get-multi-tenant-org-2` | Removed; use `webex messaging hds list-tenants-org` |
 
 ### Modified commands
 

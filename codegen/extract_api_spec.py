@@ -9,12 +9,15 @@ Reuses normalization logic from extract_api_outline.py and adds:
 - CC version dedup (keep highest version per duplicate)
 """
 
+from collections import Counter
 import json
 import glob
 import os
 import re
+import openapi_spec
 from naming_overrides import (
     NAMING_OVERRIDES, GROUP_ALIASES, COLLECTION_MOVES, SUPERSEDED_ROUTES, RELEASED_ID_ALIASES,
+    OPENAPI_ROUTE_GROUPS,
 )
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -395,8 +398,6 @@ def extract_collection(filepath, keep_trailing_slash=False):
                 del ep['_version_suffix']
             ep['command'] = cmd
 
-        dedup_commands(endpoints)
-
         folders.append({
             'original_folder': raw_folder,
             'group': norm_folder,
@@ -404,6 +405,79 @@ def extract_collection(filepath, keep_trailing_slash=False):
         })
 
     return collection_name, folders
+
+
+def example_shape(example):
+    """A body example's fields and value types. Postman fills an example's enum
+    values at random, so two listings of one request rarely agree on them."""
+    def shape(value):
+        if isinstance(value, dict):
+            return {k: shape(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return sorted({json.dumps(shape(v), sort_keys=True) for v in value})
+        return type(value).__name__
+    try:
+        return shape(json.loads(example))
+    except (TypeError, ValueError):
+        return example
+
+
+def request_key(ep):
+    """Everything a listing says its request sends; listings with one key and
+    compatible list examples are one command."""
+    return json.dumps([
+        ep['method'], ep['path'],
+        sorted(p['name'] for p in ep['path_params']),
+        sorted(p['name'] for p in ep['query_params']),
+        sorted(h['name'] for h in ep['extra_headers']),
+        sorted((f['name'], f['type']) for f in ep['body_fields']),
+        ep['has_body'], ep['complex_body'], example_shape(ep.get('body_example')),
+    ], sort_keys=True)
+
+
+def same_list(a, b):
+    """Whether two listings' list examples, which paging reads, agree; a listing
+    without one agrees with any."""
+    return a.get('example_list') is None or b.get('example_list') is None or a['example_list'] == b['example_list']
+
+
+def fuller(a, b):
+    return b if len(b.strip()) > len(a.strip()) else a
+
+
+def absorb(kept, other):
+    """Give the kept listing the other's documentation wherever it says more."""
+    kept['description'] = fuller(kept['description'], other['description'])
+    kept['scopes'] = list(dict.fromkeys(kept['scopes'] + other['scopes']))
+    if kept.get('example_list') is None:
+        kept['example_list'] = other.get('example_list')
+    for kind in ('path_params', 'query_params', 'extra_headers', 'body_fields'):
+        theirs = {p['name']: p for p in other[kind]}
+        for p in kept[kind]:
+            if 'description' in theirs[p['name']]:
+                p['description'] = fuller(p.get('description', ''), theirs[p['name']]['description'])
+
+
+def collapse_identical(group, endpoints):
+    """One command for each request a group's listings send, under its first
+    listing's name. Listings of one route that send different requests stay
+    separate commands."""
+    kept, routes = {}, {}
+    result = []
+    for ep in endpoints:
+        listings = kept.setdefault(request_key(ep), [])
+        same = next((k for k in listings if same_list(k, ep)), None)
+        if same is not None:
+            absorb(same, ep)
+            continue
+        listings.append(ep)
+        routes.setdefault((ep['method'], ep['path']), []).append(ep)
+        result.append(ep)
+    for (method, path), listings in routes.items():
+        if len(listings) > 1:
+            print(f"  WARNING: {group}: {method} {path} is listed with different requests: "
+                  f"{', '.join(e['original_name'] for e in listings)}; each stays a command")
+    return result
 
 
 def merge_folders(folders):
@@ -422,8 +496,8 @@ def merge_folders(folders):
         merged[group]['original_folders'].append(f['original_folder'])
         merged[group]['endpoints'].extend(f['endpoints'])
 
-    # Dedup commands after merging
     for g in order:
+        merged[g]['endpoints'] = collapse_identical(g, merged[g]['endpoints'])
         dedup_commands(merged[g]['endpoints'])
 
     return [merged[g] for g in order]
@@ -521,6 +595,172 @@ def load_collections(postman_dir, supplemental_dir):
     return collections
 
 
+# ── OpenAPI ──────────────────────────────────────────────────────────
+
+def by_name(items):
+    return {i['name'].lower(): i for i in items}
+
+
+def enrich(pm, oas):
+    """Take a Postman endpoint's request from its OpenAPI operation.
+
+    The OpenAPI operation gives the descriptions, and adds the parameters,
+    headers and body fields Postman leaves out. Postman's names, summary, list
+    example and body example stay, and so does everything it has that the
+    operation lacks, so no existing flag changes or goes away."""
+    if oas['description'].strip():
+        pm['description'] = oas['description']
+        pm['scopes'] = list(dict.fromkeys(pm['scopes'] + oas['scopes']))
+    for kind in ('path_params', 'query_params', 'extra_headers'):
+        theirs = by_name(oas[kind])
+        for p in pm[kind]:
+            if theirs.get(p['name'].lower(), {}).get('description', '').strip():
+                p['description'] = theirs[p['name'].lower()]['description']
+        if kind != 'path_params':
+            ours = by_name(pm[kind])
+            pm[kind] += [dict(p) for p in oas[kind] if p['name'].lower() not in ours]
+    if not pm['has_body']:
+        if oas['has_body']:
+            for key in ('has_body', 'body_fields', 'complex_body', 'body_example'):
+                if key in oas:
+                    pm[key] = oas[key]
+    elif oas['has_body'] and not pm['complex_body']:
+        ours = by_name(pm['body_fields'])
+        pm['body_fields'] += [dict(f) for f in oas['body_fields'] if f['name'].lower() not in ours]
+    if pm.get('example_list') is None and oas.get('example_list') is not None:
+        pm['example_list'] = oas['example_list']
+    for key in ('form', 'accept'):
+        if key in oas:
+            pm[key] = oas[key]
+
+
+def merge_openapi(name, folders, doc):
+    """Enrich each endpoint of a collection's folders from its OpenAPI operation.
+
+    Returns the operations Postman does not have, as (tag, endpoint), and the
+    tag of each route both have. Contact Center keeps one version of a route, so
+    an operation for another version of a route Postman has is not added, and of
+    a route only OpenAPI has only the latest version is."""
+    is_cc = 'contact center' in name.lower()
+    operations = {}
+    for tag, ep in openapi_spec.operations(doc):
+        operations.setdefault(openapi_spec.route_key(ep['method'], ep['path']), (tag, ep))
+    tags = {}
+    versions = {}
+    for folder in folders:
+        for pm in folder['endpoints']:
+            key = openapi_spec.route_key(pm['method'], pm['path'])
+            versions.setdefault(dedup_version_key(dict(pm, path=key.split(' ', 1)[1])), pm['version'])
+            if key in operations:
+                tag, oas = operations[key]
+                enrich(pm, oas)
+                tags[key] = tag
+    additions = []
+    for key, (tag, ep) in operations.items():
+        if key in tags:
+            continue
+        if is_cc:
+            kept = versions.get(dedup_version_key(dict(ep, path=key.split(' ', 1)[1])))
+            if kept is not None:
+                if ep['version'] > kept:
+                    print(f"  {name}: OpenAPI has {ep['method']} {ep['path']}, a later version than "
+                          "the collection's; the collection's is kept")
+                continue
+        additions.append((tag, ep))
+    if is_cc:
+        latest = {}
+        for _, ep in additions:
+            vkey = dedup_version_key(ep)
+            latest[vkey] = max(latest.get(vkey, ep['version']), ep['version'])
+        additions = [(tag, ep) for tag, ep in additions if ep['version'] == latest[dedup_version_key(ep)]]
+    return additions, tags
+
+
+def add_openapi_operations(name, folders, additions, tags):
+    """Add the operations only OpenAPI has to a collection's groups.
+
+    An operation whose route a group already has, such as one moved in from
+    another collection, is not added. An operation joins the group
+    OPENAPI_ROUTE_GROUPS gives its path, else the group its tag names, else the
+    group that most routes of its tag are in; a tag with none of these becomes
+    a group of its own, and an untagged operation joins the group of the route
+    that shares most of its path, else a group named for its first segment.
+    NAMING_OVERRIDES can name it, and get-id and its like lose the -id as they
+    do for Postman's routes. Its command name never replaces an existing one: a
+    name already taken gets -me or -member-id when its path has that segment,
+    else a number."""
+    group_of = {}
+    for folder in folders:
+        for ep in folder['endpoints']:
+            group_of[openapi_spec.route_key(ep['method'], ep['path'])] = folder
+    votes = {}
+    for key, tag in tags.items():
+        if key in group_of:
+            votes.setdefault(tag, Counter())[group_of[key]['group']] += 1
+    by_group = {f['group']: f for f in folders}
+
+    def nearest(path):
+        segments = path.strip('/').split('/')
+        best, length = None, 0
+        for key, folder in group_of.items():
+            other = key.split(' ', 1)[1].strip('/').split('/')
+            shared = next((i for i, (a, b) in enumerate(zip(segments, other)) if a != b), min(len(segments), len(other)))
+            if shared > length:
+                best, length = folder, shared
+        return best
+
+    def new_folder(group, original):
+        folder = {'group': group, 'original_folders': [original], 'endpoints': [],
+                  'aliases': GROUP_ALIASES.get(name, {}).get(group, [])}
+        folders.append(folder)
+        by_group[group] = folder
+        return folder
+
+    overrides = NAMING_OVERRIDES.get(name, {})
+    route_groups = OPENAPI_ROUTE_GROUPS.get(name, {})
+    for tag, ep in additions:
+        key = openapi_spec.route_key(ep['method'], ep['path'])
+        if key in group_of:
+            continue
+        group = next((g for prefix, g in route_groups.items() if ep['path'].startswith(prefix)), None)
+        if group is None and tag:
+            group = resolve_folder(normalize_folder(tag))
+        if group in by_group:
+            folder = by_group[group]
+        elif tag in votes:
+            folder = by_group[votes[tag].most_common(1)[0][0]]
+        elif tag:
+            folder = new_folder(group, tag)
+        else:
+            folder = nearest(ep['path'])
+            if folder is None:
+                first = ep['path'].strip('/').split('/')[0]
+                group = resolve_folder(normalize_folder(first))
+                folder = by_group.get(group) or new_folder(group, first)
+        override = overrides.get((folder['group'], ep['method'], ep['path']))
+        if override:
+            group, command, aliases = override
+            folder = by_group[group]
+        else:
+            command, aliases = normalize_endpoint(ep['original_name'], folder['group']), ()
+        if command in ('get-id', 'delete-id', 'patch-id', 'update-id'):
+            command = command[:-3]
+        taken = {n for e in folder['endpoints'] for n in [e['command'], *e.get('aliases', [])]}
+        segments = ep['path'].split('/')
+        candidates = [command] + [f'{command}-{suffix}' for segment, suffix in (('me', 'me'), ('{memberId}', 'member-id'))
+                                  if segment in segments and not folder['group'].endswith('-' + suffix)
+                                  and not command.endswith('-' + suffix)]
+        unique = next((c for c in candidates if c not in taken), None)
+        n = 1
+        while unique is None or unique in taken:
+            n += 1
+            unique = f'{command}-{n}'
+        if override and unique != command:
+            raise ValueError(f"{name} {group} {command}: the override's name is taken")
+        folder['endpoints'].append(dict(ep, command=unique, aliases=list(aliases)))
+        group_of[key] = folder
+
+
 def main():
     collections = load_collections(os.path.join(SCRIPT_DIR, "postman"),
                                    os.path.join(SCRIPT_DIR, "supplemental"))
@@ -529,14 +769,12 @@ def main():
         return
 
     result = {}
+    openapi_only = {}
     for name, raw_folders in collections.items():
+        doc = openapi_spec.load(name)
+        openapi_only[name] = merge_openapi(name, raw_folders, doc) if doc else ([], {})
         folders = merge_folders(raw_folders)
-        folders = apply_naming_overrides(name, folders)
-        result[name] = folders
-
-        total_groups = len(folders)
-        total_eps = sum(len(f['endpoints']) for f in folders)
-        print(f"{name}: {total_groups} groups, {total_eps} endpoints")
+        result[name] = apply_naming_overrides(name, folders)
 
     for (source, group), destination in COLLECTION_MOVES.items():
         moved = [g for g in result[source] if g['group'] == group]
@@ -544,6 +782,11 @@ def main():
             raise ValueError(f"Destination group already exists: {destination} {group}")
         result[source] = [g for g in result[source] if g['group'] != group]
         result[destination].extend(moved)
+
+    # After the moves, so an operation can join a group moved into its area.
+    for name, (additions, tags) in openapi_only.items():
+        add_openapi_operations(name, result[name], additions, tags)
+        print(f"{name}: {len(result[name])} groups, {sum(len(f['endpoints']) for f in result[name])} endpoints")
 
     output_path = os.path.join(SCRIPT_DIR, "api_spec.json")
     with open(output_path, "w") as f:

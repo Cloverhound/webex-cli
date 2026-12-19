@@ -105,7 +105,7 @@ webex cc agent-personal-greeting-files upload --agent-id <id> --file greeting.wa
 
 # Upload announcement greetings (org or location level)
 webex calling announcement-repository upload-binary-greeting --file greeting.wav --name "Greeting"
-webex calling announcement-repository upload-binary-greeting-2 --file greeting.wav --name "Greeting" --location-id <id>
+webex calling announcement-repository upload-binary-greeting-location --file greeting.wav --name "Greeting" --location-id <id>
 
 # Upload voicemail/intercept greetings (person, virtual line, workspace, or self)
 webex calling user-call update-busy-voicemail-greeting-person --person-id <id> --file greeting.wav

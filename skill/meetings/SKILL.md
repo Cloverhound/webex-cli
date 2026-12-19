@@ -16,7 +16,7 @@ Alias: `webex meeting <resource> <action>`
 | `recordings` | list, list-admin-compliance-officer, get, delete, move-recycle-bin, restore-recycle-bin, purge-recycle-bin |
 | `transcripts` | list-meeting, download-meeting, list-snippets-meeting, get-snippet, update-snippet, delete |
 | `participants` | list-meeting, get-meeting, update, admit |
-| `invitees` | list-meeting, get-meeting, create-meeting, create-meeting-2, update-meeting, delete-meeting |
+| `invitees` | list-meeting, get-meeting, create-meeting, bulk-create, update-meeting, delete-meeting |
 | `preferences` | get-site-list, get-meeting, get-personal-meeting-room-options, get-scheduling-options, get-audio-options |
 | `session-types` | list-site, list-user |
 | `tracking-codes` | list, get, create, update, delete |
@@ -152,7 +152,7 @@ webex meetings invitees list-meeting --meeting-id <id>
 # Get / create / update / delete
 webex meetings invitees get-meeting --meeting-invitee-id <id>
 webex meetings invitees create-meeting --body '{"meetingId":"<id>","email":"user@example.com","displayName":"User","coHost":false}'
-webex meetings invitees create-meeting-2 --body '{"meetingId":"<id>","items":[{"email":"u1@example.com"},{"email":"u2@example.com"}]}'
+webex meetings invitees bulk-create --body '{"meetingId":"<id>","items":[{"email":"u1@example.com"},{"email":"u2@example.com"}]}'
 webex meetings invitees update-meeting --meeting-invitee-id <id> --body '{"email":"user@example.com","displayName":"User","coHost":true}'
 webex meetings invitees delete-meeting --meeting-invitee-id <id>
 ```
@@ -265,7 +265,7 @@ Service apps with group meeting access can use `meetings list-group`, `meetings 
 | `list-meeting` | `--meeting-id`, `--max`, `--host-email`, `--panelist` |
 | `get-meeting` | `--meeting-invitee-id` *(required)*, `--host-email` |
 | `create-meeting` | `--meeting-id`, `--email`, `--display-name`, `--co-host`, `--host-email`, `--send-email`, `--panelist`, `--body`, `--body-file` |
-| `create-meeting-2` | `--body` *(example in `--help`)*, `--body-file` |
+| `bulk-create` | `--body` *(example in `--help`)*, `--body-file` |
 | `update-meeting` | `--meeting-invitee-id` *(required)*, `--email`, `--display-name`, `--co-host`, `--host-email`, `--send-email`, `--panelist`, `--body`, `--body-file` |
 | `delete-meeting` | `--meeting-invitee-id` *(required)*, `--host-email`, `--send-email` |
 
@@ -285,6 +285,7 @@ Service apps with group meeting access can use `meetings list-group`, `meetings 
 | `admit` | `--body` *(example in `--help`)*, `--body-file` |
 | `call-out-sip` | `--address`, `--display-name`, `--meeting-id`, `--meeting-number`, `--address-type`, `--invitation-correlation-id`, `--body`, `--body-file` |
 | `cancel-calling-out-sip` | `--participant-id`, `--body`, `--body-file` |
+| `control-closed-captions` | `--action`, `--meeting-id`, `--meeting-number`, `--web-link`, `--device-url`, `--participant-id`, `--body`, `--body-file` |
 | `update` | `--participant-id` *(required)*, `--muted`, `--admit`, `--expel`, `--body`, `--body-file` |
 
 ### meeting-polls

@@ -1446,7 +1446,7 @@
   ]
  },
  {
-  "command": "cc agent-summaries list-2",
+  "command": "cc agent-summaries search",
   "variant": "all-flags",
   "args": [
    "--search-type=s-search-type"
@@ -1465,7 +1465,7 @@
   ]
  },
  {
-  "command": "cc agent-summaries list-2",
+  "command": "cc agent-summaries search",
   "variant": "required",
   "args": null,
   "requests": [
@@ -1482,7 +1482,7 @@
   ]
  },
  {
-  "command": "cc agent-summaries list-2",
+  "command": "cc agent-summaries search",
   "variant": "body",
   "args": [
    "--body={\"golden\":true}"
@@ -10506,12 +10506,13 @@
   "variant": "all-flags",
   "args": [
    "--agents-updated-info=s-agents-updated-info",
-   "--id=s-id"
+   "--id=s-id",
+   "--include-business-hours-name=s-include-business-hours-name"
   ],
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/s-id?agentsUpdatedInfo=s-agents-updated-info",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/s-id?agentsUpdatedInfo=s-agents-updated-info&includeBusinessHoursName=s-include-business-hours-name",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -10561,6 +10562,7 @@
    "--attributes=s-attributes",
    "--desktop-profile-filter=s-desktop-profile-filter",
    "--filter={\"golden\":true}",
+   "--include-business-hours-name=s-include-business-hours-name",
    "--page=s-page",
    "--page-size=s-page-size",
    "--provisioning-view=s-provisioning-view",
@@ -10570,7 +10572,7 @@
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v3/contact-service-queue?attributes=s-attributes&desktopProfileFilter=s-desktop-profile-filter&filter=%7B%22golden%22%3Atrue%7D&page=s-page&pageSize=s-page-size&provisioningView=s-provisioning-view&search=s-search&singleObjectResponse=s-single-object-response",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v3/contact-service-queue?attributes=s-attributes&desktopProfileFilter=s-desktop-profile-filter&filter=%7B%22golden%22%3Atrue%7D&includeBusinessHoursName=s-include-business-hours-name&page=s-page&pageSize=s-page-size&provisioningView=s-provisioning-view&search=s-search&singleObjectResponse=s-single-object-response",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -10622,6 +10624,7 @@
   "command": "cc contact-service-queue list-agent-based",
   "variant": "all-flags",
   "args": [
+   "--include-business-hours-name=s-include-business-hours-name",
    "--page=s-page",
    "--page-size=s-page-size",
    "--search=s-search",
@@ -10630,7 +10633,7 @@
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/by-user-id/s-userid/agent-based-queues?page=s-page&pageSize=s-page-size&search=s-search",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/by-user-id/s-userid/agent-based-queues?includeBusinessHoursName=s-include-business-hours-name&page=s-page&pageSize=s-page-size&search=s-search",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -10786,12 +10789,13 @@
   "command": "cc contact-service-queue list-by-skill-profile",
   "variant": "all-flags",
   "args": [
-   "--id=s-id"
+   "--id=s-id",
+   "--include-business-hours-name=s-include-business-hours-name"
   ],
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/contact-service-queue/by-skill-profile-id/s-id",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/contact-service-queue/by-skill-profile-id/s-id?includeBusinessHoursName=s-include-business-hours-name",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -11111,6 +11115,7 @@
   "command": "cc contact-service-queue list-skill-based",
   "variant": "all-flags",
   "args": [
+   "--include-business-hours-name=s-include-business-hours-name",
    "--page=s-page",
    "--page-size=s-page-size",
    "--search=s-search",
@@ -11119,7 +11124,7 @@
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/by-user-id/s-userid/skill-based-queues?page=s-page&pageSize=s-page-size&search=s-search",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/by-user-id/s-userid/skill-based-queues?includeBusinessHoursName=s-include-business-hours-name&page=s-page&pageSize=s-page-size&search=s-search",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -11226,6 +11231,7 @@
   "command": "cc contact-service-queue list-team-based",
   "variant": "all-flags",
   "args": [
+   "--include-business-hours-name=s-include-business-hours-name",
    "--page=s-page",
    "--page-size=s-page-size",
    "--search=s-search",
@@ -11234,7 +11240,7 @@
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/by-user-id/s-userid/team-based-queues?page=s-page&pageSize=s-page-size&search=s-search",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/contact-service-queue/by-user-id/s-userid/team-based-queues?includeBusinessHoursName=s-include-business-hours-name&page=s-page&pageSize=s-page-size&search=s-search",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -14218,7 +14224,10 @@
    "--attributes=s-attributes",
    "--desktop-profile-filter=s-desktop-profile-filter",
    "--filter={\"golden\":true}",
+   "--include-call-back-enabled-ep=s-include-call-back-enabled-ep",
    "--include-count=s-include-count",
+   "--include-custom-channel-image-info=s-include-custom-channel-image-info",
+   "--include-system-internal=s-include-system-internal",
    "--page=s-page",
    "--page-size=s-page-size",
    "--provisioning-view=s-provisioning-view",
@@ -14228,7 +14237,7 @@
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/entry-point?attributes=s-attributes&desktopProfileFilter=s-desktop-profile-filter&filter=%7B%22golden%22%3Atrue%7D&includeCount=s-include-count&page=s-page&pageSize=s-page-size&provisioningView=s-provisioning-view&search=s-search&singleObjectResponse=s-single-object-response",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/v2/entry-point?attributes=s-attributes&desktopProfileFilter=s-desktop-profile-filter&filter=%7B%22golden%22%3Atrue%7D&includeCallBackEnabledEp=s-include-call-back-enabled-ep&includeCount=s-include-count&includeCustomChannelImageInfo=s-include-custom-channel-image-info&includeSystemInternal=s-include-system-internal&page=s-page&pageSize=s-page-size&provisioningView=s-provisioning-view&search=s-search&singleObjectResponse=s-single-object-response",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -14336,6 +14345,63 @@
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
     }
+   }
+  ]
+ },
+ {
+  "command": "cc entry-point patch",
+  "variant": "all-flags",
+  "args": [
+   "--id=s-id",
+   "--value-type=s-value-type"
+  ],
+  "requests": [
+   {
+    "method": "PATCH",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/entry-point/s-id",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"valueType\":\"s-value-type\"}"
+   }
+  ]
+ },
+ {
+  "command": "cc entry-point patch",
+  "variant": "required",
+  "args": [
+   "--id=s-id"
+  ],
+  "requests": [
+   {
+    "method": "PATCH",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/entry-point/s-id",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token"
+    }
+   }
+  ]
+ },
+ {
+  "command": "cc entry-point patch",
+  "variant": "body",
+  "args": [
+   "--id=s-id",
+   "--body={\"golden\":true}"
+  ],
+  "requests": [
+   {
+    "method": "PATCH",
+    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/entry-point/s-id",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"golden\":true}"
    }
   ]
  },
@@ -14676,12 +14742,13 @@
   "variant": "all-flags",
   "args": [
    "--flow-id=s-flow-id",
+   "--flow-type=s-flow-type",
    "--version=s-version"
   ],
   "requests": [
    {
     "method": "GET",
-    "url": "https://api.wxcc-us1.cisco.com/flow-store/6ab1d2c4-0000-4000-8000-00000000c1d0/project/5e5c9ad6d61f870d6d778c1b/flows/s-flow-id:export?version=s-version",
+    "url": "https://api.wxcc-us1.cisco.com/flow-store/6ab1d2c4-0000-4000-8000-00000000c1d0/project/5e5c9ad6d61f870d6d778c1b/flows/s-flow-id:export?flowType=s-flow-type&version=s-version",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token"
@@ -14833,6 +14900,7 @@
   "command": "cc flow import-legacy",
   "variant": "all-flags",
   "args": [
+   "--associated-rcs=s-associated-rcs",
    "--file=golden.wav",
    "--flow-type=s-flow-type",
    "--overwrite=s-overwrite"
@@ -14840,7 +14908,7 @@
   "requests": [
    {
     "method": "POST",
-    "url": "https://api.wxcc-us1.cisco.com/flow-store/6ab1d2c4-0000-4000-8000-00000000c1d0/project/5e5c9ad6d61f870d6d778c1b/flows:import?flowType=s-flow-type&overwrite=s-overwrite",
+    "url": "https://api.wxcc-us1.cisco.com/flow-store/6ab1d2c4-0000-4000-8000-00000000c1d0/project/5e5c9ad6d61f870d6d778c1b/flows:import?associatedRcs=s-associated-rcs&flowType=s-flow-type&overwrite=s-overwrite",
     "headers": {
      "Accept": "application/json",
      "Authorization": "Bearer golden-token",
@@ -17429,7 +17497,9 @@
    "--email=s-email-1,s-email-2",
    "--first-name=s-first-name",
    "--last-name=s-last-name",
+   "--override=true",
    "--phone=s-phone-1,s-phone-2",
+   "--social-id=s-social-id-1,s-social-id-2",
    "--temporary-id=s-temporary-id-1,s-temporary-id-2",
    "--workspace-id=s-workspace-id"
   ],
@@ -17442,7 +17512,7 @@
      "Authorization": "Bearer golden-token",
      "Content-Type": "application/json"
     },
-    "body": "{\"customerId\":[\"s-customer-id-1\",\"s-customer-id-2\"],\"email\":[\"s-email-1\",\"s-email-2\"],\"firstName\":\"s-first-name\",\"lastName\":\"s-last-name\",\"phone\":[\"s-phone-1\",\"s-phone-2\"],\"temporaryId\":[\"s-temporary-id-1\",\"s-temporary-id-2\"]}"
+    "body": "{\"customerId\":[\"s-customer-id-1\",\"s-customer-id-2\"],\"email\":[\"s-email-1\",\"s-email-2\"],\"firstName\":\"s-first-name\",\"lastName\":\"s-last-name\",\"override\":true,\"phone\":[\"s-phone-1\",\"s-phone-2\"],\"socialId\":[\"s-social-id-1\",\"s-social-id-2\"],\"temporaryId\":[\"s-temporary-id-1\",\"s-temporary-id-2\"]}"
    }
   ]
  },
@@ -20164,7 +20234,7 @@
   ]
  },
  {
-  "command": "cc journey-profile-creation-insights get-historic-view-template-name-2",
+  "command": "cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
   "variant": "all-flags",
   "args": [
    "--identity=s-identity",
@@ -20183,7 +20253,7 @@
   ]
  },
  {
-  "command": "cc journey-profile-creation-insights get-historic-view-template-name-2",
+  "command": "cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
   "variant": "required",
   "args": [
    "--identity=s-identity",
@@ -20202,7 +20272,7 @@
   ]
  },
  {
-  "command": "cc journey-profile-creation-insights get-historic-view-template-name-2",
+  "command": "cc journey-profile-creation-insights get-historic-view-template-name-by-identity",
   "variant": "paginate",
   "args": [
    "--identity=s-identity",
@@ -28767,7 +28837,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/v1/usage-reports/s-file-id/download",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -28784,7 +28854,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/v1/usage-reports/s-file-id/download",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -28802,7 +28872,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/v1/usage-reports/s-file-id/download",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/octet-stream, application/json",
      "Authorization": "Bearer golden-token"
     }
    }

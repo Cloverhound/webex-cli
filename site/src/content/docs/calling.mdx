@@ -58,6 +58,12 @@ The `webex calling` subcommand provides access to the Webex Calling API. No `--o
 | `virtual-line-call` | Virtual line call settings |
 | `workspace-call` | Per-workspace call settings |
 | `workspaces` | Workspace management |
+| `ai-receptionist` | AI Receptionist agents, intents and knowledge bases |
+| `data-policies` | Data storage region of the organization and its locations |
+| `export-schedule-usage-jobs` | Jobs that export where schedules are used |
+| `hot-desking-members` | A person's hot desking members |
+| `org-schedules` | Organization-wide schedules and their events |
+| `webhook-interest-registrations` | Calling webhook interest registrations |
 
 ## Common Patterns
 
@@ -139,13 +145,13 @@ Upload announcement greetings at the organization or location level. These repla
 webex calling announcement-repository upload-binary-greeting --file greeting.wav --name "Main Greeting"
 
 # Upload location-level announcement
-webex calling announcement-repository upload-binary-greeting-2 --file greeting.wav --name "Lobby" --location-id <id>
+webex calling announcement-repository upload-binary-greeting-location --file greeting.wav --name "Lobby" --location-id <id>
 
 # Update existing announcement
 webex calling announcement-repository update-binary-greeting --file updated.wav --name "Updated" --announcement-id <id>
 
 # Update location-level announcement
-webex calling announcement-repository update-binary-greeting-2 --file updated.wav --name "Updated" --location-id <id> --announcement-id <id>
+webex calling announcement-repository update-binary-greeting-location --file updated.wav --name "Updated" --location-id <id> --announcement-id <id>
 ```
 
 ## Voicemail & Intercept Greeting Uploads

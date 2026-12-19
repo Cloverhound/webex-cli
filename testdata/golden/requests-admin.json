@@ -1681,7 +1681,7 @@
     "method": "GET",
     "url": "https://webexapis.com/v1/guests/count",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "text/plain, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -1696,7 +1696,7 @@
     "method": "GET",
     "url": "https://webexapis.com/v1/guests/count",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "text/plain, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -1713,7 +1713,7 @@
     "method": "GET",
     "url": "https://webexapis.com/v1/guests/count",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "text/plain, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -3308,7 +3308,7 @@
   ]
  },
  {
-  "command": "admin partner-reports-templates list-2",
+  "command": "admin partner-reports-templates list-templates",
   "variant": "all-flags",
   "args": [
    "--on-behalf-of-sub-partner-org-id=s-on-behalf-of-sub-partner-org-id"
@@ -3325,7 +3325,7 @@
   ]
  },
  {
-  "command": "admin partner-reports-templates list-2",
+  "command": "admin partner-reports-templates list-templates",
   "variant": "required",
   "args": null,
   "requests": [
@@ -3340,7 +3340,7 @@
   ]
  },
  {
-  "command": "admin partner-reports-templates list-2",
+  "command": "admin partner-reports-templates list-templates",
   "variant": "paginate",
   "args": [
    "--paginate"

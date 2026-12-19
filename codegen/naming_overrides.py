@@ -3,7 +3,7 @@
 Like BASE_URL_OVERRIDES, these exceptions use HTTP routes, not collection order.
 Current flow APIs use the unprefixed service routes verified in Cloverhound.
 Legacy FDL import/export keep their original /flow-store/ routes.
-Do not add aliases for unreleased numeric collision names.
+Never keep a numbered collision name (`get-2`) as an alias; give the route a name.
 """
 
 # collection -> (source group, method, path) -> (group, command, aliases)
@@ -11,6 +11,8 @@ NAMING_OVERRIDES = {
     'Webex Admin': {
         ('calling-metrics', 'GET', '/v1/analytics/callQualityStats'):
             ('metrics', 'get-call-quality-stats', ()),
+        ('partner-reports-templates', 'GET', '/partner/reports/templates'):
+            ('partner-reports-templates', 'list-templates', ()),
     },
     'Webex Cloud Calling': {
         ('call-controls', 'POST', '/telephony/calls/members/me/dial'):
@@ -23,8 +25,83 @@ NAMING_OVERRIDES = {
             ('call-controls-for-me', 'list', ()),
         ('call-controls', 'GET', '/telephony/calls/members/me/calls/{callId}'):
             ('call-controls-for-me', 'get', ()),
+        # Routes only the OpenAPI specs have.
+        ('call-controls-for-me', 'POST', '/telephony/calls/members/me/retrieve'):
+            ('call-controls-for-me', 'retrieve', ()),
+        ('call-controls', 'POST', '/telephony/calls/members/{memberId}/retrieve'):
+            ('call-controls', 'retrieve-member-id', ()),
+        ('data-policies', 'GET', '/telephony/config/locations/{locationId}/dataPolicies'):
+            ('data-policies', 'get-location', ()),
+        ('data-policies', 'PUT', '/telephony/config/locations/{locationId}/dataPolicies'):
+            ('data-policies', 'update-location', ()),
+        ('data-policies', 'GET', '/telephony/config/dataPolicies/regions'):
+            ('data-policies', 'list-regions', ()),
+        ('user-call', 'GET', '/telephony/config/people/{personId}/executive'):
+            ('user-call', 'get-executive-settings-person', ()),
+        ('user-call', 'PUT', '/telephony/config/people/{personId}/executive'):
+            ('user-call', 'update-executive-settings-person', ()),
+        # Routes whose collection name is another route's in the same group.
+        ('partner-reports-templates', 'GET', '/partner/reports/templates'):
+            ('partner-reports-templates', 'list-templates', ()),
+        ('call-controls', 'GET', '/telephony/calls/{callId}'):
+            ('call-controls', 'get-details', ()),
+        ('call-park', 'GET', '/telephony/config/locations/{locationId}/callParks/settings'):
+            ('call-park', 'get-settings', ()),
+        ('call-park', 'PUT', '/telephony/config/locations/{locationId}/callParks/settings'):
+            ('call-park', 'update-settings', ()),
+        ('announcement-repository', 'POST', '/telephony/config/locations/{locationId}/announcements'):
+            ('announcement-repository', 'upload-binary-greeting-location', ()),
+        ('announcement-repository', 'GET', '/telephony/config/locations/{locationId}/announcements/{announcementId}'):
+            ('announcement-repository', 'get-binary-greeting-location', ()),
+        ('announcement-repository', 'PUT', '/telephony/config/locations/{locationId}/announcements/{announcementId}'):
+            ('announcement-repository', 'update-binary-greeting-location', ()),
+        ('location-call-handling', 'GET',
+         '/telephony/config/locations/{locationId}/outgoingPermission/digitPatterns/{digitPatternId}'):
+            ('location-call-handling', 'get-outgoing-digit-pattern-by-id', ()),
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/executive/callFiltering/criteria/{id}'):
+            ('call-settings-for-me', 'get-user-executive-filtering-criteria', ()),
+        ('call-settings-for-me', 'PUT', '/telephony/config/people/me/settings/executive/callFiltering/criteria/{id}'):
+            ('call-settings-for-me', 'update-user-executive-filtering-criteria', ()),
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/priorityAlert/criteria/{id}'):
+            ('call-settings-for-me', 'get-priority-alert-criteria', ()),
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/selectiveAccept/criteria/{id}'):
+            ('call-settings-for-me', 'get-selective-accept-user-criteria', ()),
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/selectiveReject/criteria/{id}'):
+            ('call-settings-for-me', 'get-selective-reject-user-criteria', ()),
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/sequentialRing/criteria/{id}'):
+            ('call-settings-for-me', 'get-sequential-ring-user-criteria', ()),
+        ('call-settings-for-me', 'PUT', '/telephony/config/people/me/settings/sequentialRing/criteria/{id}'):
+            ('call-settings-for-me', 'update-sequential-ring-user-criteria', ()),
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/simultaneousRing/criteria/{id}'):
+            ('call-settings-for-me', 'get-my-simultaneous-ring-criteria', ()),
+        ('call-settings-for-me', 'PUT', '/telephony/config/people/me/settings/simultaneousRing/criteria/{id}'):
+            ('call-settings-for-me', 'update-my-simultaneous-ring-criteria', ()),
+        ('user-call', 'GET', '/telephony/config/people/{personId}/executive/callFiltering/criteria/{id}'):
+            ('user-call', 'get-person-executive-filtering-criteria', ()),
+        ('user-call', 'PUT', '/telephony/config/people/{personId}/executive/callFiltering/criteria/{id}'):
+            ('user-call', 'update-person-executive-filtering-criteria', ()),
+        # The person's Webex Calling apps as a whole, where the others take one application ID.
+        ('user-call', 'GET', '/telephony/config/people/{personId}/applications/members'):
+            ('user-call', 'get-shared-line-appearance-members-apps', ()),
+        ('user-call', 'GET', '/telephony/config/people/{personId}/applications/availableMembers'):
+            ('user-call', 'search-shared-line-appearance-members-apps', ()),
+        ('user-call', 'PUT', '/telephony/config/people/{personId}/applications/members'):
+            ('user-call', 'update-shared-line-appearance-members-apps', ()),
+        # Listed twice under two names; the first listing's name is the less clear one.
+        ('call-settings-for-me', 'GET', '/telephony/config/people/me/settings/personalAssistant'):
+            ('call-settings-for-me', 'get-personal-assistant', ()),
+        ('call-settings-for-me', 'PUT', '/telephony/config/people/me/settings/personalAssistant'):
+            ('call-settings-for-me', 'update-personal-assistant', ()),
+        ('device-call', 'PUT', '/telephony/config/devices/{deviceId}/dynamicSettings'):
+            ('device-call', 'update-dynamic-settings', ()),
+        ('device-call', 'POST', '/telephony/config/jobs/devices/dynamicDeviceSettings'):
+            ('device-call', 'update-dynamic-settings-across-org-location', ()),
     },
     'Webex Contact Center': {
+        ('agent-summaries', 'POST', '/generated-summaries/search'): ('agent-summaries', 'search', ()),
+        ('journey-profile-creation-insights', 'GET',
+         '/v1/api/progressive-profile-view/workspace-id/{workspaceId}/identity/{identity}/template-name/{templateName}'):
+            ('journey-profile-creation-insights', 'get-historic-view-template-name-by-identity', ()),
         ('flow', 'GET', '/flow-store/{orgId}/project/{projectId}/flows/{flowId}:export'): ('flow', 'export-legacy', ()),
         ('flow', 'POST', '/flow-store/{orgId}/project/{projectId}/flows:import'): ('flow', 'import-legacy', ()),
         ('contact-service-queue', 'GET', '/organization/{orgid}/contact-service-queue/by-skill-profile-id/{id}'):
@@ -50,7 +127,7 @@ NAMING_OVERRIDES = {
         ('outdial-ani', 'POST', '/organization/{orgid}/outdial-ani/{outDialAniId}/entry/bulk'):
             ('outdial-ani', 'bulk-save-entries', ('bulk-save-entry',)),
         ('outdial-ani', 'GET', '/organization/{orgid}/v2/outdial-ani/{outDialAniId}/entry'):
-            ('outdial-ani', 'list-entries-for-ani', ('list-entry-2',)),
+            ('outdial-ani', 'list-entries-for-ani', ()),
         ('call-monitoring', 'POST', '/v1/monitor'):
             ('call-monitor', 'create', ('create-request',)),
         ('call-monitoring', 'POST', '/v1/monitor/{taskId}/bargeIn'):
@@ -90,7 +167,7 @@ NAMING_OVERRIDES = {
         ('tasks', 'POST', '/v1/tasks/{taskId}/unhold'):
             ('tasks', 'unhold', ('resume',)),
         ('tasks', 'POST', '/v2/tasks/{taskId}/messages'):
-            ('tasks', 'append-message', ('update-2',)),
+            ('tasks', 'append-message', ()),
         ('tasks', 'POST', '/v1/tasks/{taskId}/pause'):
             ('tasks', 'pause-digital', ()),
         ('tasks', 'POST', '/v1/tasks/{taskId}/resume'):
@@ -98,7 +175,7 @@ NAMING_OVERRIDES = {
         ('agent-personal-greeting-files', 'POST', '/organization/{orgid}/v2/agent-personal-greeting'):
             ('agent-personal-greeting-files', 'create', ('create-v2-api',)),
         ('agent-personal-greeting-files', 'POST', '/organization/{orgid}/agent-personal-greeting/delete-reference'):
-            ('agent-personal-greeting-files', 'delete-references', ('delete-references-1',)),
+            ('agent-personal-greeting-files', 'delete-references', ()),
         ('agent-personal-greeting-files', 'GET', '/organization/{orgid}/v2/agent-personal-greeting/{id}'):
             ('agent-personal-greeting-files', 'get-id', ('get-id-v2-api',)),
         ('agent-personal-greeting-files', 'PUT', '/organization/{orgid}/v2/agent-personal-greeting/{id}'):
@@ -234,6 +311,15 @@ NAMING_OVERRIDES = {
         ('ai-agent-kb', 'POST', '/api/v1/kbDocuments/{documentId}/approve_ingestion/'):
             ('ai-agent-kb', 'approve-ingestion', ()),
     },
+    'Webex Device': {
+        ('device-call', 'PUT', '/telephony/config/devices/{deviceId}/dynamicSettings'):
+            ('device-call', 'update-dynamic-settings', ()),
+        ('device-call', 'POST', '/telephony/config/jobs/devices/dynamicDeviceSettings'):
+            ('device-call', 'update-dynamic-settings-across-org-location', ()),
+    },
+    'Webex Meetings': {
+        ('invitees', 'POST', '/meetingInvitees/bulkInsert'): ('invitees', 'bulk-create', ()),
+    },
     'Webex Messaging': {
         ('hybrid-data-security', 'GET', '/hds/organizations/{organizationId}'):
             ('hds', 'get-org', ()),
@@ -272,9 +358,9 @@ NAMING_OVERRIDES = {
         ('hds', 'GET', '/hds/clusters/{clusterId}/availability'):
             ('hds', 'get-availability-cluster', ()),
         ('hds', 'GET', '/hds/organizations/{organizationId}/database'):
-            ('hds', 'get-database-config-org', ('get-database-org-2',)),
+            ('hds', 'get-database-config-org', ()),
         ('hds', 'GET', '/hds/organizations/{organizationId}/tenants'):
-            ('hds', 'list-tenants-org', ('get-multi-tenant-org-2',)),
+            ('hds', 'list-tenants-org', ()),
         ('hds', 'GET', '/hds/clusters/{clusterId}/nodes'):
             ('hds', 'list-nodes-cluster', ()),
         ('hds', 'GET', '/hds/organizations/{organizationId}/clusters'):
@@ -344,6 +430,13 @@ RELEASED_ID_ALIASES = {
 
 # Place user-facing commands by product while retaining upstream collections.
 COLLECTION_MOVES = {("Webex Admin", "metrics"): "Webex Cloud Calling"}
+
+# The group a route only the OpenAPI specs have joins, by the start of its path,
+# where its tag would put it elsewhere. Commands for the signed-in user's own
+# calls are in call-controls-for-me, as the overrides above place them.
+OPENAPI_ROUTE_GROUPS = {
+    "Webex Cloud Calling": {"/telephony/calls/members/me/": "call-controls-for-me"},
+}
 
 # Drop these duplicate source requests in favor of the listed unprefixed request.
 # Preserve the replacement request's body and query contract (not just its URL).

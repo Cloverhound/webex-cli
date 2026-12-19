@@ -13,7 +13,7 @@ Alias: `webex devices <resource> <action>`
 | Resource | Operations |
 |---|---|
 | `devices` | list, get, create-mac-address, create-activation-code, update-tags, delete |
-| `workspaces` | list, get, get-2, get-capabilities, create, update, delete |
+| `workspaces` | list, get, get-capabilities, create, update, delete |
 | `device-configurations` | list, update |
 | `xapi` | execute-command, query-status |
 | `workspace-locations` | list, get, create, update, delete, list-floors, get-floor, create-floor, update-floor, delete-floor |
@@ -190,8 +190,6 @@ webex device hot-desk delete-session --session-id <id>
 
 4. **`create-activation-code` vs `create-mac-address`** — activation codes are used for zero-touch provisioning (device calls home and registers). MAC address creation is for adding a known device by hardware address.
 
-5. **`workspaces get` vs `get-2`** — `get-2` uses a different API path that may return additional attributes. Both accept `--workspace-id`.
-
 <!-- codegen:start -->
 ## Command Reference
 
@@ -231,17 +229,11 @@ webex device hot-desk delete-session --session-id <id>
 | `get-user-count` | `--person-id` *(required)*, `--org-id` |
 | `get-count-members` | `--device-id` *(required)*, `--org-id`, `--member-name`, `--phone-number`, `--location-id`, `--extension`, `--usage-type` |
 | `get-count-available-members` | `--org-id`, `--member-name`, `--phone-number`, `--location-id`, `--extension`, `--usage-type`, `--exclude-virtual-line`, `--device-location-id` |
-| `list-supported-2` | `--org-id`, `--allow-configure-layout-enabled`, `--type` |
 | `get-validation-schema` | `--org-id`, `--family-or-model-display-name` |
 | `get-settings-groups` | `--org-id`, `--family-or-model-display-name`, `--include-settings-type` |
 | `list-dynamic-settings-jobs` | `--org-id`, `--start`, `--max` |
 | `get-dynamic-settings-job-status` | `--job-id` *(required)* |
 | `list-dynamic-settings-job-errors` | `--job-id` *(required)*, `--org-id`, `--start`, `--max` |
-| `list-supported-3` | `--org-id`, `--allow-configure-layout-enabled`, `--type` |
-| `get-settings-groups-2` | `--org-id`, `--family-or-model-display-name`, `--include-settings-type` |
-| `list-dynamic-settings-jobs-2` | `--org-id`, `--start`, `--max` |
-| `get-dynamic-settings-job-status-2` | `--job-id` *(required)* |
-| `list-dynamic-settings-job-errors-2` | `--job-id` *(required)*, `--org-id`, `--start`, `--max` |
 | `apply-changes` | `--device-id` *(required)*, `--org-id` |
 | `create-line-key-template` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `preview-apply-line-key-template` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -253,10 +245,6 @@ webex device hot-desk delete-session --session-id <id>
 | `get-customer-dynamic-settings` | `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
 | `get-location-dynamic-settings` | `--location-id` *(required)*, `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
 | `get-dynamic-settings` | `--device-id` *(required)*, `--org-id`, `--tags`, `--body`, `--body-file` |
-| `updates-dynamic-settings-across-org-location` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
-| `get-customer-dynamic-settings-2` | `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
-| `get-location-dynamic-settings-2` | `--location-id` *(required)*, `--org-id`, `--family-or-model-display-name`, `--tags`, `--body`, `--body-file` |
-| `get-dynamic-settings-2` | `--device-id` *(required)*, `--org-id`, `--tags`, `--body`, `--body-file` |
 | `update-dynamic-settings-across-org-location` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-members` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-settings` | `--device-id` *(required)*, `--org-id`, `--device-model`, `--body` *(example in `--help`)*, `--body-file` |
@@ -267,7 +255,6 @@ webex device hot-desk delete-session --session-id <id>
 | `update-layout-id` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-settings-person` | `--person-id` *(required)*, `--org-id`, `--compression`, `--body`, `--body-file` |
 | `update-settings-workspace` | `--workspace-id` *(required)*, `--org-id`, `--compression`, `--body`, `--body-file` |
-| `update-specified-settings` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `update-dynamic-settings` | `--device-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-line-key-template` | `--template-id` *(required)*, `--org-id` |
 | `delete-background-images` | `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
@@ -295,6 +282,8 @@ webex device hot-desk delete-session --session-id <id>
 | Command | Flags |
 |---|---|
 | `list-sessions` | `--org-id`, `--person-id`, `--workspace-id` |
+| `get-session` | `--session-id` *(required)* |
+| `create-session` | `--workspace-id`, `--person-id`, `--session-end-time`, `--body`, `--body-file` |
 | `delete-session` | `--session-id` *(required)* |
 
 ### workspace-locations
@@ -331,9 +320,8 @@ webex device hot-desk delete-session --session-id <id>
 | Command | Flags |
 |---|---|
 | `list` | `--org-id`, `--location-id`, `--workspace-location-id`, `--floor-id`, `--display-name`, `--capacity`, `--type`, `--start`, `--max`, `--calling`, `--supported-devices`, `--calendar`, `--device-hosted-meetings-enabled`, `--device-platform`, `--health-level`, `--include-devices`, `--include-capabilities`, `--planned-maintenance`, `--custom-attribute` |
-| `get` | `--workspace-id` *(required)*, `--include-devices` |
+| `get` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
 | `get-capabilities` | `--workspace-id` *(required)* |
-| `get-2` | `--workspace-id` *(required)*, `--include-devices`, `--include-capabilities` |
 | `create` | `--body` *(example in `--help`)*, `--body-file` |
 | `update` | `--workspace-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` | `--workspace-id` *(required)* |

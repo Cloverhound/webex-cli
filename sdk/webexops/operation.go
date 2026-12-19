@@ -94,6 +94,10 @@ type Param struct {
 	// OrgUUID means the API takes the organization's UUID. Call converts a base64
 	// organization ID to it.
 	OrgUUID bool
+
+	// Slashes means a path parameter's value is several path segments, such as
+	// a storage path: each segment is escaped and the slashes are kept.
+	Slashes bool
 }
 
 // Body says an operation sends a body.
@@ -311,6 +315,7 @@ func (op *Operation) check(args Args) error {
 
 func (op *Operation) list(hosts webexapi.Hosts, args Args) webexapi.List {
 	path := map[string]string{}
+	segments := map[string]string{}
 	query := url.Values{}
 	header := http.Header{}
 	if op.Accept != "" {
@@ -327,12 +332,18 @@ func (op *Operation) list(hosts webexapi.Hosts, args Args) webexapi.List {
 		if p.OrgUUID {
 			v = webexapi.DecodeOrgID(v)
 		}
-		switch p.In {
-		case InPath:
+		switch {
+		case p.In == InPath && p.Slashes:
+			parts := strings.Split(v, "/")
+			for i, part := range parts {
+				parts[i] = url.PathEscape(part)
+			}
+			segments[p.Name] = strings.Join(parts, "/")
+		case p.In == InPath:
 			path[p.Name] = v
-		case InQuery:
+		case p.In == InQuery:
 			query.Set(p.Name, v)
-		case InHeader, InAgentToken:
+		case p.In == InHeader, p.In == InAgentToken:
 			header.Set(p.Name, v)
 		}
 	}
@@ -345,9 +356,13 @@ func (op *Operation) list(hosts webexapi.Hosts, args Args) webexapi.List {
 		}
 		query[k] = vs
 	}
+	u := webexapi.FillPath(op.Host.URL(hosts)+op.Path, path)
+	for name, v := range segments {
+		u = strings.ReplaceAll(u, "{"+name+"}", v)
+	}
 	l := webexapi.List{
 		Method: op.Method,
-		URL:    webexapi.FillPath(op.Host.URL(hosts)+op.Path, path),
+		URL:    u,
 		Query:  query,
 		Header: header,
 		Name:   op.Path,

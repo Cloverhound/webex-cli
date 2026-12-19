@@ -57,6 +57,12 @@ var callingGroups = []Group{
 	{Area: "calling", Name: "mode-management", Summary: "ModeManagement commands"},
 	{Area: "calling", Name: "customer-assist", Summary: "CustomerAssist commands"},
 	{Area: "calling", Name: "metrics", Summary: "Metrics commands"},
+	{Area: "calling", Name: "ai-receptionist", Summary: "AiReceptionist commands"},
+	{Area: "calling", Name: "export-schedule-usage-jobs", Summary: "ExportScheduleUsageJobs commands"},
+	{Area: "calling", Name: "data-policies", Summary: "DataPolicies commands"},
+	{Area: "calling", Name: "org-schedules", Summary: "OrgSchedules commands"},
+	{Area: "calling", Name: "hot-desking-members", Summary: "HotDeskingMembers commands"},
+	{Area: "calling", Name: "webhook-interest-registrations", Summary: "WebhookInterestRegistrations commands"},
 }
 
 // callingOperations are the Webex Cloud Calling operations, in collection order.
@@ -84,6 +90,7 @@ var callingOperations = []*Operation{
 	CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPasswordActionsGenerateInvoke,
 	CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPassword,
 	CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPassword,
+	CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdDebugLevel,
 	CallingPostTelephonyCallsDial,
 	CallingPostTelephonyCallsAnswer,
 	CallingPostTelephonyCallsReject,
@@ -113,11 +120,52 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyCallsMembersByMemberIdCalls,
 	CallingGetTelephonyCallsMembersByMemberIdCallsByCallId,
 	CallingPostTelephonyCallsPull,
+	CallingGetTelephonyQueuesByQueueIdCalls,
+	CallingPostTelephonyCallsMembersByMemberIdStartRecording,
+	CallingPostTelephonyCallsMembersByMemberIdStopRecording,
+	CallingPostTelephonyCallsMembersByMemberIdPauseRecording,
+	CallingPostTelephonyCallsMembersByMemberIdResumeRecording,
+	CallingPostTelephonyCallsMembersByMemberIdBargeIn,
+	CallingPostTelephonyCallsMembersByMemberIdDivert,
+	CallingPostTelephonyCallsMembersByMemberIdPush,
+	CallingPostTelephonyCallsMembersByMemberIdHold,
+	CallingGetTelephonyCallsMembersByMemberIdHistory,
+	CallingPostTelephonyCallsMembersByMemberIdMute,
+	CallingPostTelephonyCallsMembersByMemberIdPark,
+	CallingPostTelephonyCallsMembersByMemberIdPickup,
+	CallingPostTelephonyCallsMembersByMemberIdPull,
+	CallingPostTelephonyCallsMembersByMemberIdReject,
+	CallingPostTelephonyCallsMembersByMemberIdResume,
+	CallingPostTelephonyCallsMembersByMemberIdRetrieve,
+	CallingPostTelephonyCallsMembersByMemberIdTransfer,
+	CallingPostTelephonyCallsMembersByMemberIdTransmitDtmf,
+	CallingPostTelephonyCallsMembersByMemberIdUnmute,
+	CallingPostTelephonyCallsMembersByMemberIdWrapupreasons,
 	CallingPostTelephonyCallsMembersMeDial,
 	CallingPostTelephonyCallsMembersMeAnswer,
 	CallingPostTelephonyCallsMembersMeHangup,
 	CallingGetTelephonyCallsMembersMeCalls,
 	CallingGetTelephonyCallsMembersMeCallsByCallId,
+	CallingPostTelephonyCallsMembersMeStartRecording,
+	CallingPostTelephonyCallsMembersMeStopRecording,
+	CallingPostTelephonyCallsMembersMePauseRecording,
+	CallingPostTelephonyCallsMembersMeResumeRecording,
+	CallingPostTelephonyCallsMembersMeReject,
+	CallingPostTelephonyCallsMembersMeBargeIn,
+	CallingPostTelephonyCallsMembersMeDivert,
+	CallingPostTelephonyCallsMembersMePush,
+	CallingPostTelephonyCallsMembersMeHold,
+	CallingGetTelephonyCallsMembersMeHistory,
+	CallingPostTelephonyCallsMembersMeMute,
+	CallingPostTelephonyCallsMembersMePark,
+	CallingPostTelephonyCallsMembersMePickup,
+	CallingPostTelephonyCallsMembersMePull,
+	CallingPostTelephonyCallsMembersMeResume,
+	CallingPostTelephonyCallsMembersMeRetrieve,
+	CallingPostTelephonyCallsMembersMeTransfer,
+	CallingPostTelephonyCallsMembersMeTransmitDtmf,
+	CallingPostTelephonyCallsMembersMeUnmute,
+	CallingPostTelephonyCallsMembersMeWrapupreasons,
 	CallingPostTelephonyConfigActionsTestCallRoutingInvoke,
 	CallingGetTelephonyConfigPremisePstnTrunksByTrunkIdUsageDialPlan,
 	CallingGetTelephonyConfigPremisePstnTrunksByTrunkIdUsagePstnConnection,
@@ -164,6 +212,7 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigLocationsByLocationIdCallRoutingTranslationPatternsByTranslationId,
 	CallingPutTelephonyConfigLocationsByLocationIdCallRoutingTranslationPatternsByTranslationId,
 	CallingDeleteTelephonyConfigLocationsByLocationIdCallRoutingTranslationPatternsByTranslationId,
+	CallingPostTelephonyConfigPremisePstnTrunksActionsValidateInvoke,
 	CallingGetTelephonyConfigPremisePstnDialPlansByDialPlanIdDialPatterns,
 	CallingGetTelephonyConfigLocations,
 	CallingPostTelephonyConfigLocations,
@@ -333,57 +382,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById,
 	CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById,
 	CallingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById,
-	callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2,
-	callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2,
-	callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSchedules_2,
-	callingPostTelephonyConfigPeopleMeSchedules_2,
-	callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2,
-	callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2,
-	callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2,
-	callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2,
-	callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2,
-	callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2,
-	callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2,
-	callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2,
-	callingGetTelephonyConfigPeopleMeSettingsCallNotify_2,
-	callingPutTelephonyConfigPeopleMeSettingsCallNotify_2,
-	callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2,
-	callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2,
-	callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2,
-	callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2,
-	callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2,
-	callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2,
-	callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2,
-	callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2,
-	callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2,
-	callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2,
-	callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2,
-	callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2,
-	callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2,
-	callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2,
 	CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing,
 	CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRing,
 	CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById,
@@ -391,13 +389,18 @@ var callingOperations = []*Operation{
 	CallingDeleteTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById,
 	CallingPostTelephonyConfigPeopleMeSettingsSimultaneousRingCriteria,
 	CallingGetTelephonyConfigPeopleMeSettingsGuestCallingNumbers,
-	callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2,
-	callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2,
 	CallingGetTelephonyConfigPeopleMeVoicemailRules,
 	CallingPutTelephonyConfigPeopleMeVoicemailPin,
 	CallingGetTelephonyConfigPeopleMeSettingsHotelingGuest,
 	CallingPutTelephonyConfigPeopleMeSettingsHotelingGuest,
 	CallingGetTelephonyConfigPeopleMeSettingsHotelingAvailableHosts,
+	CallingGetTelephonyConfigPeopleMeOrganizationSchedulesByScheduleTypeByScheduleId,
+	CallingGetTelephonyConfigPeopleMeSettingsSpeedDials,
+	CallingPutTelephonyConfigPeopleMeSettingsSpeedDials,
+	CallingGetTelephonyConfigPeopleMeSettingsSpeedDialsAvailableMembers,
+	CallingGetTelephonyConfigPeopleMeOrganizationLocations,
+	CallingGetTelephonyConfigPeopleMeOrganizationLargeOrgStatus,
+	CallingGetTelephonyConfigPeopleMeSettingsContactCenterExtensions,
 	CallingGetTelephonyConfigAnnouncementLanguages,
 	CallingGetTelephonyConfigVoicemailSettings,
 	CallingPutTelephonyConfigVoicemailSettings,
@@ -420,6 +423,32 @@ var callingOperations = []*Operation{
 	CallingPostTelephonyConferenceUndeafen,
 	CallingPostTelephonyConferenceHold,
 	CallingPostTelephonyConferenceResume,
+	CallingPostTelephonyConferenceMembersByMemberIdBargeIn,
+	CallingPostTelephonyConferenceMembersByMemberIdSilentMonitor,
+	CallingPostTelephonyConferenceMembersByMemberIdSupervisorCoach,
+	CallingGetTelephonyConferenceMembersByMemberIdConference,
+	CallingPostTelephonyConferenceMembersByMemberIdConference,
+	CallingDeleteTelephonyConferenceMembersByMemberIdConference,
+	CallingPostTelephonyConferenceMembersByMemberIdAddParticipant,
+	CallingPostTelephonyConferenceMembersByMemberIdMute,
+	CallingPostTelephonyConferenceMembersByMemberIdUnmute,
+	CallingPostTelephonyConferenceMembersByMemberIdDeafen,
+	CallingPostTelephonyConferenceMembersByMemberIdUndeafen,
+	CallingPostTelephonyConferenceMembersByMemberIdHold,
+	CallingPostTelephonyConferenceMembersByMemberIdResume,
+	CallingPostTelephonyConferenceMembersMeBargeIn,
+	CallingPostTelephonyConferenceMembersMeSilentMonitor,
+	CallingPostTelephonyConferenceMembersMeSupervisorCoach,
+	CallingGetTelephonyConferenceMembersMeConference,
+	CallingPostTelephonyConferenceMembersMeConference,
+	CallingDeleteTelephonyConferenceMembersMeConference,
+	CallingPostTelephonyConferenceMembersMeAddParticipant,
+	CallingPostTelephonyConferenceMembersMeMute,
+	CallingPostTelephonyConferenceMembersMeUnmute,
+	CallingPostTelephonyConferenceMembersMeDeafen,
+	CallingPostTelephonyConferenceMembersMeUndeafen,
+	CallingPostTelephonyConferenceMembersMeHold,
+	CallingPostTelephonyConferenceMembersMeResume,
 	CallingGetConvergedRecordings,
 	CallingGetAdminConvergedRecordings,
 	CallingGetConvergedRecordingsByRecordingId,
@@ -477,7 +506,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleByPersonIdDevicesCount,
 	CallingGetTelephonyConfigDevicesByDeviceIdAvailableMembersCount,
 	CallingGetTelephonyConfigDevicesAvailableMembersCount,
-	callingGetTelephonyConfigSupportedDevices_2,
 	CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema,
 	CallingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups,
 	CallingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke,
@@ -488,16 +516,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings,
 	CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId,
 	CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors,
-	callingGetTelephonyConfigSupportedDevices_3,
-	callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2,
-	callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2,
-	callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2,
-	callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2,
-	callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2,
-	callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2,
-	callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2,
-	callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2,
-	callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2,
 	CallingGetDevices,
 	CallingPostDevices,
 	CallingGetDevicesByDeviceId,
@@ -548,6 +566,10 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigTextToSpeechUsage,
 	CallingGetTelephonyConfigTextToSpeechByTtsId,
 	CallingGetTelephonyConfigTextToSpeechVoices,
+	CallingGetTelephonyConfigAnnouncementsByAnnouncementIdFileUri,
+	CallingPostTelephonyConfigAnnouncementsUploadUrlsActionsGenerateInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementIdFileUri,
+	CallingGetTelephonyConfigMediaUrlsByS3Path,
 	CallingGetTelephonyConfigAutoAttendants,
 	CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantId,
 	CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantId,
@@ -565,6 +587,14 @@ var callingOperations = []*Operation{
 	CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdCallForwardingActionsSwitchModeInvoke,
 	CallingDeleteTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdAnnouncementsByFileName,
 	CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdAnnouncements,
+	CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail,
+	CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail,
+	CallingGetTelephonyConfigAutoAttendantsByAutoAttendantIdVoicemailAvailableMembers,
+	CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers,
+	CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers,
+	CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailPasscode,
+	CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailActionsUploadNoAnswerGreetingInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsFaxMessageAvailableNumbers,
 	CallingGetTelephonyConfigLocationsByLocationIdCallParks,
 	CallingPostTelephonyConfigLocationsByLocationIdCallParks,
 	CallingDeleteTelephonyConfigLocationsByLocationIdCallParksByCallParkId,
@@ -623,6 +653,27 @@ var callingOperations = []*Operation{
 	CallingPutTelephonyConfigQueuesAgentsByIdSettings,
 	CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwardingActionsSwitchModeInvoke,
 	CallingGetTelephonyConfigAnnouncementsPlaylistsByPlayListIdUsage,
+	CallingGetTelephonyConfigQueuesSettings,
+	CallingPutTelephonyConfigQueuesSettings,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis,
+	CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis,
+	CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId,
+	CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId,
+	CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings,
+	CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements,
+	CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesDnisAvailableNumbers,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail,
+	CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail,
+	CallingGetTelephonyConfigQueuesByQueueIdVoicemailAvailableMembers,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers,
+	CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers,
+	CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailPasscode,
+	CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailActionsUploadNoAnswerGreetingInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdQueuesFaxMessageAvailableNumbers,
 	CallingGetTelephonyConfigCallRecording,
 	CallingPutTelephonyConfigCallRecording,
 	CallingGetTelephonyConfigCallRecordingVendorsByVendorIdTermsOfService,
@@ -641,6 +692,10 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigJobsCallRecordingByJobIdErrors,
 	CallingGetTelephonyConfigCallRecordingVendors,
 	CallingPutTelephonyConfigCallRecordingVendor,
+	CallingGetTelephonyConfigCallRecordingAnnouncements,
+	CallingPutTelephonyConfigCallRecordingAnnouncements,
+	CallingGetTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements,
+	CallingPutTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements,
 	CallingGetTelephonyConfigCxEssentialsWrapupReasons,
 	CallingPostTelephonyConfigCxEssentialsWrapupReasons,
 	CallingGetTelephonyConfigCxEssentialsWrapupReasonsByWrapupReasonId,
@@ -672,6 +727,14 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsAlternateAvailableNumbers,
 	CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsCallForwardingAvailableNumbers,
 	CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallForwardingActionsSwitchModeInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail,
+	CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail,
+	CallingGetTelephonyConfigHuntGroupsByHuntGroupIdVoicemailAvailableMembers,
+	CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers,
+	CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers,
+	CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailPasscode,
+	CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailActionsUploadNoAnswerGreetingInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsFaxMessageAvailableNumbers,
 	CallingGetTelephonyConfigOperatingModes,
 	CallingGetTelephonyConfigOperatingModesByModeId,
 	CallingPutTelephonyConfigOperatingModesByModeId,
@@ -711,6 +774,8 @@ var callingOperations = []*Operation{
 	CallingPostTelephonyConfigVirtualExtensionRangesActionsValidateInvoke,
 	CallingGetHotdeskSessions,
 	CallingDeleteHotdeskSessionsBySessionId,
+	CallingPostHotdeskSessions,
+	CallingGetHotdeskSessionsBySessionId,
 	CallingPostTelephonyConfigLocationsByLocationIdActionsGeneratePasswordInvoke,
 	CallingGetTelephonyConfigLocationsByLocationIdInternalDialing,
 	CallingPutTelephonyConfigLocationsByLocationIdInternalDialing,
@@ -739,6 +804,10 @@ var callingOperations = []*Operation{
 	CallingPutTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEventsByEventId,
 	CallingDeleteTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEventsByEventId,
 	CallingPostTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEvents,
+	CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdUsage,
+	CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdActionsPromoteInvoke,
+	CallingPostTelephonyConfigLocationsByLocationIdSchedulesActionsValidateInvoke,
 	CallingGetTelephonyConfigLocationsByLocationIdVoicemail,
 	CallingPutTelephonyConfigLocationsByLocationIdVoicemail,
 	CallingGetTelephonyConfigLocationsByLocationIdVoicePortal,
@@ -791,6 +860,8 @@ var callingOperations = []*Operation{
 	CallingPostTelephonyPstnLocationsByLocationIdEmergencyAddressLookup,
 	CallingPostTelephonyPstnLocationsByLocationIdEmergencyAddress,
 	CallingPutTelephonyPstnLocationsByLocationIdEmergencyAddressesByAddressId,
+	CallingGetTelephonyPstnLocationsByLocationIdNumbersAvailableNumbers,
+	CallingPostTelephonyPstnLocationsByLocationIdNumbers,
 	CallingGetRecordingReportAccessSummary,
 	CallingGetRecordingReportAccessDetail,
 	CallingGetRecordingReportMeetingArchiveSummaries,
@@ -920,7 +991,6 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById,
 	CallingPutTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById,
 	CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById,
-	callingGetPeopleByPersonIdFeaturesApplications_2,
 	CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers,
 	CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers,
 	CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers,
@@ -945,6 +1015,46 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigPeopleByPersonId,
 	CallingPutTelephonyConfigPeopleByPersonId,
 	CallingGetTelephonyConfigCountriesByCountryCode,
+	CallingGetTelephonyConfigPeopleByPersonIdExecutive,
+	CallingPutTelephonyConfigPeopleByPersonIdExecutive,
+	CallingGetTelephonyConfigPeopleByPersonIdMonitoringSpeedDialsAvailableMembers,
+	CallingGetTelephonyConfigPeopleByPersonIdMonitoringAvailableMembers,
+	CallingGetTelephonyConfigPeopleByPersonIdAnonymousCallReject,
+	CallingPutTelephonyConfigPeopleByPersonIdAnonymousCallReject,
+	CallingGetTelephonyConfigPeopleByPersonIdServices,
+	CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRing,
+	CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRing,
+	CallingPostTelephonyConfigPeopleByPersonIdSimultaneousRingCriteria,
+	CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById,
+	CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById,
+	CallingDeleteTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById,
+	CallingGetTelephonyConfigPeopleByPersonIdOutboundBillingPlan,
+	CallingPutTelephonyConfigPeopleByPersonIdOutboundBillingPlan,
+	CallingGetTelephonyVoiceMessagesMemberships,
+	CallingGetTelephonyConfigPeopleByPersonIdAnswerSettings,
+	CallingPutTelephonyConfigPeopleByPersonIdAnswerSettings,
+	CallingGetTelephonyConfigPeopleByPersonIdAvailablePreferredAnswerEndpoints,
+	CallingGetTelephonyConfigPeopleByPersonIdPriorityAlert,
+	CallingPutTelephonyConfigPeopleByPersonIdPriorityAlert,
+	CallingPostTelephonyConfigPeopleByPersonIdPriorityAlertCriteria,
+	CallingGetTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById,
+	CallingPutTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById,
+	CallingDeleteTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById,
+	CallingGetTelephonyConfigPeopleByPersonIdSequentialRingCriteriaById,
+	CallingGetTelephonyConfigPeopleByPersonIdVoicemailAccessLines,
+	CallingPutTelephonyConfigPeopleByPersonIdVoicemailAccessLines,
+	CallingGetTelephonyVoiceMessagesMembersByMemberIdSummary,
+	CallingGetTelephonyVoiceMessagesMembersByMemberIdVoiceMessages,
+	CallingDeleteTelephonyVoiceMessagesMembersByMemberIdVoiceMessagesByMessageId,
+	CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsRead,
+	CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsUnread,
+	CallingGetTelephonyVoiceMessagesMembersByMemberIdMemberships,
+	CallingGetTelephonyVoiceMessagesMembersMeSummary,
+	CallingGetTelephonyVoiceMessagesMembersMeVoiceMessages,
+	CallingDeleteTelephonyVoiceMessagesMembersMeVoiceMessagesByMessageId,
+	CallingPostTelephonyVoiceMessagesMembersMeMarkAsRead,
+	CallingPostTelephonyVoiceMessagesMembersMeMarkAsUnread,
+	CallingGetTelephonyVoiceMessagesMembersMeMemberships,
 	CallingGetTelephonyConfigVirtualLines,
 	CallingPostTelephonyConfigVirtualLines,
 	CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallRecording,
@@ -1005,6 +1115,11 @@ var callingOperations = []*Operation{
 	CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallInterceptAvailableNumbers,
 	CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDoNotDisturb,
 	CallingPutTelephonyConfigVirtualLinesByVirtualLineIdDoNotDisturb,
+	CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan,
+	CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan,
+	CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings,
+	CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings,
+	CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAvailablePreferredAnswerEndpoints,
 	CallingGetWorkspacesByWorkspaceIdFeaturesCallForwarding,
 	CallingPutWorkspacesByWorkspaceIdFeaturesCallForwarding,
 	CallingGetWorkspacesByWorkspaceIdFeaturesCallWaiting,
@@ -1098,13 +1213,21 @@ var callingOperations = []*Operation{
 	CallingPostTelephonyConfigWorkspacesByWorkspaceIdSelectiveForwardCriteria,
 	CallingGetTelephonyConfigWorkspacesByWorkspaceIdFaxMessageAvailableNumbers,
 	CallingGetTelephonyConfigWorkspacesByWorkspaceIdSecondaryAvailableNumbers,
+	CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringSpeedDialsAvailableMembers,
+	CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringAvailableMembers,
+	CallingGetTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan,
+	CallingPutTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan,
+	CallingGetTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings,
+	CallingPutTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings,
+	CallingGetTelephonyConfigWorkspacesByWorkspaceIdAvailablePreferredAnswerEndpoints,
+	CallingGetTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines,
+	CallingPutTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines,
 	CallingGetWorkspaces,
 	CallingPostWorkspaces,
-	callingGetWorkspacesByWorkspaceId_1,
+	CallingGetWorkspacesByWorkspaceId,
 	CallingPutWorkspacesByWorkspaceId,
 	CallingDeleteWorkspacesByWorkspaceId,
 	CallingGetWorkspacesByWorkspaceIdCapabilities,
-	callingGetWorkspacesByWorkspaceId_2,
 	callingPostTelephonyCallsDial_2,
 	callingPostTelephonyCallsAnswer_2,
 	callingPostTelephonyCallsReject_2,
@@ -1130,6 +1253,7 @@ var callingOperations = []*Operation{
 	callingGetTelephonyCallsHistory_2,
 	CallingPostTelephonyExternalVoicemailMwi,
 	callingPostTelephonyCallsPull_2,
+	CallingPostTelephonyExternalVoicemailMembersByMemberIdMwi,
 	CallingGetTelephonyConfigServiceSettingsCallerReputationProvider,
 	CallingPutTelephonyConfigServiceSettingsCallerReputationProvider,
 	CallingGetTelephonyConfigServiceSettingsCallerReputationProviderStatus,
@@ -1156,14 +1280,81 @@ var callingOperations = []*Operation{
 	callingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdCxEssentialsScreenPop_2,
 	callingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdCxEssentialsScreenPop_2,
 	callingGetTelephonyConfigLocationsByLocationIdCxEssentialsAgentsAvailableAgents_2,
+	CallingGetTelephonyConfigCxEssentialsAgentsAvailableAgents,
 	CallingGetV1AnalyticsCallQualityStats,
+	CallingGetTelephonyConfigAiReceptionists,
+	CallingPostTelephonyConfigAiReceptionistsActionsValidateCountryInvoke,
+	CallingGetTelephonyConfigAiReceptionistsTemplates,
+	CallingGetTelephonyConfigAiReceptionistsTemplatesByTemplateId,
+	CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsActionsValidateInvoke,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsAvailableNumbers,
+	CallingPostTelephonyConfigLocationsByLocationIdAiReceptionists,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId,
+	CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId,
+	CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsVoices,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents,
+	CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId,
+	CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId,
+	CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId,
+	CallingGetTelephonyConfigKnowledgeBases,
+	CallingPostTelephonyConfigKnowledgeBases,
+	CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseId,
+	CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseId,
+	CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseId,
+	CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments,
+	CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments,
+	CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsUploadInvoke,
+	CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId,
+	CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId,
+	CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId,
+	CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsDownloadInvoke,
+	CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsValidateUrlInvoke,
+	CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdSyncHistories,
+	CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsManualSyncInvoke,
+	CallingGetTelephonyConfigKnowledgeBaseDisclaimers,
+	CallingPostTelephonyConfigKnowledgeBaseDisclaimers,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings,
+	CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings,
+	CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits,
+	CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits,
+	CallingGetTelephonyConfigJobsSchedulesExportUsage,
+	CallingPostTelephonyConfigJobsSchedulesExportUsage,
+	CallingGetTelephonyConfigJobsSchedulesExportUsageByJobId,
+	CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsPauseInvoke,
+	CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsResumeInvoke,
+	CallingGetTelephonyConfigJobsSchedulesExportUsageByJobIdErrors,
+	CallingGetTelephonyConfigDataPolicies,
+	CallingPutTelephonyConfigDataPolicies,
+	CallingGetTelephonyConfigDataPoliciesRegions,
+	CallingGetTelephonyConfigLocationsByLocationIdDataPolicies,
+	CallingPutTelephonyConfigLocationsByLocationIdDataPolicies,
+	CallingGetTelephonyConfigSchedules,
+	CallingPostTelephonyConfigSchedules,
+	CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleId,
+	CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleId,
+	CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleId,
+	CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdUsage,
+	CallingPostTelephonyConfigSchedulesActionsValidateInvoke,
+	CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke,
+	CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId,
+	CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId,
+	CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId,
+	CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents,
+	CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers,
+	CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers,
+	CallingPutTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers,
+	CallingGetTelephonyWebhookInterestRegistrations,
+	CallingPostTelephonyWebhookInterestRegistrations,
+	CallingDeleteTelephonyWebhookInterestRegistrations,
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdDectNetworks is "Create a DECT Network": POST /telephony/config/locations/{locationId}/dectNetworks.
 var CallingPostTelephonyConfigLocationsByLocationIdDectNetworks = &Operation{
 	ID: "CallingPostTelephonyConfigLocationsByLocationIdDectNetworks", Area: "calling", Group: "dect-devices", Command: "create-network",
 	Summary:     "Create a DECT Network",
-	Description: "Create a multi-cell DECT network for a given location.\n\nCreating a DECT network requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Create a multi-cell DECT network for a given location.\n\nDECT networks enable wireless communication for DECT devices within a location, allowing multiple base stations to provide coverage across a larger area.\n\nCreating a DECT network requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Create a DECT network in this location."},
@@ -1209,7 +1400,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId = 
 var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId = &Operation{
 	ID: "CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId", Area: "calling", Group: "dect-devices", Command: "update-network",
 	Summary:     "Update DECT Network",
-	Description: "Update the details of a DECT network.\n\nDECT Networks provide roaming voice services via base stations and wireless handsets. A DECT network can be provisioned up to 1000 lines across up to 254 base stations.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Update the details of a DECT network. `debugLevel` will not be supported in this API; use Update DECT Network Debug Level API for changing the debug level.\n\nDECT Networks provide roaming voice services via base stations and wireless handsets. A DECT network can be provisioned up to 1000 lines across up to 254 base stations.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Update DECT network details in the specified location."},
@@ -1241,7 +1432,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId
 var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStations = &Operation{
 	ID: "CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStations", Area: "calling", Group: "dect-devices", Command: "create-multiple-base-stations",
 	Summary:     "Create Multiple Base Stations",
-	Description: "This API is used to create multiple base stations in a DECT network in an organization.\n\nCreating base stations in a DECT network requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "This API is used to create multiple base stations in a DECT network in an organization.\n\nBase stations provide wireless connectivity for DECT handsets and extend the coverage area of a DECT network. Multiple base stations can be added to ensure seamless coverage across the location.\n\nCreating base stations in a DECT network requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/baseStations",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Create a base station in this location."},
@@ -1271,7 +1462,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBas
 var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStations = &Operation{
 	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStations", Area: "calling", Group: "dect-devices", Command: "delete-bulk-network-base-stations",
 	Summary:     "Delete bulk DECT Network Base Stations",
-	Description: "Delete all the base stations in the DECT Network.\n\nA DECT network supports 2 types of base stations, DECT DBS-110 Single-Cell and DECT DBS-210 Multi-Cell.\nA DECT DBS-110 allows up to 30 lines of registration and supports 1 base station only. A DECT DBS-210 can have up to 254 base stations and supports up to 1000 lines of registration.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Delete all the base stations in the DECT Network.\n\nA DECT network supports 2 types of base stations, DECT DBS-110 Single-Cell and DECT DBS-210 Multi-Cell.\nA DECT DBS-110 allows up to 30 lines of registration and supports 1 base station only. A DECT DBS-210 can have up to 254 base stations and supports up to 1000 lines of registration.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/baseStations",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
@@ -1284,7 +1475,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId
 var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStationsByBaseStationId = &Operation{
 	ID: "CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStationsByBaseStationId", Area: "calling", Group: "dect-devices", Command: "get-network-base-station",
 	Summary:     "Get the details of a specific DECT Network Base Station",
-	Description: "Retrieve details of a specific base station in the DECT Network.\n\nA DECT network supports 2 types of base stations, DECT DBS-110 Single-Cell and DECT DBS-210 Multi-Cell.\nA DECT DBS-110 allows up to 30 lines of registration and supports 1 base station only. A DECT DBS-210 can have up to 254 base stations and supports up to 1000 lines of registration.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve details of a specific base station in the DECT Network.\n\nA DECT network supports 2 types of base stations, DECT DBS-110 Single-Cell and DECT DBS-210 Multi-Cell.\nA DECT DBS-110 allows up to 30 lines of registration and supports 1 base station only. A DECT DBS-210 can have up to 254 base stations and supports up to 1000 lines of registration.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/baseStations/{baseStationId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
@@ -1298,7 +1489,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBas
 var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStationsByBaseStationId = &Operation{
 	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStationsByBaseStationId", Area: "calling", Group: "dect-devices", Command: "delete-network-base-station",
 	Summary:     "Delete a specific DECT Network Base Station",
-	Description: "Delete a specific base station in the DECT Network.\n\nA DECT network supports 2 types of base stations, DECT DBS-110 Single-Cell and DECT DBS-210 Multi-Cell.\nA DECT DBS-110 allows up to 30 lines of registration and supports 1 base station only. A DECT DBS-210 can have up to 254 base stations and supports up to 1000 lines of registration.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Delete a specific base station in the DECT Network.\n\nA DECT network supports 2 types of base stations, DECT DBS-110 Single-Cell and DECT DBS-210 Multi-Cell.\nA DECT DBS-110 allows up to 30 lines of registration and supports 1 base station only. A DECT DBS-210 can have up to 254 base stations and supports up to 1000 lines of registration.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/baseStations/{baseStationId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
@@ -1312,7 +1503,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId
 var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsets = &Operation{
 	ID: "CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsets", Area: "calling", Group: "dect-devices", Command: "create-handset-network",
 	Summary:     "Add a Handset to a DECT Network",
-	Description: "Add a handset to a DECT network in a location in an organization.\n\nAdding a handset to a DECT network requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Adding a DECT handset to a person with a Webex Calling Standard license will disable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
+	Description: "Add a handset to a DECT network in a location in an organization.\n\nAdding a handset to a DECT network requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Adding a DECT handset to a person with a Webex Calling Standard license will disable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Add handset in this location."},
@@ -1360,7 +1551,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHan
 var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsByHandsetId = &Operation{
 	ID: "CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsByHandsetId", Area: "calling", Group: "dect-devices", Command: "update-network-handset",
 	Summary:     "Update DECT Network Handset",
-	Description: "Update the line assignment on a handset.\n\nA handset can have up to two lines, and a DECT network supports a total of 120 lines across all handsets.\nA member on line1 of a DECT handset can be of type PEOPLE or PLACE while a member on line2 of a DECT handset can be of type PEOPLE, PLACE, or VIRTUAL_LINE.\n\nUpdating a DECT Network handset requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Adding a person with a Webex Calling Standard license to the DECT handset line1 will disable Webex Calling across their Webex mobile, tablet, desktop, and browser applications. \nRemoving a person with a Webex Calling Standard license from the DECT handset line1 will enable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
+	Description: "Update the line assignment on a handset.\n\nA handset can have up to two lines, and a DECT network supports a total of 120 lines across all handsets.\nA member on line1 of a DECT handset can be of type PEOPLE or PLACE while a member on line2 of a DECT handset can be of type PEOPLE, PLACE, or VIRTUAL_LINE.\n\nUpdating a DECT Network handset requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Adding a person with a Webex Calling Standard license to the DECT handset line1 will disable Webex Calling across their Webex mobile, tablet, desktop, and browser applications. \nRemoving a person with a Webex Calling Standard license from the DECT handset line1 will enable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets/{handsetId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
@@ -1379,7 +1570,7 @@ var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHan
 var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsByHandsetId = &Operation{
 	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsByHandsetId", Area: "calling", Group: "dect-devices", Command: "delete-network-handset",
 	Summary:     "Delete specific DECT Network Handset Details",
-	Description: "Delete a specific DECT Network handset.\n\nA handset can have up to two lines, and a DECT network supports a total of 120 lines across all handsets.\nA member on line1 of a DECT handset can be of type PEOPLE or PLACE while a member on line2 of a DECT handset can be of type PEOPLE, PLACE, or VIRTUAL_LINE.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Deleting a DECT handset from a person with a Webex Calling Standard license will enable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
+	Description: "Delete a specific DECT Network handset.\n\nA handset can have up to two lines, and a DECT network supports a total of 120 lines across all handsets.\nA member on line1 of a DECT handset can be of type PEOPLE or PLACE while a member on line2 of a DECT handset can be of type PEOPLE, PLACE, or VIRTUAL_LINE.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Deleting a DECT handset from a person with a Webex Calling Standard license will enable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets/{handsetId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
@@ -1393,7 +1584,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId
 var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsets = &Operation{
 	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsets", Area: "calling", Group: "dect-devices", Command: "delete-multiple-handsets",
 	Summary:     "Delete multiple handsets",
-	Description: "Delete multiple handsets or all of them.\n\nA handset can have up to two lines, and a DECT network supports a total of 120 lines across all handsets.\nA member on line1 of a DECT handset can be of type PEOPLE or PLACE while a member on line2 of a DECT handset can be of type PEOPLE, PLACE, or VIRTUAL_LINE.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Deleting a DECT handset from a person with a Webex Calling Standard license will enable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
+	Description: "Delete multiple handsets or all of them.\n\nA handset can have up to two lines, and a DECT network supports a total of 120 lines across all handsets.\nA member on line1 of a DECT handset can be of type PEOPLE or PLACE while a member on line2 of a DECT handset can be of type PEOPLE, PLACE, or VIRTUAL_LINE.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Deleting a DECT handset from a person with a Webex Calling Standard license will enable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
@@ -1410,7 +1601,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId
 var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsBulk = &Operation{
 	ID: "CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsBulk", Area: "calling", Group: "dect-devices", Command: "create-list-handsets-network",
 	Summary:     "Add a List of Handsets to a DECT Network",
-	Description: "Add a list of up to 50 handsets to a DECT network in a location.\n\nA DECT network acts as a container that can support up to 1,000 lines across all handsets, with each handset capable of handling up to two lines. Once the network is created, you can add bases, handsets, and assign users or lines as needed.\n\nAdding a list of handsets to a DECT network requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Adding a DECT handset to a person with a Webex Calling Standard license will disable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.\n\n</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
+	Description: "Add a list of up to 50 handsets to a DECT network in a location.\n\nA DECT network acts as a container that can support up to 1,000 lines across all handsets, with each handset capable of handling up to two lines. Once the network is created, you can add bases, handsets, and assign users or lines as needed.\n\nAdding a list of handsets to a DECT network requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n<div><Callout type=\"warning\">Adding a DECT handset to a person with a Webex Calling Standard license will disable Webex Calling across their Webex mobile, tablet, desktop, and browser applications.\n\n</Callout></div>\n\n<div><Callout type=\"warning\">Adding or removing handsets to the DECT network in less than 90 seconds may result in base station not having the latest configuration until the base station is rebooted.</Callout></div>",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets/bulk",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Add handsets in this location."},
@@ -1437,7 +1628,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdDectNetworks = &Operation{
 var CallingGetTelephonyConfigWorkspacesByWorkspaceIdDectNetworks = &Operation{
 	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdDectNetworks", Area: "calling", Group: "dect-devices", Command: "list-networks-associated-workspace",
 	Summary:     "GET List of DECT networks associated with a workspace",
-	Description: "Retrieves the list of DECT networks for a workspace in an organization.\n\nDECT Network provides roaming voice services via base stations and wireless handsets. DECT network can be provisioned up to 1000 lines across up to 254 base stations.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieves the list of DECT networks for a workspace in an organization.\n\nDECT Network provides roaming voice services via base stations and wireless handsets. DECT network can be provisioned up to 1000 lines across up to 254 base stations.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/dectNetworks",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "List of DECT networks associated with this workspace."},
@@ -1450,7 +1641,7 @@ var CallingGetTelephonyConfigWorkspacesByWorkspaceIdDectNetworks = &Operation{
 var CallingGetTelephonyConfigDevicesAvailableMembers = &Operation{
 	ID: "CallingGetTelephonyConfigDevicesAvailableMembers", Area: "calling", Group: "dect-devices", Command: "search-available-members",
 	Summary:     "Search Available Members",
-	Description: "List the members that are available to be assigned to DECT handset lines.\n\nThis requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "List the members that are available to be assigned to DECT handset lines.\n\nDECT handset lines can be assigned to people, places, or virtual lines within the organization. This API helps administrators identify which members are eligible for assignment to DECT devices.\n\nThis requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/availableMembers",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Search members in this organization."},
@@ -1471,7 +1662,7 @@ var CallingGetTelephonyConfigDevicesAvailableMembers = &Operation{
 var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPasswordActionsGenerateInvoke = &Operation{
 	ID: "CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPasswordActionsGenerateInvoke", Area: "calling", Group: "dect-devices", Command: "generate-enable-service-password",
 	Summary:     "Generate and Enable DECT Serviceability Password",
-	Description: "Generates and enables a 16-character DECT serviceability password.\n\n<div><Callout type=\"warning\">Generating a password and transmitting it to the DECT network can reboot the entire network. Be sure you choose an appropriate time to generate a new password.</Callout></div>\n\nThe DECT serviceability password, also known as the admin override password, provides read/write access to DECT base stations for performing system serviceability and troubleshooting functions.\n\nThis API requires either a full administrator auth token with the scope `spark-admin:telephony_config_write`, or a device administrator token with the scope of `spark-admin:devices_write`.",
+	Description: "Generates and enables a 16-character DECT serviceability password.\n\n<div><Callout type=\"warning\">Generating a password and transmitting it to the DECT network can reboot the entire network. Be sure you choose an appropriate time to generate a new password.</Callout></div>\n\nThe DECT serviceability password, also known as the admin override password, provides read/write access to DECT base stations for performing system serviceability and troubleshooting functions.\n\nThis API requires a full or location administrator auth token with the scope of `spark-admin:telephony_config_write`, or a device administrator token with the scope of `spark-admin:devices_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/serviceabilityPassword/actions/generate/invoke",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
@@ -1484,7 +1675,7 @@ var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdSe
 var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPassword = &Operation{
 	ID: "CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPassword", Area: "calling", Group: "dect-devices", Command: "get-service-password-status",
 	Summary:     "Get DECT Serviceability Password status",
-	Description: "Retrieves the DECT serviceability password status.\n\n<div><Callout type=\"info\">If the serviceability password is enabled but has not been generated, the `enabled` status will be returned as `true` even though there is no active serviceability password.</Callout></div>\n\nThe DECT serviceability password, also known as the admin override password, provides read/write access to DECT base stations for performing system serviceability and troubleshooting functions.\n\nThis API requires an auth token with either a full, read-only token with the scope of `spark-admin:telephony_config_read`, or a device administrator token with the scope of `spark-admin:devices_read`.",
+	Description: "Retrieves the DECT serviceability password status.\n\n<div><Callout type=\"info\">If the serviceability password is enabled but has not been generated, the `enabled` status will be returned as `true` even though there is no active serviceability password.</Callout></div>\n\nThe DECT serviceability password, also known as the admin override password, provides read/write access to DECT base stations for performing system serviceability and troubleshooting functions.\n\nThis API requires an auth token with either a full, read-only, or location administrator token with the scope of `spark-admin:telephony_config_read`, or a device administrator token with the scope of `spark-admin:devices_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/serviceabilityPassword",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
@@ -1497,7 +1688,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdSer
 var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPassword = &Operation{
 	ID: "CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdServiceabilityPassword", Area: "calling", Group: "dect-devices", Command: "update-service-password-status",
 	Summary:     "Update DECT Serviceability Password status",
-	Description: "Enables or disables the DECT serviceability password.\n\n<div><Callout type=\"warning\">Enabling or disabling the password and transmitting it to the DECT network can reboot the entire network. Be sure you choose an appropriate time for this action.</Callout></div>\n\n<div><Callout type=\"info\">If enabling is requested, but the serviceability password has not been generated, we will not actively reject the request even though there is no serviceability password.</Callout></div>\n\nThe DECT serviceability password, also known as the admin override password, provides read/write access to DECT base stations for performing system serviceability and troubleshooting functions.\n\nThis API requires either a full administrator auth token with the scope `spark-admin:telephony_config_write`, or a device administrator token with the scope of `spark-admin:devices_write`.",
+	Description: "Enables or disables the DECT serviceability password.\n\n<div><Callout type=\"warning\">Enabling or disabling the password and transmitting it to the DECT network can reboot the entire network. Be sure you choose an appropriate time for this action.</Callout></div>\n\n<div><Callout type=\"info\">If enabling is requested, but the serviceability password has not been generated, we will not actively reject the request even though there is no serviceability password.</Callout></div>\n\nThe DECT serviceability password, also known as the admin override password, provides read/write access to DECT base stations for performing system serviceability and troubleshooting functions.\n\nThis API requires a full or location administrator auth token with the scope of `spark-admin:telephony_config_write`, or a device administrator token with the scope of `spark-admin:devices_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/serviceabilityPassword",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
@@ -1506,6 +1697,22 @@ var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdSer
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
+	}},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdDebugLevel is "Update DECT Network Debug Level": PUT /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/debugLevel.
+var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdDebugLevel = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdDebugLevel", Area: "calling", Group: "dect-devices", Command: "update-network-debug",
+	Summary:     "Update DECT Network Debug Level",
+	Description: "Update the debug level for a DECT network.\n\nThe debug level controls the verbosity of logging for the DECT network. Setting it to `DEBUG` enables detailed diagnostic logging, while `STANDARD` provides normal operational logging.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/debugLevel",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the DECT network."},
+		{Name: "dectNetworkId", In: InPath, Flag: "dect-network-id", Required: true, Usage: "Update debug level for the specified DECT network."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization containing the DECT network."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "debugLevel", Flag: "debug-level", Type: "string"},
 	}},
 }
 
@@ -1780,7 +1987,7 @@ var CallingGetTelephonyCalls = &Operation{
 
 // CallingGetTelephonyCallsByCallId is "Get Call Details": GET /telephony/calls/{callId}.
 var CallingGetTelephonyCallsByCallId = &Operation{
-	ID: "CallingGetTelephonyCallsByCallId", Area: "calling", Group: "call-controls", Command: "get-2",
+	ID: "CallingGetTelephonyCallsByCallId", Area: "calling", Group: "call-controls", Command: "get-details",
 	Summary:     "Get Call Details",
 	Description: "Get the details of the specified active call for the user.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/calls/{callId}",
@@ -1888,6 +2095,331 @@ var CallingPostTelephonyCallsPull = &Operation{
 	}},
 }
 
+// CallingGetTelephonyQueuesByQueueIdCalls is "List Call Queue Calls": GET /telephony/queues/{queueId}/calls.
+var CallingGetTelephonyQueuesByQueueIdCalls = &Operation{
+	ID: "CallingGetTelephonyQueuesByQueueIdCalls", Area: "calling", Group: "call-controls", Command: "list-queue",
+	Summary:     "List Call Queue Calls",
+	Description: "List the calls currently in the specified Call Queue. The returned calls follow the same format as the Call Queue events emitted by Webex Calling and include the caller details, position information (priority), and queue timing for each call currently waiting in the queue.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/queues/{queueId}/calls",
+	Params: []Param{
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The unique identifier of the Call Queue whose calls are to be listed."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdStartRecording is "Start Recording by Member ID": POST /telephony/calls/members/{memberId}/startRecording.
+var CallingPostTelephonyCallsMembersByMemberIdStartRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdStartRecording", Area: "calling", Group: "call-controls", Command: "start-recording-member-id",
+	Summary:     "Start Recording by Member ID",
+	Description: "Start recording a call. Use of this API is only valid when the user's call recording mode is set to \"On Demand\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/startRecording",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdStopRecording is "Stop Recording by Member ID": POST /telephony/calls/members/{memberId}/stopRecording.
+var CallingPostTelephonyCallsMembersByMemberIdStopRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdStopRecording", Area: "calling", Group: "call-controls", Command: "stop-recording-member-id",
+	Summary:     "Stop Recording by Member ID",
+	Description: "Stop recording a call. Use of this API is only valid when a call is being recorded and the user's call recording mode is set to \"On Demand\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/stopRecording",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdPauseRecording is "Pause Recording by Member ID": POST /telephony/calls/members/{memberId}/pauseRecording.
+var CallingPostTelephonyCallsMembersByMemberIdPauseRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdPauseRecording", Area: "calling", Group: "call-controls", Command: "pause-recording-member-id",
+	Summary:     "Pause Recording by Member ID",
+	Description: "Pause recording on a call. Use of this API is only valid when a call is being recorded and the user's call recording mode is set to \"On Demand\" or \"Always with Pause/Resume\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/pauseRecording",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdResumeRecording is "Resume Recording by Member ID": POST /telephony/calls/members/{memberId}/resumeRecording.
+var CallingPostTelephonyCallsMembersByMemberIdResumeRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdResumeRecording", Area: "calling", Group: "call-controls", Command: "resume-recording-member-id",
+	Summary:     "Resume Recording by Member ID",
+	Description: "Resume recording a call. Use of this API is only valid when a call's recording is paused and the user's call recording mode is set to \"On Demand\" or \"Always with Pause/Resume\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/resumeRecording",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdBargeIn is "Barge In by Member ID": POST /telephony/calls/members/{memberId}/bargeIn.
+var CallingPostTelephonyCallsMembersByMemberIdBargeIn = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdBargeIn", Area: "calling", Group: "call-controls", Command: "barge-member-id",
+	Summary:     "Barge In by Member ID",
+	Description: "Barge-in on another user's answered call. A new call is initiated to perform the barge-in in a similar manner to the dial command.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/bargeIn",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "target", Flag: "target", Type: "string"},
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdDivert is "Divert by Member ID": POST /telephony/calls/members/{memberId}/divert.
+var CallingPostTelephonyCallsMembersByMemberIdDivert = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdDivert", Area: "calling", Group: "call-controls", Command: "divert-member-id",
+	Summary:     "Divert by Member ID",
+	Description: "Divert a call to a destination or a user's voicemail. This is also commonly referred to as a Blind Transfer.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/divert",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "toVoicemail", Flag: "to-voicemail", Type: "bool"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdPush is "Push by Member ID": POST /telephony/calls/members/{memberId}/push.
+var CallingPostTelephonyCallsMembersByMemberIdPush = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdPush", Area: "calling", Group: "call-controls", Command: "push-member-id",
+	Summary:     "Push by Member ID",
+	Description: "Pushes a call from the assistant to the executive the call is associated with. Use of this API is only valid when the assistant's call is associated with an executive.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/push",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdHold is "Hold by Member ID": POST /telephony/calls/members/{memberId}/hold.
+var CallingPostTelephonyCallsMembersByMemberIdHold = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdHold", Area: "calling", Group: "call-controls", Command: "hold-member-id",
+	Summary:     "Hold by Member ID",
+	Description: "Hold a connected call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/hold",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyCallsMembersByMemberIdHistory is "List Call History by Member ID": GET /telephony/calls/members/{memberId}/history.
+var CallingGetTelephonyCallsMembersByMemberIdHistory = &Operation{
+	ID: "CallingGetTelephonyCallsMembersByMemberIdHistory", Area: "calling", Group: "call-controls", Command: "list-history-member-id",
+	Summary:     "List Call History by Member ID",
+	Description: "Get the list of call history records for the user. A maximum of 20 call history records per type (`placed`, `missed`, `received`) are returned.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/history",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+		{Name: "type", In: InQuery, Flag: "type", Usage: "The type of call history records to retrieve. If not specified, then all call history records are retrieved."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdMute is "Mute by Member ID": POST /telephony/calls/members/{memberId}/mute.
+var CallingPostTelephonyCallsMembersByMemberIdMute = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdMute", Area: "calling", Group: "call-controls", Command: "mute-member-id",
+	Summary:     "Mute by Member ID",
+	Description: "Mute a call. This API can only be used for a call that reports itself as mute capable via the muteCapable field in the call details.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/mute",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdPark is "Park by Member ID": POST /telephony/calls/members/{memberId}/park.
+var CallingPostTelephonyCallsMembersByMemberIdPark = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdPark", Area: "calling", Group: "call-controls", Command: "park-member-id",
+	Summary:     "Park by Member ID",
+	Description: "Park a connected call. The number field in the response can be used as the destination for the retrieve command to retrieve the parked call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/park",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "isGroupPark", Flag: "is-group-park", Type: "bool"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdPickup is "Pickup by Member ID": POST /telephony/calls/members/{memberId}/pickup.
+var CallingPostTelephonyCallsMembersByMemberIdPickup = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdPickup", Area: "calling", Group: "call-controls", Command: "pickup-member-id",
+	Summary:     "Pickup by Member ID",
+	Description: "Picks up an incoming call to another user. A new call is initiated to perform the pickup in a similar manner to the dial command. When target is not present, the API pickups up a call from the user's call pickup group. When target is present, the API pickups an incoming call from the specified target user.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/pickup",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "target", Flag: "target", Type: "string"},
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdPull is "Pull by Member ID": POST /telephony/calls/members/{memberId}/pull.
+var CallingPostTelephonyCallsMembersByMemberIdPull = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdPull", Area: "calling", Group: "call-controls", Command: "pull-member-id",
+	Summary:     "Pull by Member ID",
+	Description: "Pull a call from one device to another. A temporary new call is initiated to perform the call pull in a similar manner to the dial command. When a user answers an alerting device, the device is connected to the pulled call and the new call created for the call pull is released.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/pull",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdReject is "Reject by Member ID": POST /telephony/calls/members/{memberId}/reject.
+var CallingPostTelephonyCallsMembersByMemberIdReject = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdReject", Area: "calling", Group: "call-controls", Command: "reject-member-id",
+	Summary:     "Reject by Member ID",
+	Description: "Reject an unanswered incoming call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/reject",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "action", Flag: "action", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdResume is "Resume by Member ID": POST /telephony/calls/members/{memberId}/resume.
+var CallingPostTelephonyCallsMembersByMemberIdResume = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdResume", Area: "calling", Group: "call-controls", Command: "resume-member-id",
+	Summary:     "Resume by Member ID",
+	Description: "Resume a held call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/resume",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdRetrieve is "Retrieve by Member ID": POST /telephony/calls/members/{memberId}/retrieve.
+var CallingPostTelephonyCallsMembersByMemberIdRetrieve = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdRetrieve", Area: "calling", Group: "call-controls", Command: "retrieve-member-id",
+	Summary:     "Retrieve by Member ID",
+	Description: "Retrieve a parked call. A new call is initiated to perform the retrieval in a similar manner to the dial command. The number field from the park command response can be used as the destination for the retrieve command.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/retrieve",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdTransfer is "Transfer by Member ID": POST /telephony/calls/members/{memberId}/transfer.
+var CallingPostTelephonyCallsMembersByMemberIdTransfer = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdTransfer", Area: "calling", Group: "call-controls", Command: "transfer-member-id",
+	Summary:     "Transfer by Member ID",
+	Description: "Transfer two calls together.\n\nUnanswered incoming calls cannot be transferred but can be diverted using the divert API.\n\nIf the user has only two calls and wants to transfer them together, the `callId1` and `callId2` parameters are optional and when not provided the calls are automatically selected and transferred.\n\nIf the user has more than two calls and wants to transfer two of them together, the `callId1` and `callId2` parameters are mandatory to specify which calls are being transferred. Those are also commonly referred to as Attended Transfer, Consultative Transfer, or Supervised Transfer and will return a `204` response.\n\nIf the user wants to transfer one call to a new destination but only when the destination responds, the `callId1` and destination parameters are mandatory to specify the call being transferred and the destination.\n\nThis is referred to as a Mute Transfer and is similar to the divert API with the difference of waiting for the destination to respond prior to transferring the call. If the destination does not respond, the call is not transferred. This will return a `201` response.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/transfer",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId1", Flag: "call-id1", Type: "string"},
+		{Name: "callId2", Flag: "call-id2", Type: "string"},
+		{Name: "destination", Flag: "destination", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdTransmitDtmf is "Transmit DTMF by Member ID": POST /telephony/calls/members/{memberId}/transmitDtmf.
+var CallingPostTelephonyCallsMembersByMemberIdTransmitDtmf = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdTransmitDtmf", Area: "calling", Group: "call-controls", Command: "transmit-dtmf-member-id",
+	Summary:     "Transmit DTMF by Member ID",
+	Description: "Transmit DTMF digits to a call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/transmitDtmf",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "dtmf", Flag: "dtmf", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdUnmute is "Unmute by Member ID": POST /telephony/calls/members/{memberId}/unmute.
+var CallingPostTelephonyCallsMembersByMemberIdUnmute = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdUnmute", Area: "calling", Group: "call-controls", Command: "unmute-member-id",
+	Summary:     "Unmute by Member ID",
+	Description: "Unmute a call. This API can only be used for a call that reports itself as mute capable via the muteCapable field in the call details.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/unmute",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersByMemberIdWrapupreasons is "Set Wrap-up Reasons by Member ID": POST /telephony/calls/members/{memberId}/wrapupreasons.
+var CallingPostTelephonyCallsMembersByMemberIdWrapupreasons = &Operation{
+	ID: "CallingPostTelephonyCallsMembersByMemberIdWrapupreasons", Area: "calling", Group: "call-controls", Command: "update-wrap-up-reasons-member-id",
+	Summary:     "Set Wrap-up Reasons by Member ID",
+	Description: "Sets wrap-up reasons for the specified member's last completed call. This API is for admins/service apps to perform actions on behalf of a user. The request must provide wrapupReasons.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/{memberId}/wrapupreasons",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "wrapupReasons", Flag: "wrapup-reasons", Type: "[]string"},
+	}},
+}
+
 // CallingPostTelephonyCallsMembersMeDial is "Dial": POST /telephony/calls/members/me/dial.
 var CallingPostTelephonyCallsMembersMeDial = &Operation{
 	ID: "CallingPostTelephonyCallsMembersMeDial", Area: "calling", Group: "call-controls-for-me", Command: "dial",
@@ -1949,6 +2481,259 @@ var CallingGetTelephonyCallsMembersMeCallsByCallId = &Operation{
 		{Name: "callId", In: InPath, Flag: "call-id", Required: true, Usage: "The call identifier of the call."},
 		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
 	},
+}
+
+// CallingPostTelephonyCallsMembersMeStartRecording is "Start Recording": POST /telephony/calls/members/me/startRecording.
+var CallingPostTelephonyCallsMembersMeStartRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeStartRecording", Area: "calling", Group: "call-controls-for-me", Command: "start-recording",
+	Summary:     "Start Recording",
+	Description: "Start recording a call. Use of this API is only valid when the user's call recording mode is set to \"On Demand\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/startRecording",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeStopRecording is "Stop Recording": POST /telephony/calls/members/me/stopRecording.
+var CallingPostTelephonyCallsMembersMeStopRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeStopRecording", Area: "calling", Group: "call-controls-for-me", Command: "stop-recording",
+	Summary:     "Stop Recording",
+	Description: "Stop recording a call. Use of this API is only valid when a call is being recorded and the user's call recording mode is set to \"On Demand\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/stopRecording",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMePauseRecording is "Pause Recording": POST /telephony/calls/members/me/pauseRecording.
+var CallingPostTelephonyCallsMembersMePauseRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMePauseRecording", Area: "calling", Group: "call-controls-for-me", Command: "pause-recording",
+	Summary:     "Pause Recording",
+	Description: "Pause recording on a call. Use of this API is only valid when a call is being recorded and the user's call recording mode is set to \"On Demand\" or \"Always with Pause/Resume\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/pauseRecording",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeResumeRecording is "Resume Recording": POST /telephony/calls/members/me/resumeRecording.
+var CallingPostTelephonyCallsMembersMeResumeRecording = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeResumeRecording", Area: "calling", Group: "call-controls-for-me", Command: "resume-recording",
+	Summary:     "Resume Recording",
+	Description: "Resume recording a call. Use of this API is only valid when a call's recording is paused and the user's call recording mode is set to \"On Demand\" or \"Always with Pause/Resume\".",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/resumeRecording",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeReject is "Reject": POST /telephony/calls/members/me/reject.
+var CallingPostTelephonyCallsMembersMeReject = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeReject", Area: "calling", Group: "call-controls-for-me", Command: "reject",
+	Summary:     "Reject",
+	Description: "Reject an unanswered incoming call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/reject",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "action", Flag: "action", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeBargeIn is "Barge In": POST /telephony/calls/members/me/bargeIn.
+var CallingPostTelephonyCallsMembersMeBargeIn = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeBargeIn", Area: "calling", Group: "call-controls-for-me", Command: "barge",
+	Summary:     "Barge In",
+	Description: "Barge-in on another user's answered call. A new call is initiated to perform the barge-in in a similar manner to the dial command.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/bargeIn",
+	Body: &Body{Fields: []BodyField{
+		{Name: "target", Flag: "target", Type: "string"},
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeDivert is "Divert": POST /telephony/calls/members/me/divert.
+var CallingPostTelephonyCallsMembersMeDivert = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeDivert", Area: "calling", Group: "call-controls-for-me", Command: "divert",
+	Summary:     "Divert",
+	Description: "Divert a call to a destination or a user's voicemail. This is also commonly referred to as a Blind Transfer.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/divert",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "toVoicemail", Flag: "to-voicemail", Type: "bool"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMePush is "Push": POST /telephony/calls/members/me/push.
+var CallingPostTelephonyCallsMembersMePush = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMePush", Area: "calling", Group: "call-controls-for-me", Command: "push",
+	Summary:     "Push",
+	Description: "Pushes a call from the assistant to the executive the call is associated with. Use of this API is only valid when the assistant's call is associated with an executive.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/push",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeHold is "Hold": POST /telephony/calls/members/me/hold.
+var CallingPostTelephonyCallsMembersMeHold = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeHold", Area: "calling", Group: "call-controls-for-me", Command: "hold",
+	Summary:     "Hold",
+	Description: "Hold a connected call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/hold",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyCallsMembersMeHistory is "List Call History": GET /telephony/calls/members/me/history.
+var CallingGetTelephonyCallsMembersMeHistory = &Operation{
+	ID: "CallingGetTelephonyCallsMembersMeHistory", Area: "calling", Group: "call-controls-for-me", Command: "list-history",
+	Summary:     "List Call History",
+	Description: "Get the list of call history records for the user. A maximum of 20 call history records per type (`placed`, `missed`, `received`) are returned.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/calls/members/me/history",
+	Params: []Param{
+		{Name: "type", In: InQuery, Flag: "type", Usage: "The type of call history records to retrieve. If not specified, then all call history records are retrieved."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+}
+
+// CallingPostTelephonyCallsMembersMeMute is "Mute": POST /telephony/calls/members/me/mute.
+var CallingPostTelephonyCallsMembersMeMute = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeMute", Area: "calling", Group: "call-controls-for-me", Command: "mute",
+	Summary:     "Mute",
+	Description: "Mute a call. This API can only be used for a call that reports itself as mute capable via the muteCapable field in the call details.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/mute",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMePark is "Park": POST /telephony/calls/members/me/park.
+var CallingPostTelephonyCallsMembersMePark = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMePark", Area: "calling", Group: "call-controls-for-me", Command: "park",
+	Summary:     "Park",
+	Description: "Park a connected call. The number field in the response can be used as the destination for the retrieve command to retrieve the parked call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/park",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "isGroupPark", Flag: "is-group-park", Type: "bool"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMePickup is "Pickup": POST /telephony/calls/members/me/pickup.
+var CallingPostTelephonyCallsMembersMePickup = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMePickup", Area: "calling", Group: "call-controls-for-me", Command: "pickup",
+	Summary:     "Pickup",
+	Description: "Picks up an incoming call to another user. A new call is initiated to perform the pickup in a similar manner to the dial command. When target is not present, the API pickups up a call from the user's call pickup group. When target is present, the API pickups an incoming call from the specified target user.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/pickup",
+	Body: &Body{Fields: []BodyField{
+		{Name: "target", Flag: "target", Type: "string"},
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMePull is "Pull": POST /telephony/calls/members/me/pull.
+var CallingPostTelephonyCallsMembersMePull = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMePull", Area: "calling", Group: "call-controls-for-me", Command: "pull",
+	Summary:     "Pull",
+	Description: "Pull a call from one device to another. A temporary new call is initiated to perform the call pull in a similar manner to the dial command. When a user answers an alerting device, the device is connected to the pulled call and the new call created for the call pull is released.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/pull",
+	Body: &Body{Fields: []BodyField{
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeResume is "Resume": POST /telephony/calls/members/me/resume.
+var CallingPostTelephonyCallsMembersMeResume = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeResume", Area: "calling", Group: "call-controls-for-me", Command: "resume",
+	Summary:     "Resume",
+	Description: "Resume a held call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/resume",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeRetrieve is "Retrieve": POST /telephony/calls/members/me/retrieve.
+var CallingPostTelephonyCallsMembersMeRetrieve = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeRetrieve", Area: "calling", Group: "call-controls-for-me", Command: "retrieve",
+	Summary:     "Retrieve",
+	Description: "Retrieve a parked call. A new call is initiated to perform the retrieval in a similar manner to the dial command. The number field from the park command response can be used as the destination for the retrieve command.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/retrieve",
+	Body: &Body{Fields: []BodyField{
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
+		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeTransfer is "Transfer": POST /telephony/calls/members/me/transfer.
+var CallingPostTelephonyCallsMembersMeTransfer = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeTransfer", Area: "calling", Group: "call-controls-for-me", Command: "transfer",
+	Summary:     "Transfer",
+	Description: "Transfer two calls together.\n\nUnanswered incoming calls cannot be transferred but can be diverted using the divert API.\n\nIf the user has only two calls and wants to transfer them together, the `callId1` and `callId2` parameters are optional and when not provided the calls are automatically selected and transferred.\n\nIf the user has more than two calls and wants to transfer two of them together, the `callId1` and `callId2` parameters are mandatory to specify which calls are being transferred. Those are also commonly referred to as Attended Transfer, Consultative Transfer, or Supervised Transfer and will return a `204` response.\n\nIf the user wants to transfer one call to a new destination but only when the destination responds, the `callId1` and destination parameters are mandatory to specify the call being transferred and the destination.\n\nThis is referred to as a Mute Transfer and is similar to the divert API with the difference of waiting for the destination to respond prior to transferring the call. If the destination does not respond, the call is not transferred. This will return a `201` response.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/transfer",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId1", Flag: "call-id1", Type: "string"},
+		{Name: "callId2", Flag: "call-id2", Type: "string"},
+		{Name: "destination", Flag: "destination", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeTransmitDtmf is "Transmit DTMF": POST /telephony/calls/members/me/transmitDtmf.
+var CallingPostTelephonyCallsMembersMeTransmitDtmf = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeTransmitDtmf", Area: "calling", Group: "call-controls-for-me", Command: "transmit-dtmf",
+	Summary:     "Transmit DTMF",
+	Description: "Transmit DTMF digits to a call.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/transmitDtmf",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "dtmf", Flag: "dtmf", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeUnmute is "Unmute": POST /telephony/calls/members/me/unmute.
+var CallingPostTelephonyCallsMembersMeUnmute = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeUnmute", Area: "calling", Group: "call-controls-for-me", Command: "unmute",
+	Summary:     "Unmute",
+	Description: "Unmute a call. This API can only be used for a call that reports itself as mute capable via the muteCapable field in the call details.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/unmute",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyCallsMembersMeWrapupreasons is "Set Wrap-up Reasons": POST /telephony/calls/members/me/wrapupreasons.
+var CallingPostTelephonyCallsMembersMeWrapupreasons = &Operation{
+	ID: "CallingPostTelephonyCallsMembersMeWrapupreasons", Area: "calling", Group: "call-controls-for-me", Command: "update-wrap-up-reasons",
+	Summary:     "Set Wrap-up Reasons",
+	Description: "Sets wrap-up reasons for the authenticated user's last completed call. The request must provide wrapupReasons.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/calls/members/me/wrapupreasons",
+	Body: &Body{Fields: []BodyField{
+		{Name: "wrapupReasons", Flag: "wrapup-reasons", Type: "[]string"},
+	}},
 }
 
 // CallingPostTelephonyConfigActionsTestCallRoutingInvoke is "Test Call Routing": POST /telephony/config/actions/testCallRouting/invoke.
@@ -2130,7 +2915,7 @@ var CallingDeleteTelephonyConfigPremisePstnDialPlansByDialPlanId = &Operation{
 var CallingPostTelephonyConfigPremisePstnTrunksActionsFqdnValidationInvoke = &Operation{
 	ID: "CallingPostTelephonyConfigPremisePstnTrunksActionsFqdnValidationInvoke", Area: "calling", Group: "call-routing", Command: "validate-lgw-fqdn-domain-trunk",
 	Summary:     "Validate Local Gateway FQDN and Domain for a Trunk",
-	Description: "Validate Local Gateway FQDN and Domain for the organization trunks.\n\nA Trunk is a connection between Webex Calling and the premises, which terminates on the premises with a local gateway or other supported device.\nThe trunk can be assigned to a Route Group - a group of trunks that allow Webex Calling to distribute calls over multiple trunks or to provide redundancy.\n\nValidating Local Gateway FQDN and Domain requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "**Deprecated**: Use [Validate a Trunk](#/Call%20Routing/Validate%20a%20Trunk) instead.\n\nValidate Local Gateway FQDN and Domain for the organization trunks.\n\nA Trunk is a connection between Webex Calling and the premises, which terminates on the premises with a local gateway or other supported device.\nThe trunk can be assigned to a Route Group - a group of trunks that allow Webex Calling to distribute calls over multiple trunks or to provide redundancy.\n\nValidating Local Gateway FQDN and Domain requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/premisePstn/trunks/actions/fqdnValidation/invoke",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which trunk types belongs."},
@@ -2183,6 +2968,7 @@ var CallingPostTelephonyConfigPremisePstnTrunks = &Operation{
 		{Name: "port", Flag: "port", Type: "int64"},
 		{Name: "maxConcurrentCalls", Flag: "max-concurrent-calls", Type: "int64"},
 		{Name: "pChargeInfoSupportPolicy", Flag: "p-charge-info-support-policy", Type: "string"},
+		{Name: "peerIdentity", Flag: "peer-identity", Type: "string"},
 	}},
 }
 
@@ -2644,6 +3430,25 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdCallRoutingTranslationPatte
 		{Name: "translationId", In: InPath, Flag: "translation-id", Required: true, Usage: "Unique identifier for the translation pattern."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Only admin users of another organization (such as partners) may use this parameter since the default is the same organization as the token used to access API."},
 	},
+}
+
+// CallingPostTelephonyConfigPremisePstnTrunksActionsValidateInvoke is "Validate a Trunk": POST /telephony/config/premisePstn/trunks/actions/validate/invoke.
+var CallingPostTelephonyConfigPremisePstnTrunksActionsValidateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigPremisePstnTrunksActionsValidateInvoke", Area: "calling", Group: "call-routing", Command: "validate-trunk",
+	Summary:     "Validate a Trunk",
+	Description: "Validate Local Gateway trunk settings for the organization before creation.\n\nLocal Gateway trunks connect Webex Calling to on-premises PSTN infrastructure, terminating on a local gateway or other supported device. Trunks can be assigned to Route Groups to distribute calls across multiple trunks or to provide redundancy.\n\nThis endpoint validates FQDN, domain, peer identity, and trunk type settings prior to trunk creation.\n\nValidating a trunk requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/premisePstn/trunks/actions/validate/invoke",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the trunk belongs."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "fqdnAddress", Flag: "fqdn-address", Type: "string"},
+		{Name: "fqdnDomain", Flag: "fqdn-domain", Type: "string"},
+		{Name: "fqdnPort", Flag: "fqdn-port", Type: "int64"},
+		{Name: "trunkType", Flag: "trunk-type", Type: "string"},
+		{Name: "isRestrictedToDedicatedInstance", Flag: "is-restricted-to-dedicated-instance", Type: "bool"},
+		{Name: "peerIdentity", Flag: "peer-identity", Type: "string"},
+	}},
 }
 
 // CallingGetTelephonyConfigPremisePstnDialPlansByDialPlanIdDialPatterns is "Read the List of Dial Patterns": GET /telephony/config/premisePstn/dialPlans/{dialPlanId}/dialPatterns.
@@ -3201,17 +4006,17 @@ var CallingPutTelephonyConfigLocationsByLocationIdCallCaptions = &Operation{
 
 // CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant is "Get My Personal Assistant": GET /telephony/config/people/me/settings/personalAssistant.
 var CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "get-my-personal-assistant",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "get-personal-assistant",
 	Summary:     "Get My Personal Assistant",
-	Description: "Retrieve user's own Personal Assistant details.\n\nPersonal Assistant is used to manage a user's incoming calls when they are away.\n\nRetrieving Personal Assistant details requires a user auth token with `spark:telephony_config_read` scope.",
+	Description: "Retrieve personal assistant settings for a person. The personal assistant feature allows users to configure an automated attendant that can handle incoming calls when they are unavailable, including presence-based routing and call transfer options.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
 }
 
 // CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant is "Modify My Personal Assistant": PUT /telephony/config/people/me/settings/personalAssistant.
 var CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "update-my-personal-assistant",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant", Area: "calling", Group: "call-settings-for-me", Command: "update-personal-assistant",
 	Summary:     "Modify My Personal Assistant",
-	Description: "Update user's own Personal Assistant details.\n\nPersonal Assistant is used to manage a user's incoming calls when they are away.\n\nUpdating Personal Assistant details requires a user auth token with the `spark:telephony_config_write` scope.",
+	Description: "Update personal assistant settings for a person. Allows configuring the personal assistant feature including enabling/disabling it, setting presence status, configuring call transfer options, and alerting preferences.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
@@ -3780,7 +4585,7 @@ var CallingDeleteTelephonyConfigPeopleMeSettingsCallBlockNumbersByPhoneNumberId 
 var CallingGetTelephonyConfigPeopleMeSettingsMonitoring = &Operation{
 	ID: "CallingGetTelephonyConfigPeopleMeSettingsMonitoring", Area: "calling", Group: "call-settings-for-me", Command: "get-my-monitoring",
 	Summary:     "Get My Monitoring Settings",
-	Description: "Retrieves the monitoring settings of the logged in person, which shows specified people, places, virtual lines or call park extensions that are being monitored.\n\nMonitors the line status which indicates if a person, place or virtual line is on a call and if a call has been parked on that extension.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Description: "Retrieves the monitoring settings for the authenticated person, which shows specified people, places, virtual lines or call park extensions that are being monitored.\n\nMonitors the line status which indicates if a person, place or virtual line is on a call and if a call has been parked on that extension.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/monitoring",
 }
 
@@ -3893,7 +4698,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFiltering = &Operation
 
 // CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById is "Get User Executive Call Filtering Criteria Settings": GET /telephony/config/people/me/settings/executive/callFiltering/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-user-executive-filtering-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-user-executive-filtering-criteria",
 	Summary:     "Get User Executive Call Filtering Criteria Settings",
 	Description: "Get executive call filtering criteria settings for the authenticated user.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/executive/callFiltering/criteria/{id}",
@@ -3904,7 +4709,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById 
 
 // CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById is "Modify User Executive Call Filtering Criteria Settings": PUT /telephony/config/people/me/settings/executive/callFiltering/criteria/{id}.
 var CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-user-executive-filtering-2",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-user-executive-filtering-criteria",
 	Summary:     "Modify User Executive Call Filtering Criteria Settings",
 	Description: "Update executive call filtering criteria settings for the authenticated user.\n\nExecutive Call Filtering Criteria in Webex allows you to modify detailed configuration for a specific filter rule. This includes updating schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/executive/callFiltering/criteria/{id}",
@@ -4027,7 +4832,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsBargeIn = &Operation{
 var CallingGetTelephonyConfigPeopleMeSettingsPriorityAlert = &Operation{
 	ID: "CallingGetTelephonyConfigPeopleMeSettingsPriorityAlert", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert",
 	Summary:     "Get Priority Alert Settings",
-	Description: "Get Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Description: "Get Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert",
 }
 
@@ -4046,7 +4851,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsPriorityAlert = &Operation{
 var CallingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria = &Operation{
 	ID: "CallingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria", Area: "calling", Group: "call-settings-for-me", Command: "create-priority-alert",
 	Summary:     "Add a Priority Alert Criteria",
-	Description: "Create a Priority Alert Criteria for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
+	Description: "Create a Priority Alert Criteria for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria",
 	Body: &Body{Fields: []BodyField{
 		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
@@ -4057,14 +4862,15 @@ var CallingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria = &Operation
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById is "Get Priority Alert Criteria Settings": GET /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-criteria",
 	Summary:     "Get Priority Alert Criteria Settings",
-	Description: "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Description: "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
 	Params: []Param{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
@@ -4075,7 +4881,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById = &Operat
 var CallingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById = &Operation{
 	ID: "CallingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-priority-alert",
 	Summary:     "Modify Settings for a Priority Alert Criteria",
-	Description: "Modify Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
+	Description: "Modify Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a distinctive ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
 	Params: []Param{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
@@ -4089,6 +4895,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById = &Operat
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
 }
 
@@ -4342,7 +5149,7 @@ var CallingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria = &Operati
 
 // CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById is "Get Selective Call Accept Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-criteria",
 	Summary:     "Get Selective Call Accept Criteria Settings for User",
 	Description: "Get Selective Call Accept Criteria Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
@@ -4545,7 +5352,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject = &Operation{
 
 // CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById is "Get Selective Call Reject Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-criteria",
 	Summary:     "Get Selective Call Reject Criteria Settings for User",
 	Description: "Get Selective Call Reject Criteria Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
@@ -4642,7 +5449,7 @@ var CallingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria = &Operatio
 
 // CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById is "Get Sequential Ring Criteria Settings for User": GET /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-criteria",
 	Summary:     "Get Sequential Ring Criteria Settings for User",
 	Description: "Get Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
@@ -4653,7 +5460,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Opera
 
 // CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById is "Modify Sequential Ring Criteria Settings for User": PUT /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
 var CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-2",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-criteria",
 	Summary:     "Modify Sequential Ring Criteria Settings for User",
 	Description: "Update Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
@@ -4683,666 +5490,6 @@ var CallingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById = &Op
 	},
 }
 
-// callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2 is "Get Priority Alert Settings": GET /telephony/config/people/me/settings/priorityAlert.
-var callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsPriorityAlert_2", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-2",
-	Summary:     "Get Priority Alert Settings",
-	Description: "Get Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2 is "Modify Priority Alert Settings for User": PUT /telephony/config/people/me/settings/priorityAlert.
-var callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsPriorityAlert_2", Area: "calling", Group: "call-settings-for-me", Command: "update-priority-alert-user-2",
-	Summary:     "Modify Priority Alert Settings for User",
-	Description: "Update Priority Alert Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2 is "Add a Priority Alert Criteria": POST /telephony/config/people/me/settings/priorityAlert/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-priority-alert-2",
-	Summary:     "Add a Priority Alert Criteria",
-	Description: "Create a Priority Alert Criteria for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 is "Get Priority Alert Criteria Settings": GET /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-priority-alert-2-2",
-	Summary:     "Get Priority Alert Criteria Settings",
-	Description: "Get Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 is "Modify Settings for a Priority Alert Criteria": PUT /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-priority-alert-2",
-	Summary:     "Modify Settings for a Priority Alert Criteria",
-	Description: "Modify Priority Alert Criteria Settings for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 is "Delete a Priority Alert Criteria": DELETE /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-priority-alert-2",
-	Summary:     "Delete a Priority Alert Criteria",
-	Description: "Delete a Priority Alert criteria for the authenticated user.\n\nPriority alert allows you to set up a unique ringtone based on predefined criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/priorityAlert/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the priority alert criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSchedules_2 is "Get User (and Location) Schedules": GET /telephony/config/people/me/schedules.
-var callingGetTelephonyConfigPeopleMeSchedules_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSchedules_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-schedules-2",
-	Summary:     "Get User (and Location) Schedules",
-	Description: "Get Schedules for Call Settings for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/schedules",
-}
-
-// callingPostTelephonyConfigPeopleMeSchedules_2 is "Add a User level Schedule for Call Settings": POST /telephony/config/people/me/schedules.
-var callingPostTelephonyConfigPeopleMeSchedules_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSchedules_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-schedule-2",
-	Summary:     "Add a User level Schedule for Call Settings",
-	Description: "Create a new Schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/schedules",
-	Body: &Body{Example: "{\n  \"type\": \"businessHours\",\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"MARCH\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"SATURDAY\",\n          \"week\": \"FOURTH\",\n          \"month\": \"JULY\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"JANUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"MONDAY\",\n          \"week\": \"THIRD\",\n          \"month\": \"MARCH\"\n        }\n      }\n    }\n  ]\n}"},
-}
-
-// callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 is "Get User Schedule": GET /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
-var callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-schedule-2",
-	Summary:     "Get User Schedule",
-	Description: "Get a Schedule details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve the schedule with the matching ID."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 is "Modify User Schedule": PUT /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
-var callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "update-user-schedule-2",
-	Summary:     "Modify User Schedule",
-	Description: "Modify a Schedule details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Update the schedule with the matching ID."},
-	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"newName\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<integer>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"newName\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<integer>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    }\n  ]\n}"},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 is "Delete a User Schedule": DELETE /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
-var callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-user-schedule-2",
-	Summary:     "Delete a User Schedule",
-	Description: "Delete a specific schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Delete the schedule with the matching ID."},
-	},
-}
-
-// callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2 is "Add an event for a User Schedule": POST /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events.
-var callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents_2", Area: "calling", Group: "call-settings-for-me", Command: "create-event-user-schedule-2",
-	Summary:     "Add an event for a User Schedule",
-	Description: "Create a new Event for for the authenticated user's specified schedule.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "add an event for the specified schedule ID."},
-	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<integer>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
-}
-
-// callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 is "Get User Schedule Event": GET /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
-var callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-schedule-event-2",
-	Summary:     "Get User Schedule Event",
-	Description: "Get a Schedule Event details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve the schedule with the matching ID."},
-		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Retrieve the event with the matching ID."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 is "Modify User Schedule Event": PUT /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
-var callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2", Area: "calling", Group: "call-settings-for-me", Command: "update-user-schedule-event-2",
-	Summary:     "Modify User Schedule Event",
-	Description: "Modify a Schedule event details for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Update an event for the specified schedule ID."},
-		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Update the event with the matching ID."},
-	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"newName\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<integer>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 is "Delete User a Schedule Event": DELETE /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
-var callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-user-schedule-event-2",
-	Summary:     "Delete User a Schedule Event",
-	Description: "Delete a specific schedule event for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Delete an event for the specified schedule ID."},
-		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Delete the event with the matching ID."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2 is "Get User's Location Level Schedule": GET /telephony/config/people/me/locations/schedules/{scheduleType}/{scheduleId}.
-var callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeLocationsSchedulesByScheduleTypeByScheduleId_2", Area: "calling", Group: "call-settings-for-me", Command: "get-user-location-schedule-2",
-	Summary:     "Get User's Location Level Schedule",
-	Description: "Get Location Schedule for Call Settings of the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/locations/schedules/{scheduleType}/{scheduleId}",
-	Params: []Param{
-		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule.\n * `businessHours` - Business hours schedule type.\n * `holidays` - Holidays schedule type.\n"},
-		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve the schedule with the matching ID."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsCallNotify_2 is "Get Call Notify Settings for User": GET /telephony/config/people/me/settings/callNotify.
-var callingGetTelephonyConfigPeopleMeSettingsCallNotify_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsCallNotify_2", Area: "calling", Group: "call-settings-for-me", Command: "get-notify-user-2",
-	Summary:     "Get Call Notify Settings for User",
-	Description: "Get Call Notify Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsCallNotify_2 is "Modify Call Notify Settings for User": PUT /telephony/config/people/me/settings/callNotify.
-var callingPutTelephonyConfigPeopleMeSettingsCallNotify_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsCallNotify_2", Area: "calling", Group: "call-settings-for-me", Command: "update-notify-user-2",
-	Summary:     "Modify Call Notify Settings for User",
-	Description: "Update Call Notify Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-		{Name: "emailAddress", Flag: "email-address", Type: "string"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2 is "Add a Call Notify Criteria": POST /telephony/config/people/me/settings/callNotify/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-notify-2",
-	Summary:     "Add a Call Notify Criteria",
-	Description: "Create a Call Notify Criteria for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 is "Get Call Notify Criteria Settings": GET /telephony/config/people/me/settings/callNotify/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-notify-2",
-	Summary:     "Get Call Notify Criteria Settings",
-	Description: "Get Call Notify Criteria Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This is helpful, when the user wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the call notify criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 is "Modify a Call Notify Criteria": PUT /telephony/config/people/me/settings/callNotify/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-notify-2",
-	Summary:     "Modify a Call Notify Criteria",
-	Description: "Modify Call Notify Criteria Settings for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc for a particular criteria.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the call notify criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 is "Delete a Call Notify Criteria": DELETE /telephony/config/people/me/settings/callNotify/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsCallNotifyCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-notify-2",
-	Summary:     "Delete a Call Notify Criteria",
-	Description: "Delete a Call Notify criteria for the authenticated user.\n\nCall Notify allows you to set up a unique ringtone based on predefined criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/callNotify/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the call notify criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2 is "Get Selective Call Accept Settings for User": GET /telephony/config/people/me/settings/selectiveAccept.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveAccept_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-2",
-	Summary:     "Get Selective Call Accept Settings for User",
-	Description: "Get Selective Call Accept Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2 is "Modify Selective Call Accept Settings for User": PUT /telephony/config/people/me/settings/selectiveAccept.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveAccept_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-accept-user-2",
-	Summary:     "Modify Selective Call Accept Settings for User",
-	Description: "Update Selective Call Accept Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2 is "Add User Selective Call Accept Criteria": POST /telephony/config/people/me/settings/selectiveAccept/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-selective-accept-2",
-	Summary:     "Add User Selective Call Accept Criteria",
-	Description: "Create a new Selective Call Accept Criteria for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "acceptEnabled", Flag: "accept-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 is "Get Selective Call Accept Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-accept-user-2-2",
-	Summary:     "Get Selective Call Accept Criteria Settings for User",
-	Description: "Get Selective Call Accept Criteria Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call accept criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 is "Modify a Selective Call Accept Criteria": PUT /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-accept-2",
-	Summary:     "Modify a Selective Call Accept Criteria",
-	Description: "Modify Selective Call Accept Criteria Settings for the authenticated user.\n\n\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call accept. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "acceptEnabled", Flag: "accept-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 is "Delete a Selective Call Accept Criteria": DELETE /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-selective-accept-2",
-	Summary:     "Delete a Selective Call Accept Criteria",
-	Description: "Delete a Selective Call Accept Criteria for the authenticated user.\n\n\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveAccept/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call accept criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2 is "Get Available Numbers for User's Location": GET /telephony/config/people/me/location/assignedNumbers.
-var callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeLocationAssignedNumbers_2", Area: "calling", Group: "call-settings-for-me", Command: "get-available-numbers-user-location-2",
-	Summary:     "Get Available Numbers for User's Location",
-	Description: "Get Available Numbers for User's Location.\n\nFetch all the numbers available in User's location.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/location/assignedNumbers",
-	Params: []Param{
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the maximum number of numbers in the response."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Specify the offset from the first result that you want to fetch."},
-		{Name: "name", In: InQuery, Flag: "name", Usage: "List numbers whose owner name contains this string."},
-		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "List numbers whose phoneNumber contains this string."},
-		{Name: "extension", In: InQuery, Flag: "extension", Usage: "List numbers whose extension contains this string."},
-		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort the list of numbers based on `lastName`, `dn`, `extension` either asc or desc."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2 is "Add a Selective Call Forwarding Criteria": POST /telephony/config/people/me/settings/selectiveForward/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSelectiveForwardCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-selective-forward-2",
-	Summary:     "Add a Selective Call Forwarding Criteria",
-	Description: "Create a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "forwardToPhoneNumber", Flag: "forward-to-phone-number", Type: "string"},
-		{Name: "destinationVoicemailEnabled", Flag: "destination-voicemail-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 is "Get Settings for a Selective Call Forwarding Criteria": GET /telephony/config/people/me/settings/selectiveForward/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-forward-2",
-	Summary:     "Get Settings for a Selective Call Forwarding Criteria",
-	Description: "Get settings for a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call forwarding criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 is "Modify Settings for a Selective Call Forwarding Criteria": PUT /telephony/config/people/me/settings/selectiveForward/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-forward-2",
-	Summary:     "Modify Settings for a Selective Call Forwarding Criteria",
-	Description: "Modify settings for a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective Call Forward allows you to define rules that automatically forward incoming calls based on specific criteria, such as the caller’s phone number, caller identity, and the time and day the call is received.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call forwarding criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "forwardToPhoneNumber", Flag: "forward-to-phone-number", Type: "string"},
-		{Name: "destinationVoicemailEnabled", Flag: "destination-voicemail-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 is "Delete a Selective Call Forwarding Criteria": DELETE /telephony/config/people/me/settings/selectiveForward/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSelectiveForwardCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-selective-forward-2",
-	Summary:     "Delete a Selective Call Forwarding Criteria",
-	Description: "Delete a Selective Call Forwarding Criteria for the authenticated user.\n\nSelective call forwarding allows you to define rules that automatically forward incoming calls based on specific criteria. This API removes a specific criteria rule by its unique identifier.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call forwarding criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2 is "Get Selective Call Forward Settings for User": GET /telephony/config/people/me/settings/selectiveForward.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveForward_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-forward-user-2",
-	Summary:     "Get Selective Call Forward Settings for User",
-	Description: "Get Selective Call Forward Settings for the authenticated user.\n\nSelective Call Forward allows you to create customized rules to forward specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2 is "Modify Selective Call Forward Settings for User": PUT /telephony/config/people/me/settings/selectiveForward.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveForward_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-forward-user-2",
-	Summary:     "Modify Selective Call Forward Settings for User",
-	Description: "Update the Selective Call Forward Settings for the authenticated user.\n\nSelective Call Accept allows you to create customized rules to accept specific calls for users based on the phone number, identity, and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveForward",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-		{Name: "defaultPhoneNumberToForward", Flag: "default-phone-number-to-forward", Type: "string"},
-		{Name: "ringReminderEnabled", Flag: "ring-reminder-enabled", Type: "bool"},
-		{Name: "destinationVoicemailEnabled", Flag: "destination-voicemail-enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2 is "Get Selective Call Reject Settings for User": GET /telephony/config/people/me/settings/selectiveReject.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveReject_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-2",
-	Summary:     "Get Selective Call Reject Settings for User",
-	Description: "Get Selective Call Reject Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2 is "Modify Selective Call Reject Settings for User": PUT /telephony/config/people/me/settings/selectiveReject.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveReject_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-reject-user-2",
-	Summary:     "Modify Selective Call Reject Settings for User",
-	Description: "Update Selective Call Reject Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2 is "Add User Selective Call Reject Criteria": POST /telephony/config/people/me/settings/selectiveReject/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-selective-reject-2",
-	Summary:     "Add User Selective Call Reject Criteria",
-	Description: "Create a new Selective Call Reject Criteria for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "rejectEnabled", Flag: "reject-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 is "Get Anonymous Call Rejection Settings for User": GET /telephony/config/people/me/settings/anonymousCallReject.
-var callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject_2", Area: "calling", Group: "call-settings-for-me", Command: "get-anonymous-rejection-user-2",
-	Summary:     "Get Anonymous Call Rejection Settings for User",
-	Description: "Get Anonymous Call Rejection Settings for the authenticated user.\n\nAnonymous Call Rejection allows you to reject calls from anonymous callers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/anonymousCallReject",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 is "Modify Anonymous Call Rejection Settings for User": PUT /telephony/config/people/me/settings/anonymousCallReject.
-var callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject_2", Area: "calling", Group: "call-settings-for-me", Command: "update-anonymous-rejection-user-2",
-	Summary:     "Modify Anonymous Call Rejection Settings for User",
-	Description: "Update Anonymous Call Rejection Settings for the authenticated user.\n\nAnonymous Call Rejection allows you to reject calls from anonymous callers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/anonymousCallReject",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 is "Get Selective Call Reject Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-selective-reject-user-2-2",
-	Summary:     "Get Selective Call Reject Criteria Settings for User",
-	Description: "Get Selective Call Reject Criteria Settings for the authenticated user.\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call reject criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 is "Modify a Selective Call Reject Criteria": PUT /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-selective-reject-2",
-	Summary:     "Modify a Selective Call Reject Criteria",
-	Description: "Modify Selective Call Reject Criteria Settings for the authenticated user.\n\n\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call reject. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "rejectEnabled", Flag: "reject-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 is "Delete a Selective Call Reject Criteria": DELETE /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-selective-reject-2",
-	Summary:     "Delete a Selective Call Reject Criteria",
-	Description: "Delete a Selective Call Reject Criteria for the authenticated user.\n\n\n\nSelective Call Reject allows you to create customized rules to reject specific calls for users based on the phone number,identity and the time or day of the call.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectiveReject/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the selective call reject criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2 is "Get Call Waiting Settings for User": GET /telephony/config/people/me/settings/callWaiting.
-var callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsCallWaiting_2", Area: "calling", Group: "call-settings-for-me", Command: "get-waiting-user-2",
-	Summary:     "Get Call Waiting Settings for User",
-	Description: "Get Call Waiting Settings for the authenticated user.\n\nCall Waiting allows a user to receive multiple calls simultaneously. When the user is on an active call, they can receive an incoming call and switch between the two calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/callWaiting",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2 is "Modify Call Waiting Settings for User": PUT /telephony/config/people/me/settings/callWaiting.
-var callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsCallWaiting_2", Area: "calling", Group: "call-settings-for-me", Command: "update-waiting-user-2",
-	Summary:     "Modify Call Waiting Settings for User",
-	Description: "Update Call Waiting Settings for the authenticated user.\n\nCall Waiting allows a user to receive multiple calls simultaneously. When the user is on an active call, they can receive an incoming call and switch between the two calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callWaiting",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2 is "Get Sequential Ring Settings for User": GET /telephony/config/people/me/settings/sequentialRing.
-var callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSequentialRing_2", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-2",
-	Summary:     "Get Sequential Ring Settings for User",
-	Description: "Get Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2 is "Modify Sequential Ring Settings for User": PUT /telephony/config/people/me/settings/sequentialRing.
-var callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSequentialRing_2", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-2",
-	Summary:     "Modify Sequential Ring Settings for User",
-	Description: "Update Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing",
-	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"ringBaseLocationFirstEnabled\": \"<boolean>\",\n  \"baseLocationNumberOfRings\": \"<integer>\",\n  \"continueIfBaseLocationIsBusyEnabled\": \"<boolean>\",\n  \"callsToVoicemailEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    {\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"phoneNumber\": \"<string>\"\n    },\n    {\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  ]\n}"},
-}
-
-// callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2 is "Add User Sequential Ring Criteria": POST /telephony/config/people/me/settings/sequentialRing/criteria.
-var callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2 = &Operation{
-	ID: "callingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria_2", Area: "calling", Group: "call-settings-for-me", Command: "create-user-sequential-ring-2",
-	Summary:     "Add User Sequential Ring Criteria",
-	Description: "Create a new Sequential Ring Criteria for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria",
-	Body: &Body{Fields: []BodyField{
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-	}},
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 is "Get Sequential Ring Criteria Settings for User": GET /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
-var callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "get-sequential-ring-user-2-2",
-	Summary:     "Get Sequential Ring Criteria Settings for User",
-	Description: "Get Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the sequential ring criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 is "Modify Sequential Ring Criteria Settings for User": PUT /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
-var callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "update-sequential-ring-user-2-2",
-	Summary:     "Modify Sequential Ring Criteria Settings for User",
-	Description: "Update Sequential Ring Criteria Settings for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the sequential ring criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
-		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
-		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
-		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
-		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
-		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
-		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
-		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
-	}},
-}
-
-// callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 is "Delete Sequential Ring Criteria": DELETE /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
-var callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2 = &Operation{
-	ID: "callingDeleteTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById_2", Area: "calling", Group: "call-settings-for-me", Command: "delete-sequential-ring-2",
-	Summary:     "Delete Sequential Ring Criteria",
-	Description: "Delete a Sequential Ring Criteria for the authenticated user.\n\nSequential Ring criteria defines rules for when sequential ring should activate based on the caller and schedule.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing/criteria/{id}",
-	Params: []Param{
-		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "The `id` parameter specifies the unique identifier for the sequential ring criteria. Example: `Y2lzY29zcGFyazovL3VzL0NSSVRFUklBL1oxNzU0MzgzODQzNTA5NzY`."},
-	},
-}
-
 // CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing is "Retrieve My Simultaneous Ring Settings": GET /telephony/config/people/me/settings/simultaneousRing.
 var CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing = &Operation{
 	ID: "CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRing", Area: "calling", Group: "call-settings-for-me", Command: "get-my-simultaneous-ring",
@@ -5362,7 +5509,7 @@ var CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRing = &Operation{
 
 // CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById is "Retrieve My Simultaneous Ring Criteria": GET /telephony/config/people/me/settings/simultaneousRing/criteria/{id}.
 var CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-my-simultaneous-ring-2",
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "get-my-simultaneous-ring-criteria",
 	Summary:     "Retrieve My Simultaneous Ring Criteria",
 	Description: "Retrieve simultaneous ring criteria settings for the authenticated user.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nRetrieving criteria requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/simultaneousRing/criteria/{id}",
@@ -5373,7 +5520,7 @@ var CallingGetTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById = &Ope
 
 // CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById is "Modify My Simultaneous Ring Criteria": PUT /telephony/config/people/me/settings/simultaneousRing/criteria/{id}.
 var CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-my-simultaneous-ring-2",
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsSimultaneousRingCriteriaById", Area: "calling", Group: "call-settings-for-me", Command: "update-my-simultaneous-ring-criteria",
 	Summary:     "Modify My Simultaneous Ring Criteria",
 	Description: "Modify simultaneous ring criteria settings for the authenticated user.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying criteria requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/simultaneousRing/criteria/{id}",
@@ -5427,31 +5574,6 @@ var CallingGetTelephonyConfigPeopleMeSettingsGuestCallingNumbers = &Operation{
 	Summary:     "Retrieve My Guest Calling Numbers",
 	Description: "Retrieve available guest calling numbers for the authenticated user.\n\nThis API returns a list of phone numbers that can be used for guest calling purposes.\n\nRetrieving guest calling numbers requires a user auth token with a scope of `spark:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/guestCalling/numbers",
-}
-
-// callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2 is "Get Personal Assistant Settings": GET /telephony/config/people/me/settings/personalAssistant.
-var callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2 = &Operation{
-	ID: "callingGetTelephonyConfigPeopleMeSettingsPersonalAssistant_2", Area: "calling", Group: "call-settings-for-me", Command: "get-personal-assistant",
-	Summary:     "Get Personal Assistant Settings",
-	Description: "Retrieve personal assistant settings for a person. The personal assistant feature allows users to configure an automated attendant that can handle incoming calls when they are unavailable, including presence-based routing and call transfer options.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
-}
-
-// callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2 is "Update Personal Assistant Settings": PUT /telephony/config/people/me/settings/personalAssistant.
-var callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2 = &Operation{
-	ID: "callingPutTelephonyConfigPeopleMeSettingsPersonalAssistant_2", Area: "calling", Group: "call-settings-for-me", Command: "update-personal-assistant",
-	Summary:     "Update Personal Assistant Settings",
-	Description: "Update personal assistant settings for a person. Allows configuring the personal assistant feature including enabling/disabling it, setting presence status, configuring call transfer options, and alerting preferences.\n\nPersonal Assistant is a feature of Webex Calling that helps manage incoming calls based on the user's availability status.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/personalAssistant",
-	Body: &Body{Fields: []BodyField{
-		{Name: "enabled", Flag: "enabled", Type: "bool"},
-		{Name: "presence", Flag: "presence", Type: "string"},
-		{Name: "untilDateTime", Flag: "until-date-time", Type: "string"},
-		{Name: "transferEnabled", Flag: "transfer-enabled", Type: "bool"},
-		{Name: "transferNumber", Flag: "transfer-number", Type: "string"},
-		{Name: "alerting", Flag: "alerting", Type: "string"},
-		{Name: "alertMeFirstNumberOfRings", Flag: "alert-me-first-number-of-rings", Type: "int64"},
-	}},
 }
 
 // CallingGetTelephonyConfigPeopleMeVoicemailRules is "Get Person's Voicemail Rules": GET /telephony/config/people/me/voicemail/rules.
@@ -5510,6 +5632,83 @@ var CallingGetTelephonyConfigPeopleMeSettingsHotelingAvailableHosts = &Operation
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "hosts", OmitEmpty: true},
 }
 
+// CallingGetTelephonyConfigPeopleMeOrganizationSchedulesByScheduleTypeByScheduleId is "Get an Organization Schedule for the User": GET /telephony/config/people/me/organization/schedules/{scheduleType}/{scheduleId}.
+var CallingGetTelephonyConfigPeopleMeOrganizationSchedulesByScheduleTypeByScheduleId = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleMeOrganizationSchedulesByScheduleTypeByScheduleId", Area: "calling", Group: "call-settings-for-me", Command: "get-org-schedule-user",
+	Summary:     "Get an Organization Schedule for the User",
+	Description: "Retrieves an organization schedule and its events for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/organization/schedules/{scheduleType}/{scheduleId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Schedule category to retrieve."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Hydra-encoded identifier of the organization schedule."},
+	},
+}
+
+// CallingGetTelephonyConfigPeopleMeSettingsSpeedDials is "Get Speed Dials": GET /telephony/config/people/me/settings/speedDials.
+var CallingGetTelephonyConfigPeopleMeSettingsSpeedDials = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSpeedDials", Area: "calling", Group: "call-settings-for-me", Command: "get-speed-dials",
+	Summary:     "Get Speed Dials",
+	Description: "Get the Speed Dials settings for the authenticated user. This API returns all configured speed dials (no pagination).\n\nSpeed Dials allow Webex Calling users to quickly dial frequently contacted people, places, or virtual lines by assigning them to dedicated keys on their desk phones or soft clients.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/speedDials",
+}
+
+// CallingPutTelephonyConfigPeopleMeSettingsSpeedDials is "Modify Speed Dials": PUT /telephony/config/people/me/settings/speedDials.
+var CallingPutTelephonyConfigPeopleMeSettingsSpeedDials = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleMeSettingsSpeedDials", Area: "calling", Group: "call-settings-for-me", Command: "update-speed-dials",
+	Summary:     "Modify Speed Dials",
+	Description: "Modify the Speed Dials settings for the authenticated user. This is a replacement list for speed dials.\n\nSpeed Dials allow Webex Calling users to quickly dial frequently contacted people, places, or virtual lines by assigning them to dedicated keys on their desk phones or soft clients.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/speedDials",
+	Body: &Body{Example: "{\n  \"speedDials\": [\n    {\n      \"id\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"lineKeyLabel\": \"<string>\"\n    }\n  ]\n}"},
+}
+
+// CallingGetTelephonyConfigPeopleMeSettingsSpeedDialsAvailableMembers is "Get Speed Dial Available Members": GET /telephony/config/people/me/settings/speedDials/availableMembers.
+var CallingGetTelephonyConfigPeopleMeSettingsSpeedDialsAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsSpeedDialsAvailableMembers", Area: "calling", Group: "call-settings-for-me", Command: "get-speed-dial-available-members",
+	Summary:     "Get Speed Dial Available Members",
+	Description: "Get the available members which can be configured as Speed Dials for the authenticated user.\n\nSpeed Dials allow Webex Calling users to quickly dial frequently contacted people, places, or virtual lines by assigning them to dedicated keys on their desk phones or soft clients.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/speedDials/availableMembers",
+	Params: []Param{
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of objects returned to this maximum count."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of matching objects."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Return the members list available in this location."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search (Contains) based on first name and last name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number and extension."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort by first name (`firstName`) or last name (`lastName`). Sort directions asc or desc.\n * `asc` - Sort in ascending order.\n * `desc` - Sort in descending order.\n"},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleMeOrganizationLocations is "Get Location List for My Organization": GET /telephony/config/people/me/organization/locations.
+var CallingGetTelephonyConfigPeopleMeOrganizationLocations = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleMeOrganizationLocations", Area: "calling", Group: "call-settings-for-me", Command: "get-location-list-my-org",
+	Summary:     "Get Location List for My Organization",
+	Description: "Get the list of locations for the authenticated person's organization.\n\nLocations are used to organize Webex Calling resources such as people, workspaces, and features within an organization. Each location can have its own settings and configurations for calling services.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/organization/locations",
+	Params: []Param{
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Number of records per page."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of matching objects."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search (Contains) based on location name. Multiple values are logically OR-ed."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort by location name (`name`). Sort directions asc or desc.\n * `asc` - Sort in ascending order.\n * `desc` - Sort in descending order.\n"},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "locations", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleMeOrganizationLargeOrgStatus is "Get Large Organization Status": GET /telephony/config/people/me/organization/largeOrgStatus.
+var CallingGetTelephonyConfigPeopleMeOrganizationLargeOrgStatus = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleMeOrganizationLargeOrgStatus", Area: "calling", Group: "call-settings-for-me", Command: "get-large-org-status",
+	Summary:     "Get Large Organization Status",
+	Description: "Get whether the authenticated person's organization is considered as a large organization.\n\nLarge organization status is used to determine how certain Webex Calling features behave, such as pagination limits and search capabilities, to optimize performance for organizations with many people.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/organization/largeOrgStatus",
+}
+
+// CallingGetTelephonyConfigPeopleMeSettingsContactCenterExtensions is "Read the Contact Center Extensions": GET /telephony/config/people/me/settings/contactCenterExtensions.
+var CallingGetTelephonyConfigPeopleMeSettingsContactCenterExtensions = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleMeSettingsContactCenterExtensions", Area: "calling", Group: "call-settings-for-me", Command: "get-contact-center-extensions",
+	Summary:     "Read the Contact Center Extensions",
+	Description: "Retrieves the Contact Center phone number, extension, virtual numbers, endpoints, and endpoints registration status associated with the authenticated user. This API returns all primary and secondary endpoints, the hot desk guest profiles currently hosted on the agent's own devices, if any, and registration status of those endpoints. Only virtual line extensions hosted exclusively on the agent's devices and the registration status of those virtual line endpoints will be retrieved. Any virtual lines shared with devices not owned by the current user will be excluded.\n\n A Webex Calling Contact Center extension is a calling extension assigned to a user or device within the Webex Contact Center for internal dialing.\n\nThis API requires a user auth token with a scope of spark:telephony_config_read.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/me/settings/contactCenterExtensions",
+}
+
 // CallingGetTelephonyConfigAnnouncementLanguages is "Read the List of Announcement Languages": GET /telephony/config/announcementLanguages.
 var CallingGetTelephonyConfigAnnouncementLanguages = &Operation{
 	ID: "CallingGetTelephonyConfigAnnouncementLanguages", Area: "calling", Group: "calling-service", Command: "list-announcement-languages",
@@ -5547,6 +5746,7 @@ var CallingPutTelephonyConfigVoicemailSettings = &Operation{
 		{Name: "numberOfDaysForMessageExpiry", Flag: "number-of-days-for-message-expiry", Type: "int64"},
 		{Name: "strictDeletionEnabled", Flag: "strict-deletion-enabled", Type: "bool"},
 		{Name: "voiceMessageForwardingEnabled", Flag: "voice-message-forwarding-enabled", Type: "bool"},
+		{Name: "voicePortalAccessVMDepositEnabled", Flag: "voice-portal-access-vmdeposit-enabled", Type: "bool"},
 	}},
 }
 
@@ -5768,6 +5968,316 @@ var CallingPostTelephonyConferenceResume = &Operation{
 	Summary:     "Resume",
 	Description: "Resumes the held conference host.  There is no request body.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/resume",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdBargeIn is "Barge In by Member ID": POST /telephony/conference/members/{memberId}/bargeIn.
+var CallingPostTelephonyConferenceMembersByMemberIdBargeIn = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdBargeIn", Area: "calling", Group: "conference-controls", Command: "barge-member-id",
+	Summary:     "Barge In by Member ID",
+	Description: "Transition the member's conference type to barge-in mode. This allows the supervisor to join the conference as a full participant where all parties can hear the supervisor.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/bargeIn",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdSilentMonitor is "Silent Monitor by Member ID": POST /telephony/conference/members/{memberId}/silentMonitor.
+var CallingPostTelephonyConferenceMembersByMemberIdSilentMonitor = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdSilentMonitor", Area: "calling", Group: "conference-controls", Command: "silent-monitor-member-id",
+	Summary:     "Silent Monitor by Member ID",
+	Description: "Transition the member's conference type to silent monitoring mode. This allows the supervisor to listen to the conference without being heard by the other participants.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/silentMonitor",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdSupervisorCoach is "Supervisor Coach by Member ID": POST /telephony/conference/members/{memberId}/supervisorCoach.
+var CallingPostTelephonyConferenceMembersByMemberIdSupervisorCoach = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdSupervisorCoach", Area: "calling", Group: "conference-controls", Command: "supervisor-coach-member-id",
+	Summary:     "Supervisor Coach by Member ID",
+	Description: "Transition the member's conference type to supervisor coaching mode. This allows the supervisor to coach the agent in a one-way audio session where only the agent can hear the supervisor.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/supervisorCoach",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingGetTelephonyConferenceMembersByMemberIdConference is "Get Conference Details by Member ID": GET /telephony/conference/members/{memberId}/conference.
+var CallingGetTelephonyConferenceMembersByMemberIdConference = &Operation{
+	ID: "CallingGetTelephonyConferenceMembersByMemberIdConference", Area: "calling", Group: "conference-controls", Command: "get-member-id",
+	Summary:     "Get Conference Details by Member ID",
+	Description: "Get the details of the conference.  An empty JSON object body is returned if there is no conference.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/conference",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdConference is "Start Conference by Member ID": POST /telephony/conference/members/{memberId}/conference.
+var CallingPostTelephonyConferenceMembersByMemberIdConference = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdConference", Area: "calling", Group: "conference-controls", Command: "start-member-id",
+	Summary:     "Start Conference by Member ID",
+	Description: "Join the user's calls into a conference.  A minimum of two call IDs are required. Each call ID identifies an existing call between the user\nand a participant to be added to the conference.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/conference",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callIds", Flag: "call-ids", Type: "[]string"},
+	}},
+}
+
+// CallingDeleteTelephonyConferenceMembersByMemberIdConference is "Release Conference by Member ID": DELETE /telephony/conference/members/{memberId}/conference.
+var CallingDeleteTelephonyConferenceMembersByMemberIdConference = &Operation{
+	ID: "CallingDeleteTelephonyConferenceMembersByMemberIdConference", Area: "calling", Group: "conference-controls", Command: "release-member-id",
+	Summary:     "Release Conference by Member ID",
+	Description: "Release the conference (the host and all participants). Note that for a 3WC (three-way call) the [Transfer API](/docs/api/v1/call-controls/transfer) can be used to perform an attended transfer so that the participants remain connected.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/conference",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdAddParticipant is "Add Participant by Member ID": POST /telephony/conference/members/{memberId}/addParticipant.
+var CallingPostTelephonyConferenceMembersByMemberIdAddParticipant = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdAddParticipant", Area: "calling", Group: "conference-controls", Command: "create-participant-member-id",
+	Summary:     "Add Participant by Member ID",
+	Description: "Adds a participant to an existing conference.  The request body contains the participant's call ID.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/addParticipant",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdMute is "Mute by Member ID": POST /telephony/conference/members/{memberId}/mute.
+var CallingPostTelephonyConferenceMembersByMemberIdMute = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdMute", Area: "calling", Group: "conference-controls", Command: "mute-member-id",
+	Summary:     "Mute by Member ID",
+	Description: "Mutes the host or a participant. Mutes the host when no request body is provided (i.e. media stream from the host will not be transmitted to the conference).  Mutes a participant when the request body contains the participant's call ID (i.e. media stream from the participant will not be transmitted to the conference).",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/mute",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdUnmute is "Unmute by Member ID": POST /telephony/conference/members/{memberId}/unmute.
+var CallingPostTelephonyConferenceMembersByMemberIdUnmute = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdUnmute", Area: "calling", Group: "conference-controls", Command: "unmute-member-id",
+	Summary:     "Unmute by Member ID",
+	Description: "Unmutes the host or a participant. Unmutes the host when no request body is provided (i.e. media stream from the host will be transmitted to the conference).  Unmutes a participant when the request body contains the participant's call ID (i.e. media stream from the participant will be transmitted to the conference).",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/unmute",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdDeafen is "Deafen Participant by Member ID": POST /telephony/conference/members/{memberId}/deafen.
+var CallingPostTelephonyConferenceMembersByMemberIdDeafen = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdDeafen", Area: "calling", Group: "conference-controls", Command: "deafen-participant-member-id",
+	Summary:     "Deafen Participant by Member ID",
+	Description: "Deafens a participant (i.e. media stream will not be transmitted to the participant).\nThe request body contains the call ID of the participant to deafen",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/deafen",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdUndeafen is "Undeafen Participant by Member ID": POST /telephony/conference/members/{memberId}/undeafen.
+var CallingPostTelephonyConferenceMembersByMemberIdUndeafen = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdUndeafen", Area: "calling", Group: "conference-controls", Command: "undeafen-participant-member-id",
+	Summary:     "Undeafen Participant by Member ID",
+	Description: "Undeafens a participant (i.e. resume transmitting the conference media stream to the participant). \nThe request body contains the call ID of the participant to undeafen.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/undeafen",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdHold is "Hold by Member ID": POST /telephony/conference/members/{memberId}/hold.
+var CallingPostTelephonyConferenceMembersByMemberIdHold = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdHold", Area: "calling", Group: "conference-controls", Command: "hold-member-id",
+	Summary:     "Hold by Member ID",
+	Description: "Hold the conference host.  There is no request body.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/hold",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersByMemberIdResume is "Resume by Member ID": POST /telephony/conference/members/{memberId}/resume.
+var CallingPostTelephonyConferenceMembersByMemberIdResume = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersByMemberIdResume", Area: "calling", Group: "conference-controls", Command: "resume-member-id",
+	Summary:     "Resume by Member ID",
+	Description: "Resumes the held conference host.  There is no request body.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/{memberId}/resume",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersMeBargeIn is "Barge In": POST /telephony/conference/members/me/bargeIn.
+var CallingPostTelephonyConferenceMembersMeBargeIn = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeBargeIn", Area: "calling", Group: "conference-controls", Command: "barge",
+	Summary:     "Barge In",
+	Description: "Transition the user's conference type to barge-in mode. This allows the supervisor to join the conference as a full participant where all parties can hear the supervisor.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/bargeIn",
+}
+
+// CallingPostTelephonyConferenceMembersMeSilentMonitor is "Silent Monitor": POST /telephony/conference/members/me/silentMonitor.
+var CallingPostTelephonyConferenceMembersMeSilentMonitor = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeSilentMonitor", Area: "calling", Group: "conference-controls", Command: "silent-monitor",
+	Summary:     "Silent Monitor",
+	Description: "Transition the user's conference type to silent monitoring mode. This allows the supervisor to listen to the conference without being heard by the other participants.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/silentMonitor",
+}
+
+// CallingPostTelephonyConferenceMembersMeSupervisorCoach is "Supervisor Coach": POST /telephony/conference/members/me/supervisorCoach.
+var CallingPostTelephonyConferenceMembersMeSupervisorCoach = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeSupervisorCoach", Area: "calling", Group: "conference-controls", Command: "supervisor-coach",
+	Summary:     "Supervisor Coach",
+	Description: "Transition the user's conference type to supervisor coaching mode. This allows the supervisor to coach the agent in a one-way audio session where only the agent can hear the supervisor.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/supervisorCoach",
+}
+
+// CallingGetTelephonyConferenceMembersMeConference is "Get Conference Details": GET /telephony/conference/members/me/conference.
+var CallingGetTelephonyConferenceMembersMeConference = &Operation{
+	ID: "CallingGetTelephonyConferenceMembersMeConference", Area: "calling", Group: "conference-controls", Command: "get-me",
+	Summary:     "Get Conference Details",
+	Description: "Get the details of the conference.  An empty JSON object body is returned if there is no conference.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/conference/members/me/conference",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersMeConference is "Start Conference": POST /telephony/conference/members/me/conference.
+var CallingPostTelephonyConferenceMembersMeConference = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeConference", Area: "calling", Group: "conference-controls", Command: "start-me",
+	Summary:     "Start Conference",
+	Description: "Join the user's calls into a conference.  A minimum of two call IDs are required. Each call ID identifies an existing call between the user\nand a participant to be added to the conference.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/conference",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callIds", Flag: "call-ids", Type: "[]string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingDeleteTelephonyConferenceMembersMeConference is "Release Conference": DELETE /telephony/conference/members/me/conference.
+var CallingDeleteTelephonyConferenceMembersMeConference = &Operation{
+	ID: "CallingDeleteTelephonyConferenceMembersMeConference", Area: "calling", Group: "conference-controls", Command: "release-me",
+	Summary:     "Release Conference",
+	Description: "Release the conference (the host and all participants). Note that for a 3WC (three-way call) the [Transfer API](/docs/api/v1/call-controls/transfer) can be used to perform an attended transfer so that the participants remain connected.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/conference/members/me/conference",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersMeAddParticipant is "Add Participant": POST /telephony/conference/members/me/addParticipant.
+var CallingPostTelephonyConferenceMembersMeAddParticipant = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeAddParticipant", Area: "calling", Group: "conference-controls", Command: "create-participant-me",
+	Summary:     "Add Participant",
+	Description: "Adds a participant to an existing conference.  The request body contains the participant's call ID.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/addParticipant",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersMeMute is "Mute": POST /telephony/conference/members/me/mute.
+var CallingPostTelephonyConferenceMembersMeMute = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeMute", Area: "calling", Group: "conference-controls", Command: "mute-me",
+	Summary:     "Mute",
+	Description: "Mutes the host or a participant. Mutes the host when no request body is provided (i.e. media stream from the host will not be transmitted to the conference).  Mutes a participant when the request body contains the participant's call ID (i.e. media stream from the participant will not be transmitted to the conference).",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/mute",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersMeUnmute is "Unmute": POST /telephony/conference/members/me/unmute.
+var CallingPostTelephonyConferenceMembersMeUnmute = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeUnmute", Area: "calling", Group: "conference-controls", Command: "unmute-me",
+	Summary:     "Unmute",
+	Description: "Unmutes the host or a participant. Unmutes the host when no request body is provided (i.e. media stream from the host will be transmitted to the conference).  Unmutes a participant when the request body contains the participant's call ID (i.e. media stream from the participant will be transmitted to the conference).",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/unmute",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersMeDeafen is "Deafen Participant": POST /telephony/conference/members/me/deafen.
+var CallingPostTelephonyConferenceMembersMeDeafen = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeDeafen", Area: "calling", Group: "conference-controls", Command: "deafen-participant-me",
+	Summary:     "Deafen Participant",
+	Description: "Deafens a participant (i.e. media stream will not be transmitted to the participant).\nThe request body contains the call ID of the participant to deafen",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/deafen",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersMeUndeafen is "Undeafen Participant": POST /telephony/conference/members/me/undeafen.
+var CallingPostTelephonyConferenceMembersMeUndeafen = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeUndeafen", Area: "calling", Group: "conference-controls", Command: "undeafen-participant-me",
+	Summary:     "Undeafen Participant",
+	Description: "Undeafens a participant (i.e. resume transmitting the conference media stream to the participant). \nThe request body contains the call ID of the participant to undeafen.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/undeafen",
+	Body: &Body{Fields: []BodyField{
+		{Name: "callId", Flag: "call-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConferenceMembersMeHold is "Hold": POST /telephony/conference/members/me/hold.
+var CallingPostTelephonyConferenceMembersMeHold = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeHold", Area: "calling", Group: "conference-controls", Command: "hold-me",
+	Summary:     "Hold",
+	Description: "Hold the conference host.  There is no request body.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/hold",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
+	},
+}
+
+// CallingPostTelephonyConferenceMembersMeResume is "Resume": POST /telephony/conference/members/me/resume.
+var CallingPostTelephonyConferenceMembersMeResume = &Operation{
+	ID: "CallingPostTelephonyConferenceMembersMeResume", Area: "calling", Group: "conference-controls", Command: "resume-me",
+	Summary:     "Resume",
+	Description: "Resumes the held conference host.  There is no request body.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/conference/members/me/resume",
 	Params: []Param{
 		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
 	},
@@ -6244,7 +6754,7 @@ var CallingGetTelephonyConfigDevicesDectsSupportedDevices = &Operation{
 	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\n<div><Callout type=\"warning\">The REST path for this API has changed to [GET /telephony/config/devices/dectNetworks/supportedDevices{?orgId}]. The use of this old REST path is deprecated and will be decommissioned on October 10, 2024. Please start using it for all future projects.</Callout></div>\n\nGet DECT device type list with base stations and line ports supported count. This is a static list.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/dects/supportedDevices",
 	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The ID of the organization for which to retrieve the supported DECT device type list."},
 	},
 }
 
@@ -6255,7 +6765,7 @@ var CallingGetTelephonyConfigDevicesDectNetworksSupportedDevices = &Operation{
 	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nGet DECT device type list with base stations and line ports supported count. This is a static list.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/dectNetworks/supportedDevices",
 	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The ID of the organization for which to retrieve the supported DECT device type list."},
 	},
 }
 
@@ -6329,7 +6839,7 @@ var CallingGetTelephonyConfigJobsDevicesCallDeviceSettingsByJobIdErrors = &Opera
 var CallingGetTelephonyConfigDevicesByDeviceIdLayout = &Operation{
 	ID: "CallingGetTelephonyConfigDevicesByDeviceIdLayout", Area: "calling", Group: "device-call", Command: "get-layout-id",
 	Summary:     "Get Device Layout by Device ID",
-	Description: "Get layout information of a device by device ID in an organization.\n\nDevice layout customizes a user’s programmable line keys (PLK) on the phone and any attached Key Expansion Modules (KEM) with the existing configured line members and the user’s monitoring list.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Get layout information of a device by device ID in an organization.\n\nDevice layout customizes a user’s programmable line keys (PLK) on the phone and any attached Key Expansion Modules (KEM) with the existing configured line members and the user’s monitoring list.\n\n**Note:** When `layoutMode` is DEFAULT, the response includes only `layoutMode` and `userReorderEnabled`. The `lineKeys` field is omitted as the device uses system-assigned default line-key assignments. When `layoutMode` is CUSTOM, the response includes the `lineKeys` array with the custom line-key configuration.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/layout",
 	Params: []Param{
 		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Get device layout for this device ID."},
@@ -6341,7 +6851,7 @@ var CallingGetTelephonyConfigDevicesByDeviceIdLayout = &Operation{
 var CallingPutTelephonyConfigDevicesByDeviceIdLayout = &Operation{
 	ID: "CallingPutTelephonyConfigDevicesByDeviceIdLayout", Area: "calling", Group: "device-call", Command: "update-layout-id",
 	Summary:     "Modify Device Layout by Device ID",
-	Description: "Modify the layout of a device by device ID in an organization.\n\nDevice layout customizes a user’s programmable line keys (PLK) on the phone and any attached Key Expansion Modules (KEM) with the existing configured line members and the user’s monitoring list.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Modify the layout of a device by device ID in an organization.\n\nDevice layout customizes a user’s programmable line keys (PLK) on the phone and any attached Key Expansion Modules (KEM) with the existing configured line members and the user’s monitoring list.\n\n**Note:** When setting `layoutMode` to DEFAULT, do not include the `lineKeys` field in the request body. The device will use system-assigned default line-key assignments. When setting `layoutMode` to CUSTOM, you must include the `lineKeys` array to specify the custom line-key configuration.\n\nThis API requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/layout",
 	Params: []Param{
 		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Modify device layout for this device ID."},
@@ -6541,20 +7051,6 @@ var CallingGetTelephonyConfigDevicesAvailableMembersCount = &Operation{
 	},
 }
 
-// callingGetTelephonyConfigSupportedDevices_2 is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
-var callingGetTelephonyConfigSupportedDevices_2 = &Operation{
-	ID: "callingGetTelephonyConfigSupportedDevices_2", Area: "calling", Group: "device-call", Command: "list-supported-2",
-	Summary:     "Read the List of Supported Devices",
-	Description: "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/supportedDevices",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List supported devices for an organization."},
-		{Name: "allowConfigureLayoutEnabled", In: InQuery, Flag: "allow-configure-layout-enabled", Usage: "List supported devices that allow the user to configure the layout."},
-		{Name: "type", In: InQuery, Flag: "type", Usage: "List supported devices of a specific type. To excluded device types from a request or query, add `type=not:DEVICE_TYPE`. For example, `type=not:MPP`."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "devices", OmitEmpty: true},
-}
-
 // CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema is "Get Validation Schema": GET /telephony/config/devices/dynamicSettings/validationSchema.
 var CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema = &Operation{
 	ID: "CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema", Area: "calling", Group: "device-call", Command: "get-validation-schema",
@@ -6571,7 +7067,7 @@ var CallingGetTelephonyConfigDevicesDynamicSettingsValidationSchema = &Operation
 var CallingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups = &Operation{
 	ID: "CallingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups", Area: "calling", Group: "device-call", Command: "get-settings-groups",
 	Summary:     "Get Settings Groups",
-	Description: "This API returns the `settingsGroups` that define the structure and association of tags for dynamic device settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure dynamic device settings.",
+	Description: "This API returns the `settingsGroups` that define the structure and association of tags for device dynamic settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure device dynamic settings.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/dynamicSettings/settingsGroups",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Settings groups for devices in this organization."},
@@ -6588,7 +7084,7 @@ var CallingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvok
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List of device dynamic settings in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "(Required) The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
+		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "tags", Flag: "tags", Type: "[]string"},
@@ -6602,9 +7098,9 @@ var CallingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsAc
 	Description: "Retrieve dynamic settings for specific device tags at the specified location level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations for a specific location.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke",
 	Params: []Param{
-		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "(Required) Unique identifier for the `location`."},
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the `location`."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier for the `organization` to which this location belongs."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "(Required) The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
+		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "tags", Flag: "tags", Type: "[]string"},
@@ -6618,7 +7114,7 @@ var CallingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSet
 	Description: "Retrieve settings for a specified device.\n\nThis API retrieves device settings based on the specified `tags`; if the `tags` field is empty or missing, all settings for the device are returned.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke",
 	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "(Required) Device for which to retrieve settings."},
+		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to retrieve settings."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the `device` belongs."},
 	},
 	Body: &Body{Fields: []BodyField{
@@ -6628,12 +7124,12 @@ var CallingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSet
 
 // CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings is "Update specified settings for the device.": PUT /telephony/config/devices/{deviceId}/dynamicSettings.
 var CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
-	ID: "CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings", Area: "calling", Group: "device-call", Command: "update-specified-settings",
+	ID: "CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings", Area: "calling", Group: "device-call", Command: "update-dynamic-settings",
 	Summary:     "Update specified settings for the device.",
 	Description: "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/dynamicSettings",
 	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "(Required) Device for which to update settings."},
+		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to update settings."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the device belongs."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
@@ -6641,146 +7137,8 @@ var CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
 
 // CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings is "Updates dynamic Device Settings Across Organization Or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
 var CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
-	ID: "CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "calling", Group: "device-call", Command: "updates-dynamic-settings-across-org-location",
+	ID: "CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "calling", Group: "device-call", Command: "update-dynamic-settings-across-org-location",
 	Summary:     "Updates dynamic Device Settings Across Organization Or Location",
-	Description: "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply update dynamic device settings for all the devices under this organization."},
-	},
-	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"familyOrModelDisplayName\": \"<string>\",\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"locationId\": \"<string>\"\n}"},
-}
-
-// CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings is "List dynamic device Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
-var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
-	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-jobs",
-	Summary:     "List dynamic device Settings Jobs",
-	Description: "List dynamic device settings jobs.\n\nLists all the jobs for job type `dynamicdevicesettings` for the given organization in order of most recent one to oldest one irrespective of its status.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve list of dynamic device settings jobs for this organization."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of jobs. Default is 0."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of jobs returned to this maximum count. Default is 2000."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
-}
-
-// CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId is "Get Device Dynamic Settings Job Status": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}.
-var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId = &Operation{
-	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId", Area: "calling", Group: "device-call", Command: "get-dynamic-settings-job-status",
-	Summary:     "Get Device Dynamic Settings Job Status",
-	Description: "Get dynamic device settings job status.\n\nProvides details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}",
-	Params: []Param{
-		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "(Required) Retrieve job details for this `jobId`."},
-	},
-}
-
-// CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors is "List Dynamic Device Settings Job Errors": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors.
-var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors = &Operation{
-	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-job-errors",
-	Summary:     "List Dynamic Device Settings Job Errors",
-	Description: "List Update dynamic device settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors",
-	Params: []Param{
-		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "(Required) Retrieve job details for this `jobId`."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve the status of job for this organization."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Specifies the offset from the first result that you want to fetch. Default is 0."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000"},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
-}
-
-// callingGetTelephonyConfigSupportedDevices_3 is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
-var callingGetTelephonyConfigSupportedDevices_3 = &Operation{
-	ID: "callingGetTelephonyConfigSupportedDevices_3", Area: "calling", Group: "device-call", Command: "list-supported-3",
-	Summary:     "Read the List of Supported Devices",
-	Description: "Gets the list of supported devices for an organization.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/supportedDevices",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List supported devices for an organization."},
-		{Name: "allowConfigureLayoutEnabled", In: InQuery, Flag: "allow-configure-layout-enabled", Usage: "List supported devices that allow the user to configure the layout."},
-		{Name: "type", In: InQuery, Flag: "type", Usage: "List supported devices of a specific type. To excluded device types from a request or query, add `type=not:DEVICE_TYPE`. For example, `type=not:MPP`."},
-	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "devices", OmitEmpty: true},
-}
-
-// callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2 is "Get Settings Groups": GET /telephony/config/devices/dynamicSettings/settingsGroups.
-var callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2 = &Operation{
-	ID: "callingGetTelephonyConfigDevicesDynamicSettingsSettingsGroups_2", Area: "calling", Group: "device-call", Command: "get-settings-groups-2",
-	Summary:     "Get Settings Groups",
-	Description: "This API returns the `settingsGroups` that define the structure and association of tags for device dynamic settings.\n\n The `settingsGroups` are used to organize the tags into logical groups, making it easier to manage and configure device dynamic settings.",
-	Method:      "GET", Host: HostWebex, Path: "/telephony/config/devices/dynamicSettings/settingsGroups",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Settings groups for devices in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "Device family or model display name to filter the `settingsGroups`."},
-		{Name: "includeSettingsType", In: InQuery, Flag: "include-settings-type", Usage: "To show groups or tabs or both. Query param is case insensitive. Default is `ALL`."},
-	},
-}
-
-// callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2 is "Get Customer Device Dynamic Settings": POST /telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke.
-var callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "callingPostTelephonyConfigListsDevicesDynamicSettingsActionsGetSettingsInvoke_2", Area: "calling", Group: "device-call", Command: "get-customer-dynamic-settings-2",
-	Summary:     "Get Customer Device Dynamic Settings",
-	Description: "Retrieve dynamic settings for specific device tags at customer level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List of device dynamic settings in this organization."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2 is "Get Location Device Dynamic Settings": POST /telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke.
-var callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "callingPostTelephonyConfigListsLocationsByLocationIdDevicesDynamicSettingsActionsGetSettingsInvoke_2", Area: "calling", Group: "device-call", Command: "get-location-dynamic-settings-2",
-	Summary:     "Get Location Device Dynamic Settings",
-	Description: "Retrieve dynamic settings for specific device tags at the specified location level, allowing filters by `familyOrModelDisplayName` and `tag` identifier.\n\nThis API lets you request the values of multiple `Device Settings` at once by specifying a list of `familyOrModelDisplayName` and tag combinations for a specific location.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/locations/{locationId}/devices/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the `location`."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier for the `organization` to which this location belongs."},
-		{Name: "familyOrModelDisplayName", In: InQuery, Flag: "family-or-model-display-name", Usage: "The family or model name for the device. If no tag is specified, all tags related to `familyOrModelDisplayName` are returned."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2 is "Get Device Dynamic Settings": POST /telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke.
-var callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2 = &Operation{
-	ID: "callingPostTelephonyConfigListsDevicesByDeviceIdDynamicSettingsActionsGetSettingsInvoke_2", Area: "calling", Group: "device-call", Command: "get-dynamic-settings-2",
-	Summary:     "Get Device Dynamic Settings",
-	Description: "Retrieve settings for a specified device.\n\nThis API retrieves device settings based on the specified `tags`; if the `tags` field is empty or missing, all settings for the device are returned.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "POST", Host: HostWebex, Path: "/telephony/config/lists/devices/{deviceId}/dynamicSettings/actions/getSettings/invoke",
-	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to retrieve settings."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the `device` belongs."},
-	},
-	Body: &Body{Fields: []BodyField{
-		{Name: "tags", Flag: "tags", Type: "[]string"},
-	}},
-}
-
-// callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2 is "Update Device Dynamic Settings": PUT /telephony/config/devices/{deviceId}/dynamicSettings.
-var callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2 = &Operation{
-	ID: "callingPutTelephonyConfigDevicesByDeviceIdDynamicSettings_2", Area: "calling", Group: "device-call", Command: "update-dynamic-settings",
-	Summary:     "Update Device Dynamic Settings",
-	Description: "Modify dynamic settings for a specified device.\n\nThis API updates device settings based on the specified `tags`. If the `tags` field is empty, the request has no effect.\n\nThis requires a full, device, or read-only administrator auth token with a scope of `spark-admin:telephony_config_write`.",
-	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/devices/{deviceId}/dynamicSettings",
-	Params: []Param{
-		{Name: "deviceId", In: InPath, Flag: "device-id", Required: true, Usage: "Device for which to update settings."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the device belongs."},
-	},
-	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"DELETE\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
-}
-
-// callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 is "Update Device Dynamic Settings Across Organization or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
-var callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
-	ID: "callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2", Area: "calling", Group: "device-call", Command: "update-dynamic-settings-across-org-location",
-	Summary:     "Update Device Dynamic Settings Across Organization or Location",
 	Description: "Creates a job to update device settings at location or organization level.\n\nThe job runs asynchronously and persistently, applying the requested settings in bulk to all relevant devices, which may belong to multiple families as specified in the request. If a `locationId` is provided, only devices in that location are affected.\n\nA unique job ID is returned to track status and errors.\n\nOnly one job can run per customer per organization at a time. Additionally, this job cannot run in parallel with other device jobs such as [Call device settings](/docs/api/v1/device-call-settings/change-device-settings-across-organization-or-location-job) and [Rebuild Phones](/docs/api/v1/device-call-settings/rebuild-phones-configuration).\n\nRunning a job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
 	Params: []Param{
@@ -6789,10 +7147,10 @@ var callingPostTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"familyOrModelDisplayName\": \"<string>\",\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"locationId\": \"<string>\"\n}"},
 }
 
-// callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 is "List Device Dynamic Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
-var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
-	ID: "callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-jobs-2",
-	Summary:     "List Device Dynamic Settings Jobs",
+// CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings is "List dynamic device Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
+var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
+	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-jobs",
+	Summary:     "List dynamic device Settings Jobs",
 	Description: "List device dynamic settings jobs.\n\nLists all the jobs for job type `dynamicdevicesettings` for the given organization in order of most recent one to oldest one irrespective of its status.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings",
 	Params: []Param{
@@ -6803,9 +7161,9 @@ var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettings_2 = &Operation{
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
 }
 
-// callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 is "Get Device Dynamic Settings Job Status": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}.
-var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 = &Operation{
-	ID: "callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2", Area: "calling", Group: "device-call", Command: "get-dynamic-settings-job-status-2",
+// CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId is "Get Device Dynamic Settings Job Status": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}.
+var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId = &Operation{
+	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId", Area: "calling", Group: "device-call", Command: "get-dynamic-settings-job-status",
 	Summary:     "Get Device Dynamic Settings Job Status",
 	Description: "Get device dynamic settings job status.\n\nProvides details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}",
@@ -6814,10 +7172,10 @@ var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobId_2 = &Operat
 	},
 }
 
-// callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2 is "List Device Dynamic Settings Job Errors": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors.
-var callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2 = &Operation{
-	ID: "callingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors_2", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-job-errors-2",
-	Summary:     "List Device Dynamic Settings Job Errors",
+// CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors is "List Dynamic Device Settings Job Errors": GET /telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors.
+var CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors = &Operation{
+	ID: "CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettingsByJobIdErrors", Area: "calling", Group: "device-call", Command: "list-dynamic-settings-job-errors",
+	Summary:     "List Dynamic Device Settings Job Errors",
 	Description: "List Update device dynamic settings job errors.\n\nLists all error details of the job with `jobId` of `jobType` `dynamicdevicesettings`.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/devices/dynamicDeviceSettings/{jobId}/errors",
 	Params: []Param{
@@ -7094,7 +7452,7 @@ var CallingPostTelephonyConfigLocationsByLocationIdRedSkyBuilding = &Operation{
 var CallingPutTelephonyConfigLocationsByLocationIdRedSkyBuilding = &Operation{
 	ID: "CallingPutTelephonyConfigLocationsByLocationIdRedSkyBuilding", Area: "calling", Group: "emergency-services", Command: "update-redsky-building-address-location",
 	Summary:     "Update a RedSky Building Address for a Location",
-	Description: "Update a RedSky building address for a specified location.\n\nThe Enhanced Emergency (E911) Service for Webex Calling provides dynamic location support and a network that routes emergency calls to Public Safety Answering Points (PSAP) around the US, its territories, and Canada. E911 services are provided in conjunction with a RedSky account.\n\nUpdating a building address requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Update a RedSky building address for a specified location. This endpoint is intended for use by online customers who have a single location setup.\n\nThe Enhanced Emergency (E911) Service for Webex Calling provides dynamic location support and a network that routes emergency calls to Public Safety Answering Points (PSAP) around the US, its territories, and Canada. E911 services are provided in conjunction with a RedSky account.\n\nUpdating a building address requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/redSky/building",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Update the building address for this location."},
@@ -7269,10 +7627,10 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdEmergencyCallbackNumberD
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdEmergencyCallbackNumber = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdEmergencyCallbackNumber", Area: "calling", Group: "emergency-services", Command: "get-vline-callback-settings",
 	Summary:     "Get the Virtual Line's Emergency Callback settings",
-	Description: "Retrieves the emergency callback number settings for a specific virtual line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines for Webex Calling users.\n\nRetrieving the dependencies requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve the emergency callback number settings for a specific virtual line.\n\nA virtual line is a capability in Webex Calling that allows administrators to configure multiple lines for Webex Calling users.\n\nRetrieving these settings requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/emergencyCallbackNumber",
 	Params: []Param{
-		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
+		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "The unique identifier for the virtual line."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List virtual lines for this organization."},
 	},
 }
@@ -7470,7 +7828,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncement
 
 // CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId is "Fetch details of a binary announcement greeting at location level": GET /telephony/config/locations/{locationId}/announcements/{announcementId}.
 var CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId = &Operation{
-	ID: "CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId", Area: "calling", Group: "announcement-repository", Command: "get-binary-greeting-2",
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementId", Area: "calling", Group: "announcement-repository", Command: "get-binary-greeting-location",
 	Summary:     "Fetch details of a binary announcement greeting at location level",
 	Description: "Fetch details of a binary announcement greeting by its ID at a location level.\n\nAn admin can upload a file at a location level. This file will be uploaded to the announcement repository.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/announcements/{announcementId}",
@@ -7524,12 +7882,61 @@ var CallingGetTelephonyConfigTextToSpeechByTtsId = &Operation{
 var CallingGetTelephonyConfigTextToSpeechVoices = &Operation{
 	ID: "CallingGetTelephonyConfigTextToSpeechVoices", Area: "calling", Group: "announcement-repository", Command: "list-text-to-speech-voices",
 	Summary:     "List Text-to-Speech Voices",
-	Description: "Fetch a list of available text-to-speech voices. Use the returned voice ID in the generation request.\n\nText-to-speech (TTS) efficiently generates prompts, greetings, and announcements by converting written text into synthesized audio using the specified voice. The generated audio functions like a recorded WAV file, eliminating the need for manual recording.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Fetch a list of available text-to-speech voices. Use the returned voice ID and language code in the generation request.\n\nText-to-speech (TTS) efficiently generates prompts, greetings, and announcements by converting written text into synthesized audio using the specified voice. The generated audio functions like a recorded WAV file, eliminating the need for manual recording.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/textToSpeech/voices",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List text-to-speech voices supported for this organization."},
+		{Name: "languageCode", In: InQuery, Flag: "language-code", Usage: "Language code used to filter the available text-to-speech voices. Use the Read the List of Announcement Languages API to retrieve supported language codes. If not specified, the default language code is `en_us`."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "voices", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigAnnouncementsByAnnouncementIdFileUri is "Get Announcement File URI": GET /telephony/config/announcements/{announcementId}/fileUri.
+var CallingGetTelephonyConfigAnnouncementsByAnnouncementIdFileUri = &Operation{
+	ID: "CallingGetTelephonyConfigAnnouncementsByAnnouncementIdFileUri", Area: "calling", Group: "announcement-repository", Command: "get-file-uri",
+	Summary:     "Get Announcement File URI",
+	Description: "Retrieve the `fileUri` for an existing binary announcement greeting at the organization level. Use the returned `fileUri` with the Get Media Download URL API to get URLs for downloading the announcement media file.\n\nThis API is part of the Announcement Repository with Media URLs feature, which optimizes the media file upload process by enabling direct S3 uploads and adds the ability to preview existing announcement audio files.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/announcements/{announcementId}/fileUri",
+	Params: []Param{
+		{Name: "announcementId", In: InPath, Flag: "announcement-id", Required: true, Usage: "Unique identifier of an announcement."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Get announcement fileUri in this organization."},
+	},
+}
+
+// CallingPostTelephonyConfigAnnouncementsUploadUrlsActionsGenerateInvoke is "Generate Upload URL": POST /telephony/config/announcements/uploadUrls/actions/generate/invoke.
+var CallingPostTelephonyConfigAnnouncementsUploadUrlsActionsGenerateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigAnnouncementsUploadUrlsActionsGenerateInvoke", Area: "calling", Group: "announcement-repository", Command: "generate-upload-url",
+	Summary:     "Generate Upload URL",
+	Description: "Generate a pre-signed S3 upload URL, KMS encryption key for uploading an announcement media file. And file URI to create announcement using the media file.\n\nTo encrypt and upload the announcement media file:\n\n1. Download the KMS key - Use the Webex Node.js SDK and provide `kmsKeyUri` to download the key from KMS.\n\n2. Encrypt media file - Use the jose library to encrypt the raw media file with the downloaded key.\n\n3. Upload the encrypted media file - Send a `PUT` request with encrypted media file to the `preSignedUrl`. The request must include following headers:\n\n- `x-amz-meta-contenttype`: The media MIME type, for example: `audio/wav`\n\n- `x-amz-meta-kmskeyuri`: The returned `kmsKeyUri`, for example: `kms://kms-cisco.wbx2.com/keys/b56642f3-d597-420c-8a55-41aaa8c5b6e7`\n\n- `x-amz-tagging`: `tmp=true`\n\nThis API is part of the Announcement Repository with Media URLs feature, which optimizes the media file upload process by enabling direct S3 uploads and adds the ability to preview existing announcement audio files.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/announcements/uploadUrls/actions/generate/invoke",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Generate the upload URL for this organization."},
+	},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementIdFileUri is "Get Location Announcement File URI": GET /telephony/config/locations/{locationId}/announcements/{announcementId}/fileUri.
+var CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementIdFileUri = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAnnouncementsByAnnouncementIdFileUri", Area: "calling", Group: "announcement-repository", Command: "get-location-file-uri",
+	Summary:     "Get Location Announcement File URI",
+	Description: "Retrieve the `fileUri` for an existing binary announcement greeting at the location level. Use the returned `fileUri` with the Get Media Download URL API to get URLs for downloading the announcement media file.\n\nThis API is part of the Announcement Repository with Media URLs feature, which optimizes the media file upload process by enabling direct S3 uploads and adds the ability to preview existing announcement audio files.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/announcements/{announcementId}/fileUri",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier of a location where an announcement is stored."},
+		{Name: "announcementId", In: InPath, Flag: "announcement-id", Required: true, Usage: "Unique identifier of an announcement."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Get announcement fileUri for location in this organization."},
+	},
+}
+
+// CallingGetTelephonyConfigMediaUrlsByS3Path is "Get Media Download URL": GET /telephony/config/media/urls/{s3Path}.
+var CallingGetTelephonyConfigMediaUrlsByS3Path = &Operation{
+	ID: "CallingGetTelephonyConfigMediaUrlsByS3Path", Area: "calling", Group: "announcement-repository", Command: "get-media-download-url",
+	Summary:     "Get Media Download URL",
+	Description: "Retrieve a pre-signed S3 download URL and KMS encryption key for a previously uploaded announcement media file identified by its S3 path.\n\nTo preview the announcement media file:\n\n1. Download the KMS key - Use the Webex Node.js SDK and provide `kmsKeyUri` to download the key from KMS.\n\n2. Download the encrypted media file - The encrypted media file content is stored in cloud and can be retrieved using `preSignedUrl`.\n\n3. Decrypt the media content - Use the jose library to decrypt the content downloaded from `preSignedUrl` using the downloaded key.\n\nThis API is part of the Announcement Repository with Media URLs feature, which optimizes the media file upload process and adds the ability to preview existing announcement audio files by generating pre-signed S3 download URLs.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/media/urls/{s3Path}",
+	Params: []Param{
+		{Name: "s3Path", In: InPath, Flag: "s3-path", Required: true, Slashes: true, Usage: "The storage path of the announcement media file. Use the value after `/media/urls/` in the `fileUri` returned by the Get Announcement File URI or Get Location Announcement File URI API. For example, if `fileUri` is `cmf://customers/bf01164f-ed87-44d9-bc41-f63f26fb9663/media/urls/tmp/af01164f-ed87-44d9-bc41-f63f26fb8663`, then `s3Path` is `tmp/af01164f-ed87-44d9-bc41-f63f26fb8663`."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve the media download URL for this organization."},
+	},
 }
 
 // CallingGetTelephonyConfigAutoAttendants is "Read the List of Auto Attendants": GET /telephony/config/autoAttendants.
@@ -7558,7 +7965,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Retrieve an auto attendant details in this location."},
 		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Retrieve the auto attendant with the matching ID."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve auto attendant details from this organization."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve the auto attendant details from this organization."},
 	},
 }
 
@@ -7762,7 +8169,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttenda
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Delete an announcement for a auto attendant in this location."},
 		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Delete an announcement for the auto attendant with this identifier."},
-		{Name: "fileName", In: InPath, Flag: "file-name", Required: true},
+		{Name: "fileName", In: InPath, Flag: "file-name", Required: true, Usage: "Name of the announcement file to delete."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Delete auto attendant announcement from this organization."},
 	},
 }
@@ -7779,6 +8186,127 @@ var CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve announcement files for a auto attendant from this organization."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "announcements", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail is "Read Voicemail Settings for an Auto Attendant": GET /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail.
+var CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail", Area: "calling", Group: "auto-attendant", Command: "get-voicemail",
+	Summary:     "Read Voicemail Settings for an Auto Attendant",
+	Description: "Read Voicemail Settings for an Auto Attendant.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving an auto attendant's voicemail settings requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique Identifier of the Location."},
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique Identifier of the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve voicemail settings for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail is "Configure Voicemail Settings for an Auto Attendant": PUT /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail.
+var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemail", Area: "calling", Group: "auto-attendant", Command: "update-voicemail",
+	Summary:     "Configure Voicemail Settings for an Auto Attendant",
+	Description: "Configure Voicemail Settings for an Auto Attendant.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nConfiguring an auto attendant's voicemail settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique Identifier of the Location."},
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique Identifier of the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail settings for this organization."},
+	},
+	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"greeting\": {\n    \"type\": \"DEFAULT\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigAutoAttendantsByAutoAttendantIdVoicemailAvailableMembers is "Read Available Members for an Auto Attendant Voicemail": GET /telephony/config/autoAttendants/{autoAttendantId}/voicemail/availableMembers.
+var CallingGetTelephonyConfigAutoAttendantsByAutoAttendantIdVoicemailAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigAutoAttendantsByAutoAttendantIdVoicemailAvailableMembers", Area: "calling", Group: "auto-attendant", Command: "get-available-members-voicemail",
+	Summary:     "Read Available Members for an Auto Attendant Voicemail",
+	Description: "Read Available Members for an Auto Attendant Voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving available members for an auto attendant's voicemail requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/autoAttendants/{autoAttendantId}/voicemail/availableMembers",
+	Params: []Param{
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique identifier for the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. Only required when the admin operates on behalf of a different organization."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000, maximum is 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset from the first result. For example, start=0 returns the first page of results, start=2000 returns the second page if max is 2000."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search (Contains) based on member name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number."},
+		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Search (Contains) based on extension."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Unique identifier for the location."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers is "Retrieve Members for an Auto Attendant Voicemail": GET /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/members.
+var CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers", Area: "calling", Group: "auto-attendant", Command: "get-members-voicemail",
+	Summary:     "Retrieve Members for an Auto Attendant Voicemail",
+	Description: "Retrieve the list of members assigned to auto attendant voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving members for an auto attendant's voicemail requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/members",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique identifier for the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve voicemail members for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers is "Configure Members for an Auto Attendant Voicemail": PUT /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/members.
+var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailMembers", Area: "calling", Group: "auto-attendant", Command: "update-members-voicemail",
+	Summary:     "Configure Members for an Auto Attendant Voicemail",
+	Description: "Configure Members for an Auto Attendant Voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nConfiguring members for an auto attendant's voicemail requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/members",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique identifier for the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail members for this organization."},
+	},
+	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailPasscode is "Reset Voicemail Passcode for an Auto Attendant": PUT /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/passcode.
+var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailPasscode = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailPasscode", Area: "calling", Group: "auto-attendant", Command: "reset-voicemail-passcode",
+	Summary:     "Reset Voicemail Passcode for an Auto Attendant",
+	Description: "Reset Voicemail Passcode for an Auto Attendant.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nResetting an auto attendant's voicemail passcode requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/passcode",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique identifier for the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Reset voicemail passcode for this organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "passcode", Flag: "passcode", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailActionsUploadNoAnswerGreetingInvoke is "Upload the Voicemail No Answer Greeting for an Auto Attendant": POST /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/actions/uploadNoAnswerGreeting/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailActionsUploadNoAnswerGreetingInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailActionsUploadNoAnswerGreetingInvoke", Area: "calling", Group: "auto-attendant", Command: "upload-voicemail-no-answer-greeting",
+	Summary:     "Upload the Voicemail No Answer Greeting for an Auto Attendant",
+	Description: "Upload the Voicemail No Answer Greeting for an Auto Attendant.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nYour request will need to be a `multipart/form-data` request rather than JSON, using the `audio/wav` Content-Type.\n\nUploading an auto attendant's voicemail no answer greeting requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/actions/uploadNoAnswerGreeting/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "autoAttendantId", In: InPath, Flag: "auto-attendant-id", Required: true, Usage: "Unique identifier for the Auto Attendant."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Upload voicemail greeting for this organization."},
+	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the greeting, a .wav file"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsFaxMessageAvailableNumbers is "Read Auto Attendant Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/autoAttendants/faxMessage/availableNumbers.
+var CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsFaxMessageAvailableNumbers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsFaxMessageAvailableNumbers", Area: "calling", Group: "auto-attendant", Command: "get-fax-available-numbers",
+	Summary:     "Read Auto Attendant Fax Message Available Phone Numbers",
+	Description: "Read Auto Attendant Fax Message Available Phone Numbers.\n\nList the standard and service PSTN numbers that are available to be assigned as an auto attendant's FAX message phone number. These numbers are associated with the location specified in the request URL, can be active or inactive, and are unassigned.\n\nThe available numbers APIs help identify candidate numbers and their owning entities to simplify the assignment or association of these numbers to members or features.\n\nRetrieving this list requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/autoAttendants/faxMessage/availableNumbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. Only required when the admin operates on behalf of a different organization."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000, maximum is 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset from the first result. For example, start=0 returns the first page of results, start=2000 returns the second page if max is 2000."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdCallParks is "Read the List of Call Parks": GET /telephony/config/locations/{locationId}/callParks.
@@ -7889,7 +8417,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdCallParksAvailableRecallHuntGr
 
 // CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings is "Get Call Park Settings": GET /telephony/config/locations/{locationId}/callParks/settings.
 var CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation{
-	ID: "CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "get-2",
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "get-settings",
 	Summary:     "Get Call Park Settings",
 	Description: "Retrieve Call Park Settings from call parks for a given location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nRetrieving settings from call parks requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callParks/settings",
@@ -7901,7 +8429,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation
 
 // CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings is "Update Call Park settings": PUT /telephony/config/locations/{locationId}/callParks/settings.
 var CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation{
-	ID: "CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "update-2",
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings", Area: "calling", Group: "call-park", Command: "update-settings",
 	Summary:     "Update Call Park settings",
 	Description: "Update Call Park settings for the designated location.\n\nCall Park allows call recipients to place a call on hold so that it can be retrieved from another device.\n\nUpdating call park settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callParks/settings",
@@ -8105,6 +8633,7 @@ var CallingGetTelephonyConfigQueues = &Operation{
 		{Name: "departmentId", In: InQuery, Flag: "department-id", Usage: "Returns only call queues matching the given department ID."},
 		{Name: "departmentName", In: InQuery, Flag: "department-name", Usage: "Returns only call queues matching the given department name."},
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Returns only the list of call queues with Customer Assist license when `true`, otherwise returns the list of Customer Experience Basic call queues."},
+		{Name: "digitalInboxEnabled", In: InQuery, Flag: "digital-inbox-enabled", Usage: "Returns only the list of call queues with digital inbox enabled when `true`, or disabled when `false`. This query parameter is only valid when `hasCxEssentials` is `true`."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "queues", OmitEmpty: true},
 }
@@ -8187,7 +8716,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdAnnouncement
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Delete an announcement for a call queue in this location."},
 		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Delete an announcement for the call queue with this identifier."},
-		{Name: "fileName", In: InPath, Flag: "file-name", Required: true},
+		{Name: "fileName", In: InPath, Flag: "file-name", Required: true, Usage: "Name of the announcement file to delete."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Delete call queue announcement from this organization."},
 	},
 }
@@ -8361,7 +8890,7 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdForcedForward =
 var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls = &Operation{
 	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls", Area: "calling", Group: "call-queue", Command: "get-stranded",
 	Summary:     "Get Details for a Call Queue Stranded Calls",
-	Description: "Allow admin to view default/configured Stranded Calls settings.\n\nStranded-All agents logoff Policy: If the last agent staffing a queue “unjoins” the queue or signs out, then all calls in the queue become stranded.\nStranded-Unavailable Policy: This policy allows for the configuration of the processing of calls that are in a staffed queue when all agents are unavailable.\n\nRetrieving call queue Stranded Calls details requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Allow admin to view default/configured Stranded Calls settings, including whether the stranded calls queue policy will be triggered when all agents are unreachable.\n\nStranded-All agents logoff Policy: If the last agent staffing a queue “unjoins” the queue or signs out, then all calls in the queue become stranded.\nStranded-Unavailable Policy: This policy allows for the configuration of the processing of calls that are in a staffed queue when all agents are unavailable.\n\nRetrieving call queue Stranded Calls details requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/strandedCalls",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Retrieve settings for a call queue in this location."},
@@ -8374,7 +8903,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls =
 var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls = &Operation{
 	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls", Area: "calling", Group: "call-queue", Command: "update-stranded-service",
 	Summary:     "Update a Call Queue Stranded Calls Service",
-	Description: "Update the designated Call Stranded Calls Service.\n\nAllow admin to modify configured Stranded Calls settings.\n\nUpdating a call queue stranded calls requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Update the designated Call Stranded Calls Service.\n\nAllow admin to modify configured Stranded Calls settings, including whether the stranded calls queue policy will be triggered when all agents are unreachable.\n\nUpdating a call queue stranded calls requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/strandedCalls",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location in which this call queue exists."},
@@ -8490,7 +9019,7 @@ var CallingPostTelephonyConfigSupervisors = &Operation{
 var CallingDeleteTelephonyConfigSupervisors = &Operation{
 	ID: "CallingDeleteTelephonyConfigSupervisors", Area: "calling", Group: "call-queue", Command: "delete-bulk-supervisors",
 	Summary:     "Delete Bulk Supervisors",
-	Description: "Deletes supervisors in bulk from an organization.\n\nSupervisors are users who manage agents and who perform functions including monitoring, coaching, and more.\n\nRequires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Delete the Call Queue or Customer Assist supervisors for an organization. Once you remove the supervisor, assigned agents will lose their supervisor assignments.\n\nSupervisors are users who manage agents and who perform functions including monitoring, coaching, and more.\n\nRequires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/supervisors",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Delete supervisors in bulk for this organization."},
@@ -8498,6 +9027,7 @@ var CallingDeleteTelephonyConfigSupervisors = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "supervisorIds", Flag: "supervisor-ids", Type: "[]string"},
 		{Name: "deleteAll", Flag: "delete-all", Type: "bool"},
+		{Name: "hasCxEssentials", Flag: "has-cx-essentials", Type: "bool"},
 	}},
 }
 
@@ -8623,7 +9153,7 @@ var CallingGetTelephonyConfigQueuesAgentsById = &Operation{
 var CallingPutTelephonyConfigQueuesAgentsByIdSettings = &Operation{
 	ID: "CallingPutTelephonyConfigQueuesAgentsByIdSettings", Area: "calling", Group: "call-queue", Command: "update-agent-settings-one-more-customer-assist",
 	Summary:     "Update an Agent's Settings of One or More Call Queues with Customer Assist",
-	Description: "Modify an agent's call queue settings for an organization.\n\nCalls from the call queue are routed to agents based on configuration. \nAn agent can be assigned to one or more call queues and can be managed by supervisors.\n\nThis operation requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Modify an agent's call queue settings for an organization.\n\nCalls from the call queue are routed to agents based on configuration. \nAn agent can be assigned to one or more call queues and can be managed by supervisors.\n\nThis operation requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nThe `agentACDState`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/queues/agents/{id}/settings",
 	Params: []Param{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Identifier of the agent to be updated."},
@@ -8650,12 +9180,337 @@ var CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwarding
 // CallingGetTelephonyConfigAnnouncementsPlaylistsByPlayListIdUsage is "Get Playlist Usage": GET /telephony/config/announcements/playlists/{playListId}/usage.
 var CallingGetTelephonyConfigAnnouncementsPlaylistsByPlayListIdUsage = &Operation{
 	ID: "CallingGetTelephonyConfigAnnouncementsPlaylistsByPlayListIdUsage", Area: "calling", Group: "call-queue", Command: "get-playlist-usage",
-	Summary: "Get Playlist Usage",
-	Method:  "GET", Host: HostWebex, Path: "/telephony/config/announcements/playlists/{playListId}/usage",
+	Summary:     "Get Playlist Usage",
+	Description: "Get Playlist Usage",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/announcements/playlists/{playListId}/usage",
 	Params: []Param{
 		{Name: "playListId", In: InPath, Flag: "play-list-id", Required: true, Usage: "Unique identifier of the playlist."},
 		{Name: "playlistUsageType", In: InQuery, Flag: "playlist-usage-type", Usage: "Filter usage by type."},
 	},
+}
+
+// CallingGetTelephonyConfigQueuesSettings is "Get Call Queue Settings": GET /telephony/config/queues/settings.
+var CallingGetTelephonyConfigQueuesSettings = &Operation{
+	ID: "CallingGetTelephonyConfigQueuesSettings", Area: "calling", Group: "call-queue", Command: "get-settings",
+	Summary:     "Get Call Queue Settings",
+	Description: "Retrieve Call Queue Settings for a specific organization.\n\nCall Queue Settings configure organization-wide defaults for call queues, including supervisor tone notifications for barge in, silent monitoring, and coaching; optimized simultaneous-ring handling that preserves caller queue position; and bounced-call handling for Customer Assist agents. Individual call queues can use the organization-level tone defaults or override them with queue-specific `playToneToAgent*` settings.\n\nRetrieving Call Queue Settings requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/queues/settings",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Call Queue Settings for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigQueuesSettings is "Update Call Queue Settings": PUT /telephony/config/queues/settings.
+var CallingPutTelephonyConfigQueuesSettings = &Operation{
+	ID: "CallingPutTelephonyConfigQueuesSettings", Area: "calling", Group: "call-queue", Command: "update-settings",
+	Summary:     "Update Call Queue Settings",
+	Description: "Update Call Queue Settings for a specific organization.\n\nCall Queue Settings configure organization-wide defaults for call queues, including supervisor tone notifications for barge in, silent monitoring, and coaching; optimized simultaneous-ring handling that preserves caller queue position; and bounced-call handling for Customer Assist agents. Individual call queues can use the organization-level tone defaults or override them with queue-specific `playToneToAgent*` settings.\n\nUpdating Call Queue Settings requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/queues/settings",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Call Queue Settings for this organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "maintainQueuePositionForSimRingEnabled", Flag: "maintain-queue-position-for-sim-ring-enabled", Type: "bool"},
+		{Name: "forceAgentUnavailableOnBouncedEnabled", Flag: "force-agent-unavailable-on-bounced-enabled", Type: "bool"},
+		{Name: "playToneToAgentForBargeInEnabled", Flag: "play-tone-to-agent-for-barge-in-enabled", Type: "bool"},
+		{Name: "playToneToAgentForSilentMonitoringEnabled", Flag: "play-tone-to-agent-for-silent-monitoring-enabled", Type: "bool"},
+		{Name: "playToneToAgentForSupervisorCoachingEnabled", Flag: "play-tone-to-agent-for-supervisor-coaching-enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis is "Get List of DNIS for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/dnis.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis", Area: "calling", Group: "call-queue", Command: "list-dnis",
+	Summary:     "Get List of DNIS for a Call Queue",
+	Description: "Get the list of DNIS (Dialed Number Identification Service) entries for a call queue.\n\nDNIS allows call queues to distinguish between primary and alternate numbers when delivering calls to agents. Each DNIS entry can have its own name, phone number, extension, ring pattern, and custom announcement settings.\n\nThe maximum number of DNIS entries per call queue is 100.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "dnisList", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis is "Create a DNIS for a Call Queue": POST /telephony/config/locations/{locationId}/queues/{queueId}/dnis.
+var CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis", Area: "calling", Group: "call-queue", Command: "create-dnis",
+	Summary:     "Create a DNIS for a Call Queue",
+	Description: "Create a new DNIS (Dialed Number Identification Service) entry for a call queue.\n\nDNIS allows call queues to distinguish between primary and alternate numbers when delivering calls to agents.\n\nThe maximum number of DNIS entries per call queue is 100. Either `phoneNumber` or `extension` is required.\n\nCreating a DNIS requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "phoneNumber", Flag: "phone-number", Type: "string"},
+		{Name: "extension", Flag: "extension", Type: "string"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
+	}},
+}
+
+// CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis is "Bulk Delete DNIS for a Call Queue": DELETE /telephony/config/locations/{locationId}/queues/{queueId}/dnis.
+var CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis = &Operation{
+	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis", Area: "calling", Group: "call-queue", Command: "bulk-delete-dnis",
+	Summary:     "Bulk Delete DNIS for a Call Queue",
+	Description: "Bulk delete a list of DNIS (Dialed Number Identification Service) entries for a call queue.\n\nA maximum of 99 DNIS entries can be deleted in a single request.\n\nDeleting DNIS entries requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "items", Flag: "items", Type: "[]string"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId is "Get a DNIS for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId", Area: "calling", Group: "call-queue", Command: "get-dnis",
+	Summary:     "Get a DNIS for a Call Queue",
+	Description: "Get details of a specific DNIS (Dialed Number Identification Service) entry for a call queue.\n\nRetrieving DNIS details requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "dnisId", In: InPath, Flag: "dnis-id", Required: true, Usage: "The DNIS ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId is "Modify a DNIS for a Call Queue": PUT /telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}.
+var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId", Area: "calling", Group: "call-queue", Command: "update-dnis",
+	Summary:     "Modify a DNIS for a Call Queue",
+	Description: "Modify a DNIS (Dialed Number Identification Service) entry for a call queue.\n\nTo remove a phone number or extension from the DNIS, set the field to `null`.\n\nModifying a DNIS requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "dnisId", In: InPath, Flag: "dnis-id", Required: true, Usage: "The DNIS ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "phoneNumber", Flag: "phone-number", Type: "string"},
+		{Name: "extension", Flag: "extension", Type: "string"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
+		{Name: "customDnisAnnouncementSettingsEnabled", Flag: "custom-dnis-announcement-settings-enabled", Type: "bool"},
+	}},
+}
+
+// CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId is "Delete a DNIS for a Call Queue": DELETE /telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}.
+var CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId = &Operation{
+	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId", Area: "calling", Group: "call-queue", Command: "delete-dnis",
+	Summary:     "Delete a DNIS for a Call Queue",
+	Description: "Delete a DNIS (Dialed Number Identification Service) entry for a call queue.\n\nDeleting a DNIS requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "dnisId", In: InPath, Flag: "dnis-id", Required: true, Usage: "The DNIS ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings is "Get DNIS Settings for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/dnis/settings.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings", Area: "calling", Group: "call-queue", Command: "get-dnis-settings",
+	Summary:     "Get DNIS Settings for a Call Queue",
+	Description: "Get DNIS (Dialed Number Identification Service) settings for a call queue.\n\nRetrieving DNIS settings requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/settings",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings is "Modify DNIS Settings for a Call Queue": PUT /telephony/config/locations/{locationId}/queues/{queueId}/dnis/settings.
+var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisSettings", Area: "calling", Group: "call-queue", Command: "update-dnis-settings",
+	Summary:     "Modify DNIS Settings for a Call Queue",
+	Description: "Modify DNIS (Dialed Number Identification Service) settings for a call queue.\n\nModifying DNIS settings requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/settings",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "distinctiveRingingEnabled", Flag: "distinctive-ringing-enabled", Type: "bool"},
+		{Name: "displayDnisNameAndNumberEnabled", Flag: "display-dnis-name-and-number-enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements is "Get DNIS Announcements for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}/announcements.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements", Area: "calling", Group: "call-queue", Command: "get-dnis-announcements",
+	Summary:     "Get DNIS Announcements for a Call Queue",
+	Description: "Get the announcement settings for a specific DNIS (Dialed Number Identification Service) entry in a call queue.\n\nThis includes welcome message, comfort message, music on hold, wait message, and whisper message settings.\n\nRetrieving DNIS announcements requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}/announcements",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "dnisId", In: InPath, Flag: "dnis-id", Required: true, Usage: "The DNIS ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements is "Modify DNIS Announcements for a Call Queue": PUT /telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}/announcements.
+var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisIdAnnouncements", Area: "calling", Group: "call-queue", Command: "update-dnis-announcements",
+	Summary:     "Modify DNIS Announcements for a Call Queue",
+	Description: "Modify the announcement settings for a specific DNIS (Dialed Number Identification Service) entry in a call queue.\n\nThis includes welcome message, comfort message, music on hold, wait message, and whisper message settings.\n\nModifying DNIS announcements requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}/announcements",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID where the call queue exists."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "The call queue ID."},
+		{Name: "dnisId", In: InPath, Flag: "dnis-id", Required: true, Usage: "The DNIS ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+	},
+	Body: &Body{Example: "{\n  \"customDnisAnnouncementSettingsEnabled\": \"<boolean>\",\n  \"welcomeMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"alwaysEnabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\",\n    \"audioAnnouncementFiles\": [\n      {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"ORGANIZATION\"\n      }\n    ]\n  },\n  \"comfortMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"timeBetweenMessages\": \"<integer>\",\n    \"greeting\": \"DEFAULT\",\n    \"audioAnnouncementFiles\": [\n      {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"ORGANIZATION\"\n      }\n    ]\n  },\n  \"comfortMessageBypass\": {\n    \"enabled\": \"<boolean>\",\n    \"callWaitingAgeThreshold\": \"<integer>\",\n    \"greeting\": \"DEFAULT\",\n    \"audioAnnouncementFiles\": [\n      {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"ORGANIZATION\"\n      }\n    ]\n  },\n  \"mohMessage\": {\n    \"normalSource\": {\n      \"enabled\": \"<boolean>\",\n      \"greeting\": \"DEFAULT\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"fileName\": \"<string>\",\n          \"mediaFileType\": \"WAV\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ],\n      \"audioPlaylistId\": \"<string>\"\n    },\n    \"alternateSource\": {\n      \"enabled\": \"<boolean>\",\n      \"greeting\": \"DEFAULT\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"fileName\": \"<string>\",\n          \"mediaFileType\": \"WAV\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ],\n      \"audioPlaylistId\": \"<string>\"\n    }\n  },\n  \"waitMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"waitMode\": \"TIME\",\n    \"handlingTime\": \"<integer>\",\n    \"defaultHandlingTime\": \"<integer>\",\n    \"queuePosition\": \"<integer>\",\n    \"highVolumeMessageEnabled\": \"<boolean>\",\n    \"estimatedWaitingTime\": \"<integer>\",\n    \"callbackOptionEnabled\": \"<boolean>\",\n    \"minimumEstimatedCallbackTime\": \"<integer>\",\n    \"internationalCallbackEnabled\": \"<boolean>\",\n    \"playUpdatedEstimatedWaitMessage\": \"<boolean>\"\n  },\n  \"whisperMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\",\n    \"audioAnnouncementFiles\": [\n      {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"ORGANIZATION\"\n      }\n    ]\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesDnisAvailableNumbers is "Get Available Phone Numbers for DNIS": GET /telephony/config/locations/{locationId}/queues/dnis/availableNumbers.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesDnisAvailableNumbers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesDnisAvailableNumbers", Area: "calling", Group: "call-queue", Command: "get-available-numbers-dnis",
+	Summary:     "Get Available Phone Numbers for DNIS",
+	Description: "Get the list of available phone numbers that can be assigned to a DNIS for call queues at a location.\n\nRetrieving available numbers requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/dnis/availableNumbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "The location ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of records returned per page."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Offset for pagination."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Filter by phone number."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail is "Read Voicemail Settings for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/voicemail.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail", Area: "calling", Group: "call-queue", Command: "get-voicemail",
+	Summary:     "Read Voicemail Settings for a Call Queue",
+	Description: "Read Voicemail Settings for a Call Queue.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving a call queue's voicemail settings requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique Identifier of the Location."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique Identifier of the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve voicemail settings for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail is "Configure Voicemail Settings for a Call Queue": PUT /telephony/config/locations/{locationId}/queues/{queueId}/voicemail.
+var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail", Area: "calling", Group: "call-queue", Command: "update-voicemail",
+	Summary:     "Configure Voicemail Settings for a Call Queue",
+	Description: "Configure Voicemail settings for a Call Queue.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nConfiguring a call queue's voicemail settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique Identifier of the Location."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique Identifier of the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail settings for this organization."},
+	},
+	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"greeting\": {\n    \"type\": \"DEFAULT\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigQueuesByQueueIdVoicemailAvailableMembers is "Read Available Members for a Call Queue Voicemail": GET /telephony/config/queues/{queueId}/voicemail/availableMembers.
+var CallingGetTelephonyConfigQueuesByQueueIdVoicemailAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigQueuesByQueueIdVoicemailAvailableMembers", Area: "calling", Group: "call-queue", Command: "get-available-members-voicemail",
+	Summary:     "Read Available Members for a Call Queue Voicemail",
+	Description: "Read Available Members for a Call Queue Voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving available members for a call queue's voicemail requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/queues/{queueId}/voicemail/availableMembers",
+	Params: []Param{
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique identifier for the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. Only required when the admin operates on behalf of a different organization."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000, maximum is 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset from the first result. For example, start=0 returns the first page of results, start=2000 returns the second page if max is 2000."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search (Contains) based on member name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number."},
+		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Search (Contains) based on extension."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Unique identifier for the location."},
+		{Name: "includeAgentsOnly", In: InQuery, Flag: "include-agents-only", Usage: "When `true`, only return members who are assigned as agents to the call queue."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers is "Retrieve Members for a Call Queue Voicemail": GET /telephony/config/locations/{locationId}/queues/{queueId}/voicemail/members.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers", Area: "calling", Group: "call-queue", Command: "get-members-voicemail",
+	Summary:     "Retrieve Members for a Call Queue Voicemail",
+	Description: "Retrieve the list of members assigned to call queue voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving members for a call queue's voicemail requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail/members",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique identifier for the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve voicemail members for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers is "Configure Members for a Call Queue Voicemail": PUT /telephony/config/locations/{locationId}/queues/{queueId}/voicemail/members.
+var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMembers", Area: "calling", Group: "call-queue", Command: "update-members-voicemail",
+	Summary:     "Configure Members for a Call Queue Voicemail",
+	Description: "Configure Members for a Call Queue Voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nConfiguring members for a call queue's voicemail requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail/members",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique identifier for the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail members for this organization."},
+	},
+	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailPasscode is "Reset Voicemail Passcode for a Call Queue": PUT /telephony/config/locations/{locationId}/queues/{queueId}/voicemail/passcode.
+var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailPasscode = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailPasscode", Area: "calling", Group: "call-queue", Command: "reset-voicemail-passcode",
+	Summary:     "Reset Voicemail Passcode for a Call Queue",
+	Description: "Reset Voicemail Passcode for a Call Queue.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nResetting a call queue's voicemail passcode requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail/passcode",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique identifier for the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Reset voicemail passcode for this organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "passcode", Flag: "passcode", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailActionsUploadNoAnswerGreetingInvoke is "Upload the Voicemail No Answer Greeting for a Call Queue": POST /telephony/config/locations/{locationId}/queues/{queueId}/voicemail/actions/uploadNoAnswerGreeting/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailActionsUploadNoAnswerGreetingInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailActionsUploadNoAnswerGreetingInvoke", Area: "calling", Group: "call-queue", Command: "upload-voicemail-no-answer-greeting",
+	Summary:     "Upload the Voicemail No Answer Greeting for a Call Queue",
+	Description: "Upload the Voicemail No Answer Greeting for a Call Queue.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nYour request will need to be a `multipart/form-data` request rather than JSON, using the `audio/wav` Content-Type.\n\nUploading a call queue's voicemail no answer greeting requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail/actions/uploadNoAnswerGreeting/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "queueId", In: InPath, Flag: "queue-id", Required: true, Usage: "Unique identifier for the Call Queue."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Upload voicemail greeting for this organization."},
+	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the greeting, a .wav file"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdQueuesFaxMessageAvailableNumbers is "Read Call Queue Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/queues/faxMessage/availableNumbers.
+var CallingGetTelephonyConfigLocationsByLocationIdQueuesFaxMessageAvailableNumbers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdQueuesFaxMessageAvailableNumbers", Area: "calling", Group: "call-queue", Command: "get-fax-available-numbers",
+	Summary:     "Read Call Queue Fax Message Available Phone Numbers",
+	Description: "Read Call Queue Fax Message Available Phone Numbers.\n\nList the standard and service PSTN numbers that are available to be assigned as a call queue's FAX message phone number. These numbers are associated with the location specified in the request URL, can be active or inactive, and are unassigned.\n\nThe available numbers APIs help identify candidate numbers and their owning entities to simplify the assignment or association of these numbers to members or features.\n\nRetrieving this list requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/queues/faxMessage/availableNumbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. Only required when the admin operates on behalf of a different organization."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000, maximum is 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset from the first result. For example, start=0 returns the first page of results, start=2000 returns the second page if max is 2000."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
 }
 
 // CallingGetTelephonyConfigCallRecording is "Get Call Recording Settings": GET /telephony/config/callRecording.
@@ -8735,6 +9590,8 @@ var CallingPutTelephonyConfigCallRecordingComplianceAnnouncement = &Operation{
 		{Name: "outboundPSTNCallsEnabled", Flag: "outbound-pstncalls-enabled", Type: "bool"},
 		{Name: "outboundPSTNCallsDelayEnabled", Flag: "outbound-pstncalls-delay-enabled", Type: "bool"},
 		{Name: "delayInSeconds", Flag: "delay-in-seconds", Type: "int64"},
+		{Name: "useCustomAnnouncementEnabled", Flag: "use-custom-announcement-enabled", Type: "bool"},
+		{Name: "audioAnnouncementFileId", Flag: "audio-announcement-file-id", Type: "string"},
 	}},
 }
 
@@ -8742,7 +9599,7 @@ var CallingPutTelephonyConfigCallRecordingComplianceAnnouncement = &Operation{
 var CallingGetTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnouncement = &Operation{
 	ID: "CallingGetTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnouncement", Area: "calling", Group: "call-recording", Command: "get-location-compliance-announcement",
 	Summary:     "Get details for the Location Compliance Announcement Setting",
-	Description: "Retrieve the location compliance announcement settings.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nRetrieving location compliance announcement setting requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve the location compliance announcement settings.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nRetrieving location compliance announcement setting requires a full, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callRecording/complianceAnnouncement",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Retrieve compliance announcement settings for this location."},
@@ -8754,7 +9611,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnounc
 var CallingPutTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnouncement = &Operation{
 	ID: "CallingPutTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnouncement", Area: "calling", Group: "call-recording", Command: "update-location-compliance-announcement",
 	Summary:     "Update the Location Compliance Announcement",
-	Description: "Update the location compliance announcement.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nUpdating the location compliance announcement requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Update the location compliance announcement.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nUpdating the location compliance announcement requires a full or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callRecording/complianceAnnouncement",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Update the compliance announcement settings for this location."},
@@ -8766,6 +9623,7 @@ var CallingPutTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnounc
 		{Name: "outboundPSTNCallsEnabled", Flag: "outbound-pstncalls-enabled", Type: "bool"},
 		{Name: "outboundPSTNCallsDelayEnabled", Flag: "outbound-pstncalls-delay-enabled", Type: "bool"},
 		{Name: "delayInSeconds", Flag: "delay-in-seconds", Type: "int64"},
+		{Name: "useOrgLevelAnnouncementEnabled", Flag: "use-org-level-announcement-enabled", Type: "bool"},
 	}},
 }
 
@@ -8773,7 +9631,7 @@ var CallingPutTelephonyConfigLocationsByLocationIdCallRecordingComplianceAnnounc
 var CallingGetTelephonyConfigCallRecordingRegions = &Operation{
 	ID: "CallingGetTelephonyConfigCallRecordingRegions", Area: "calling", Group: "call-recording", Command: "get-regions",
 	Summary:     "Get Call Recording Regions",
-	Description: "Retrieve all the call recording regions that are available for an organization.\n\nThe Call Recording feature supports multiple third-party call recording providers, or vendors, to capture and manage call recordings. An organization is configured with an overall provider, but locations can be configured to use a different vendor than the overall organization default.\n\nRequires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve all the call recording regions that are available for an organization.\n\nThe Call Recording feature supports multiple third-party call recording providers, or vendors, to capture and manage call recordings. An organization is configured with an overall provider, but locations can be configured to use a different vendor than the overall organization default.\n\nRequires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/callRecording/regions",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve call recording regions for this organization."},
@@ -8887,7 +9745,7 @@ var CallingGetTelephonyConfigJobsCallRecordingByJobIdErrors = &Operation{
 var CallingGetTelephonyConfigCallRecordingVendors = &Operation{
 	ID: "CallingGetTelephonyConfigCallRecordingVendors", Area: "calling", Group: "call-recording", Command: "get-org-vendors",
 	Summary:     "Get Organization Call Recording Vendors",
-	Description: "Returns what the current vendor is as well as a list of all the available vendors.\n\nThe Call Recording feature supports multiple third-party call recording providers, or vendors, to capture and manage call recordings. An organization is configured with an overall provider, but locations can be configured to use a different vendor than the overall organization default.\n\nRequires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Returns what the current vendor is as well as a list of all the available vendors.\n\nThe Call Recording feature supports multiple third-party call recording providers, or vendors, to capture and manage call recordings. An organization is configured with an overall provider, but locations can be configured to use a different vendor than the overall organization default.\n\nRequires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/callRecording/vendors",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve call recording settings from this organization."},
@@ -8908,6 +9766,54 @@ var CallingPutTelephonyConfigCallRecordingVendor = &Operation{
 		{Name: "storageRegion", Flag: "storage-region", Type: "string"},
 		{Name: "failureBehavior", Flag: "failure-behavior", Type: "string"},
 	}},
+}
+
+// CallingGetTelephonyConfigCallRecordingAnnouncements is "Get Organization Call Recording Announcement Settings": GET /telephony/config/callRecording/announcements.
+var CallingGetTelephonyConfigCallRecordingAnnouncements = &Operation{
+	ID: "CallingGetTelephonyConfigCallRecordingAnnouncements", Area: "calling", Group: "call-recording", Command: "get-org-announcement-settings",
+	Summary:     "Get Organization Call Recording Announcement Settings",
+	Description: "Retrieve the organization call recording announcements setting.\n\nThe call recording Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nRetrieving organization compliance announcement setting requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/callRecording/announcements",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve call recording announcements setting from this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigCallRecordingAnnouncements is "Update Organization Call Recording Announcement Settings": PUT /telephony/config/callRecording/announcements.
+var CallingPutTelephonyConfigCallRecordingAnnouncements = &Operation{
+	ID: "CallingPutTelephonyConfigCallRecordingAnnouncements", Area: "calling", Group: "call-recording", Command: "update-org-announcement-settings",
+	Summary:     "Update Organization Call Recording Announcement Settings",
+	Description: "Update Organization Call Recording Announcement Settings.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nUpdating the organization compliance announcement requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/callRecording/announcements",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update the call recording announcements setting from this organization."},
+	},
+	Body: &Body{Example: "{\n  \"start\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"stop\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"pause\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"resume\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"failureEndWithCall\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"failureProceedWithCall\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements is "Get Location Call Recording Announcement Settings": GET /telephony/config/locations/{locationId}/callRecording/announcements.
+var CallingGetTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements", Area: "calling", Group: "call-recording", Command: "get-location-announcement-settings",
+	Summary:     "Get Location Call Recording Announcement Settings",
+	Description: "Retrieve the location call recording announcements setting.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nRetrieving location compliance announcement setting requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callRecording/announcements",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Retrieve compliance announcement settings for this location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve compliance announcement setting from this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements is "Update Location Call Recording Announcement Settings": PUT /telephony/config/locations/{locationId}/callRecording/announcements.
+var CallingPutTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdCallRecordingAnnouncements", Area: "calling", Group: "call-recording", Command: "update-location-announcement-settings",
+	Summary:     "Update Location Call Recording Announcement Settings",
+	Description: "Update Location Call Recording Announcement Settings.\n\nThe Compliance Announcement feature interacts with the Call Recording feature, specifically with the playback of the start/stop announcement. When the compliance announcement is played to the PSTN party, and the PSTN party is connected to a party with call recording enabled, then the start/stop announcement is inhibited.\n\nUpdating the location compliance announcement requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/callRecording/announcements",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Update the call recording announcements setting for this location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update the call recording announcements setting from this organization."},
+	},
+	Body: &Body{Example: "{\n  \"useOrgLevelAnnouncementEnabled\": \"<boolean>\",\n  \"start\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"stop\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"pause\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"resume\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"failureEndWithCall\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  },\n  \"failureProceedWithCall\": {\n    \"type\": \"CUSTOM\",\n    \"audioAnnouncementFileId\": \"<string>\"\n  }\n}"},
 }
 
 // CallingGetTelephonyConfigCxEssentialsWrapupReasons is "List Wrap Up Reasons": GET /telephony/config/cxEssentials/wrapup/reasons.
@@ -9057,12 +9963,12 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdCxEssentialsScr
 var CallingGetTelephonyConfigLocationsByLocationIdCxEssentialsAgentsAvailableAgents = &Operation{
 	ID: "CallingGetTelephonyConfigLocationsByLocationIdCxEssentialsAgentsAvailableAgents", Area: "calling", Group: "customer-experience-essentials", Command: "list-available-agents",
 	Summary:     "List Available Agents",
-	Description: "Return a list of available agents with Customer Experience Essentials license in a location.\n\nRetrieving the list of available agents requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Return a list of available agents with Customer Assist license in a location.\n\nRetrieving the list of available agents requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/cxEssentials/agents/availableAgents",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Retrieve the list of avaiilable agents in this location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization ID of the customer or partner's organization."},
-		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Returns only the list of available agents with Customer Experience Essentials license when `true`, otherwise returns the list of available agents with Customer Experience Basic license."},
+		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Returns only the list of available agents with Customer Assist license when `true`, otherwise returns the list of available agents with Customer Experience Basic license."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "agents", OmitEmpty: true},
 }
@@ -9172,8 +10078,8 @@ var CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId = &Ope
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Retrieve settings for a hunt group in this location."},
-		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Retrieve settings for the hunt group with this identifier."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve hunt group settings from this organization."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Retrieve the settings for the hunt group with this identifier."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve the hunt group settings from this organization."},
 	},
 }
 
@@ -9340,6 +10246,128 @@ var CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallFo
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Switch operating mode as per normal operations for the `hunt group` from this organization."},
 	},
 	Body: &Body{},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail is "Read Voicemail Settings for a Hunt Group": GET /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail.
+var CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail", Area: "calling", Group: "hunt-group", Command: "get-voicemail",
+	Summary:     "Read Voicemail Settings for a Hunt Group",
+	Description: "Read Voicemail Settings for a Hunt Group.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving a hunt group's voicemail settings requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique Identifier of the Location."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique Identifier of the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve voicemail settings for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail is "Configure Voicemail Settings for a Hunt Group": PUT /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail.
+var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemail", Area: "calling", Group: "hunt-group", Command: "update-voicemail",
+	Summary:     "Configure Voicemail Settings for a Hunt Group",
+	Description: "Configure Voicemail Settings for a Hunt Group.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nConfiguring a hunt group's voicemail settings requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique Identifier of the Location."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique Identifier of the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail settings for this organization."},
+	},
+	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"greeting\": {\n    \"type\": \"DEFAULT\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigHuntGroupsByHuntGroupIdVoicemailAvailableMembers is "Read Available Members for a Hunt Group Voicemail": GET /telephony/config/huntGroups/{huntGroupId}/voicemail/availableMembers.
+var CallingGetTelephonyConfigHuntGroupsByHuntGroupIdVoicemailAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigHuntGroupsByHuntGroupIdVoicemailAvailableMembers", Area: "calling", Group: "hunt-group", Command: "get-available-members-voicemail",
+	Summary:     "Read Available Members for a Hunt Group Voicemail",
+	Description: "Read Available Members for a Hunt Group Voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving available members for a hunt group's voicemail requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/huntGroups/{huntGroupId}/voicemail/availableMembers",
+	Params: []Param{
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique identifier for the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. Only required when the admin operates on behalf of a different organization."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000, maximum is 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset from the first result. For example, start=0 returns the first page of results, start=2000 returns the second page if max is 2000."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search (Contains) based on member name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number."},
+		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Search (Contains) based on extension."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Unique identifier for the location."},
+		{Name: "includeAgentsOnly", In: InQuery, Flag: "include-agents-only", Usage: "When `true`, only return members who are assigned as agents to the hunt group."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers is "Retrieve Members for a Hunt Group Voicemail": GET /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/members.
+var CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers", Area: "calling", Group: "hunt-group", Command: "get-members-voicemail",
+	Summary:     "Retrieve Members for a Hunt Group Voicemail",
+	Description: "Retrieve the list of members assigned to hunt group voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nRetrieving members for a hunt group's voicemail requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/members",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique identifier for the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve voicemail members for this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers is "Configure Members for a Hunt Group Voicemail": PUT /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/members.
+var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailMembers", Area: "calling", Group: "hunt-group", Command: "update-members-voicemail",
+	Summary:     "Configure Members for a Hunt Group Voicemail",
+	Description: "Configure Members for a Hunt Group Voicemail.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nConfiguring members for a hunt group's voicemail requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/members",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique identifier for the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail members for this organization."},
+	},
+	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailPasscode is "Reset Voicemail Passcode for a Hunt Group": PUT /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/passcode.
+var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailPasscode = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailPasscode", Area: "calling", Group: "hunt-group", Command: "reset-voicemail-passcode",
+	Summary:     "Reset Voicemail Passcode for a Hunt Group",
+	Description: "Reset Voicemail Passcode for a Hunt Group.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nResetting a hunt group's voicemail passcode requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/passcode",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique identifier for the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Reset voicemail passcode for this organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "passcode", Flag: "passcode", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailActionsUploadNoAnswerGreetingInvoke is "Upload the Voicemail No Answer Greeting for a Hunt Group": POST /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/actions/uploadNoAnswerGreeting/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailActionsUploadNoAnswerGreetingInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailActionsUploadNoAnswerGreetingInvoke", Area: "calling", Group: "hunt-group", Command: "upload-voicemail-no-answer-greeting",
+	Summary:     "Upload the Voicemail No Answer Greeting for a Hunt Group",
+	Description: "Upload the Voicemail No Answer Greeting for a Hunt Group.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent via email. These notifications will not include the voicemail files.\n\nYour request will need to be a `multipart/form-data` request rather than JSON, using the `audio/wav` Content-Type.\n\nUploading a hunt group's voicemail no answer greeting requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/actions/uploadNoAnswerGreeting/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "huntGroupId", In: InPath, Flag: "hunt-group-id", Required: true, Usage: "Unique identifier for the Hunt Group."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Upload voicemail greeting for this organization."},
+	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the greeting, a .wav file"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsFaxMessageAvailableNumbers is "Read Hunt Group Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/huntGroups/faxMessage/availableNumbers.
+var CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsFaxMessageAvailableNumbers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsFaxMessageAvailableNumbers", Area: "calling", Group: "hunt-group", Command: "get-fax-available-numbers",
+	Summary:     "Read Hunt Group Fax Message Available Phone Numbers",
+	Description: "Read Hunt Group Fax Message Available Phone Numbers.\n\nList the standard and service PSTN numbers that are available to be assigned as a hunt group's FAX message phone number. These numbers are associated with the location specified in the request URL, can be active or inactive, and are unassigned.\n\nThe available numbers APIs help identify candidate numbers and their owning entities to simplify the assignment or association of these numbers to members or features.\n\nRetrieving this list requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/huntGroups/faxMessage/availableNumbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Unique identifier for the location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. Only required when the admin operates on behalf of a different organization."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Specifies the maximum number of records that you want to fetch. Default is 2000, maximum is 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset from the first result. For example, start=0 returns the first page of results, start=2000 returns the second page if max is 2000."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
 }
 
 // CallingGetTelephonyConfigOperatingModes is "Read the List of Operating Modes": GET /telephony/config/operatingModes.
@@ -9895,7 +10923,7 @@ var CallingPostTelephonyConfigVirtualExtensionRangesActionsValidateInvoke = &Ope
 var CallingGetHotdeskSessions = &Operation{
 	ID: "CallingGetHotdeskSessions", Area: "calling", Group: "hot-desk", Command: "list-sessions",
 	Summary:     "List Sessions",
-	Description: "List hot desk sessions.\n\nUse query parameters to filter the response.\nThe `orgId` parameter is for use by partner administrators acting on a managed organization.\nThe `personId` and `workspaceId` parameters are optional and are used to filter the response to only include sessions for a specific person or workspace.\nWhen used together they are used as an AND filter.",
+	Description: "List pending and active hot desk sessions.\n\nUse query parameters to filter the response.\nThe `orgId` parameter is for use by partner administrators acting on a managed organization.\nThe `personId` and `workspaceId` parameters are optional and are used to filter the response to only include sessions for a specific person or workspace.\nWhen used together they are used as an AND filter.",
 	Method:      "GET", Host: HostWebex, Path: "/hotdesk/sessions",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List sessions in this organization. Only admin users of another organization (such as partners) may use this parameter."},
@@ -9913,6 +10941,30 @@ var CallingDeleteHotdeskSessionsBySessionId = &Operation{
 	Method:      "DELETE", Host: HostWebex, Path: "/hotdesk/sessions/{sessionId}",
 	Params: []Param{
 		{Name: "sessionId", In: InPath, Flag: "session-id", Required: true, Usage: "The unique identifier for the hot desk session."},
+	},
+}
+
+// CallingPostHotdeskSessions is "Create Session": POST /hotdesk/sessions.
+var CallingPostHotdeskSessions = &Operation{
+	ID: "CallingPostHotdeskSessions", Area: "calling", Group: "hot-desk", Command: "create-session",
+	Summary:     "Create Session",
+	Description: "Start a remote hot desk session. Requires an administrator token with `spark-admin:workspaces_write` and `Identity:one_time_password`.\n\nThe person and workspace identified by `personId` and `workspaceId` must belong to the caller's organization. Remote sign-in must be enabled, and the workspace must have hotdesking enabled with one supported device.\n\nReturns a pending session. Use the `Location` header or `sessionId` with Get Session to check activation.",
+	Method:      "POST", Host: HostWebex, Path: "/hotdesk/sessions",
+	Body: &Body{Fields: []BodyField{
+		{Name: "workspaceId", Flag: "workspace-id", Type: "string"},
+		{Name: "personId", Flag: "person-id", Type: "string"},
+		{Name: "sessionEndTime", Flag: "session-end-time", Type: "string"},
+	}},
+}
+
+// CallingGetHotdeskSessionsBySessionId is "Get Session": GET /hotdesk/sessions/{sessionId}.
+var CallingGetHotdeskSessionsBySessionId = &Operation{
+	ID: "CallingGetHotdeskSessionsBySessionId", Area: "calling", Group: "hot-desk", Command: "get-session",
+	Summary:     "Get Session",
+	Description: "Get a hot desk session. Requires `spark-admin:workspaces_read` and administrator access to the workspace organization. Delegated administrators are supported.\n\nUse the `sessionId` returned by Create Session or List Sessions.",
+	Method:      "GET", Host: HostWebex, Path: "/hotdesk/sessions/{sessionId}",
+	Params: []Param{
+		{Name: "sessionId", In: InPath, Flag: "session-id", Required: true, Usage: "The session ID returned by Create Session or List Sessions."},
 	},
 }
 
@@ -10131,7 +11183,7 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatt
 
 // CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId is "Get Details for a Outgoing Permission Digit Pattern for a Location": GET /telephony/config/locations/{locationId}/outgoingPermission/digitPatterns/{digitPatternId}.
 var CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId = &Operation{
-	ID: "CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "location-call-handling", Command: "get-outgoing-digit-pattern-2",
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "location-call-handling", Command: "get-outgoing-digit-pattern-by-id",
 	Summary:     "Get Details for a Outgoing Permission Digit Pattern for a Location",
 	Description: "Get the digit pattern details.\n\nUse Digit Patterns to bypass the set permissions for all persons/workspaces at this location.\n\nRetrieving digit pattern details requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/outgoingPermission/digitPatterns/{digitPatternId}",
@@ -10183,8 +11235,8 @@ var CallingGetTelephonyConfigLocationsByLocationIdSchedules = &Operation{
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Return the list of schedules for this location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List schedules for this organization."},
-		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of objects returned to this maximum count."},
-		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of matching objects."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of objects returned to this maximum count. Default: 2000. Maximum: 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of matching objects. Default: 0."},
 		{Name: "name", In: InQuery, Flag: "name", Usage: "Only return schedules with the matching name."},
 		{Name: "type", In: InQuery, Flag: "type", Usage: "Type of the schedule."},
 	},
@@ -10195,7 +11247,7 @@ var CallingGetTelephonyConfigLocationsByLocationIdSchedules = &Operation{
 var CallingPostTelephonyConfigLocationsByLocationIdSchedules = &Operation{
 	ID: "CallingPostTelephonyConfigLocationsByLocationIdSchedules", Area: "calling", Group: "location-schedules", Command: "create",
 	Summary:     "Create a Schedule",
-	Description: "Create new Schedule for the given location.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a feature, for example auto attendants, can perform a specific action.\n\nCreating a schedule requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Create new Schedule for the given location.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a feature, for example auto attendants, can perform a specific action.\n\nCreating a location schedule requires a full administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`. Creating an location schedule also allows delegated organization schedule access with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/schedules",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Create the schedule for this location."},
@@ -10306,6 +11358,70 @@ var CallingPostTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEv
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the schedule for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    },\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<number>\",\n      \"month\": \"OCTOBER\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"TUESDAY\",\n      \"week\": \"FIRST\",\n      \"month\": \"OCTOBER\"\n    }\n  }\n}"},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke is "Validate a Location Schedule Event Name": POST /telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/events/actions/validate/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke", Area: "calling", Group: "location-schedules", Command: "validate-event-name",
+	Summary:     "Validate a Location Schedule Event Name",
+	Description: "Checks whether an event name is available in the specified location schedule without creating or changing an event.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a feature, for example auto attendants, can perform a specific action.\n\nValidating a location schedule event name requires full, read-only, user or location administrator access, or delegated organization schedule access, with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/events/actions/validate/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the schedule to check."},
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of schedule to check."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Identifier of the schedule to check."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Target organization for the schedule check."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdUsage is "List People and Features Using a Location Schedule": GET /telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/usage.
+var CallingGetTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdUsage = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdUsage", Area: "calling", Group: "location-schedules", Command: "list-people-features",
+	Summary:     "List People and Features Using a Location Schedule",
+	Description: "Lists people and calling feature instances that use the specified location schedule. Results use offset pagination through the Link response header.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a feature, for example auto attendants, can perform a specific action.\n\nRetrieving this list requires a full administrator or read-only administrator or location administrators or user administrators or delegated organization schedule auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/usage",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the schedule."},
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the location schedule."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "The schedule whose usage is returned."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The Organization to which the schedule belongs."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of usage records to return. Defaults to 2000 and cannot exceed 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset of the first usage record to return. Defaults to 0. The sum of `start` and `max` must not exceed 2000; because `max` defaults to 2000, reduce `max` when `start` is greater than 0."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "usedBy", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdActionsPromoteInvoke is "Promote a Location Schedule to Organization Scope": POST /telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/actions/promote/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdActionsPromoteInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdActionsPromoteInvoke", Area: "calling", Group: "location-schedules", Command: "promote-org-scope",
+	Summary:     "Promote a Location Schedule to Organization Scope",
+	Description: "Promotes a location schedule to organization scope.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a feature, for example auto attendants, can perform a specific action.\n\nPromoting a location schedule requires full administrator access or delegated organization schedule access with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/actions/promote/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the schedule to promote."},
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the schedule to promote."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Identifier of the location schedule to promote."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Identifier of the organization to which the schedule belongs."},
+	},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdSchedulesActionsValidateInvoke is "Validate a Location Schedule Name": POST /telephony/config/locations/{locationId}/schedules/actions/validate/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdSchedulesActionsValidateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdSchedulesActionsValidateInvoke", Area: "calling", Group: "location-schedules", Command: "validate-name",
+	Summary:     "Validate a Location Schedule Name",
+	Description: "Checks whether a schedule name is available for the given type for the specified location without saving a schedule.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a feature, for example auto attendants, can perform a specific action.\n\nValidating a location schedule name requires full, read-only, user or location administrator access, or delegated organization schedule access, with a scope of `spark-admin:telephony_config_read`. Full administrators can also use a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/schedules/actions/validate/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location containing the schedule to check."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the location belongs."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "type", Flag: "type", Type: "string"},
+	}},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdVoicemail is "Get Location Voicemail": GET /telephony/config/locations/{locationId}/voicemail.
@@ -10701,13 +11817,13 @@ var CallingGetTelephonyConfigNumbers = &Operation{
 		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of phone numbers returned to this maximum count. The default is 2000."},
 		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of matching phone numbers. The default is 0."},
 		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search for this `phoneNumber`."},
-		{Name: "available", In: InQuery, Flag: "available", Usage: "Search among the available phone numbers. This parameter cannot be used along with `ownerType` parameter when set to `true`."},
+		{Name: "available", In: InQuery, Flag: "available", Usage: "Search among the available phone numbers. This parameter cannot be used along with the `numberType` parameter when set to `EXTENSION`."},
 		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort the list of phone numbers based on the following:`lastName`,`dn`,`extension`. Sorted by number and extension in ascending order."},
 		{Name: "ownerName", In: InQuery, Flag: "owner-name", Usage: "Return the list of phone numbers that are owned by the given `ownerName`. Maximum length is 255."},
 		{Name: "ownerId", In: InQuery, Flag: "owner-id", Usage: "Returns only the matched number/extension entries assigned to the feature with the specified UUID or `broadsoftId`."},
 		{Name: "ownerType", In: InQuery, Flag: "owner-type", Usage: "Returns the list of phone numbers of the given `ownerType`. Possible input values:"},
 		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Returns the list of phone numbers with the given extension."},
-		{Name: "numberType", In: InQuery, Flag: "number-type", Usage: "Returns the filtered list of phone numbers that contain a given type of number. `available` or `state` query parameters cannot be used when `numberType=EXTENSION`. Possible input values:"},
+		{Name: "numberType", In: InQuery, Flag: "number-type", Usage: "Returns the filtered list of phone numbers that contain a given type of number. `numberType` set to `EXTENSION` cannot be used along with the `available`, `assigned`, or `state` query parameters. Possible input values:"},
 		{Name: "phoneNumberType", In: InQuery, Flag: "phone-number-type", Usage: "Returns the filtered list of phone numbers of the given `phoneNumberType`. Response excludes any extensions without numbers. Possible input values:"},
 		{Name: "state", In: InQuery, Flag: "state", Usage: "Returns the list of phone numbers with the matching state. Response excludes any extensions without numbers. Possible input values:"},
 		{Name: "details", In: InQuery, Flag: "details", Usage: "Returns the overall count of the phone numbers along with other details for a given organization."},
@@ -10715,6 +11831,9 @@ var CallingGetTelephonyConfigNumbers = &Operation{
 		{Name: "restrictedNonGeoNumbers", In: InQuery, Flag: "restricted-non-geo-numbers", Usage: "Returns the list of restricted non-geographical numbers."},
 		{Name: "includedTelephonyTypes", In: InQuery, Flag: "included-telephony-types", Usage: "Returns the list of phone numbers that are of given `includedTelephonyTypes`. By default, if this query parameter is not provided, it will list both PSTN and Mobile Numbers. Possible input values are PSTN_NUMBER or MOBILE_NUMBER."},
 		{Name: "serviceNumber", In: InQuery, Flag: "service-number", Usage: "Returns the list of service phone numbers."},
+		{Name: "assigned", In: InQuery, Flag: "assigned", Usage: "Return the list of phone numbers that are assigned to an owner when set to `true`. When set to `false`, returns the list of phone numbers that are unassigned. This parameter cannot be used along with the `numberType` parameter when set to `EXTENSION`."},
+		{Name: "reservedNumber", In: InQuery, Flag: "reserved-number", Usage: "Filters reserved phone numbers. When set to `true`, returns only reserved phone numbers. When set to `false`, returns only non-reserved phone numbers. When omitted, no reserved-number filter is applied. Reserved numbers cannot be assigned to people, features, or services. This parameter cannot be used along with the `available` filter, whether `available` is set to `true` for available numbers or `false` for assigned numbers; using both returns a `400` error. This parameter also cannot be used along with the `assigned` filter; using both returns a `400` error."},
+		{Name: "elinEnabled", In: InQuery, Flag: "elin-enabled", Usage: "When true, returns the list of phone numbers that are used as an Emergency Location Identification Number (ELIN) in an emergency call scenario. When `false`, returns the list of phone numbers that are not used as an ELIN."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
 }
@@ -10739,6 +11858,9 @@ var CallingPostTelephonyConfigJobsNumbersManageNumbers = &Operation{
 	Summary:     "Initiate Number Jobs",
 	Description: "Starts the execution of an operation on a set of numbers. Supported operations are: `MOVE`, `NUMBER_USAGE_CHANGE`.\n\nUp to 1000 numbers can be given in `MOVE` operation type and `NUMBER_USAGE_CHANGE` operation type per request.\nIf another move number job request is initiated while a move job is in progress, the API call will receive a `409` HTTP status code.\n\nIn order to move a number the following is required:\n\n* The number must be unassigned.\n\n* Both locations must have the same PSTN Connection Type.\n\n* Both locations must have the same PSTN Provider.\n\n* Both locations have to be in the same country.\n\nFor example, you can move from Cisco Calling Plan to Cisco Calling Plan, but you cannot move from Cisco Calling Plan to a location with Cloud Connected PSTN.\n\nIn order to change the number usage the following is required:\n\n* The number must be unassigned.\n\n* Number Usage Type can be set to `NONE` if carrier has the PSTN service `GEOGRAPHIC_NUMBERS`.\n\n* Number Usage Type can be set to `SERVICE` if carrier has the PSTN service `SERVICE_NUMBERS`.\n\nFor example, you can initiate a `NUMBER_USAGE_CHANGE` job to change the number type from Standard number to Service number, or the other way around.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/numbers/manageNumbers",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Initiate a Manage Numbers job for this organization."},
+	},
 	Body: &Body{Example: "{\n  \"operation\": \"<string>\",\n  \"numberList\": [\n    {\n      \"locationId\": \"<string>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"locationId\": \"<string>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"targetLocationId\": \"<string>\",\n  \"numberUsageType\": \"<string>\"\n}"},
 }
 
@@ -10746,10 +11868,11 @@ var CallingPostTelephonyConfigJobsNumbersManageNumbers = &Operation{
 var CallingGetTelephonyConfigJobsNumbersManageNumbersByJobId = &Operation{
 	ID: "CallingGetTelephonyConfigJobsNumbersManageNumbersByJobId", Area: "calling", Group: "numbers", Command: "get-manage-job-status",
 	Summary:     "Get Manage Numbers Job Status",
-	Description: "Returns the status and other details of the job.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Returns the status and other details of the job.\n\nUse this API to monitor a Manage Numbers job after it has been initiated.\n\nThis API requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/numbers/manageNumbers/{jobId}",
 	Params: []Param{
 		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Retrieve job details for this `jobId`."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve job details for this organization."},
 	},
 }
 
@@ -10757,7 +11880,7 @@ var CallingGetTelephonyConfigJobsNumbersManageNumbersByJobId = &Operation{
 var CallingPostTelephonyConfigJobsNumbersManageNumbersByJobIdActionsPauseInvoke = &Operation{
 	ID: "CallingPostTelephonyConfigJobsNumbersManageNumbersByJobIdActionsPauseInvoke", Area: "calling", Group: "numbers", Command: "pause-manage-job",
 	Summary:     "Pause the Manage Numbers Job",
-	Description: "Pause the running Manage Numbers Job. A paused job can be resumed.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Pause the running Manage Numbers Job. A paused job can be resumed.\n\nUse this API when a Manage Numbers job must be temporarily stopped before completion.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/numbers/manageNumbers/{jobId}/actions/pause/invoke",
 	Params: []Param{
 		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Pause the Manage Numbers job for this `jobId`."},
@@ -10769,7 +11892,7 @@ var CallingPostTelephonyConfigJobsNumbersManageNumbersByJobIdActionsPauseInvoke 
 var CallingPostTelephonyConfigJobsNumbersManageNumbersByJobIdActionsResumeInvoke = &Operation{
 	ID: "CallingPostTelephonyConfigJobsNumbersManageNumbersByJobIdActionsResumeInvoke", Area: "calling", Group: "numbers", Command: "resume-manage-job",
 	Summary:     "Resume the Manage Numbers Job",
-	Description: "Resume the paused Manage Numbers Job. A paused job can be resumed.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Resume the paused Manage Numbers Job. A paused job can be resumed.\n\nUse this API to continue processing a Manage Numbers job that was previously paused.\n\nThis API requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/numbers/manageNumbers/{jobId}/actions/resume/invoke",
 	Params: []Param{
 		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Resume the Manage Numbers job for this `jobId`."},
@@ -10853,7 +11976,7 @@ var CallingDeletePartnerReportsByReportId = &Operation{
 
 // CallingGetPartnerReportsTemplates is "List Report Templates": GET /partner/reports/templates.
 var CallingGetPartnerReportsTemplates = &Operation{
-	ID: "CallingGetPartnerReportsTemplates", Area: "calling", Group: "partner-reports-templates", Command: "list-2",
+	ID: "CallingGetPartnerReportsTemplates", Area: "calling", Group: "partner-reports-templates", Command: "list-templates",
 	Summary:     "List Report Templates",
 	Description: "List report templates. Report templates are available for use with the Partner Reports API.\n\nTo access this endpoint, you must use an administrator token with `spark-admin:reports_read` and `identity:people_read` [scopes](/docs/integrations#scopes). The authenticated user must be a Partner full administrator or Partner read-only administrator of the organization.",
 	Method:      "GET", Host: HostWebex, Path: "/partner/reports/templates",
@@ -10912,7 +12035,7 @@ var CallingGetPeopleByPersonId = &Operation{
 var CallingPutPeopleByPersonId = &Operation{
 	ID: "CallingPutPeopleByPersonId", Area: "calling", Group: "people", Command: "update-person",
 	Summary:     "Update a Person",
-	Description: "Update details for a person, by ID.\n\nSpecify the person ID in the `personId` parameter in the URI. Only an admin can update a person details.\n\nInclude all details for the person. This action expects all user details to be present in the request. A common approach is to first [GET the person's details](/docs/api/v1/people/get-person-details), make changes, then PUT both the changed and unchanged values.\n\nAdmin users can include `Webex Calling` (BroadCloud) user details in the response by specifying `callingData` parameter as true.\n\nWhen doing attendee management, to update a user from host role to an attendee for a site append `#attendee` to the respective `siteUrl` and remove the meeting host license for this site from the license array.\nTo update a person from an attendee role to a host for a site, add the meeting license for this site in the meeting array, and remove that site from the `siteurl` parameter.\n\nTo remove the attendee privilege for a user on a meeting site, remove the `sitename#attendee` from the `siteUrl`s array. The `showAllTypes` parameter must be set to `true`.\n\n**NOTE**:\n\n* The `locationId` can only be set when assigning a calling license to a user. It cannot be changed if a user is already an existing calling user.\n\n* The `extension` field should be used to update the Webex Calling extension for a person. The extension value should not include the location routing prefix. The `work_extension` type in the `phoneNumbers` object as seen in the response payload of [List People](/docs/api/v1/people/list-people) or [Get Person Details](/docs/api/v1/people/get-person-details), cannot be used to set the Webex Calling extension for a person.\n\n* When updating a user with multiple email addresses using a PUT request, ensure that the primary email address is listed first in the array. Note that the order of email addresses returned by a GET request is not guaranteed..\n\n* The People API is a combination of several microservices, each responsible for specific attributes of a person. As a result, a PUT request that returns an error response code may still have altered some values of the person's data. Therefore, it is recommended to perform a GET request after encountering an error to verify the current state of the resource. \n\n* Some licenses are implicitly assigned by the system and cannot be admin controlled. They are necessary for the baseline function of the Webex system. If you get an error about implicitly assigned licensed that cannot be removed, please ensure you have the corresponding license in your PUT request.\n\n* When assigning multiple licenses in a single request, the system will assign all valid and available licenses. If any requested licenses cannot be assigned, the operation will continue with the remaining licenses. As a result, it is possible that not all requested licenses are assigned to the user.",
+	Description: "Update details for a person, by ID.\n\nSpecify the person ID in the `personId` parameter in the URI. Only an admin can update a person details.\n\nInclude all details for the person. This action expects all user details to be present in the request. A common approach is to first [GET the person's details](/docs/api/v1/people/get-person-details), make changes, then PUT both the changed and unchanged values.\n\nAdmin users can include `Webex Calling` (BroadCloud) user details in the response by specifying `callingData` parameter as true.\n\nWhen doing attendee management, to update a user from host role to an attendee for a site append `#attendee` to the respective `siteUrl` and remove the meeting host license for this site from the license array.\nTo update a person from an attendee role to a host for a site, add the meeting license for this site in the meeting array, and remove that site from the `siteurl` parameter.\n\nTo remove the attendee privilege for a user on a meeting site, remove the `sitename#attendee` from the `siteUrl`s array. The `showAllTypes` parameter must be set to `true`.\n\n**NOTE**:\n\n* When assigning a Webex Calling license, either a telephone number or extension must already be assigned to the person or provided in the request payload.\n\n* When `callingData` is set to `true`, a Webex Calling license must be included in the `licenses` array.\n\n* The `locationId` can only be set when assigning a calling license to a user. It cannot be changed if a user is already an existing calling user.\n\n* The `extension` field should be used to update the Webex Calling extension for a person. The extension value should not include the location routing prefix. The `work_extension` type in the `phoneNumbers` object as seen in the response payload of [List People](/docs/api/v1/people/list-people) or [Get Person Details](/docs/api/v1/people/get-person-details), cannot be used to set the Webex Calling extension for a person.\n\n* When updating a user with multiple email addresses using a PUT request, ensure that the primary email address is listed first in the array. Note that the order of email addresses returned by a GET request is not guaranteed..\n\n* The People API is a combination of several microservices, each responsible for specific attributes of a person. As a result, a PUT request that returns an error response code may still have altered some values of the person's data. Therefore, it is recommended to perform a GET request after encountering an error to verify the current state of the resource. \n\n* Some licenses are implicitly assigned by the system and cannot be admin controlled. They are necessary for the baseline function of the Webex system. If you get an error about implicitly assigned licensed that cannot be removed, please ensure you have the corresponding license in your PUT request.\n\n* When assigning multiple licenses in a single request, the system will assign all valid and available licenses. If any requested licenses cannot be assigned, the operation will continue with the remaining licenses. As a result, it is possible that not all requested licenses are assigned to the user.",
 	Method:      "PUT", Host: HostWebex, Path: "/people/{personId}",
 	Params: []Param{
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
@@ -11062,6 +12185,35 @@ var CallingPutTelephonyPstnLocationsByLocationIdEmergencyAddressesByAddressId = 
 	}},
 }
 
+// CallingGetTelephonyPstnLocationsByLocationIdNumbersAvailableNumbers is "Get Modifiable Numbers": GET /telephony/pstn/locations/{locationId}/numbers/availableNumbers.
+var CallingGetTelephonyPstnLocationsByLocationIdNumbersAvailableNumbers = &Operation{
+	ID: "CallingGetTelephonyPstnLocationsByLocationIdNumbersAvailableNumbers", Area: "calling", Group: "pstn", Command: "get-modifiable-numbers",
+	Summary:     "Get Modifiable Numbers",
+	Description: "Retrieve modifiable numbers for a location based on action type.\n\nThe required `action` query parameter specifies the operation used to identify eligible numbers.\n\nThis endpoint does not support pagination. Up to a configurable server-side maximum of candidate numbers (default 2000) are retrieved and filtered for eligibility, and all eligible numbers within that candidate window are returned in a single response.\n\nA phone number's usage type determines how it is used within a Webex Calling location. `STANDARD` numbers support regular calling and can be assigned to people, workspaces, or features. `SERVICE` numbers support services such as Auto Attendant, Call Queue, Hunt Groups, and Webex Contact Center. `ELIN` (Emergency Location Identification Number) numbers provide emergency services with accurate caller information and support callbacks to the person or workspace that initiated the emergency call, including people with extension-only lines.\n\nViewing number availability requires an administrator auth token with a scope of `spark-admin:telephony_pstn_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/pstn/locations/{locationId}/numbers/availableNumbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location identifier in Webex format."},
+		{Name: "action", In: InQuery, Flag: "action", Usage: "Action type for modifiable numbers."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+}
+
+// CallingPostTelephonyPstnLocationsByLocationIdNumbers is "Perform Numbers Action": POST /telephony/pstn/locations/{locationId}/numbers.
+var CallingPostTelephonyPstnLocationsByLocationIdNumbers = &Operation{
+	ID: "CallingPostTelephonyPstnLocationsByLocationIdNumbers", Area: "calling", Group: "pstn", Command: "perform-numbers-action",
+	Summary:     "Perform Numbers Action",
+	Description: "Perform number usage action for the specified list of numbers. The required `action` query parameter specifies the operation to apply to the numbers in the request body. The API supports modifying number usage between STANDARD/SERVICE/ELIN.\n\nA phone number's usage type determines how it is used within a Webex Calling location. `STANDARD` numbers support regular calling and can be assigned to people, workspaces, or features. `SERVICE` numbers support services such as Auto Attendant, Call Queue, Hunt Groups, and Webex Contact Center. `ELIN` (Emergency Location Identification Number) numbers provide emergency services with accurate caller information and support callbacks to the person or workspace that initiated the emergency call, including people with extension-only lines.\n\nThe `modifyReserve` action reserves eligible numbers so they cannot be assigned. The `modifyRelease` action removes the reserved state so the numbers can be assigned again.\n\nExecuting number actions requires an administrator auth token with a scope of `spark-admin:telephony_pstn_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/pstn/locations/{locationId}/numbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location identifier in Webex format."},
+		{Name: "action", In: InQuery, Flag: "action", Usage: "Action to execute."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "numbers", Flag: "numbers", Type: "[]string"},
+	}},
+}
+
 // CallingGetRecordingReportAccessSummary is "List of Recording Audit Report Summaries": GET /recordingReport/accessSummary.
 var CallingGetRecordingReportAccessSummary = &Operation{
 	ID: "CallingGetRecordingReportAccessSummary", Area: "calling", Group: "recording-report", Command: "list-audit-summaries",
@@ -11152,6 +12304,7 @@ var CallingPostReports = &Operation{
 		{Name: "startDate", Flag: "start-date", Type: "string"},
 		{Name: "endDate", Flag: "end-date", Type: "string"},
 		{Name: "siteList", Flag: "site-list", Type: "string"},
+		{Name: "timeZone", Flag: "time-zone", Type: "string"},
 	}},
 }
 
@@ -11248,10 +12401,10 @@ var CallingGetIdentityOrganizationsByOrgIdJobsSendActivationEmailsByJobIdErrors 
 var CallingGetPeopleByPersonIdFeaturesApplications = &Operation{
 	ID: "CallingGetPeopleByPersonIdFeaturesApplications", Area: "calling", Group: "user-call", Command: "get-person-application-services-settings",
 	Summary:     "Retrieve a person's Application Services Settings",
-	Description: "Application services let you determine the ringing behavior for calls made to people in certain scenarios. You can also specify which devices can download the Webex Calling app.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of spark-admin:people_read.",
+	Description: "Gets mobile and PC applications settings for a user.\n\nApplication services let you determine the ringing behavior for calls made to people in certain scenarios. You can also specify which devices can download the Webex Calling app.\n\nRequires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/people/{personId}/features/applications",
 	Params: []Param{
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Unique identifier for the person."},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 }
@@ -11547,11 +12700,11 @@ var CallingPutPeopleByPersonIdFeaturesHoteling = &Operation{
 var CallingGetPeopleByPersonIdFeaturesMonitoring = &Operation{
 	ID: "CallingGetPeopleByPersonIdFeaturesMonitoring", Area: "calling", Group: "user-call", Command: "get-person-monitoring-settings",
 	Summary:     "Retrieve a person's Monitoring Settings",
-	Description: "Retrieves the monitoring settings of the person, which shows specified people, places, virtual lines or call park extenions that are being monitored.\nMonitors the line status which indicates if a person, place or virtual line is on a call and if a call has been parked on that extension.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:people_read`.",
+	Description: "Retrieve the monitoring settings for a person, which show specified people, places, virtual lines, or call park extensions that are being monitored.\nMonitors the line status, indicating if a person, place, or virtual line is on a call and if a call has been parked on that extension.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:people_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/people/{personId}/features/monitoring",
 	Params: []Param{
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter, as the default is the same organization as the token used to access the API."},
 	},
 }
 
@@ -11559,11 +12712,11 @@ var CallingGetPeopleByPersonIdFeaturesMonitoring = &Operation{
 var CallingPutPeopleByPersonIdFeaturesMonitoring = &Operation{
 	ID: "CallingPutPeopleByPersonIdFeaturesMonitoring", Area: "calling", Group: "user-call", Command: "update-person-monitoring-settings",
 	Summary:     "Modify a person's Monitoring Settings",
-	Description: "Modifies the monitoring settings of the person.\nMonitors the line status of specified people, places, virtual lines or call park extension. The line status indicates if a person, place or virtual line is on a call and if a call has been parked on that extension.\n\nThe number of monitored elements is limited to 50.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:people_write` scope.",
+	Description: "Modifies the monitoring settings of the person.\nMonitors the line status of specified people, places, virtual lines or call park extension. The line status indicates if a person, place or virtual line is on a call and if a call has been parked on that extension. Maximum 50 monitored elements.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:people_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/people/{personId}/features/monitoring",
 	Params: []Param{
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter, as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "enableCallParkNotification", Flag: "enable-call-park-notification", Type: "bool"},
@@ -12234,18 +13387,18 @@ var CallingPutTelephonyConfigPeopleByPersonIdPreferredAnswerEndpoint = &Operatio
 var CallingGetTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdAvailableMembers = &Operation{
 	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdAvailableMembers", Area: "calling", Group: "user-call", Command: "search-shared-line-appearance-members",
 	Summary:     "Search Shared-Line Appearance Members",
-	Description: "Get members available for shared-line assignment to a Webex Calling Apps Desktop device.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:people_read` scope.",
+	Description: "Retrieve members available for shared-line assignment to a Webex Calling Apps Desktop device.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:people_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/{applicationId}/availableMembers",
 	Params: []Param{
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
-		{Name: "applicationId", In: InPath, Flag: "application-id", Required: true, Usage: "A unique identifier for the application."},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "applicationId", In: InPath, Flag: "application-id", Required: true, Usage: "Unique identifier for the application."},
 		{Name: "max", In: InQuery, Flag: "max", Usage: "Number of records per page."},
 		{Name: "start", In: InQuery, Flag: "start", Usage: "Page number."},
 		{Name: "location", In: InQuery, Flag: "location", Usage: "Location ID for the user."},
-		{Name: "name", In: InQuery, Flag: "name", Usage: "Search for users with names that match the query."},
-		{Name: "number", In: InQuery, Flag: "number", Usage: "Search for users with numbers that match the query."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search for users whose names match the query."},
+		{Name: "number", In: InQuery, Flag: "number", Usage: "Search for users whose numbers match the query."},
 		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort by first name (`fname`) or last name (`lname`)."},
-		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Search for users with extensions that match the query."},
+		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Search for users whose extensions match the query."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
 }
@@ -12254,11 +13407,11 @@ var CallingGetTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdAvailabl
 var CallingGetTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdMembers = &Operation{
 	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdMembers", Area: "calling", Group: "user-call", Command: "get-shared-line-appearance-members",
 	Summary:     "Get Shared-Line Appearance Members",
-	Description: "Get primary and secondary members assigned to a shared line on a Webex Calling Apps Desktop device.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:people_read` scope.",
+	Description: "Retrieve primary and secondary members assigned to a shared line on a Webex Calling Apps Desktop device.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:people_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/{applicationId}/members",
 	Params: []Param{
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
-		{Name: "applicationId", In: InPath, Flag: "application-id", Required: true, Usage: "A unique identifier for the application."},
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "applicationId", In: InPath, Flag: "application-id", Required: true, Usage: "Unique identifier for the application."},
 	},
 }
 
@@ -12296,6 +13449,9 @@ var CallingGetTelephonyVoiceMessagesSummary = &Operation{
 	Summary:     "Get Message Summary",
 	Description: "Get a summary of the voicemail messages for the user.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/summary",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, virtual line, auto attendant, hunt group, or call queue for which there is a secondary line on a device owned by the user invoking the API, or that was shared with the user invoking the API."},
+	},
 }
 
 // CallingGetTelephonyVoiceMessages is "List Messages": GET /telephony/voiceMessages.
@@ -12305,7 +13461,7 @@ var CallingGetTelephonyVoiceMessages = &Operation{
 	Description: "Get the list of all voicemail messages for the user.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages",
 	Params: []Param{
-		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, or virtual line for which there is a secondary line on a device owned by the user invoking the API."},
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, virtual line, auto attendant, hunt group, or call queue for which there is a secondary line on a device owned by the user invoking the API, or that was shared with the user invoking the API."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
 }
@@ -12318,6 +13474,7 @@ var CallingDeleteTelephonyVoiceMessagesByMessageId = &Operation{
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/voiceMessages/{messageId}",
 	Params: []Param{
 		{Name: "messageId", In: InPath, Flag: "message-id", Required: true, Usage: "The message identifer of the voicemail message to delete"},
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, virtual line, auto attendant, hunt group, or call queue for which there is a secondary line on a device owned by the user invoking the API, or that was shared with the user invoking the API."},
 	},
 }
 
@@ -12926,21 +14083,9 @@ var CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById = &
 	},
 }
 
-// callingGetPeopleByPersonIdFeaturesApplications_2 is "Retrieve a person's Application Services Settings New": GET /people/{personId}/features/applications.
-var callingGetPeopleByPersonIdFeaturesApplications_2 = &Operation{
-	ID: "callingGetPeopleByPersonIdFeaturesApplications_2", Area: "calling", Group: "user-call", Command: "get-person-application-services-settings-2",
-	Summary:     "Retrieve a person's Application Services Settings New",
-	Description: "Gets mobile and PC applications settings for a user.\n\nApplication services let you determine the ringing behavior for calls made to people in certain scenarios. You can also specify which devices can download the Webex Calling app.\n\nRequires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Method:      "GET", Host: HostWebex, Path: "/people/{personId}/features/applications",
-	Params: []Param{
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
-		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
-	},
-}
-
 // CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers is "Search Shared-Line Appearance Members New": GET /telephony/config/people/{personId}/applications/availableMembers.
 var CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers", Area: "calling", Group: "user-call", Command: "search-shared-line-appearance-members-2",
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers", Area: "calling", Group: "user-call", Command: "search-shared-line-appearance-members-apps",
 	Summary:     "Search Shared-Line Appearance Members New",
 	Description: "Get members available for shared-line assignment to a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/availableMembers",
@@ -12959,7 +14104,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdApplicationsAvailableMembers = &Ope
 
 // CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers is "Get Shared-Line Appearance Members New": GET /telephony/config/people/{personId}/applications/members.
 var CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "get-shared-line-appearance-members-2",
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "get-shared-line-appearance-members-apps",
 	Summary:     "Get Shared-Line Appearance Members New",
 	Description: "Get primary and secondary members assigned to a shared line on a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/members",
@@ -12970,7 +14115,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
 
 // CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers is "Put Shared-Line Appearance Members New": PUT /telephony/config/people/{personId}/applications/members.
 var CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "update-shared-line-appearance-members-2",
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers", Area: "calling", Group: "user-call", Command: "update-shared-line-appearance-members-apps",
 	Summary:     "Put Shared-Line Appearance Members New",
 	Description: "Add or modify primary and secondary users assigned to shared-lines on a Webex Calling Apps.\n\nLike most hardware devices, applications support assigning additional shared lines which can monitored and utilized by the application.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/applications/members",
@@ -13036,7 +14181,7 @@ var CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFiltering = &Operation
 
 // CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById is "Get Person Executive Call Filtering Criteria Settings": GET /telephony/config/people/{personId}/executive/callFiltering/criteria/{id}.
 var CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "get-person-executive-filtering-settings-2",
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "get-person-executive-filtering-criteria",
 	Summary:     "Get Person Executive Call Filtering Criteria Settings",
 	Description: "Retrieve the executive call filtering criteria settings for the specified person.\n\nExecutive Call Filtering Criteria in Webex allows you to retrieve the detailed configuration for a specific filter rule. This includes schedule settings, phone number filters, and call routing preferences for executive call filtering.\n\nThis API requires a full, user, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/executive/callFiltering/criteria/{id}",
@@ -13049,7 +14194,7 @@ var CallingGetTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById 
 
 // CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById is "Modify Person Executive Call Filtering Criteria Settings": PUT /telephony/config/people/{personId}/executive/callFiltering/criteria/{id}.
 var CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById = &Operation{
-	ID: "CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "update-person-executive-filtering-settings-2",
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteriaById", Area: "calling", Group: "user-call", Command: "update-person-executive-filtering-criteria",
 	Summary:     "Modify Person Executive Call Filtering Criteria Settings",
 	Description: "Update the executive call filtering settings for the specified person.\n\nExecutive Call Filtering in Webex allows you to control which calls are allowed to reach the executive assistant based on custom criteria, such as specific phone numbers or call types. You can enable or disable call filtering and configure filter rules to manage incoming calls.\n\nThis API requires a full, user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/executive/callFiltering/criteria/{id}",
@@ -13280,11 +14425,576 @@ var CallingGetTelephonyConfigCountriesByCountryCode = &Operation{
 	},
 }
 
+// CallingGetTelephonyConfigPeopleByPersonIdExecutive is "Retrieve Executive Assistant Settings for a Person": GET /telephony/config/people/{personId}/executive.
+var CallingGetTelephonyConfigPeopleByPersonIdExecutive = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdExecutive", Area: "calling", Group: "user-call", Command: "get-executive-settings-person",
+	Summary:     "Retrieve Executive Assistant Settings for a Person",
+	Description: "Retrieve the executive assistant settings for the specified `personId`.\n\nPeople with the executive service enabled, can select from a pool of assistants who have been assigned the executive assistant service and who can answer or place calls on their behalf. Executive assistants can set the call forward destination and join or leave an executive's pool.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:people_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/executive",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdExecutive is "Modify Executive Assistant Settings for a Person": PUT /telephony/config/people/{personId}/executive.
+var CallingPutTelephonyConfigPeopleByPersonIdExecutive = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdExecutive", Area: "calling", Group: "user-call", Command: "update-executive-settings-person",
+	Summary:     "Modify Executive Assistant Settings for a Person",
+	Description: "Modify the executive assistant settings for the specified personId.\n\nPeople with the executive service enabled, can select from a pool of assistants who have been assigned the executive assistant service and who can answer or place calls on their behalf. Executive assistants can set the call forward destination and join or leave an executive's pool.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:people_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/executive",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "type", Flag: "type", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdMonitoringSpeedDialsAvailableMembers is "Get Available Speed Dials for Person Monitoring": GET /telephony/config/people/{personId}/monitoring/speedDials/availableMembers.
+var CallingGetTelephonyConfigPeopleByPersonIdMonitoringSpeedDialsAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdMonitoringSpeedDialsAvailableMembers", Area: "calling", Group: "user-call", Command: "get-available-speed-dials-person-monitoring",
+	Summary:     "Get Available Speed Dials for Person Monitoring",
+	Description: "Get available speed dials for Person monitoring configuration. This API allows administrators to retrieve a list of members that can be added as speed dials for monitoring a specific person.\n\nSpeed dials allow quick access to frequently contacted members. When configured for monitoring, speed dials enable users to quickly call or monitor the status of specific members within the organization.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/monitoring/speedDials/availableMembers",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Search for the available speed dials in the location ID."},
+		{Name: "memberName", In: InQuery, Flag: "member-name", Usage: "Search for available members by name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search for available members by number or extension."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort response based on `firstName` or `lastName` with sort direction `asc` or `desc`. Example: `lastName-asc` or `firstName-desc`. Default sort is ascending order."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Number of records to skip for pagination."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Number of records per page for pagination. Default: 2000. Maximum: 2000."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdMonitoringAvailableMembers is "Get Available Members for Person Monitoring": GET /telephony/config/people/{personId}/monitoring/availableMembers.
+var CallingGetTelephonyConfigPeopleByPersonIdMonitoringAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdMonitoringAvailableMembers", Area: "calling", Group: "user-call", Command: "get-available-members-person-monitoring",
+	Summary:     "Get Available Members for Person Monitoring",
+	Description: "Get available members for person monitoring. This API allows administrators to retrieve a list of members that can be added to the monitoring list for a specific person.\n\nWebex Calling monitoring allows a person to watch the line status of selected people, workspaces, and virtual lines. Configuring a monitoring list helps the person quickly see whether monitored members are on a call.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/monitoring/availableMembers",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Search for the available members in the location ID."},
+		{Name: "memberName", In: InQuery, Flag: "member-name", Usage: "Search for available members by name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search for available members by number or extension."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort response based on `firstName` or `lastName` with sort direction `asc` or `desc`. Example: `lastName-asc` or `firstName-desc`. Default sort is ascending order."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Number of records to skip for pagination."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Number of records per page for pagination. Default: 2000. Maximum: 2000."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdAnonymousCallReject is "Get Anonymous Call Rejection Settings for a Person": GET /telephony/config/people/{personId}/anonymousCallReject.
+var CallingGetTelephonyConfigPeopleByPersonIdAnonymousCallReject = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdAnonymousCallReject", Area: "calling", Group: "user-call", Command: "get-anonymous-rejection-settings-person",
+	Summary:     "Get Anonymous Call Rejection Settings for a Person",
+	Description: "Get Anonymous Call Rejection Settings for a person.\n\nAnonymous Call Rejection allows people to automatically reject incoming calls from callers who have blocked their caller ID information.\n\nViewing requires a full, read-only, user, or location administrator auth token with a scope of `spark-admin:people_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/anonymousCallReject",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdAnonymousCallReject is "Update Anonymous Call Rejection Settings for a Person": PUT /telephony/config/people/{personId}/anonymousCallReject.
+var CallingPutTelephonyConfigPeopleByPersonIdAnonymousCallReject = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdAnonymousCallReject", Area: "calling", Group: "user-call", Command: "update-anonymous-rejection-settings-person",
+	Summary:     "Update Anonymous Call Rejection Settings for a Person",
+	Description: "Update Anonymous Call Rejection Settings for a person.\n\nConfigure whether to automatically reject incoming calls from anonymous callers. When Anonymous Call Rejection is enabled, calls from callers who have blocked their caller ID will be rejected.\n\nModifying requires a full, user, or location administrator auth token with a scope of `spark-admin:people_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/anonymousCallReject",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "enabled", Flag: "enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdServices is "List Enabled Calling Services for a Person": GET /telephony/config/people/{personId}/services.
+var CallingGetTelephonyConfigPeopleByPersonIdServices = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdServices", Area: "calling", Group: "user-call", Command: "list-enabled-calling-services-person",
+	Summary:     "List Enabled Calling Services for a Person",
+	Description: "Retrieves the list of enabled calling services for a person.\n\nCalling services are designed to improve call handling and ensure that people can manage their communications effectively.\n\nViewing requires a full, read-only, user, or location administrator auth token with a scope of `spark-admin:people_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/services",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "services", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRing is "Retrieve Simultaneous Ring Settings for a Person": GET /telephony/config/people/{personId}/simultaneousRing.
+var CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRing = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRing", Area: "calling", Group: "user-call", Command: "get-simultaneous-ring-settings-person",
+	Summary:     "Retrieve Simultaneous Ring Settings for a Person",
+	Description: "Retrieve simultaneous ring settings for a person.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Schedules can also be set up to ring these phones during certain times of the day or days of the week.\n\nViewing requires a full, read-only, user, or location administrator auth token with a scope of `spark-admin:people_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/simultaneousRing",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRing is "Modify Simultaneous Ring Settings for a Person": PUT /telephony/config/people/{personId}/simultaneousRing.
+var CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRing = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRing", Area: "calling", Group: "user-call", Command: "update-simultaneous-ring-settings-person",
+	Summary:     "Modify Simultaneous Ring Settings for a Person",
+	Description: "Modifies simultaneous ring settings for a person.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Schedules can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying requires a full, user, or location administrator auth token with a scope of `spark-admin:people_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/simultaneousRing",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"doNotRingIfOnCallEnabled\": \"<boolean>\",\n  \"criteriasEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"answerConfirmationEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+}
+
+// CallingPostTelephonyConfigPeopleByPersonIdSimultaneousRingCriteria is "Create Simultaneous Ring Criteria for a Person": POST /telephony/config/people/{personId}/simultaneousRing/criteria.
+var CallingPostTelephonyConfigPeopleByPersonIdSimultaneousRingCriteria = &Operation{
+	ID: "CallingPostTelephonyConfigPeopleByPersonIdSimultaneousRingCriteria", Area: "calling", Group: "user-call", Command: "create-simultaneous-ring-person",
+	Summary:     "Create Simultaneous Ring Criteria for a Person",
+	Description: "Create simultaneous ring criteria settings for a person.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying requires a full, user, or location administrator auth token with a scope of `spark-admin:people_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/{personId}/simultaneousRing/criteria",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
+		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
+		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
+		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
+		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
+		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
+		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
+		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById is "Retrieve Simultaneous Ring Criteria for a Person": GET /telephony/config/people/{personId}/simultaneousRing/criteria/{id}.
+var CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById", Area: "calling", Group: "user-call", Command: "get-simultaneous-ring-person",
+	Summary:     "Retrieve Simultaneous Ring Criteria for a Person",
+	Description: "Retrieve simultaneous ring criteria settings for a person.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nViewing requires a full, read-only, user, or location administrator auth token with a scope of `spark-admin:people_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/simultaneousRing/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Unique identifier for the criteria."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById is "Modify Simultaneous Ring Criteria for a Person": PUT /telephony/config/people/{personId}/simultaneousRing/criteria/{id}.
+var CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById", Area: "calling", Group: "user-call", Command: "update-simultaneous-ring-person",
+	Summary:     "Modify Simultaneous Ring Criteria for a Person",
+	Description: "Modify simultaneous ring criteria settings for a person.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying requires a full, user, or location administrator auth token with a scope of `spark-admin:people_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/simultaneousRing/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Unique identifier for the criteria."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
+		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
+		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
+		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
+		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
+		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
+		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
+		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
+	}},
+}
+
+// CallingDeleteTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById is "Delete Simultaneous Ring Criteria for a Person": DELETE /telephony/config/people/{personId}/simultaneousRing/criteria/{id}.
+var CallingDeleteTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById = &Operation{
+	ID: "CallingDeleteTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById", Area: "calling", Group: "user-call", Command: "delete-simultaneous-ring-person",
+	Summary:     "Delete Simultaneous Ring Criteria for a Person",
+	Description: "Delete simultaneous ring criteria settings for a person.\n\nThe Simultaneous Ring feature allows you to configure your office phone and other phones of your choice to ring simultaneously. Simultaneous Ring Criteria (Schedules) can also be set up to ring these phones during certain times of the day or days of the week.\n\nModifying requires a full, user, or location administrator auth token with a scope of `spark-admin:people_write`.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/{personId}/simultaneousRing/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Unique identifier for the criteria."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdOutboundBillingPlan is "Retrieve a Person's Outbound Billing Plan": GET /telephony/config/people/{personId}/outboundBillingPlan.
+var CallingGetTelephonyConfigPeopleByPersonIdOutboundBillingPlan = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdOutboundBillingPlan", Area: "calling", Group: "user-call", Command: "get-person-outbound-billing-plan",
+	Summary:     "Retrieve a Person's Outbound Billing Plan",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nRetrieve the Cisco Calling Plan outbound billing plan setting for a person.\n\nCisco Calling Plan outbound billing identifies whether outbound calls for the person are billed through Cisco Calling Plan.\n\nThe response returns `enabled` as `true` when Cisco Calling Plan outbound billing is enabled for the person. Otherwise, the response returns `enabled` as `false`.\n\nRetrieving a person's outbound billing plan requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/outboundBillingPlan",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization, such as partners, may use this parameter. If not specified, the organization from the OAuth token is used."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdOutboundBillingPlan is "Modify a Person's Outbound Billing Plan": PUT /telephony/config/people/{personId}/outboundBillingPlan.
+var CallingPutTelephonyConfigPeopleByPersonIdOutboundBillingPlan = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdOutboundBillingPlan", Area: "calling", Group: "user-call", Command: "update-person-outbound-billing-plan",
+	Summary:     "Modify a Person's Outbound Billing Plan",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nModify the Cisco Calling Plan outbound billing plan setting for a person.\n\nCisco Calling Plan outbound billing identifies whether outbound calls for the person are billed through Cisco Calling Plan.\n\nSet `enabled` to `true` to enable Cisco Calling Plan outbound billing. Setting `enabled` to `true` is supported only for a person in a Cisco Calling Plan location. Set `enabled` to `false` to disable it.\n\nUpdating a person's outbound billing plan requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/outboundBillingPlan",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization, such as partners, may use this parameter. If not specified, the organization from the OAuth token is used."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "enabled", Flag: "enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyVoiceMessagesMemberships is "List Voice Message Memberships": GET /telephony/voiceMessages/memberships.
+var CallingGetTelephonyVoiceMessagesMemberships = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMemberships", Area: "calling", Group: "user-call", Command: "list-voice-message-memberships",
+	Summary:     "List Voice Message Memberships",
+	Description: "Retrieves the list of shared voicemail memberships for the authenticated user. Each membership represents a group calling feature (Call Queue, Hunt Group, or Auto Attendant) whose shared voicemail box the user has access to.\n\nA service may have a phoneNumber, an extension, both, or neither, so any of these optional fields may be absent from a given entry. These can be used as values for the `lineOwnerId` parameter in other voicemail APIs.\n\nThis API requires a full, user, or read-only administrator auth token with a scope of `spark-admin:people_read` or a user auth token with `spark:people_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/memberships",
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "memberOf", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdAnswerSettings is "Get Answer Settings for a Person": GET /telephony/config/people/{personId}/answerSettings.
+var CallingGetTelephonyConfigPeopleByPersonIdAnswerSettings = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdAnswerSettings", Area: "calling", Group: "user-call", Command: "get-answer-settings-person",
+	Summary:     "Get Answer Settings for a Person",
+	Description: "Get the answer settings for a specific person.\n\nAnswer settings allow administrators to configure automatic call answering behavior for a person, including preferred answer endpoint and whether auto answer is enabled.\n\nThis API requires a full administrator, read-only administrator, delegated full administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/answerSettings",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "The unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdAnswerSettings is "Update Answer Settings for a Person": PUT /telephony/config/people/{personId}/answerSettings.
+var CallingPutTelephonyConfigPeopleByPersonIdAnswerSettings = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdAnswerSettings", Area: "calling", Group: "user-call", Command: "update-answer-settings-person",
+	Summary:     "Update Answer Settings for a Person",
+	Description: "Modify the answer settings for a specific person.\n\nAnswer settings allow administrators to configure automatic call answering behavior for a person, including preferred answer endpoint and whether auto answer is enabled. To clear the preferred answer endpoint, the `preferredAnswerEndpointId` must be set to null.\n\nThis API requires a full administrator, delegated full administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/answerSettings",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "The unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "preferredAnswerEndpointId", Flag: "preferred-answer-endpoint-id", Type: "string"},
+		{Name: "autoAnswerEnabled", Flag: "auto-answer-enabled", Type: "bool"},
+		{Name: "isPreferredEndpointClearableByPerson", Flag: "is-preferred-endpoint-clearable-by-person", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdAvailablePreferredAnswerEndpoints is "Get Available Preferred Answer Endpoints for a Person": GET /telephony/config/people/{personId}/availablePreferredAnswerEndpoints.
+var CallingGetTelephonyConfigPeopleByPersonIdAvailablePreferredAnswerEndpoints = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdAvailablePreferredAnswerEndpoints", Area: "calling", Group: "user-call", Command: "get-available-preferred-endpoints-person",
+	Summary:     "Get Available Preferred Answer Endpoints for a Person",
+	Description: "Get the list of available preferred answer endpoints for a specific person. This API returns all available endpoints in a single response.\n\nA Webex Calling person may be associated with multiple endpoints such as Webex App (desktop or mobile), Cisco desk IP phone, Webex Calling-supported analog devices, or third-party endpoints. Preferred answering endpoints allow administrators to specify which of these devices should be prioritized for answering calls, particularly when a person's extension (or a virtual line assigned to them) rings on multiple devices. This helps ensure that calls are answered on the most convenient or appropriate device for the person.\n\nThis API requires a full administrator, read-only administrator, delegated full administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/availablePreferredAnswerEndpoints",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "The unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdPriorityAlert is "Get Priority Alert Settings for a Person": GET /telephony/config/people/{personId}/priorityAlert.
+var CallingGetTelephonyConfigPeopleByPersonIdPriorityAlert = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdPriorityAlert", Area: "calling", Group: "user-call", Command: "get-priority-alert-settings-person",
+	Summary:     "Get Priority Alert Settings for a Person",
+	Description: "Get Priority Alert Settings for a person.\n\nPriority alert allows setting up a distinctive ringtone based on predefined criteria. This is helpful when a person wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a full, user, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/priorityAlert",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's organization if not provided. A partner administrator must provide this value to specify the target organization."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdPriorityAlert is "Modify Priority Alert Settings for a Person": PUT /telephony/config/people/{personId}/priorityAlert.
+var CallingPutTelephonyConfigPeopleByPersonIdPriorityAlert = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdPriorityAlert", Area: "calling", Group: "user-call", Command: "update-priority-alert-settings-person",
+	Summary:     "Modify Priority Alert Settings for a Person",
+	Description: "Update Priority Alert Settings for a person.\n\nPriority alert allows setting up a distinctive ringtone based on predefined criteria. This is helpful when a person wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/priorityAlert",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's organization if not provided. A partner administrator must provide this value to specify the target organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "enabled", Flag: "enabled", Type: "bool"},
+	}},
+}
+
+// CallingPostTelephonyConfigPeopleByPersonIdPriorityAlertCriteria is "Add a Priority Alert Criterion for a Person": POST /telephony/config/people/{personId}/priorityAlert/criteria.
+var CallingPostTelephonyConfigPeopleByPersonIdPriorityAlertCriteria = &Operation{
+	ID: "CallingPostTelephonyConfigPeopleByPersonIdPriorityAlertCriteria", Area: "calling", Group: "user-call", Command: "create-priority-alert-criterion-person",
+	Summary:     "Add a Priority Alert Criterion for a Person",
+	Description: "Create a Priority Alert criterion for a person.\n\nPriority alert allows setting up a distinctive ringtone based on predefined criteria. This is helpful when a person wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/{personId}/priorityAlert/criteria",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's organization if not provided. A partner administrator must provide this value to specify the target organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
+		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
+		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
+		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
+		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
+		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
+		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
+		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById is "Get Priority Alert Criterion Settings for a Person": GET /telephony/config/people/{personId}/priorityAlert/criteria/{id}.
+var CallingGetTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById", Area: "calling", Group: "user-call", Command: "get-priority-alert-criterion-settings-person",
+	Summary:     "Get Priority Alert Criterion Settings for a Person",
+	Description: "Get Priority Alert criterion settings for a person.\n\nPriority alert allows setting up a distinctive ringtone based on predefined criteria. This is helpful when a person wants to be quickly notified that a specific phone number is calling.\n\nThis API requires a full, user, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/priorityAlert/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Unique identifier for the priority alert criterion."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's organization if not provided. A partner administrator must provide this value to specify the target organization."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById is "Modify Priority Alert Criterion for a Person": PUT /telephony/config/people/{personId}/priorityAlert/criteria/{id}.
+var CallingPutTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById", Area: "calling", Group: "user-call", Command: "update-priority-alert-criterion-person",
+	Summary:     "Modify Priority Alert Criterion for a Person",
+	Description: "Modify Priority Alert criterion settings for a person.\n\nPriority alert allows setting up a distinctive ringtone based on predefined criteria. This API allows modifying attributes such as name, phoneNumbers etc. for a particular criterion.\n\nThis API requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/priorityAlert/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Unique identifier for the priority alert criterion."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's organization if not provided. A partner administrator must provide this value to specify the target organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "scheduleName", Flag: "schedule-name", Type: "string"},
+		{Name: "scheduleType", Flag: "schedule-type", Type: "string"},
+		{Name: "scheduleLevel", Flag: "schedule-level", Type: "string"},
+		{Name: "callsFrom", Flag: "calls-from", Type: "string"},
+		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
+		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
+		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
+		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
+	}},
+}
+
+// CallingDeleteTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById is "Delete a Priority Alert Criterion for a Person": DELETE /telephony/config/people/{personId}/priorityAlert/criteria/{id}.
+var CallingDeleteTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById = &Operation{
+	ID: "CallingDeleteTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById", Area: "calling", Group: "user-call", Command: "delete-priority-alert-criterion-person",
+	Summary:     "Delete a Priority Alert Criterion for a Person",
+	Description: "Delete a Priority Alert criterion for a person.\n\nPriority alert allows setting up a distinctive ringtone based on predefined criteria. This API removes a specific criterion by its unique identifier.\n\nThis API requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/people/{personId}/priorityAlert/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Unique identifier for the priority alert criterion."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's organization if not provided. A partner administrator must provide this value to specify the target organization."},
+	},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdSequentialRingCriteriaById is "Get Sequential Ring Criteria for a Person": GET /telephony/config/people/{personId}/sequentialRing/criteria/{id}.
+var CallingGetTelephonyConfigPeopleByPersonIdSequentialRingCriteriaById = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdSequentialRingCriteriaById", Area: "calling", Group: "user-call", Command: "get-sequential-ring-person",
+	Summary:     "Get Sequential Ring Criteria for a Person",
+	Description: "Retrieve a criterion from a person’s sequential ring settings.\n\nThe Sequential Ring feature lets a person configure a list of up to five phone numbers that ring one after another when the person receives incoming calls. Criteria specify schedules and incoming numbers for which sequential ringing applies or does not apply.\n\nRetrieving a sequential ring criterion requires a full, user, or read-only administrator auth token with the `spark-admin:telephony_config_read` scope. Delegated RBAC2 access is also supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/sequentialRing/criteria/{id}",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID for the user whose sequential ring criterion is being accessed."},
+		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Identifier of the sequential ring criterion."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
+	},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdVoicemailAccessLines is "Get Voicemail Access Lines for a Person": GET /telephony/config/people/{personId}/voicemailAccessLines.
+var CallingGetTelephonyConfigPeopleByPersonIdVoicemailAccessLines = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdVoicemailAccessLines", Area: "calling", Group: "user-call", Command: "get-voicemail-access-lines-person",
+	Summary:     "Get Voicemail Access Lines for a Person",
+	Description: "Retrieve a person's voicemail access line settings. Voicemail access lines are features—such as call queues, hunt groups, or auto attendants—for which the person is a shared voicemail member.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nThis API requires a full, user, read-only, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/voicemailAccessLines",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdVoicemailAccessLines is "Update Voicemail Access Lines for a Person": PUT /telephony/config/people/{personId}/voicemailAccessLines.
+var CallingPutTelephonyConfigPeopleByPersonIdVoicemailAccessLines = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdVoicemailAccessLines", Area: "calling", Group: "user-call", Command: "update-voicemail-access-lines-person",
+	Summary:     "Update Voicemail Access Lines for a Person",
+	Description: "Update a person's voicemail access line settings. Voicemail access lines are features—such as call queues, hunt groups, or auto attendants—for which the person is a shared voicemail member.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/voicemailAccessLines",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"features\": [\n    {\n      \"id\": \"<string>\",\n      \"lineIndex\": \"<integer>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+}
+
+// CallingGetTelephonyVoiceMessagesMembersByMemberIdSummary is "Get Message Summary by Member ID": GET /telephony/voiceMessages/members/{memberId}/summary.
+var CallingGetTelephonyVoiceMessagesMembersByMemberIdSummary = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMembersByMemberIdSummary", Area: "calling", Group: "user-call", Command: "get-message-summary-member-id",
+	Summary:     "Get Message Summary by Member ID",
+	Description: "Get a summary of the voicemail messages for the user.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/members/{memberId}/summary",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, virtual line, hunt group, call queue, or auto attendant"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingGetTelephonyVoiceMessagesMembersByMemberIdVoiceMessages is "List Messages by Member ID": GET /telephony/voiceMessages/members/{memberId}/voiceMessages.
+var CallingGetTelephonyVoiceMessagesMembersByMemberIdVoiceMessages = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMembersByMemberIdVoiceMessages", Area: "calling", Group: "user-call", Command: "list-messages-member-id",
+	Summary:     "List Messages by Member ID",
+	Description: "Get the list of all voicemail messages for the user.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/members/{memberId}/voiceMessages",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, virtual line, hunt group, call queue, or auto attendant"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+}
+
+// CallingDeleteTelephonyVoiceMessagesMembersByMemberIdVoiceMessagesByMessageId is "Delete Message by Member ID": DELETE /telephony/voiceMessages/members/{memberId}/voiceMessages/{messageId}.
+var CallingDeleteTelephonyVoiceMessagesMembersByMemberIdVoiceMessagesByMessageId = &Operation{
+	ID: "CallingDeleteTelephonyVoiceMessagesMembersByMemberIdVoiceMessagesByMessageId", Area: "calling", Group: "user-call", Command: "delete-message-member-id",
+	Summary:     "Delete Message by Member ID",
+	Description: "Delete a specfic voicemail message for the user.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/voiceMessages/members/{memberId}/voiceMessages/{messageId}",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, virtual line, hunt group, call queue, or auto attendant"},
+		{Name: "messageId", In: InPath, Flag: "message-id", Required: true, Usage: "The message identifer of the voicemail message to delete"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+}
+
+// CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsRead is "Mark As Read by Member ID": POST /telephony/voiceMessages/members/{memberId}/markAsRead.
+var CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsRead = &Operation{
+	ID: "CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsRead", Area: "calling", Group: "user-call", Command: "mark-read-member-id",
+	Summary:     "Mark As Read by Member ID",
+	Description: "Update the voicemail message(s) as read for the user.\n\nIf the `messageId` is provided, then only mark that message as read.  Otherwise, all messages for the user are marked as read.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/voiceMessages/members/{memberId}/markAsRead",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, virtual line, hunt group, call queue, or auto attendant"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "messageId", Flag: "message-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsUnread is "Mark As Unread by Member ID": POST /telephony/voiceMessages/members/{memberId}/markAsUnread.
+var CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsUnread = &Operation{
+	ID: "CallingPostTelephonyVoiceMessagesMembersByMemberIdMarkAsUnread", Area: "calling", Group: "user-call", Command: "mark-unread-member-id",
+	Summary:     "Mark As Unread by Member ID",
+	Description: "Update the voicemail message(s) as unread for the user.\n\nIf the `messageId` is provided, then only mark that message as unread.  Otherwise, all messages for the user are marked as unread.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/voiceMessages/members/{memberId}/markAsUnread",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, virtual line, hunt group, call queue, or auto attendant"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "messageId", Flag: "message-id", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyVoiceMessagesMembersByMemberIdMemberships is "List Voice Message Memberships": GET /telephony/voiceMessages/members/{memberId}/memberships.
+var CallingGetTelephonyVoiceMessagesMembersByMemberIdMemberships = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMembersByMemberIdMemberships", Area: "calling", Group: "user-call", Command: "list-voice-message-memberships-member-id",
+	Summary:     "List Voice Message Memberships",
+	Description: "Retrieves the list of shared voicemail memberships for the specified member. Each membership represents a group calling feature (Call Queue, Hunt Group, or Auto Attendant) whose shared voicemail box the member has access to.\n\nA service may have a phoneNumber, an extension, both, or neither, so any of these optional fields may be absent from a given entry.\n\nThis API requires the `spark-admin:calls_read` or `spark-admin:calls_write` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/members/{memberId}/memberships",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, virtual line, hunt group, call queue, or auto attendant"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "memberOf", OmitEmpty: true},
+}
+
+// CallingGetTelephonyVoiceMessagesMembersMeSummary is "Get Message Summary": GET /telephony/voiceMessages/members/me/summary.
+var CallingGetTelephonyVoiceMessagesMembersMeSummary = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMembersMeSummary", Area: "calling", Group: "user-call", Command: "get-message-summary-me",
+	Summary:     "Get Message Summary",
+	Description: "Get a summary of the voicemail messages for the user.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/members/me/summary",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, virtual line, auto attendant, hunt group, or call queue for which there is a secondary line on a device owned by the authenticated user, or that was shared with the authenticated user."},
+	},
+}
+
+// CallingGetTelephonyVoiceMessagesMembersMeVoiceMessages is "List Messages": GET /telephony/voiceMessages/members/me/voiceMessages.
+var CallingGetTelephonyVoiceMessagesMembersMeVoiceMessages = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMembersMeVoiceMessages", Area: "calling", Group: "user-call", Command: "list-messages-me",
+	Summary:     "List Messages",
+	Description: "Get the list of all voicemail messages for the user.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/members/me/voiceMessages",
+	Params: []Param{
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, virtual line, auto attendant, hunt group, or call queue for which there is a secondary line on a device owned by the authenticated user, or that was shared with the authenticated user."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+}
+
+// CallingDeleteTelephonyVoiceMessagesMembersMeVoiceMessagesByMessageId is "Delete Message": DELETE /telephony/voiceMessages/members/me/voiceMessages/{messageId}.
+var CallingDeleteTelephonyVoiceMessagesMembersMeVoiceMessagesByMessageId = &Operation{
+	ID: "CallingDeleteTelephonyVoiceMessagesMembersMeVoiceMessagesByMessageId", Area: "calling", Group: "user-call", Command: "delete-message-me",
+	Summary:     "Delete Message",
+	Description: "Delete a specfic voicemail message for the user.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/voiceMessages/members/me/voiceMessages/{messageId}",
+	Params: []Param{
+		{Name: "messageId", In: InPath, Flag: "message-id", Required: true, Usage: "The message identifer of the voicemail message to delete"},
+		{Name: "lineOwnerId", In: InQuery, Flag: "line-owner-id", Usage: "The ID of a user, workspace, virtual line, auto attendant, hunt group, or call queue for which there is a secondary line on a device owned by the authenticated user, or that was shared with the authenticated user."},
+	},
+}
+
+// CallingPostTelephonyVoiceMessagesMembersMeMarkAsRead is "Mark As Read": POST /telephony/voiceMessages/members/me/markAsRead.
+var CallingPostTelephonyVoiceMessagesMembersMeMarkAsRead = &Operation{
+	ID: "CallingPostTelephonyVoiceMessagesMembersMeMarkAsRead", Area: "calling", Group: "user-call", Command: "mark-read-me",
+	Summary:     "Mark As Read",
+	Description: "Update the voicemail message(s) as read for the user.\n\nIf the `messageId` is provided, then only mark that message as read.  Otherwise, all messages for the user are marked as read.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/voiceMessages/members/me/markAsRead",
+	Body: &Body{Fields: []BodyField{
+		{Name: "messageId", Flag: "message-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyVoiceMessagesMembersMeMarkAsUnread is "Mark As Unread": POST /telephony/voiceMessages/members/me/markAsUnread.
+var CallingPostTelephonyVoiceMessagesMembersMeMarkAsUnread = &Operation{
+	ID: "CallingPostTelephonyVoiceMessagesMembersMeMarkAsUnread", Area: "calling", Group: "user-call", Command: "mark-unread-me",
+	Summary:     "Mark As Unread",
+	Description: "Update the voicemail message(s) as unread for the user.\n\nIf the `messageId` is provided, then only mark that message as unread.  Otherwise, all messages for the user are marked as unread.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/voiceMessages/members/me/markAsUnread",
+	Body: &Body{Fields: []BodyField{
+		{Name: "messageId", Flag: "message-id", Type: "string"},
+		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyVoiceMessagesMembersMeMemberships is "List Voice Message Memberships": GET /telephony/voiceMessages/members/me/memberships.
+var CallingGetTelephonyVoiceMessagesMembersMeMemberships = &Operation{
+	ID: "CallingGetTelephonyVoiceMessagesMembersMeMemberships", Area: "calling", Group: "user-call", Command: "list-voice-message-memberships-me",
+	Summary:     "List Voice Message Memberships",
+	Description: "Retrieves the list of shared voicemail memberships for the authenticated user. Each membership represents a group calling feature (Call Queue, Hunt Group, or Auto Attendant) whose shared voicemail box the user has access to.\n\nA service may have a phoneNumber, an extension, both, or neither, so any of these optional fields may be absent from a given entry. These can be used as values for the `lineOwnerId` parameter in other voicemail APIs.\n\nThis API requires the `spark:calls_read` or `spark:calls_write` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/voiceMessages/members/me/memberships",
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "memberOf", OmitEmpty: true},
+}
+
 // CallingGetTelephonyConfigVirtualLines is "Read the List of Virtual Lines": GET /telephony/config/virtualLines.
 var CallingGetTelephonyConfigVirtualLines = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLines", Area: "calling", Group: "virtual-line-call", Command: "list",
 	Summary:     "Read the List of Virtual Lines",
-	Description: "List all Virtual Lines for the organization.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving this list requires a full or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "List all Virtual Lines for the organization.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving this list requires a full, user, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List virtual lines for this organization."},
@@ -13313,7 +15023,7 @@ var CallingGetTelephonyConfigVirtualLines = &Operation{
 var CallingPostTelephonyConfigVirtualLines = &Operation{
 	ID: "CallingPostTelephonyConfigVirtualLines", Area: "calling", Group: "virtual-line-call", Command: "create",
 	Summary:     "Create a Virtual Line",
-	Description: "Create new Virtual Line for the given location.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nCreating a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Create new Virtual Line for the given location.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nCreating a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/virtualLines",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the virtual line for this organization."},
@@ -13335,7 +15045,7 @@ var CallingPostTelephonyConfigVirtualLines = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallRecording = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallRecording", Area: "calling", Group: "virtual-line-call", Command: "get-recording",
 	Summary:     "Read Call Recording Settings for a Virtual Line",
-	Description: "Retrieve Virtual Line's Call Recording settings.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Description: "Retrieve Virtual Line's Call Recording settings.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\nThis API requires a full, user, read-only, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callRecording",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13347,7 +15057,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallRecording = &Operati
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallRecording = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallRecording", Area: "calling", Group: "virtual-line-call", Command: "update-recording",
 	Summary:     "Configure Call Recording Settings for a Virtual Line",
-	Description: "Configure virtual line's Call Recording settings.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Description: "Configure virtual line's Call Recording settings.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callRecording",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13360,7 +15070,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallRecording = &Operati
 var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineId = &Operation{
 	ID: "CallingDeleteTelephonyConfigVirtualLinesByVirtualLineId", Area: "calling", Group: "virtual-line-call", Command: "delete",
 	Summary:     "Delete a Virtual Line",
-	Description: "Delete the designated Virtual Line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nDeleting a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write` and `identity:contacts_rw`.",
+	Description: "Delete the designated Virtual Line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nDeleting a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write` and `identity:contacts_rw`.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Delete the virtual line with the matching ID."},
@@ -13372,7 +15082,7 @@ var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineId = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineId = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineId", Area: "calling", Group: "virtual-line-call", Command: "get",
 	Summary:     "Get Details for a Virtual Line",
-	Description: "Retrieve Virtual Line details.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving virtual line details requires a full or user or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve Virtual Line details.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving virtual line details requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13384,7 +15094,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineId = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineId = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineId", Area: "calling", Group: "virtual-line-call", Command: "update",
 	Summary:     "Update a Virtual Line",
-	Description: "Update the designated Virtual Line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nUpdating a virtual line requires a full or user or location administrator auth token with a scope of `spark-admin:telephony_config_write` and `identity:contacts_rw`.",
+	Description: "Update the designated Virtual Line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nUpdating a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write` and `identity:contacts_rw`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13408,7 +15118,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineId = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdNumber = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdNumber", Area: "calling", Group: "virtual-line-call", Command: "get-phone-number-assigned",
 	Summary:     "Get Phone Number assigned for a Virtual Line",
-	Description: "Get details on the assigned phone number and extension for the virtual line.\n\nRetrieving virtual line phone number details requires a full or user or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Get details on the assigned phone number and extension for the virtual line.\n\nVirtual lines can be assigned phone numbers and extensions to enable calling functionality. This information is essential for configuring and managing virtual line communication settings.\n\nRetrieving virtual line phone number details requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/number",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13420,7 +15130,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdNumber = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdDirectorySearch = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdDirectorySearch", Area: "calling", Group: "virtual-line-call", Command: "update-directory-search",
 	Summary:     "Update Directory search for a Virtual Line",
-	Description: "Update the directory search for a designated Virtual Line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nUpdating Directory search for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write` and `identity:contacts_rw`.",
+	Description: "Update the directory search for a designated Virtual Line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nUpdating Directory search for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write` and `identity:contacts_rw`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/directorySearch",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13435,7 +15145,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdDirectorySearch = &Opera
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDevices = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDevices", Area: "calling", Group: "virtual-line-call", Command: "list-devices-assigned",
 	Summary:     "Get List of Devices assigned for a Virtual Line",
-	Description: "Retrieve Device details assigned for a virtual line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving the assigned device detials for a virtual line requires a full or user or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve Device details assigned for a virtual line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving the assigned device detials for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/devices",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13448,7 +15158,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDevices = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDectNetworks = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDectNetworks", Area: "calling", Group: "virtual-line-call", Command: "list-networks-handsets",
 	Summary:     "Get List of DECT Networks Handsets for a Virtual Line",
-	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP)</Callout></div>\n\nRetrieve DECT Network details assigned for a virtual line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving the assigned device detials for a virtual line requires a full or user or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP)</Callout></div>\n\nRetrieve DECT Network details assigned for a virtual line.\n\nVirtual line is a capability in Webex Calling that allows administrators to configure multiple lines to Webex Calling users.\n\nRetrieving the assigned device detials for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/dectNetworks",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13461,7 +15171,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDectNetworks = &Operatio
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallerId = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallerId", Area: "calling", Group: "virtual-line-call", Command: "get-caller-id",
 	Summary:     "Read Caller ID Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's Caller ID settings.\n\nCaller ID settings control how a virtual line's information is displayed when making outgoing calls.\n\nRetrieving the caller ID settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's Caller ID settings.\n\nCaller ID settings control how a virtual line's information is displayed when making outgoing calls.\n\nRetrieving the caller ID settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callerId",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13473,7 +15183,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallerId = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallerId = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallerId", Area: "calling", Group: "virtual-line-call", Command: "update-caller-id",
 	Summary:     "Configure Caller ID Settings for a Virtual Line",
-	Description: "Configure a virtual line's Caller ID settings.\n\nCaller ID settings control how a virtual line's information is displayed when making outgoing calls.\n\nUpdating the caller ID settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's Caller ID settings.\n\nCaller ID settings control how a virtual line's information is displayed when making outgoing calls.\n\nUpdating the caller ID settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callerId",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13486,7 +15196,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallerId = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting", Area: "calling", Group: "virtual-line-call", Command: "get-waiting-settings",
 	Summary:     "Read Call Waiting Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's Call Waiting settings.\n\nWith this feature, a virtual line can place an active call on hold and answer an incoming call.  When enabled, while you are on an active call, a tone alerts you of an incoming call and you can choose to answer or ignore the call.\n\nRetrieving the call waiting settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's Call Waiting settings.\n\nWith this feature, a virtual line can place an active call on hold and answer an incoming call.  When enabled, while you are on an active call, a tone alerts you of an incoming call and you can choose to answer or ignore the call.\n\nRetrieving the call waiting settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callWaiting",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13498,7 +15208,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting = &Operation
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting", Area: "calling", Group: "virtual-line-call", Command: "update-waiting-settings",
 	Summary:     "Configure Call Waiting Settings for a Virtual Line",
-	Description: "Configure a virtual line's Call Waiting settings.\n\nWith this feature, a virtual line can place an active call on hold and answer an incoming call.  When enabled, while you are on an active call, a tone alerts you of an incoming call and you can choose to answer or ignore the call.\n\nUpdating the call waiting settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's Call Waiting settings.\n\nWith this feature, a virtual line can place an active call on hold and answer an incoming call.  When enabled, while you are on an active call, a tone alerts you of an incoming call and you can choose to answer or ignore the call.\n\nUpdating the call waiting settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callWaiting",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13513,7 +15223,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting = &Operation
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding", Area: "calling", Group: "virtual-line-call", Command: "get-forward",
 	Summary:     "Read Call Forwarding Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's Call Forwarding settings.\n\nThree types of call forwarding are supported:\n\n+ Always - forwards all incoming calls to the destination you choose.\n\n+ When busy - forwards all incoming calls to the destination you chose while the phone is in use or the virtual line is busy.\n\n+ When no answer - forwarding only occurs when you are away or not answering your phone.\n\nIn addition, the Business Continuity feature will send calls to a destination of your choice if your phone is not connected to the network for any reason, such as a power outage, failed Internet connection, or wiring problem.\n\nRetrieving the call forwarding settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's Call Forwarding settings.\n\nThree types of call forwarding are supported:\n\n+ Always - forwards all incoming calls to the destination you choose.\n\n+ When busy - forwards all incoming calls to the destination you chose while the phone is in use or the virtual line is busy.\n\n+ When no answer - forwarding only occurs when you are away or not answering your phone.\n\nIn addition, the Business Continuity feature will send calls to a destination of your choice if your phone is not connected to the network for any reason, such as a power outage, failed Internet connection, or wiring problem.\n\nRetrieving the call forwarding settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callForwarding",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13525,7 +15235,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding = &Operat
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding", Area: "calling", Group: "virtual-line-call", Command: "update-forward",
 	Summary:     "Configure Call Forwarding Settings for a Virtual Line",
-	Description: "Configure a virtual line's Call Forwarding settings.\n\nThree types of call forwarding are supported:\n\n+ Always - forwards all incoming calls to the destination you choose.\n\n+ When busy - forwards all incoming calls to the destination you chose while the phone is in use or the virtual line is busy.\n\n+ When no answer - forwarding only occurs when you are away or not answering your phone.\n\nIn addition, the Business Continuity feature will send calls to a destination of your choice if your phone is not connected to the network for any reason, such as a power outage, failed Internet connection, or wiring problem.\n\nUpdating the call forwarding settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's Call Forwarding settings.\n\nThree types of call forwarding are supported:\n\n+ Always - forwards all incoming calls to the destination you choose.\n\n+ When busy - forwards all incoming calls to the destination you chose while the phone is in use or the virtual line is busy.\n\n+ When no answer - forwarding only occurs when you are away or not answering your phone.\n\nIn addition, the Business Continuity feature will send calls to a destination of your choice if your phone is not connected to the network for any reason, such as a power outage, failed Internet connection, or wiring problem.\n\nUpdating the call forwarding settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callForwarding",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13538,7 +15248,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding = &Operat
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission", Area: "calling", Group: "virtual-line-call", Command: "get-incoming-permission-settings",
 	Summary:     "Read Incoming Permission Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's Incoming Permission settings.\n\nYou can change the incoming calling permissions for a virtual line if you want them to be different from your organization's default.\n\nRetrieving the incoming permission settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's Incoming Permission settings.\n\nYou can change the incoming calling permissions for a virtual line if you want them to be different from your organization's default.\n\nRetrieving the incoming permission settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/incomingPermission",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13550,7 +15260,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission = &Op
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission", Area: "calling", Group: "virtual-line-call", Command: "update-incoming-permission-settings",
 	Summary:     "Configure Incoming Permission Settings for a Virtual Line",
-	Description: "Configure a virtual line's Incoming Permission settings.\n\nYou can change the incoming calling permissions for a virtual line if you want them to be different from your organization's default.\n\nUpdating the incoming permission settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's Incoming Permission settings.\n\nYou can change the incoming calling permissions for a virtual line if you want them to be different from your organization's default.\n\nUpdating the incoming permission settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/incomingPermission",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13568,7 +15278,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission = &Op
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission", Area: "calling", Group: "virtual-line-call", Command: "get-outgoing-permissions-settings",
 	Summary:     "Retrieve a virtual line's Outgoing Calling Permissions Settings",
-	Description: "Retrieve a virtual line's Outgoing Calling Permissions settings.\n\nOutgoing calling permissions regulate behavior for calls placed to various destinations and default to the local level settings. You can change the outgoing calling permissions for a virtual line if you want them to be different from your organization's default.\n\nRetrieving the outgoing permission settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's Outgoing Calling Permissions settings.\n\nOutgoing calling permissions regulate behavior for calls placed to various destinations and default to the local level settings. You can change the outgoing calling permissions for a virtual line if you want them to be different from your organization's default.\n\nRetrieving the outgoing permission settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13580,7 +15290,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission = &Op
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission", Area: "calling", Group: "virtual-line-call", Command: "update-outgoing-permissions-settings",
 	Summary:     "Modify a virtual line's Outgoing Calling Permissions Settings",
-	Description: "Modify a virtual line's Outgoing Calling Permissions settings.\n\nOutgoing calling permissions regulate behavior for calls placed to various destinations and default to the local level settings. You can change the outgoing calling permissions for a virtual line if you want them to be different from your organization's default.\n\nUpdating the outgoing permission settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Modify a virtual line's Outgoing Calling Permissions settings.\n\nOutgoing calling permissions regulate behavior for calls placed to various destinations and default to the local level settings. You can change the outgoing calling permissions for a virtual line if you want them to be different from your organization's default.\n\nUpdating the outgoing permission settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13593,7 +15303,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission = &Op
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes", Area: "calling", Group: "virtual-line-call", Command: "get-access-codes",
 	Summary:     "Retrieve Access Codes for a Virtual Line",
-	Description: "Retrieve the virtual line's access codes.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full, user or read-only administrator auth token with a scope of spark-admin:telephony_config_read",
+	Description: "Retrieve the virtual line's access codes.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full, user, or read-only administrator auth token with a scope of spark-admin:telephony_config_read",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/accessCodes",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13605,7 +15315,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccess
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes", Area: "calling", Group: "virtual-line-call", Command: "update-access-codes",
 	Summary:     "Modify Access Codes for a Virtual Line",
-	Description: "Modify a virtual line's access codes.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Description: "Modify a virtual line's access codes.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/accessCodes",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13620,7 +15330,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccess
 var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes = &Operation{
 	ID: "CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes", Area: "calling", Group: "virtual-line-call", Command: "create-access-codes",
 	Summary:     "Create Access Codes for a Virtual Line",
-	Description: "Create a new access codes for the virtual line.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Description: "Create a new access codes for the virtual line.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/accessCodes",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13636,7 +15346,7 @@ var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAcces
 var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes = &Operation{
 	ID: "CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes", Area: "calling", Group: "virtual-line-call", Command: "delete-access-codes",
 	Summary:     "Delete Access Codes for a Virtual Line",
-	Description: "Deletes all access codes for the virtual line.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Description: "Deletes all access codes for the virtual line.\n\nAccess codes are used to bypass permissions.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/accessCodes",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13648,7 +15358,7 @@ var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAcc
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTransferNumbers = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTransferNumbers", Area: "calling", Group: "virtual-line-call", Command: "get-transfer-numbers",
 	Summary:     "Retrieve Transfer Numbers for a Virtual Line",
-	Description: "Retrieve the virtual line's transfer numbers.\n\nWhen calling a specific call type, this virtual line will be automatically transferred to another number. The virtual line assigned to the Auto Transfer Number can then approve the call and send it through or reject the call type. You can add up to 3 numbers.\n\nThis API requires a full, user or read-only administrator auth token with a scope of spark-admin:telephony_config_read",
+	Description: "Retrieve the virtual line's transfer numbers.\n\nWhen calling a specific call type, this virtual line will be automatically transferred to another number. The virtual line assigned to the Auto Transfer Number can then approve the call and send it through or reject the call type. You can add up to 3 numbers.\n\nThis API requires a full, user, or read-only administrator auth token with a scope of spark-admin:telephony_config_read",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/autoTransferNumbers",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13660,7 +15370,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTr
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTransferNumbers = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTransferNumbers", Area: "calling", Group: "virtual-line-call", Command: "update-transfer-numbers",
 	Summary:     "Modify Transfer Numbers for a Virtual Line",
-	Description: "Modify a virtual line's transfer numbers.\n\nWhen calling a specific call type, this virtual line will be automatically transferred to another number. The virtual line assigned the Auto Transfer Number can then approve the call and send it through or reject the call type. You can add up to 3 numbers.\n\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Description: "Modify a virtual line's transfer numbers.\n\nWhen calling a specific call type, this virtual line will be automatically transferred to another number. The virtual line assigned the Auto Transfer Number can then approve the call and send it through or reject the call type. You can add up to 3 numbers.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/autoTransferNumbers",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13678,7 +15388,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTr
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns", Area: "calling", Group: "virtual-line-call", Command: "get-digit-patterns-profile",
 	Summary:     "Retrieve Digit Patterns for a Virtual Profile",
-	Description: "Get list of digit patterns for the virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nRetrieving this list requires a full, user or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Get list of digit patterns for the virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nRetrieving this list requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13690,7 +15400,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitP
 var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns = &Operation{
 	ID: "CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns", Area: "calling", Group: "virtual-line-call", Command: "create-digit-pattern-profile",
 	Summary:     "Create Digit Pattern for a Virtual Profile",
-	Description: "Create a new digit pattern for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nCreating the digit pattern requires a full or user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Create a new digit pattern for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nCreating the digit pattern requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13708,7 +15418,7 @@ var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigit
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns", Area: "calling", Group: "virtual-line-call", Command: "update-digit-pattern-control-profile",
 	Summary:     "Modify the Digit Pattern Category Control Settings for a Virtual Profile",
-	Description: "Modifies whether this virtual profile uses the specified digit patterns when placing outbound calls or not.\n\nUpdating the digit pattern category control settings requires a full or user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Modifies whether this virtual profile uses the specified digit patterns when placing outbound calls or not.\n\nDigit patterns allow administrators to create exceptions to outgoing call permissions, enabling or blocking specific number patterns regardless of the broader permission settings. This provides granular control over which numbers a virtual line can dial.\n\nUpdating the digit pattern category control settings requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13723,7 +15433,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitP
 var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns = &Operation{
 	ID: "CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns", Area: "calling", Group: "virtual-line-call", Command: "delete-all-digit-patterns-profile",
 	Summary:     "Delete all Digit Patterns for a Virtual Profile",
-	Description: "Delete all digit patterns for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nDeleting the digit patterns requires a full or user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Delete all digit patterns for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nDeleting the digit patterns requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13735,7 +15445,7 @@ var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDig
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatternsByDigitPatternId = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "virtual-line-call", Command: "get-specified-digit-pattern-profile",
 	Summary:     "Retrieve Specified Digit Pattern Details for a Virtual Profile",
-	Description: "Get the specified digit pattern for the virtual profile​.\n\nDigit patterns are used to bypass permissions.\n\nRetrieving the digit pattern details requires a full, user or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Get the specified digit pattern for the virtual profile​.\n\nDigit patterns are used to bypass permissions.\n\nRetrieving the digit pattern details requires a full, user, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns/{digitPatternId}",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13748,7 +15458,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitP
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatternsByDigitPatternId = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "virtual-line-call", Command: "update-digit-pattern-profile",
 	Summary:     "Modify a Digit Pattern for a Virtual Profile",
-	Description: "Modify a digit patterns for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nUpdating the digit pattern requires a full or user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Modify a digit patterns for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nUpdating the digit pattern requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns/{digitPatternId}",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13767,7 +15477,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitP
 var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatternsByDigitPatternId = &Operation{
 	ID: "CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatternsByDigitPatternId", Area: "calling", Group: "virtual-line-call", Command: "delete-digit-pattern-profile",
 	Summary:     "Delete a Digit Pattern for a Virtual Profile",
-	Description: "Delete a digit pattern for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nDeleting the digit pattern requires a full or user or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Delete a digit pattern for a virtual profile.\n\nDigit patterns are used to bypass permissions.\n\nDeleting the digit pattern requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns/{digitPatternId}",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
@@ -13780,7 +15490,7 @@ var CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDig
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIntercept = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIntercept", Area: "calling", Group: "virtual-line-call", Command: "get-intercept-settings",
 	Summary:     "Read Call Intercept Settings for a Virtual Line",
-	Description: "Retrieves Virtual Line's Call Intercept settings.\n\nThe intercept feature gracefully takes a virtual line's phone out of service, while providing callers with informative announcements and alternative routing options. Depending on the service configuration, none, some, or all incoming calls to the specified virtual line are intercepted. Also depending on the service configuration, outgoing calls are intercepted or rerouted to another location.\n\nRetrieving the intercept settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieves Virtual Line's Call Intercept settings.\n\nThe intercept feature gracefully takes a virtual line's phone out of service, while providing callers with informative announcements and alternative routing options. Depending on the service configuration, none, some, or all incoming calls to the specified virtual line are intercepted. Also depending on the service configuration, outgoing calls are intercepted or rerouted to another location.\n\nRetrieving the intercept settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/intercept",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13792,7 +15502,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIntercept = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIntercept = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIntercept", Area: "calling", Group: "virtual-line-call", Command: "update-intercept-settings",
 	Summary:     "Configure Call Intercept Settings for a Virtual Line",
-	Description: "Configures a virtual line's Call Intercept settings.\n\nThe intercept feature gracefully takes a virtual line's phone out of service, while providing callers with informative announcements and alternative routing options. Depending on the service configuration, none, some, or all incoming calls to the specified virtual line are intercepted. Also depending on the service configuration, outgoing calls are intercepted or rerouted to another location.\n\nUpdating the intercept settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configures a virtual line's Call Intercept settings.\n\nThe intercept feature gracefully takes a virtual line's phone out of service, while providing callers with informative announcements and alternative routing options. Depending on the service configuration, none, some, or all incoming calls to the specified virtual line are intercepted. Also depending on the service configuration, outgoing calls are intercepted or rerouted to another location.\n\nUpdating the intercept settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/intercept",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Update settings for a virtual line with the matching ID."},
@@ -13805,7 +15515,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIntercept = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAgentAvailableCallerIds = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAgentAvailableCallerIds", Area: "calling", Group: "virtual-line-call", Command: "get-agent-list-available-caller-ids",
 	Summary:     "Retrieve Agent's List of Available Caller IDs",
-	Description: "Get the list of call queues and hunt groups available for caller ID use by this virtual line as an agent.\n\nThis API requires a full, user, or read-only administrator auth token with a scope of `spark-admin:people_read`.",
+	Description: "Get the list of call queues and hunt groups available for caller ID use by this virtual line as an agent.\n\nWhen a virtual line is configured as an agent in call queues or hunt groups, they can choose which caller ID to display when making outbound calls. This API returns the available options for the agent to select from.\n\nThis API requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:people_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/agent/availableCallerIds",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the Virtual Line."},
@@ -13821,6 +15531,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAgentCallerId = &Operati
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/agent/callerId",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the Virtual Line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the virtual line resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 }
 
@@ -13828,10 +15539,11 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAgentCallerId = &Operati
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAgentCallerId = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAgentCallerId", Area: "calling", Group: "virtual-line-call", Command: "update-agent-caller-id",
 	Summary:     "Modify Agent's Caller ID Information",
-	Description: "Modify Agent's Caller ID Information.\n\nEach Agent is able to set their outgoing Caller ID as either the designated Call Queue's Caller ID or the Hunt Group's Caller ID or their own configured Caller ID.\nThis API requires a full or user administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Description: "Modify Agent's Caller ID Information.\n\nEach Agent is able to set their outgoing Caller ID as either the designated Call Queue's Caller ID or the Hunt Group's Caller ID or their own configured Caller ID.\n\nThis API requires a full, user, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/agent/callerId",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the Virtual Line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the virtual line resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "selectedCallerId", Flag: "selected-caller-id", Type: "string"},
@@ -13842,7 +15554,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAgentCallerId = &Operati
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdVoicemail = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdVoicemail", Area: "calling", Group: "virtual-line-call", Command: "get-voicemail",
 	Summary:     "Read Voicemail Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's voicemail settings.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via voicemail.\n\nOptionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nRetrieving the voicemail settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's voicemail settings.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via voicemail.\n\nOptionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nRetrieving the voicemail settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/voicemail",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13854,7 +15566,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdVoicemail = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemail = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemail", Area: "calling", Group: "virtual-line-call", Command: "update-voicemail",
 	Summary:     "Configure Voicemail Settings for a Virtual Line",
-	Description: "Configure a virtual line's voicemail settings.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via voicemail.\n\nOptionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nUpdating the voicemail settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's voicemail settings.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via voicemail.\n\nOptionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nUpdating the voicemail settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/voicemail",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13867,7 +15579,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemail = &Operation{
 var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdVoicemailActionsResetPinInvoke = &Operation{
 	ID: "CallingPostTelephonyConfigVirtualLinesByVirtualLineIdVoicemailActionsResetPinInvoke", Area: "calling", Group: "virtual-line-call", Command: "reset-voicemail-pin",
 	Summary:     "Reset Voicemail PIN for a Virtual Line",
-	Description: "Reset a voicemail PIN for a virtual line.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail.  A voicemail PIN is used to retrieve your voicemail messages.\n\nUpdating the voicemail pin for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n**NOTE**: This API is expected to have an empty request body and Content-Type header should be set to `application/json`.",
+	Description: "Reset a voicemail PIN for a virtual line.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail.  A voicemail PIN is used to retrieve your voicemail messages.\n\nUpdating the voicemail pin for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\n**NOTE**: This API is expected to have an empty request body and Content-Type header should be set to `application/json`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/voicemail/actions/resetPin/invoke",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13880,7 +15592,7 @@ var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdVoicemailActionsResetPi
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemailPasscode = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemailPasscode", Area: "calling", Group: "virtual-line-call", Command: "update-voicemail-passcode",
 	Summary:     "Modify a virtual line's voicemail passcode",
-	Description: "Modify a virtual line's voicemail passcode.\n\nModifying a virtual line's voicemail passcode requires a full administrator, user administrator or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Modify a virtual line's voicemail passcode.\n\nThe voicemail passcode is used to secure access to the virtual line's voicemail messages. Administrators can update this passcode to maintain security or assist users who have forgotten their passcode.\n\nModifying a virtual line's voicemail passcode requires a full administrator, user administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/voicemail/passcode",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Modify voicemail passcode for this virtual line."},
@@ -13895,7 +15607,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemailPasscode = &Ope
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold", Area: "calling", Group: "virtual-line-call", Command: "get-music-hold-settings",
 	Summary:     "Retrieve Music On Hold Settings for a Virtual Line",
-	Description: "Retrieve the virtual line's music on hold settings.\n\nMusic on hold is played when a caller is put on hold, or the call is parked.\n\nRetrieving the music on hold settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve the virtual line's music on hold settings.\n\nMusic on hold is played when a caller is put on hold, or the call is parked.\n\nRetrieving the music on hold settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/musicOnHold",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13907,7 +15619,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold = &Operation
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold", Area: "calling", Group: "virtual-line-call", Command: "update-music-hold-settings",
 	Summary:     "Configure Music On Hold Settings for a Virtual Line",
-	Description: "Configure a virtual line's music on hold settings.\n\nMusic on hold is played when a caller is put on hold, or the call is parked.\n\nTo configure music on hold settings for a virtual line, music on hold setting must be enabled for this location.\n\nUpdating the music on hold settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's music on hold settings.\n\nMusic on hold is played when a caller is put on hold, or the call is parked.\n\nTo configure music on hold settings for a virtual line, music on hold setting must be enabled for this location.\n\nUpdating the music on hold settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/musicOnHold",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13920,7 +15632,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold = &Operation
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdPushToTalk = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdPushToTalk", Area: "calling", Group: "virtual-line-call", Command: "get-push-to-talk-settings",
 	Summary:     "Read Push-to-Talk Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's Push-to-Talk settings.\n\nPush-to-Talk allows the use of desk phones as either a one-way or two-way intercom that connects people in different parts of your organization.\n\nRetrieving the Push-to-Talk settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's Push-to-Talk settings.\n\nPush-to-Talk allows the use of desk phones as either a one-way or two-way intercom that connects people in different parts of your organization.\n\nRetrieving the Push-to-Talk settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/pushToTalk",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13932,7 +15644,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdPushToTalk = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdPushToTalk = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdPushToTalk", Area: "calling", Group: "virtual-line-call", Command: "update-push-to-talk-settings",
 	Summary:     "Configure Push-to-Talk Settings for a Virtual Line",
-	Description: "Configure a virtual line's Push-to-Talk settings.\n\nPush-to-Talk allows the use of desk phones as either a one-way or two-way intercom that connects people in different parts of your organization.\n\nUpdating the Push-to-Talk settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's Push-to-Talk settings.\n\nPush-to-Talk allows the use of desk phones as either a one-way or two-way intercom that connects people in different parts of your organization.\n\nUpdating the Push-to-Talk settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/pushToTalk",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13950,7 +15662,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdPushToTalk = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallBridge = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallBridge", Area: "calling", Group: "virtual-line-call", Command: "get-bridge-settings",
 	Summary:     "Read Call Bridge Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's call bridge settings.\n\nRetrieving the call bridge settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's call bridge settings.\n\nCall bridge settings allow administrators to configure warning tones that play when a call is bridged or transferred, helping users identify when they are being connected to another party.\n\nRetrieving the call bridge settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callBridge",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13962,7 +15674,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallBridge = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallBridge = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallBridge", Area: "calling", Group: "virtual-line-call", Command: "update-bridge-settings",
 	Summary:     "Configure Call Bridge Settings for a Virtual Line",
-	Description: "Configure a virtual line's call bridge settings.\n\nUpdating the call bridge settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's call bridge settings.\n\nCall bridge settings allow administrators to configure warning tones that play when a call is bridged or transferred, helping users identify when they are being connected to another party.\n\nUpdating the call bridge settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/callBridge",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13977,7 +15689,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallBridge = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdBargeIn = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdBargeIn", Area: "calling", Group: "virtual-line-call", Command: "get-barge-settings",
 	Summary:     "Read Barge In Settings for a Virtual Line",
-	Description: "Retrieve a virtual line's barge in settings.\n\nThe Barge In feature enables you to use a Feature Access Code (FAC) to answer a call that was directed to another subscriber, or barge-in on the call if it was already answered. Barge In can be used across locations.\n\nRetrieving the barge in settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Retrieve a virtual line's barge in settings.\n\nThe Barge In feature enables you to use a Feature Access Code (FAC) to answer a call that was directed to another subscriber, or barge-in on the call if it was already answered. Barge In can be used across locations.\n\nRetrieving the barge in settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/bargeIn",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -13989,7 +15701,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdBargeIn = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdBargeIn = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdBargeIn", Area: "calling", Group: "virtual-line-call", Command: "update-barge-settings",
 	Summary:     "Configure Barge In Settings for a Virtual Line",
-	Description: "Configure a virtual line's barge in settings.\n\nThe Barge In feature enables you to use a Feature Access Code (FAC) to answer a call that was directed to another subscriber, or barge-in on the call if it was already answered. Barge In can be used across locations.\n\nUpdating the barge in settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's barge in settings.\n\nThe Barge In feature enables you to use a Feature Access Code (FAC) to answer a call that was directed to another subscriber, or barge-in on the call if it was already answered. Barge In can be used across locations.\n\nUpdating the barge in settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/bargeIn",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -14005,7 +15717,7 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdBargeIn = &Operation{
 var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdPrivacy = &Operation{
 	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdPrivacy", Area: "calling", Group: "virtual-line-call", Command: "get-privacy-settings",
 	Summary:     "Get a Virtual Line's Privacy Settings",
-	Description: "Get a virtual line's privacy settings for the specified virtual line ID.\n\nThe privacy feature enables the virtual line's line to be monitored by others and determine if they can be reached by Auto Attendant services.\n\nRetrieving the privacy settings for a virtual line requires a full, user, or read-only administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Description: "Get a virtual line's privacy settings for the specified virtual line ID.\n\nThe privacy feature enables the virtual line's line to be monitored by others and determine if they can be reached by Auto Attendant services.\n\nRetrieving the privacy settings for a virtual line requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/privacy",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -14017,7 +15729,7 @@ var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdPrivacy = &Operation{
 var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdPrivacy = &Operation{
 	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdPrivacy", Area: "calling", Group: "virtual-line-call", Command: "update-privacy-settings",
 	Summary:     "Configure a Virtual Line's Privacy Settings",
-	Description: "Configure a virtual line's privacy settings for the specified virtual line ID.\n\nThe privacy feature enables the virtual line's line to be monitored by others and determine if they can be reached by Auto Attendant services.\n\nUpdating the privacy settings for a virtual line requires a full or user administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Description: "Configure a virtual line's privacy settings for the specified virtual line ID.\n\nThe privacy feature enables the virtual line's line to be monitored by others and determine if they can be reached by Auto Attendant services.\n\nUpdating the privacy settings for a virtual line requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/privacy",
 	Params: []Param{
 		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Retrieve settings for a virtual line with the matching ID."},
@@ -14150,6 +15862,74 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdDoNotDisturb = &Operatio
 	}},
 }
 
+// CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan is "Retrieve a Virtual Line's Outbound Billing Plan": GET /telephony/config/virtualLines/{virtualLineId}/outboundBillingPlan.
+var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan = &Operation{
+	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan", Area: "calling", Group: "virtual-line-call", Command: "get-outbound-billing-plan",
+	Summary:     "Retrieve a Virtual Line's Outbound Billing Plan",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nRetrieve the Cisco Calling Plan outbound billing plan setting for a virtual line.\n\nCisco Calling Plan outbound billing identifies whether outbound calls for the virtual line are billed through Cisco Calling Plan.\n\nThe response returns `enabled` as `true` when Cisco Calling Plan outbound billing is enabled for the virtual line. Otherwise, the response returns `enabled` as `false`.\n\nRetrieving a virtual line's outbound billing plan requires a full, user, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outboundBillingPlan",
+	Params: []Param{
+		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+}
+
+// CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan is "Modify a Virtual Line's Outbound Billing Plan": PUT /telephony/config/virtualLines/{virtualLineId}/outboundBillingPlan.
+var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan = &Operation{
+	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan", Area: "calling", Group: "virtual-line-call", Command: "update-outbound-billing-plan",
+	Summary:     "Modify a Virtual Line's Outbound Billing Plan",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nModify the Cisco Calling Plan outbound billing plan setting for a virtual line.\n\nCisco Calling Plan outbound billing identifies whether outbound calls for the virtual line are billed through Cisco Calling Plan.\n\nSet `enabled` to `true` to enable Cisco Calling Plan outbound billing. Setting `enabled` to `true` is supported only for a virtual line in a Cisco Calling Plan location. Set `enabled` to `false` to disable it.\n\nUpdating a virtual line's outbound billing plan requires a full, user, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/outboundBillingPlan",
+	Params: []Param{
+		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "enabled", Flag: "enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings is "Get Answer Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/answerSettings.
+var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings = &Operation{
+	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings", Area: "calling", Group: "virtual-line-call", Command: "get-answer-settings",
+	Summary:     "Get Answer Settings for a Virtual Line",
+	Description: "Get the answer settings for a specific virtual line.\n\nAnswer settings allow administrators to configure automatic call answering behavior for a virtual line, including preferred answer endpoint and whether auto answer is enabled.\n\nThis API requires a full administrator, read-only administrator, delegated full administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/answerSettings",
+	Params: []Param{
+		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings is "Update Answer Settings for a Virtual Line": PUT /telephony/config/virtualLines/{virtualLineId}/answerSettings.
+var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings = &Operation{
+	ID: "CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings", Area: "calling", Group: "virtual-line-call", Command: "update-answer-settings",
+	Summary:     "Update Answer Settings for a Virtual Line",
+	Description: "Modify the answer settings for a specific virtual line.\n\nAnswer settings allow administrators to configure automatic call answering behavior for a virtual line, including preferred answer endpoint and whether auto answer is enabled. To clear the preferred answer endpoint, the `preferredAnswerEndpointId` must be set to null.\n\nThis API requires a full administrator, delegated full administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/answerSettings",
+	Params: []Param{
+		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "preferredAnswerEndpointId", Flag: "preferred-answer-endpoint-id", Type: "string"},
+		{Name: "autoAnswerEnabled", Flag: "auto-answer-enabled", Type: "bool"},
+		{Name: "isPreferredEndpointClearableByPerson", Flag: "is-preferred-endpoint-clearable-by-person", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAvailablePreferredAnswerEndpoints is "Get Available Preferred Answer Endpoints for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/availablePreferredAnswerEndpoints.
+var CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAvailablePreferredAnswerEndpoints = &Operation{
+	ID: "CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAvailablePreferredAnswerEndpoints", Area: "calling", Group: "virtual-line-call", Command: "get-available-preferred-endpoints",
+	Summary:     "Get Available Preferred Answer Endpoints for a Virtual Line",
+	Description: "Get the list of available preferred answer endpoints for a specific virtual line. This API returns all available endpoints in a single response.\n\nA virtual line may be associated with multiple endpoints such as Webex App (desktop or mobile), Cisco desk IP phone, Webex Calling-supported analog devices, or third-party endpoints. Preferred answering endpoints allow administrators to specify which of these devices should be prioritized for answering calls when a virtual line rings on multiple devices. This helps ensure that calls are answered on the most convenient or appropriate device.\n\nThis API requires a full administrator, read-only administrator, delegated full administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/virtualLines/{virtualLineId}/availablePreferredAnswerEndpoints",
+	Params: []Param{
+		{Name: "virtualLineId", In: InPath, Flag: "virtual-line-id", Required: true, Usage: "Unique identifier for the virtual line."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
 // CallingGetWorkspacesByWorkspaceIdFeaturesCallForwarding is "Retrieve Call Forwarding Settings for a Workspace": GET /workspaces/{workspaceId}/features/callForwarding.
 var CallingGetWorkspacesByWorkspaceIdFeaturesCallForwarding = &Operation{
 	ID: "CallingGetWorkspacesByWorkspaceIdFeaturesCallForwarding", Area: "calling", Group: "workspace-call", Command: "get-forward",
@@ -14231,7 +16011,7 @@ var CallingPutWorkspacesByWorkspaceIdFeaturesCallerId = &Operation{
 var CallingGetWorkspacesByWorkspaceIdFeaturesMonitoring = &Operation{
 	ID: "CallingGetWorkspacesByWorkspaceIdFeaturesMonitoring", Area: "calling", Group: "workspace-call", Command: "get-monitoring-settings",
 	Summary:     "Retrieve Monitoring Settings for a Workspace",
-	Description: "Retrieves Monitoring settings for a Workspace.\n\nAllow workspaces to monitor the line status of specified agents, workspaces, or call park extensions. The line status indicates if a monitored agent or a workspace is on a call, or if a call has been parked on the monitored call park extension.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:workspaces_read` or a user auth token with `spark:workspaces_read` scope can be used to read workspace settings.",
+	Description: "Retrieve the monitoring settings for a workspace, which show specified people, places, virtual lines, or call park extensions that are being monitored.\nMonitors the line status, indicating if a person, place, or virtual line is on a call and if a call has been parked on that extension.\n\nThis API requires a full or read-only administrator or location administrator auth token with a scope of `spark-admin:workspaces_read` or a user auth token with `spark:workspaces_read` scope can be used to read workspace settings.",
 	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}/features/monitoring",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
@@ -14243,7 +16023,7 @@ var CallingGetWorkspacesByWorkspaceIdFeaturesMonitoring = &Operation{
 var CallingPutWorkspacesByWorkspaceIdFeaturesMonitoring = &Operation{
 	ID: "CallingPutWorkspacesByWorkspaceIdFeaturesMonitoring", Area: "calling", Group: "workspace-call", Command: "update-monitoring-settings",
 	Summary:     "Modify Monitoring Settings for a Workspace",
-	Description: "Modify Monitoring settings for a Workspace.\n\nAllow workspaces to monitor the line status of specified agents, workspaces, or call park extensions. The line status indicates if a monitored agent or a workspace is on a call, or if a call has been parked on the monitored call park extension.\n\nThe number of monitored elements is limited to 50.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:workspaces_write` scope or a user auth token with `spark:workspaces_write` scope can be used to update workspace settings.",
+	Description: "Modifies the monitoring settings of the workspace.\nMonitors the line status of specified people, places, virtual lines or call park extension. The line status indicates if a person, place or virtual line is on a call and if a call has been parked on that extension. Maximum 50 monitored elements.\n\nThis API requires a full or user administrator or location administrator auth token with the `spark-admin:workspaces_write` scope or a user auth token with `spark:workspaces_write` scope can be used to update workspace settings.",
 	Method:      "PUT", Host: HostWebex, Path: "/workspaces/{workspaceId}/features/monitoring",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
@@ -15370,6 +17150,7 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdPriorityAlertCriteriaById = 
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
 }
 
@@ -15405,6 +17186,7 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdPriorityAlertCriteria = &Op
 		{Name: "anonymousCallersEnabled", Flag: "anonymous-callers-enabled", Type: "bool"},
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
+		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
 }
 
@@ -15547,11 +17329,141 @@ var CallingGetTelephonyConfigWorkspacesByWorkspaceIdSecondaryAvailableNumbers = 
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
 }
 
+// CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringSpeedDialsAvailableMembers is "Get Available Speed Dials for Workspace Monitoring": GET /telephony/config/workspaces/{workspaceId}/monitoring/speedDials/availableMembers.
+var CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringSpeedDialsAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringSpeedDialsAvailableMembers", Area: "calling", Group: "workspace-call", Command: "get-available-speed-dials-monitoring",
+	Summary:     "Get Available Speed Dials for Workspace Monitoring",
+	Description: "Get available speed dials for Workspace monitoring configuration. This API allows administrators to retrieve a list of members that can be added as speed dials for monitoring a specific workspace.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/monitoring/speedDials/availableMembers",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Search for the available speed dials in the location ID."},
+		{Name: "memberName", In: InQuery, Flag: "member-name", Usage: "Search for available members by name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search for available members by number or extension."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort response based on `firstName` or `lastName` with sort direction `asc` or `desc`."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Number of records to skip for pagination."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Number of records per page for pagination. Default: 2000. Maximum: 2000."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringAvailableMembers is "Get Available Members for Workspace Monitoring": GET /telephony/config/workspaces/{workspaceId}/monitoring/availableMembers.
+var CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdMonitoringAvailableMembers", Area: "calling", Group: "workspace-call", Command: "get-available-members-monitoring",
+	Summary:     "Get Available Members for Workspace Monitoring",
+	Description: "Get available members for workspace monitoring. This API allows administrators to retrieve a list of members that can be added to the monitoring list for a specific workspace.\n\nThis API requires a full, user, or read-only administrator or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/monitoring/availableMembers",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Search for the available members in the location ID."},
+		{Name: "memberName", In: InQuery, Flag: "member-name", Usage: "Search for available members by name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search for available members by number or extension."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort response based on `firstName` or `lastName` with sort direction `asc` or `desc`."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Number of records to skip for pagination."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Number of records per page for pagination. Default: 2000. Maximum: 2000."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan is "Retrieve a Workspace's Outbound Billing Plan": GET /telephony/config/workspaces/{workspaceId}/outboundBillingPlan.
+var CallingGetTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan = &Operation{
+	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan", Area: "calling", Group: "workspace-call", Command: "get-outbound-billing-plan",
+	Summary:     "Retrieve a Workspace's Outbound Billing Plan",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nRetrieve the Cisco Calling Plan outbound billing plan setting for a workspace.\n\nCisco Calling Plan outbound billing identifies whether outbound calls for the workspace are billed through Cisco Calling Plan.\n\nThe response returns `enabled` as `true` when Cisco Calling Plan outbound billing is enabled for the workspace. Otherwise, the response returns `enabled` as `false`.\n\nRetrieving a workspace's outbound billing plan requires a full, device, read-only administrator, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/outboundBillingPlan",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+}
+
+// CallingPutTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan is "Modify a Workspace's Outbound Billing Plan": PUT /telephony/config/workspaces/{workspaceId}/outboundBillingPlan.
+var CallingPutTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan = &Operation{
+	ID: "CallingPutTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan", Area: "calling", Group: "workspace-call", Command: "update-outbound-billing-plan",
+	Summary:     "Modify a Workspace's Outbound Billing Plan",
+	Description: "<div><Callout type=\"warning\">Not supported for Webex for Government (FedRAMP).</Callout></div>\n\nModify the Cisco Calling Plan outbound billing plan setting for a workspace.\n\nCisco Calling Plan outbound billing identifies whether outbound calls for the workspace are billed through Cisco Calling Plan.\n\nSet `enabled` to `true` to enable Cisco Calling Plan outbound billing. Setting `enabled` to `true` is supported only for a workspace in a Cisco Calling Plan location. Set `enabled` to `false` to disable it.\n\nUpdating a workspace's outbound billing plan requires a full, device, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/outboundBillingPlan",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "enabled", Flag: "enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings is "Get Answer Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/answerSettings.
+var CallingGetTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings = &Operation{
+	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings", Area: "calling", Group: "workspace-call", Command: "get-answer-settings",
+	Summary:     "Get Answer Settings for a Workspace",
+	Description: "Get the answer settings for a specific workspace.\n\nAnswer settings allow administrators to configure automatic call answering behavior for a workspace, including preferred answer endpoint and whether auto answer is enabled.\n\nThis API requires a full administrator, read-only administrator, delegated full administrator, device administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/answerSettings",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings is "Update Answer Settings for a Workspace": PUT /telephony/config/workspaces/{workspaceId}/answerSettings.
+var CallingPutTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings = &Operation{
+	ID: "CallingPutTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings", Area: "calling", Group: "workspace-call", Command: "update-answer-settings",
+	Summary:     "Update Answer Settings for a Workspace",
+	Description: "Modify the answer settings for a specific workspace.\n\nAnswer settings allow administrators to configure automatic call answering behavior for a workspace, including preferred answer endpoint and whether auto answer is enabled. To clear the preferred answer endpoint, the `preferredAnswerEndpointId` must be set to null.\n\nThis API requires a full administrator, delegated full administrator, device administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/answerSettings",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "preferredAnswerEndpointId", Flag: "preferred-answer-endpoint-id", Type: "string"},
+		{Name: "autoAnswerEnabled", Flag: "auto-answer-enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigWorkspacesByWorkspaceIdAvailablePreferredAnswerEndpoints is "Get Available Preferred Answer Endpoints for a Workspace": GET /telephony/config/workspaces/{workspaceId}/availablePreferredAnswerEndpoints.
+var CallingGetTelephonyConfigWorkspacesByWorkspaceIdAvailablePreferredAnswerEndpoints = &Operation{
+	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdAvailablePreferredAnswerEndpoints", Area: "calling", Group: "workspace-call", Command: "get-available-preferred-endpoints",
+	Summary:     "Get Available Preferred Answer Endpoints for a Workspace",
+	Description: "Get the list of available preferred answer endpoints for a specific workspace. This API returns all available endpoints in a single response.\n\nA workspace may be associated with multiple endpoints such as Cisco desk IP phone, Webex Calling-supported analog devices, or third-party endpoints. Preferred answering endpoints allow administrators to specify which of these devices should be prioritized for answering calls. This helps ensure that calls are answered on the most convenient or appropriate device for the workspace.\n\nThis API requires a full administrator, read-only administrator, delegated full administrator, device administrator, user administrator, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/availablePreferredAnswerEndpoints",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines is "Get Voicemail Access Lines for a Workspace": GET /telephony/config/workspaces/{workspaceId}/voicemailAccessLines.
+var CallingGetTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines = &Operation{
+	ID: "CallingGetTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines", Area: "calling", Group: "workspace-call", Command: "get-voicemail-access-lines",
+	Summary:     "Get Voicemail Access Lines for a Workspace",
+	Description: "Retrieve a workspace's voicemail access line settings. Voicemail access lines are features—such as call queues, hunt groups, or auto attendants—for which the workspace is a shared voicemail member.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nThis API requires a full, device, read-only, or location administrator auth token with the `spark-admin:telephony_config_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/voicemailAccessLines",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines is "Update Voicemail Access Lines for a Workspace": PUT /telephony/config/workspaces/{workspaceId}/voicemailAccessLines.
+var CallingPutTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines = &Operation{
+	ID: "CallingPutTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines", Area: "calling", Group: "workspace-call", Command: "update-voicemail-access-lines",
+	Summary:     "Update Voicemail Access Lines for a Workspace",
+	Description: "Update a workspace's voicemail access line settings. Voicemail access lines are features—such as call queues, hunt groups, or auto attendants—for which the workspace is a shared voicemail member.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via Voicemail. Voicemail audio is sent in Waveform Audio File Format, `.wav`, format. Optionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nThis API requires a full, device, or location administrator auth token with the `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/workspaces/{workspaceId}/voicemailAccessLines",
+	Params: []Param{
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Unique identifier for the workspace."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"features\": [\n    {\n      \"id\": \"<string>\",\n      \"lineIndex\": \"<integer>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+}
+
 // CallingGetWorkspaces is "List Workspaces": GET /workspaces.
 var CallingGetWorkspaces = &Operation{
 	ID: "CallingGetWorkspaces", Area: "calling", Group: "workspaces", Command: "list",
 	Summary:     "List Workspaces",
-	Description: "List workspaces.\n\nUse query parameters to filter the response. The `orgId` parameter can only be used by admin users of another organization (such as partners). The `locationId`, `workspaceLocationId`, `indoorNavigation`, `floorId`, `capacity` and `type` fields will only be present for workspaces that have a value set for them. The special values `notSet` (for filtering on category) and `-1` (for filtering on capacity) can be used to filter for workspaces without a type and/or capacity.",
+	Description: "List workspaces.\n\nUse query parameters to filter the response. The `orgId` parameter can only be used by admin users of another organization (such as partners). The `locationId`, `workspaceLocationId`, `indoorNavigation`, `floorId`, `capacity` and `type` fields will only be present for workspaces that have a value set for them. The special values `notSet` (for filtering on category) and `-1` (for filtering on capacity) can be used to filter for workspaces without a type and/or capacity.\n\n`enhancedAI.enabled` indicates whether a license is applied to the workspace. When `true`, `enhancedAI.license` contains the applied license, including a license selected automatically.",
 	Method:      "GET", Host: HostWebex, Path: "/workspaces",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List workspaces in this organization. Only admin users of another organization (such as partners) may use this parameter."},
@@ -15581,20 +17493,21 @@ var CallingGetWorkspaces = &Operation{
 var CallingPostWorkspaces = &Operation{
 	ID: "CallingPostWorkspaces", Area: "calling", Group: "workspaces", Command: "create",
 	Summary:     "Create a Workspace",
-	Description: "Create a workspace.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type`, `notes` and `hotdeskingStatus` parameters are optional, and omitting them will result in the creation of a workspace without these values set, or set to their default. A `locationId` must be provided when the `floorId` is set. Calendar and calling can also be set for a new workspace. Omitting them will default to free calling and no calendaring. The `orgId` parameter can only be used by admin users of another organization (such as partners).\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations), [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias) and [licenses](/docs/api/v1/licenses).\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When creating a `webexCalling` workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, it is possible to set the `licenses` field with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If no licenses are supplied, the oldest suitable one from the active subscriptions will be automaticaly applied.\n\n* When creating a hot desk only workspace, `phoneNumber` and `extension` fields are not applicable. Furthermore, `deviceHostedMeetingsEnabled`, and `calendar` services are not applicable. If any of these fields are provided the API will return an error. The `calling` type is `webexCalling`.",
+	Description: "Create a workspace.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type`, `notes` and `hotdeskingStatus` parameters are optional, and omitting them will result in the creation of a workspace without these values set, or set to their default. A `locationId` must be provided when the `floorId` is set. Calendar and calling can also be set for a new workspace. Omitting them will default to free calling and no calendaring. The `orgId` parameter can only be used by admin users of another organization (such as partners).\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations), [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias) and [licenses](/docs/api/v1/licenses).\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When creating a `webexCalling` workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, it is possible to set the `licenses` field with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If no licenses are supplied, the oldest suitable one from the active subscriptions will be automaticaly applied.\n\n* When creating a hot desk only workspace, `phoneNumber` and `extension` fields are not applicable. Furthermore, `deviceHostedMeetingsEnabled`, and `calendar` services are not applicable. If any of these fields are provided the API will return an error. The `calling` type is `webexCalling`.\n\n* Enabling Enhanced AI requires `calling.type` to be `webexCalling` with a Professional workspace license. Common Area, Hotdesk Only, and other calling types are not supported. To enable Enhanced AI, set `enhancedAI.enabled` to `true`. Specify an Enhanced AI license in `enhancedAI.license`, or omit `license` to automatically select a license from the oldest suitable subscription with available capacity. Omitting `enhancedAI` creates the workspace without Enhanced AI.",
 	Method:      "POST", Host: HostWebex, Path: "/workspaces",
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"notSet\",\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"hybridCalling\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"off\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"supportedDevices\": \"collaborationDevices\",\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
 }
 
-// callingGetWorkspacesByWorkspaceId_1 is "Get Workspace Details": GET /workspaces/{workspaceId}.
-var callingGetWorkspacesByWorkspaceId_1 = &Operation{
-	ID: "callingGetWorkspacesByWorkspaceId_1", Area: "calling", Group: "workspaces", Command: "get",
+// CallingGetWorkspacesByWorkspaceId is "Get Workspace Details": GET /workspaces/{workspaceId}.
+var CallingGetWorkspacesByWorkspaceId = &Operation{
+	ID: "CallingGetWorkspacesByWorkspaceId", Area: "calling", Group: "workspaces", Command: "get",
 	Summary:     "Get Workspace Details",
-	Description: "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.",
+	Description: "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.\n\n`enhancedAI.enabled` indicates whether a license is applied to the workspace. When `true`, `enhancedAI.license` contains the applied license, including a license selected automatically.",
 	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) A unique identifier for the workspace."},
+		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
 		{Name: "includeDevices", In: InQuery, Flag: "include-devices", Usage: "Flag identifying whether to include the devices associated with the workspace in the response."},
+		{Name: "includeCapabilities", In: InQuery, Flag: "include-capabilities", Usage: "Flag identifying whether to include the workspace capabilities in the response."},
 	},
 }
 
@@ -15602,7 +17515,7 @@ var callingGetWorkspacesByWorkspaceId_1 = &Operation{
 var CallingPutWorkspacesByWorkspaceId = &Operation{
 	ID: "CallingPutWorkspacesByWorkspaceId", Area: "calling", Group: "workspaces", Command: "update",
 	Summary:     "Update a Workspace",
-	Description: "Updates details for a workspace by ID.\n\nSpecify the workspace ID in the `workspaceId` parameter in the URI. Include all details for the workspace that are present in a [GET request for the workspace details](/docs/api/v1/workspaces/get-workspace-details). Not including the optional `capacity`, `type` or `notes` fields will result in the fields no longer being defined for the workspace. A `locationId` must be provided when the `floorId` is set. The `locationId`, `workspaceLocationId`, `floorId`, `supportedDevices`, `calendar` and `calling` fields do not change when omitted from the update request.\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations) and [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias).\n\n* Updating the `calling` parameter is only supported if the existing `calling` type is `freeCalling`, `none`, `thirdPartySipCalling` or `webexCalling`.\n\n* Updating the `calling` parameter to `none`, `thirdPartySipCalling` or `webexCalling` is not supported if the workspace contains any devices.\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When updating `webexCalling` information on a workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, the `licenses` field can be set with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If a previously applied license ID is omitted, it will be replaced with one from the list provided. If the `licenses` field is omitted, the current calling license will be retained.\n\n* When specifying a hot desk only license on a hot desk only workspace, `deviceHostedMeetingsEnabled`, and `calendar` services are not supported and will be automatically disabled. In addition to this, the `phoneNumber` and `extension` will be removed from the workspace. Attempting to enable any of these services, or provide a `phoneNumber` or `extension` will result in an error. The `calling` type for these requests is `webexCalling`.",
+	Description: "Updates details for a workspace by ID.\n\nSpecify the workspace ID in the `workspaceId` parameter in the URI. Include all details for the workspace that are present in a [GET request for the workspace details](/docs/api/v1/workspaces/get-workspace-details). Not including the optional `capacity`, `type` or `notes` fields will result in the fields no longer being defined for the workspace. A `locationId` must be provided when the `floorId` is set. The `locationId`, `workspaceLocationId`, `floorId`, `supportedDevices`, `calendar`, `calling` and `dimensions` fields do not change when omitted from the update request.\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations) and [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias).\n\n* Updating the `calling` parameter is only supported if the existing `calling` type is `freeCalling`, `none`, `thirdPartySipCalling` or `webexCalling`.\n\n* Updating the `calling` parameter to `none`, `thirdPartySipCalling` or `webexCalling` is not supported if the workspace contains any devices.\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When updating `webexCalling` information on a workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, the `licenses` field can be set with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If a previously applied license ID is omitted, it will be replaced with one from the list provided. If the `licenses` field is omitted, the current calling license will be retained.\n\n* When specifying a hot desk only license on a hot desk only workspace, `deviceHostedMeetingsEnabled`, and `calendar` services are not supported and will be automatically disabled. In addition to this, the `phoneNumber` and `extension` will be removed from the workspace. Attempting to enable any of these services, or provide a `phoneNumber` or `extension` will result in an error. The `calling` type for these requests is `webexCalling`.\n\n* Enabling Enhanced AI requires a Webex Calling Professional workspace. Set `enhancedAI.enabled` to `true` to enable it. Providing `enhancedAI.license` replaces the currently applied Enhanced AI license with the specified license. If `license` is omitted, the existing Enhanced AI license is retained; if none is applied, a license is automatically selected from the oldest suitable subscription with available capacity. The request fails if no suitable license is available. Set `enhancedAI.enabled` to `false` to disable Enhanced AI and remove its license. Omitting `enhancedAI` leaves the current Enhanced AI configuration unchanged.",
 	Method:      "PUT", Host: HostWebex, Path: "/workspaces/{workspaceId}",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
@@ -15629,19 +17542,6 @@ var CallingGetWorkspacesByWorkspaceIdCapabilities = &Operation{
 	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}/capabilities",
 	Params: []Param{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
-	},
-}
-
-// callingGetWorkspacesByWorkspaceId_2 is "Get Workspace Details": GET /workspaces/{workspaceId}.
-var callingGetWorkspacesByWorkspaceId_2 = &Operation{
-	ID: "callingGetWorkspacesByWorkspaceId_2", Area: "calling", Group: "workspaces", Command: "get-2",
-	Summary:     "Get Workspace Details",
-	Description: "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.",
-	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}",
-	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
-		{Name: "includeDevices", In: InQuery, Flag: "include-devices", Usage: "Flag identifying whether to include the devices associated with the workspace in the response."},
-		{Name: "includeCapabilities", In: InQuery, Flag: "include-capabilities", Usage: "Flag identifying whether to include the workspace capabilities in the response."},
 	},
 }
 
@@ -15962,6 +17862,21 @@ var callingPostTelephonyCallsPull_2 = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyExternalVoicemailMembersByMemberIdMwi is "Set or Clear Message Waiting Indicator (MWI) Status by Member ID": POST /telephony/externalVoicemail/members/{memberId}/mwi.
+var CallingPostTelephonyExternalVoicemailMembersByMemberIdMwi = &Operation{
+	ID: "CallingPostTelephonyExternalVoicemailMembersByMemberIdMwi", Area: "calling", Group: "external-voicemail", Command: "update-clear-message-waiting-indicator-member-id",
+	Summary:     "Set or Clear Message Waiting Indicator (MWI) Status by Member ID",
+	Description: "Enables an external voicemail service to SET or CLEAR the Message Waiting Indicator (MWI) for a person or workspace.\n\nInvoke the API using a bearer token from a Service App in the target organization, created by a full admin with the scope `spark-admin:calls_write`.\n\nSpecify the target user or workspace with the required `id` query parameter.\n\nOptionally, use the orgId parameter to indicate the organization; if omitted, the Service App's organization is used.\n\nIf `orgId` is provided, it must match the Service App's organization or be a managed organization.\n\nSet the desired action (SET or CLEAR) in the message body's action field.\n\nLearn more about [using Webex Service Apps](https://developer.webex.com/messaging/docs/service-apps).",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/externalVoicemail/members/{memberId}/mwi",
+	Params: []Param{
+		{Name: "memberId", In: InPath, Flag: "member-id", Required: true, Usage: "Unique identifier for the member. Member ID can be one of the following: person, workspace, or virtual line"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Id of the organization to which the member belongs. If not provided, the orgId of the Service App is used. If provided, the organization must be the same as or managed by the Service App's organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "action", Flag: "action", Type: "string"},
 	}},
 }
 
@@ -16295,6 +18210,25 @@ var callingGetTelephonyConfigLocationsByLocationIdCxEssentialsAgentsAvailableAge
 	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "agents", OmitEmpty: true},
 }
 
+// CallingGetTelephonyConfigCxEssentialsAgentsAvailableAgents is "Get Available Agents": GET /telephony/config/cxEssentials/agents/availableAgents.
+var CallingGetTelephonyConfigCxEssentialsAgentsAvailableAgents = &Operation{
+	ID: "CallingGetTelephonyConfigCxEssentialsAgentsAvailableAgents", Area: "calling", Group: "customer-assist", Command: "get-available-agents",
+	Summary:     "Get Available Agents",
+	Description: "List eligible people who can be assigned as Customer Assist agents.\n\nReturns people with a Webex Calling Professional license across all locations visible to the caller's authorization. Workspaces and virtual lines are not included.\n\nCalls from call queues are routed to assigned agents based on configuration. An agent can be assigned to one or more call queues and can be managed by supervisors.\n\nRetrieving this list requires a full, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/cxEssentials/agents/availableAgents",
+	Params: []Param{
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "The location ID of the call queue. Temporary mandatory query parameter, used for performance reasons only and not a filter."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List available agents for this organization. If omitted, uses the organization associated with the OAuth token."},
+		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Filter agents by Customer Assist license status. When `true`, returns only agents with Customer Assist license. When `false`, returns only agents with Customer Experience Basic license. When omitted, returns all eligible agents regardless of license type."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Limit the number of objects returned to this maximum count."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Start at the zero-based offset in the list of matching objects."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Filter agents by name. Supports partial matching. Multiple values can be provided to search for agents matching any of the specified names."},
+		{Name: "phoneNumbers", In: InQuery, Flag: "phone-numbers", Usage: "Filter agents by phone number. Supports partial matching. Multiple values can be provided to search for agents matching any of the specified phone numbers."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort order for the results. Supported fields are `firstName`, `lastName`, `displayName`, and `extension`. Use `asc` or `desc` suffix to specify direction (e.g., `lastName asc`). Default is `lastName asc`."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "agents", OmitEmpty: true},
+}
+
 // CallingGetV1AnalyticsCallQualityStats is "Webex Calling Call Quality Stats": GET /v1/analytics/callQualityStats.
 var CallingGetV1AnalyticsCallQualityStats = &Operation{
 	ID: "CallingGetV1AnalyticsCallQualityStats", Area: "calling", Group: "metrics", Command: "get-call-quality-stats",
@@ -16309,16 +18243,909 @@ var CallingGetV1AnalyticsCallQualityStats = &Operation{
 	TimeRange: TimeISO,
 }
 
-// CallingGetWorkspacesByWorkspaceId is "Get Workspace Details": GET /workspaces/{workspaceId}.
-// It has the parameters of every listing of the route, and is not a CLI command.
-var CallingGetWorkspacesByWorkspaceId = &Operation{
-	ID: "CallingGetWorkspacesByWorkspaceId", Area: "calling", Group: "workspaces", Command: "",
-	Summary:     "Get Workspace Details",
-	Description: "Shows details for a workspace, by ID.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type` and `notes` fields will only be present if they have been set for the workspace. Specify the workspace ID in the `workspaceId` parameter in the URI.",
-	Method:      "GET", Host: HostWebex, Path: "/workspaces/{workspaceId}",
+// CallingGetTelephonyConfigAiReceptionists is "List AI Receptionists": GET /telephony/config/aiReceptionists.
+var CallingGetTelephonyConfigAiReceptionists = &Operation{
+	ID: "CallingGetTelephonyConfigAiReceptionists", Area: "calling", Group: "ai-receptionist", Command: "list",
+	Summary:     "List AI Receptionists",
+	Description: "Get list of AI Receptionists.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. These APIs let administrators manage AI receptionist resources across organizations and locations.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/aiReceptionists",
 	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) A unique identifier for the workspace."},
-		{Name: "includeDevices", In: InQuery, Flag: "include-devices", Usage: "Flag identifying whether to include the devices associated with the workspace in the response."},
-		{Name: "includeCapabilities", In: InQuery, Flag: "include-capabilities", Usage: "Flag identifying whether to include the workspace capabilities in the response."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of items returned in the response. Default: 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset for pagination."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Location identifier. If not specified, returns AI receptionists from all locations."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search AI receptionists by name (contains match)."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number or extension. Search cannot be performed based on esn."},
+		{Name: "agentId", In: InQuery, Flag: "agent-id", Usage: "Filter AI receptionists by agent identifier."},
 	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "aiReceptionists", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigAiReceptionistsActionsValidateCountryInvoke is "Validate Country for AI Receptionist": POST /telephony/config/aiReceptionists/actions/validateCountry/invoke.
+var CallingPostTelephonyConfigAiReceptionistsActionsValidateCountryInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigAiReceptionistsActionsValidateCountryInvoke", Area: "calling", Group: "ai-receptionist", Command: "validate-country",
+	Summary:     "Validate Country for AI Receptionist",
+	Description: "Validates if country passed in the request supports AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/aiReceptionists/actions/validateCountry/invoke",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional; target organization ID, otherwise defaults to token's org."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "countryCode", Flag: "country-code", Type: "string"},
+		{Name: "locationId", Flag: "location-id", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigAiReceptionistsTemplates is "List AI Receptionist Templates": GET /telephony/config/aiReceptionists/templates.
+var CallingGetTelephonyConfigAiReceptionistsTemplates = &Operation{
+	ID: "CallingGetTelephonyConfigAiReceptionistsTemplates", Area: "calling", Group: "ai-receptionist", Command: "list-templates",
+	Summary:     "List AI Receptionist Templates",
+	Description: "Get AI Receptionist template list.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Templates help standardize greetings, goals, and guidelines.\n\nReturns all templates in a single response.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/aiReceptionists/templates",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "templates", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigAiReceptionistsTemplatesByTemplateId is "Get AI Receptionist Template Details": GET /telephony/config/aiReceptionists/templates/{templateId}.
+var CallingGetTelephonyConfigAiReceptionistsTemplatesByTemplateId = &Operation{
+	ID: "CallingGetTelephonyConfigAiReceptionistsTemplatesByTemplateId", Area: "calling", Group: "ai-receptionist", Command: "get-template",
+	Summary:     "Get AI Receptionist Template Details",
+	Description: "Get AI Receptionist template details.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Use templates to define goals, messages, and guidelines.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/aiReceptionists/templates/{templateId}",
+	Params: []Param{
+		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template Id."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsActionsValidateInvoke is "Validate AI Receptionist": POST /telephony/config/locations/{locationId}/aiReceptionists/actions/validate/invoke.
+var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsActionsValidateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsActionsValidateInvoke", Area: "calling", Group: "ai-receptionist", Command: "validate",
+	Summary:     "Validate AI Receptionist",
+	Description: "Validates AI Receptionist name at location level and max limit at org level.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/actions/validate/invoke",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier, defaults to the token's org if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsAvailableNumbers is "List Available Numbers for AI Receptionist": GET /telephony/config/locations/{locationId}/aiReceptionists/availableNumbers.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsAvailableNumbers = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsAvailableNumbers", Area: "calling", Group: "ai-receptionist", Command: "list-available-numbers",
+	Summary:     "List Available Numbers for AI Receptionist",
+	Description: "List and search numbers that can be assigned as AI Receptionist number.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Numbers listed here can be assigned to an AI receptionist at a location.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/availableNumbers",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to the token's org Id if not provided."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of items returned in the response. Default: 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Record offset."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search (Contains) based on number or extension. Search cannot be performed based on esn."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "phoneNumbers", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdAiReceptionists is "Create an AI Receptionist": POST /telephony/config/locations/{locationId}/aiReceptionists.
+var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionists = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdAiReceptionists", Area: "calling", Group: "ai-receptionist", Command: "create",
+	Summary:     "Create an AI Receptionist",
+	Description: "Create a new AI Receptionist for a location.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"directLineCallerIdNameSelection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\",\n  \"defaultAction\": {\n    \"actionType\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"audioMessageSelection\": \"DEFAULT\",\n    \"audioFileId\": \"<string>\",\n    \"transferToNumber\": \"<string>\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  },\n  \"aiAgent\": {\n    \"voice\": {\n      \"aiEngine\": \"PRO\",\n      \"displayName\": \"<string>\",\n      \"language\": \"<string>\",\n      \"languageCode\": \"<string>\"\n    },\n    \"knowledgeBaseId\": \"<string>\",\n    \"guidelines\": {\n      \"goal\": \"<string>\",\n      \"welcomeMessage\": \"<string>\",\n      \"guideline\": \"<string>\"\n    },\n    \"transparencySettings\": {\n      \"enabled\": \"<boolean>\",\n      \"message\": \"<string>\",\n      \"disableReason\": \"<string>\"\n    }\n  },\n  \"sessionLimit\": {\n    \"enabled\": \"<boolean>\",\n    \"sessionDuration\": \"<integer>\",\n    \"fallbackAction\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId is "Get AI Receptionist Details": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId", Area: "calling", Group: "ai-receptionist", Command: "get",
+	Summary:     "Get AI Receptionist Details",
+	Description: "Get AI Receptionist details.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId is "Update an AI Receptionist": PUT /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}.
+var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId", Area: "calling", Group: "ai-receptionist", Command: "update",
+	Summary:     "Update an AI Receptionist",
+	Description: "Update an AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"alternateNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"NORMAL\"\n    }\n  ],\n  \"directLineCallerIdName\": {\n    \"directLineCallerIdNameSelection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\",\n  \"defaultAction\": {\n    \"actionType\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"audioMessageSelection\": \"DEFAULT\",\n    \"audioFileId\": \"<string>\",\n    \"transferToNumber\": \"<string>\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  },\n  \"aiAgent\": {\n    \"voice\": {\n      \"aiEngine\": \"PRO\",\n      \"displayName\": \"<string>\",\n      \"language\": \"<string>\",\n      \"languageCode\": \"<string>\"\n    },\n    \"knowledgeBaseId\": \"<string>\",\n    \"guidelines\": {\n      \"goal\": \"<string>\",\n      \"welcomeMessage\": \"<string>\",\n      \"guideline\": \"<string>\"\n    },\n    \"transparencySettings\": {\n      \"enabled\": \"<boolean>\",\n      \"message\": \"<string>\",\n      \"disableReason\": \"<string>\"\n    }\n  }\n}"},
+}
+
+// CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId is "Delete an AI Receptionist": DELETE /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}.
+var CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId = &Operation{
+	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId", Area: "calling", Group: "ai-receptionist", Command: "delete",
+	Summary:     "Delete an AI Receptionist",
+	Description: "Delete an AI Receptionist.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsVoices is "Get AI Receptionist Voices": GET /telephony/config/locations/{locationId}/aiReceptionists/voices.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsVoices = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsVoices", Area: "calling", Group: "ai-receptionist", Command: "get-voices",
+	Summary:     "Get AI Receptionist Voices",
+	Description: "Get list of available AI Receptionist voices.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. This API returns the available voice options that can be configured for an AI Receptionist. The response returns all available engines and voices; no pagination is required.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/voices",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents is "List AI Receptionist Intents": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents", Area: "calling", Group: "ai-receptionist", Command: "list-intents",
+	Summary:     "List AI Receptionist Intents",
+	Description: "Get list of AI Receptionist Intents.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\nReturns all intents in a single response.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "intents", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents is "Create AI Receptionist Intent": POST /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents.
+var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents = &Operation{
+	ID: "CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntents", Area: "calling", Group: "ai-receptionist", Command: "create-intent",
+	Summary:     "Create AI Receptionist Intent",
+	Description: "Create a new AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"transferTo\": {\n    \"contactType\": \"PEOPLE\",\n    \"contactId\": \"<string>\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId is "Get AI Receptionist Intent": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId", Area: "calling", Group: "ai-receptionist", Command: "get-intent",
+	Summary:     "Get AI Receptionist Intent",
+	Description: "Get details of a specific AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "intentId", In: InPath, Flag: "intent-id", Required: true, Usage: "Unique identifier for a specific AI Receptionist intent within a given location and AI Receptionist instance."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId is "Modify AI Receptionist Intent": PUT /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}.
+var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId", Area: "calling", Group: "ai-receptionist", Command: "update-intent",
+	Summary:     "Modify AI Receptionist Intent",
+	Description: "Modify an existing AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "intentId", In: InPath, Flag: "intent-id", Required: true, Usage: "Unique identifier for a specific AI Receptionist intent within a given location and AI Receptionist instance."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"transferTo\": {\n    \"contactType\": \"PEOPLE\",\n    \"contactId\": \"<string>\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
+}
+
+// CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId is "Delete AI Receptionist Intent": DELETE /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}.
+var CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId = &Operation{
+	ID: "CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId", Area: "calling", Group: "ai-receptionist", Command: "delete-intent",
+	Summary:     "Delete AI Receptionist Intent",
+	Description: "Delete an AI Receptionist Intent.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls. Intents represent call-handling behaviors such as transfers.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "intentId", In: InPath, Flag: "intent-id", Required: true, Usage: "Unique identifier for a specific AI Receptionist intent within a given location and AI Receptionist instance."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigKnowledgeBases is "List Knowledge Bases": GET /telephony/config/knowledgeBases.
+var CallingGetTelephonyConfigKnowledgeBases = &Operation{
+	ID: "CallingGetTelephonyConfigKnowledgeBases", Area: "calling", Group: "ai-receptionist", Command: "list-knowledge-bases",
+	Summary:     "List Knowledge Bases",
+	Description: "Get list of Knowledge Bases for an organization.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries. This API returns all knowledge bases available in the organization.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/knowledgeBases",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of items returned in the response. Default: 100."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset for pagination."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Search knowledge bases by name (contains match)."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "knowledgeBases", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigKnowledgeBases is "Create a Knowledge Base": POST /telephony/config/knowledgeBases.
+var CallingPostTelephonyConfigKnowledgeBases = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBases", Area: "calling", Group: "ai-receptionist", Command: "create-knowledge-base",
+	Summary:     "Create a Knowledge Base",
+	Description: "Create a new Knowledge Base for an organization.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBases",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "description", Flag: "description", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseId is "Get Knowledge Base Details": GET /telephony/config/knowledgeBases/{knowledgeBaseId}.
+var CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseId = &Operation{
+	ID: "CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseId", Area: "calling", Group: "ai-receptionist", Command: "get-knowledge-base",
+	Summary:     "Get Knowledge Base Details",
+	Description: "Get details of a specific Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseId is "Modify a Knowledge Base": PUT /telephony/config/knowledgeBases/{knowledgeBaseId}.
+var CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseId = &Operation{
+	ID: "CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseId", Area: "calling", Group: "ai-receptionist", Command: "update-knowledge-base",
+	Summary:     "Modify a Knowledge Base",
+	Description: "Modify an existing Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "description", Flag: "description", Type: "string"},
+	}},
+}
+
+// CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseId is "Delete a Knowledge Base": DELETE /telephony/config/knowledgeBases/{knowledgeBaseId}.
+var CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseId = &Operation{
+	ID: "CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseId", Area: "calling", Group: "ai-receptionist", Command: "delete-knowledge-base",
+	Summary:     "Delete a Knowledge Base",
+	Description: "Delete a Knowledge Base.\n\nKnowledge Bases are repositories of information that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments is "List Knowledge Base Documents": GET /telephony/config/knowledgeBases/{knowledgeBaseId}/documents.
+var CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments = &Operation{
+	ID: "CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments", Area: "calling", Group: "ai-receptionist", Command: "list-knowledge-base-documents",
+	Summary:     "List Knowledge Base Documents",
+	Description: "Get list of documents in a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of items returned in the response. Default: 100."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset for pagination."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "documents", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments is "Create Knowledge Base Document": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents.
+var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments", Area: "calling", Group: "ai-receptionist", Command: "create-knowledge-base-document",
+	Summary:     "Create Knowledge Base Document",
+	Description: "Create a new document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. A document can be an article (text content entered directly) or a URL (a website that is crawled and synchronized automatically). Set `knowledgeType` to `article` or `url` to choose the type. Use the Upload Knowledge Base Document API to add a file.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"content\": \"<string>\",\n  \"knowledgeType\": \"article\"\n}"},
+}
+
+// CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsUploadInvoke is "Upload Knowledge Base Document": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/upload/invoke.
+var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsUploadInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsUploadInvoke", Area: "calling", Group: "ai-receptionist", Command: "upload-knowledge-base-document",
+	Summary:     "Upload Knowledge Base Document",
+	Description: "Upload a document to a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. Supported file types include PDF, TXT, DOCX, XLSX, XLS, and CSV.\n\n**Authentication:** Integration and service app tokens are not supported.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for multipart POST. This API can be utilized using other tools that support multipart POST, such as Postman.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/upload/invoke",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Upload: &Upload{Parts: []Part{
+		{Name: "file", Kind: PartFile, Flag: "file", Required: true, Usage: "Path to the document: a .pdf, .txt, .docx, .xlsx, .xls or .csv file of at most 10 MB"},
+	}},
+}
+
+// CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId is "Get Knowledge Base Document Details": GET /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}.
+var CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId = &Operation{
+	ID: "CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId", Area: "calling", Group: "ai-receptionist", Command: "get-knowledge-base-document",
+	Summary:     "Get Knowledge Base Document Details",
+	Description: "Get details of a specific document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API returns document metadata including name, content, status, and timestamps.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Unique identifier for the document."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId is "Modify Knowledge Base Document": PUT /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}.
+var CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId = &Operation{
+	ID: "CallingPutTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId", Area: "calling", Group: "ai-receptionist", Command: "update-knowledge-base-document",
+	Summary:     "Modify Knowledge Base Document",
+	Description: "Modify a document in a Knowledge Base.\n\nDocuments are content entries in a Knowledge Base that AI Receptionists use to answer caller queries. This API allows updating the name, description and content of an existing article document, or the website URL and crawl settings of an existing URL document. A URL document can be modified only when it is not queued, syncing or being processed.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Unique identifier for the document."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"content\": \"<string>\",\n  \"description\": \"<string>\",\n  \"knowledgeType\": \"article\",\n  \"websiteUrl\": \"<string>\",\n  \"crawlFilters\": {\n    \"allowedDomains\": [\n      \"<string>\"\n    ],\n    \"excludedTags\": [\n      \"<string>\"\n    ],\n    \"patternFilters\": [\n      \"<string>\"\n    ]\n  },\n  \"crawlDepth\": \"<integer>\",\n  \"maxPages\": \"<integer>\"\n}"},
+}
+
+// CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId is "Delete Knowledge Base Document": DELETE /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}.
+var CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId = &Operation{
+	ID: "CallingDeleteTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentId", Area: "calling", Group: "ai-receptionist", Command: "delete-knowledge-base-document",
+	Summary:     "Delete Knowledge Base Document",
+	Description: "Delete a document from a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Unique identifier for the document."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsDownloadInvoke is "Download Knowledge Base Document": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/actions/download/invoke.
+var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsDownloadInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsDownloadInvoke", Area: "calling", Group: "ai-receptionist", Command: "download-knowledge-base-document",
+	Summary:     "Download Knowledge Base Document",
+	Description: "Download a document from a Knowledge Base.\n\nDocuments are files uploaded to a Knowledge Base that AI Receptionists use to answer caller queries. The response contains the file content with appropriate Content-Type and Content-Disposition headers.\n\n**Authentication:** Integration and service app tokens are not supported.\n\n**WARNING:** This API is not callable using the developer portal web interface due to the lack of support for binary file downloads. This API can be utilized using other tools that support binary responses, such as Postman or curl.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/actions/download/invoke",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Unique identifier for the Knowledge Base."},
+		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Unique identifier for the document."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Accept: "application/octet-stream, application/json",
+}
+
+// CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsValidateUrlInvoke is "Validate Knowledge Base Document Website URL": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/validateUrl/invoke.
+var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsValidateUrlInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsValidateUrlInvoke", Area: "calling", Group: "ai-receptionist", Command: "validate-knowledge-base-document-website-url",
+	Summary:     "Validate Knowledge Base Document Website URL",
+	Description: "Validate that a website URL is secure and can be crawled before using it in a knowledge base document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping allows administrators to pre-validate website URLs before adding them as knowledge base documents. The AI Receptionist uses crawled website content to answer caller questions, so URL validation ensures the target site is reachable, uses HTTPS, and passes Cisco Secure Access domain verification.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/validateUrl/invoke",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Knowledge base ID."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier for cross-organization or delegated access. Defaults to the token's organization if not provided."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "websiteUrl", Flag: "website-url", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdSyncHistories is "Get URL Document Sync Histories": GET /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/syncHistories.
+var CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdSyncHistories = &Operation{
+	ID: "CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdSyncHistories", Area: "calling", Group: "ai-receptionist", Command: "get-url-document-sync-histories",
+	Summary:     "Get URL Document Sync Histories",
+	Description: "Get the last 10 synchronization attempts for a knowledge base URL document.\n\nAI Receptionist for Webex Calling with Knowledge Base URL Scraping periodically crawls website URLs to keep knowledge base content current. Synchronization history records the processing outcome, timing, and any available change summary for each crawl attempt, allowing administrators to monitor content freshness and diagnose synchronization failures.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/syncHistories",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Knowledge base ID."},
+		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Document ID present inside the knowledge base. Must identify a URL document."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier for cross-organization or delegated access. Defaults to the token's organization if not provided."},
+	},
+}
+
+// CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsManualSyncInvoke is "Trigger Manual Sync for Website Document": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/actions/manualSync/invoke.
+var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsManualSyncInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdActionsManualSyncInvoke", Area: "calling", Group: "ai-receptionist", Command: "trigger-manual-sync-website-document",
+	Summary:     "Trigger Manual Sync for Website Document",
+	Description: "Manually trigger synchronization for a website (URL) document to refresh its content. This API is used to manually crawl and update the content from the specified website URL.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Documents can be articles (text content), files (uploaded documents), or URLs (websites that are automatically crawled and synchronized).\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/actions/manualSync/invoke",
+	Params: []Param{
+		{Name: "knowledgeBaseId", In: InPath, Flag: "knowledge-base-id", Required: true, Usage: "Knowledge base ID."},
+		{Name: "documentId", In: InPath, Flag: "document-id", Required: true, Usage: "Document ID present inside the knowledge base. Must be a URL/website type document."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingGetTelephonyConfigKnowledgeBaseDisclaimers is "Get Knowledge Base Disclaimer Details": GET /telephony/config/knowledgeBaseDisclaimers.
+var CallingGetTelephonyConfigKnowledgeBaseDisclaimers = &Operation{
+	ID: "CallingGetTelephonyConfigKnowledgeBaseDisclaimers", Area: "calling", Group: "ai-receptionist", Command: "get-knowledge-base-disclaimer",
+	Summary:     "Get Knowledge Base Disclaimer Details",
+	Description: "Get the customer disclaimer acknowledgment details for knowledge base general and website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer. This API returns the current acknowledgment state for each source type.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/knowledgeBaseDisclaimers",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, the organization associated with the OAuth access token is used. Specify a target organization ID to perform cross-organization or delegated access."},
+	},
+}
+
+// CallingPostTelephonyConfigKnowledgeBaseDisclaimers is "Accept Knowledge Base Disclaimer": POST /telephony/config/knowledgeBaseDisclaimers.
+var CallingPostTelephonyConfigKnowledgeBaseDisclaimers = &Operation{
+	ID: "CallingPostTelephonyConfigKnowledgeBaseDisclaimers", Area: "calling", Group: "ai-receptionist", Command: "accept-knowledge-base-disclaimer",
+	Summary:     "Accept Knowledge Base Disclaimer",
+	Description: "Accept the customer disclaimer for knowledge base general or website (URL) documents.\n\nAI Receptionist knowledge-base documents store information that the AI Receptionist uses to answer caller questions. Before any general or website (URL) source documents are created, an administrator must accept the corresponding disclaimer by specifying the disclaimer type.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/knowledgeBaseDisclaimers",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, the organization associated with the OAuth access token is used. Specify a target organization ID to perform cross-organization or delegated access."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "acknowledgementType", Flag: "acknowledgement-type", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings is "Get Call Recording Settings for an AI Receptionist": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/callRecordings.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings", Area: "calling", Group: "ai-receptionist", Command: "get-call-recording",
+	Summary:     "Get Call Recording Settings for an AI Receptionist",
+	Description: "Retrieve Call Recording settings for an AI Receptionist.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/callRecordings",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location in which the AI Receptionist exists."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Retrieve Call Recording settings for this AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve Call Recording settings for an AI Receptionist in this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings is "Update Call Recording Settings for an AI Receptionist": PUT /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/callRecordings.
+var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings", Area: "calling", Group: "ai-receptionist", Command: "update-call-recording",
+	Summary:     "Update Call Recording Settings for an AI Receptionist",
+	Description: "Update Call Recording settings for an AI Receptionist.\n\nThe Call Recording feature provides a hosted mechanism to record the calls placed and received on the Carrier platform for replay and archival. This feature is helpful for quality assurance, security, training, and more.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/callRecordings",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location in which the AI Receptionist exists."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Update Call Recording settings for this AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update Call Recording settings for an AI Receptionist in this organization."},
+	},
+	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"startAnnouncement\": {\n    \"internalCallsEnabled\": \"<boolean>\",\n    \"pstnCallsEnabled\": \"<boolean>\"\n  },\n  \"repeat\": {\n    \"enabled\": \"<boolean>\",\n    \"interval\": \"<integer>\"\n  },\n  \"postCallRecordingSettings\": {\n    \"transcriptEnabled\": \"<boolean>\",\n    \"summaryAndActionItemsEnabled\": \"<boolean>\"\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits is "Get AI Receptionist Session Limit": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/limits.
+var CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits", Area: "calling", Group: "ai-receptionist", Command: "get-session-limit",
+	Summary:     "Get AI Receptionist Session Limit",
+	Description: "Get AI Receptionist session limit configuration.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. Session limit controls the maximum duration of AI Receptionist calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/limits",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits is "Modify AI Receptionist Session Limit": PUT /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/limits.
+var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdLimits", Area: "calling", Group: "ai-receptionist", Command: "update-session-limit",
+	Summary:     "Modify AI Receptionist Session Limit",
+	Description: "Modify AI Receptionist session limit configuration.\n\nAI Receptionist is a Webex Calling feature that uses AI to greet callers and intelligently route calls to people or services. Session limit controls the maximum duration of AI Receptionist calls.\n\n**Authentication:** Integration and service app tokens are not supported.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/limits",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Location ID."},
+		{Name: "aiReceptionistId", In: InPath, Flag: "ai-receptionist-id", Required: true, Usage: "Unique identifier for the AI Receptionist."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
+	},
+	Body: &Body{Example: "{\n  \"sessionLimit\": {\n    \"enabled\": \"<boolean>\",\n    \"sessionDuration\": \"<integer>\",\n    \"fallbackAction\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigJobsSchedulesExportUsage is "List Export Schedule Usage Jobs": GET /telephony/config/jobs/schedules/exportUsage.
+var CallingGetTelephonyConfigJobsSchedulesExportUsage = &Operation{
+	ID: "CallingGetTelephonyConfigJobsSchedulesExportUsage", Area: "calling", Group: "export-schedule-usage-jobs", Command: "list",
+	Summary:     "List Export Schedule Usage Jobs",
+	Description: "Lists the jobs that export the people and services using a business hours or holiday schedule. Each job runs asynchronously and produces a CSV when it completes. Use this operation to view export jobs for the target organization and check their current status.\n\nA schedule can be used by different people and calling services. Schedule usage export creates a CSV report showing which ones use the selected schedule. For an organization-level schedule, the report can include usage across the organization or be limited to one location. For a location-level schedule, it includes usage within that location.\n\nAn authorized administrator token with spark-admin:telephony_config_read is required.\n\nUse start and max to paginate job history. Invalid ranges return 400. The response body contains items only; follow the next-page Link header when present. A starting position above 10,000 is rejected, including one in a returned next-page link.\n\nIf a job's full status cannot be retrieved, that item has latestExecutionStatus UNKNOWN and may omit tracking and source/target identity fields. This operation does not generate signed CSV download URLs; use Get Job Status.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/schedules/exportUsage",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based number of jobs to skip. Values outside 0 through 10,000 return HTTP 400. This bound limits access to job history, not the records processed within an export."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of records to return. Values outside 1 through 250 return HTTP 400."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "items", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigJobsSchedulesExportUsage is "Create Export Schedule Usage Job": POST /telephony/config/jobs/schedules/exportUsage.
+var CallingPostTelephonyConfigJobsSchedulesExportUsage = &Operation{
+	ID: "CallingPostTelephonyConfigJobsSchedulesExportUsage", Area: "calling", Group: "export-schedule-usage-jobs", Command: "create",
+	Summary:     "Create Export Schedule Usage Job",
+	Description: "Starts an export job for a business hours or holiday schedule and returns the job details. Use the job status API to check its progress and retrieve the CSV download URL when the export is complete.\n\nA schedule can be used by different people and calling services. Schedule usage export creates a CSV report showing which ones use the selected schedule. For an organization-level schedule, the report can include usage across the organization or be limited to one location. For a location-level schedule, it includes usage within that location.\n\nA full administrator token with spark-admin:telephony_config_write is required.\n\nSelect exactly one schedule using level, scheduleId and type. For ORGANIZATION, omit locationId or set it to null for no location filter, or supply a nonblank locationId to filter consumers. For LOCATION, a non-null, nonblank locationId is required. Unknown request fields are rejected.\n\nAfter acceptance, dependency failures are reported through job status and itemized errors; no partial CSV is uploaded. Retrieve a fresh signed download URL through Get Job Status when the file is available.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/schedules/exportUsage",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "level", Flag: "level", Type: "string"},
+		{Name: "locationId", Flag: "location-id", Type: "string"},
+		{Name: "scheduleId", Flag: "schedule-id", Type: "string"},
+		{Name: "type", Flag: "type", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigJobsSchedulesExportUsageByJobId is "Get Export Schedule Usage Job Status": GET /telephony/config/jobs/schedules/exportUsage/{jobId}.
+var CallingGetTelephonyConfigJobsSchedulesExportUsageByJobId = &Operation{
+	ID: "CallingGetTelephonyConfigJobsSchedulesExportUsageByJobId", Area: "calling", Group: "export-schedule-usage-jobs", Command: "get-status",
+	Summary:     "Get Export Schedule Usage Job Status",
+	Description: "Gets the current status of a job that exports the people and services using a business hours or holiday schedule. Use the encoded job ID returned when the export job was created. When the export is complete and the CSV is available, the response includes a signed URL to download it.\n\nA schedule can be used by different people and calling services. Schedule usage export creates a CSV report showing which ones use the selected schedule. For an organization-level schedule, the report can include usage across the organization or be limited to one location. For a location-level schedule, it includes usage within that location.\n\nAn authorized administrator token with spark-admin:telephony_config_read is required.\n\nThe Location response header identifies this job status resource. Query parameters are not included in that header. csvFileDownloadUrl is temporary; request status again to obtain a fresh URL when the CSV is available.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/schedules/exportUsage/{jobId}",
+	Params: []Param{
+		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Encoded JOB_ID returned when the export job was created."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+}
+
+// CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsPauseInvoke is "Pause Export Schedule Usage Job": POST /telephony/config/jobs/schedules/exportUsage/{jobId}/actions/pause/invoke.
+var CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsPauseInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsPauseInvoke", Area: "calling", Group: "export-schedule-usage-jobs", Command: "pause",
+	Summary:     "Pause Export Schedule Usage Job",
+	Description: "Pauses a job that exports the people and services using a business hours or holiday schedule. Use the encoded job ID returned when the export job was created. The request asks the job to stop processing so that it can be resumed later. Check the job status to confirm that it has stopped.\n\nA schedule can be used by different people and calling services. Schedule usage export creates a CSV report showing which ones use the selected schedule. For an organization-level schedule, the report can include usage across the organization or be limited to one location. For a location-level schedule, it includes usage within that location.\n\nA full administrator token with spark-admin:telephony_config_write is required.\n\nFor STARTING or STARTED, the job normally moves through STOPPING to STOPPED. Repeating a pause for STOPPING or STOPPED is accepted. For COMPLETED, FAILED, ABANDONED or UNKNOWN, the request is accepted without changing the state. Racing state changes can return 409.\n\nA 202 response does not guarantee that distributed processing has already stopped. Poll Get Job Status.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/schedules/exportUsage/{jobId}/actions/pause/invoke",
+	Params: []Param{
+		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Encoded JOB_ID returned when the export job was created."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+}
+
+// CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsResumeInvoke is "Resume Export Schedule Usage Job": POST /telephony/config/jobs/schedules/exportUsage/{jobId}/actions/resume/invoke.
+var CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsResumeInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigJobsSchedulesExportUsageByJobIdActionsResumeInvoke", Area: "calling", Group: "export-schedule-usage-jobs", Command: "resume",
+	Summary:     "Resume Export Schedule Usage Job",
+	Description: "Resumes a paused job that exports the people and services using a business hours or holiday schedule. Use the encoded job ID returned when the export job was created. Resuming requests that the stopped export continue processing.\n\nA schedule can be used by different people and calling services. Schedule usage export creates a CSV report showing which ones use the selected schedule. For an organization-level schedule, the report can include usage across the organization or be limited to one location. For a location-level schedule, it includes usage within that location.\n\nA full administrator token with spark-admin:telephony_config_write is required.\n\nA STOPPED or FAILED job can be restarted. A 202 response means a new execution was submitted; it may not yet be running. Poll Get Job Status.\n\nLock contention returns 409. The service-wide executing job limit returns 429 with Retry-After: 30. Repeated or racing requests can return 409 or 500 depending on when the state is checked. Active, completed, abandoned or unknown executions, or missing execution history, can currently return 500. Check job status before retrying.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/schedules/exportUsage/{jobId}/actions/resume/invoke",
+	Params: []Param{
+		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Encoded JOB_ID returned when the export job was created."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+	},
+}
+
+// CallingGetTelephonyConfigJobsSchedulesExportUsageByJobIdErrors is "List Export Schedule Usage Job Errors": GET /telephony/config/jobs/schedules/exportUsage/{jobId}/errors.
+var CallingGetTelephonyConfigJobsSchedulesExportUsageByJobIdErrors = &Operation{
+	ID: "CallingGetTelephonyConfigJobsSchedulesExportUsageByJobIdErrors", Area: "calling", Group: "export-schedule-usage-jobs", Command: "list-errors",
+	Summary:     "List Export Schedule Usage Job Errors",
+	Description: "Returns itemized errors reported while exporting schedule usage for an organization. Clients can use these errors to identify schedule records that could not be processed and determine what needs to be corrected.\n\nA schedule can be used by different people and calling services. Schedule usage export creates a CSV report showing which ones use the selected schedule. For an organization-level schedule, the report can include usage across the organization or be limited to one location. For a location-level schedule, it includes usage within that location.\n\nAn authorized administrator token with spark-admin:telephony_config_read is required.\n\nUse max to choose the page size. The response always contains an items array; items is empty when no errors were recorded. When a Link header with rel=\"next\" is returned, follow the complete URL unchanged. Its storage continuation values are opaque; do not construct or modify them. Numeric start offsets are not supported by this operation.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/jobs/schedules/exportUsage/{jobId}/errors",
+	Params: []Param{
+		{Name: "jobId", In: InPath, Flag: "job-id", Required: true, Usage: "Encoded JOB_ID returned when the export job was created."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of records to return. Values outside 1 through 250 return HTTP 400."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "items", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigDataPolicies is "Get the Data (Storage) Policy Settings for the Organization": GET /telephony/config/dataPolicies.
+var CallingGetTelephonyConfigDataPolicies = &Operation{
+	ID: "CallingGetTelephonyConfigDataPolicies", Area: "calling", Group: "data-policies", Command: "get",
+	Summary:     "Get the Data (Storage) Policy Settings for the Organization",
+	Description: "Retrieve the settings for data (storage) policy region of the organization.\n\nData policies allow administrators to configure the storage region for organization data at the organization or location level.\n\nRetrieving data policy settings requires a user auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/dataPolicies",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve data policy settings from this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigDataPolicies is "Update the Data (Storage) Policy Settings for the Organization": PUT /telephony/config/dataPolicies.
+var CallingPutTelephonyConfigDataPolicies = &Operation{
+	ID: "CallingPutTelephonyConfigDataPolicies", Area: "calling", Group: "data-policies", Command: "update",
+	Summary:     "Update the Data (Storage) Policy Settings for the Organization",
+	Description: "Modify the configurations for data (storage) policy region of the organization.\n\nData policies allow administrators to configure the storage region for organization data at the organization or location level.\n\nConfiguring data policy settings requires a user auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/dataPolicies",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify data policy settings for this organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "orgDataRegion", Flag: "org-data-region", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigDataPoliciesRegions is "Get All the Storage Regions Available for Configuring as Data Policy Region": GET /telephony/config/dataPolicies/regions.
+var CallingGetTelephonyConfigDataPoliciesRegions = &Operation{
+	ID: "CallingGetTelephonyConfigDataPoliciesRegions", Area: "calling", Group: "data-policies", Command: "list-regions",
+	Summary:     "Get All the Storage Regions Available for Configuring as Data Policy Region",
+	Description: "Retrieve all the storage regions available for configuring data (storage) policy of an organization or organization's location.\n\nData policies allow administrators to configure the storage region for organization data at the organization or location level.\n\nRetrieving available data policy regions requires a user auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/dataPolicies/regions",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve available data policy regions for this organization."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "regions", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigLocationsByLocationIdDataPolicies is "Get the Data (Storage) Policy Settings for the Organization's Location": GET /telephony/config/locations/{locationId}/dataPolicies.
+var CallingGetTelephonyConfigLocationsByLocationIdDataPolicies = &Operation{
+	ID: "CallingGetTelephonyConfigLocationsByLocationIdDataPolicies", Area: "calling", Group: "data-policies", Command: "get-location",
+	Summary:     "Get the Data (Storage) Policy Settings for the Organization's Location",
+	Description: "Retrieve the settings for data (storage) policy region of the organization's location.\n\nData policies allow administrators to configure the storage region for organization data at the organization or location level.\n\nRetrieving location data policy settings requires a user auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dataPolicies",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Fetch the data policy for this location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Retrieve location data policy settings from this organization."},
+	},
+}
+
+// CallingPutTelephonyConfigLocationsByLocationIdDataPolicies is "Update the Data (Storage) Policy Settings for the Organization's Location": PUT /telephony/config/locations/{locationId}/dataPolicies.
+var CallingPutTelephonyConfigLocationsByLocationIdDataPolicies = &Operation{
+	ID: "CallingPutTelephonyConfigLocationsByLocationIdDataPolicies", Area: "calling", Group: "data-policies", Command: "update-location",
+	Summary:     "Update the Data (Storage) Policy Settings for the Organization's Location",
+	Description: "Modify the configurations for data (storage) policy region of the organization's location.\n\nData policies allow administrators to configure the storage region for organization data at the organization or location level.\n\nConfiguring location data policy settings requires a user auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/locations/{locationId}/dataPolicies",
+	Params: []Param{
+		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Modify the data policy for this location."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify location data policy settings for this organization."},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "locationDataRegion", Flag: "location-data-region", Type: "string"},
+		{Name: "useOrgDataRegionEnabled", Flag: "use-org-data-region-enabled", Type: "bool"},
+	}},
+}
+
+// CallingGetTelephonyConfigSchedules is "List Organization and Location Schedules": GET /telephony/config/schedules.
+var CallingGetTelephonyConfigSchedules = &Operation{
+	ID: "CallingGetTelephonyConfigSchedules", Area: "calling", Group: "org-schedules", Command: "list-location",
+	Summary:     "List Organization and Location Schedules",
+	Description: "Lists organization-level and Location-level schedules. Results can be filtered by name, type, level, and location, and pagination.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nViewing schedules requires full, read-only, or user administrator access, location administrator access, or delegated organization schedule access with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/schedules",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of schedules to return. Defaults to 2000 and cannot exceed 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset of the first schedule to return. Defaults to 0."},
+		{Name: "name", In: InQuery, Flag: "name", Usage: "Filters schedules by a partial, case-insensitive name match. The value cannot be blank."},
+		{Name: "type", In: InQuery, Flag: "type", Usage: "Filters results by schedule type."},
+		{Name: "level", In: InQuery, Flag: "level", Usage: "Filters results by schedule level."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Limits results to schedules associated with this location."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "schedules", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigSchedules is "Create an Organization-Level Schedule": POST /telephony/config/schedules.
+var CallingPostTelephonyConfigSchedules = &Operation{
+	ID: "CallingPostTelephonyConfigSchedules", Area: "calling", Group: "org-schedules", Command: "create-org-level",
+	Summary:     "Create an Organization-Level Schedule",
+	Description: "Creates an organization-level schedule without events and returns its identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nCreating an organization schedule requires full administrator access or delegated organization schedule access with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/schedules",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "type", Flag: "type", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleId is "Get an Organization Schedule": GET /telephony/config/schedules/{scheduleType}/{scheduleId}.
+var CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleId = &Operation{
+	ID: "CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleId", Area: "calling", Group: "org-schedules", Command: "get",
+	Summary:     "Get an Organization Schedule",
+	Description: "Returns an organization-level schedule and its event details.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nViewing an organization schedule requires full, read-only, or user administrator access, location administrator access, delegated organization schedule access with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the organization schedule"},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Unique identifier of the organization schedule."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+	},
+}
+
+// CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleId is "Update an Organization Schedule": PUT /telephony/config/schedules/{scheduleType}/{scheduleId}.
+var CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleId = &Operation{
+	ID: "CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleId", Area: "calling", Group: "org-schedules", Command: "update",
+	Summary:     "Update an Organization Schedule",
+	Description: "Renames an organization-level schedule and returns its updated identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nManaging an organization schedule requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the organization schedule"},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Unique identifier of the organization schedule."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+	}},
+}
+
+// CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleId is "Delete an Organization Schedule": DELETE /telephony/config/schedules/{scheduleType}/{scheduleId}.
+var CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleId = &Operation{
+	ID: "CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleId", Area: "calling", Group: "org-schedules", Command: "delete",
+	Summary:     "Delete an Organization Schedule",
+	Description: "Deletes an organization-level schedule. A successful deletion returns no response body.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nManaging an organization schedule requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of the organization schedule"},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Unique identifier of the organization schedule."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+	},
+}
+
+// CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdUsage is "List People and Features Using a Schedule": GET /telephony/config/schedules/{scheduleType}/{scheduleId}/usage.
+var CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdUsage = &Operation{
+	ID: "CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdUsage", Area: "calling", Group: "org-schedules", Command: "list-people-features",
+	Summary:     "List People and Features Using a Schedule",
+	Description: "Lists people and calling feature instances that use the specified organization schedule. Results can be filtered by location and are returned with pagination.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nViewing schedule usage requires full, read-only, or user administrator access, location administrator access, delegated organization schedule access with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}/usage",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Schedule type to retrieve usage for."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Unique identifier of the schedule whose usage is returned."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Limits usage results to the specified location."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of usage records to return. Defaults to 2000 and cannot exceed 2000."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Zero-based offset of the first usage record to return. Defaults to 0. The sum of `start` and `max` must not exceed 2000; because `max` defaults to 2000, reduce `max` when `start` is greater than 0."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "usedBy", OmitEmpty: true},
+}
+
+// CallingPostTelephonyConfigSchedulesActionsValidateInvoke is "Validate an Organization Schedule Name": POST /telephony/config/schedules/actions/validate/invoke.
+var CallingPostTelephonyConfigSchedulesActionsValidateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigSchedulesActionsValidateInvoke", Area: "calling", Group: "org-schedules", Command: "validate-name",
+	Summary:     "Validate an Organization Schedule Name",
+	Description: "Validates whether an organization schedule name and type are available without saving a schedule. The response is empty when the name is available.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nValidating an organization schedule name requires full, read-only, or user administrator access, or delegated organization schedule access, with a scope of `spark-admin:telephony_config_read`. Full administrators can also use a scope of `spark-admin:telephony_config_write`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/schedules/actions/validate/invoke",
+	Params: []Param{
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+		{Name: "type", Flag: "type", Type: "string"},
+	}},
+}
+
+// CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke is "Validate an Organization Schedule Event Name": POST /telephony/config/schedules/{scheduleType}/{scheduleId}/events/actions/validate/invoke.
+var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke = &Operation{
+	ID: "CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke", Area: "calling", Group: "org-schedules", Command: "validate-event-name",
+	Summary:     "Validate an Organization Schedule Event Name",
+	Description: "Checks whether an event name is available in the specified organization schedule without creating or changing an event.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nValidating an organization schedule event name requires full, read-only, or user administrator access, or delegated organization schedule access, with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}/events/actions/validate/invoke",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of schedule: `businessHours` or `holidays`."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Unique identifier of the organization schedule to check."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Unique identifier of the Organization"},
+	},
+	Body: &Body{Fields: []BodyField{
+		{Name: "name", Flag: "name", Type: "string"},
+	}},
+}
+
+// CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Get an Organization Schedule Event": GET /telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
+var CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId = &Operation{
+	ID: "CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId", Area: "calling", Group: "org-schedules", Command: "get-event",
+	Summary:     "Get an Organization Schedule Event",
+	Description: "Returns an event from an organization-level schedule.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nViewing an organization schedule event requires full, read-only, user, or location administrator access, or delegated organization schedule access, with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of schedule.\n* `businessHours` - Business or working hours schedule type.\n* `holidays` - Holiday schedule type."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Retrieve or modify an event in the schedule with this identifier."},
+		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Identifier of the event to retrieve, modify, or delete."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization from which to retrieve, update, or delete the schedule event."},
+	},
+}
+
+// CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Update an Organization Schedule Event": PUT /telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
+var CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId = &Operation{
+	ID: "CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId", Area: "calling", Group: "org-schedules", Command: "update-event",
+	Summary:     "Update an Organization Schedule Event",
+	Description: "Updates an event in an organization-level schedule and returns its identifier. Omitted fields are left unchanged.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nManaging an organization schedule event requires full administrator access, or delegated organization schedule access with `spark-admin:telephony_config_write` scope.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of schedule.\n* `businessHours` - Business or working hours schedule type.\n* `holidays` - Holiday schedule type."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "The schedule to which the event belongs."},
+		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The unique identifier of the event to modify"},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization from which to retrieve, update, or delete the schedule event."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    },\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<integer>\",\n      \"month\": \"JANUARY\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"SUNDAY\",\n      \"week\": \"FIRST\",\n      \"month\": \"JANUARY\"\n    }\n  }\n}"},
+}
+
+// CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Delete an Organization Schedule Event": DELETE /telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
+var CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId = &Operation{
+	ID: "CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId", Area: "calling", Group: "org-schedules", Command: "delete-event",
+	Summary:     "Delete an Organization Schedule Event",
+	Description: "Deletes an event from an organization-level schedule. A successful deletion returns no response body.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nManaging an organization schedule event requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of schedule.\n* `businessHours` - Business or working hours schedule type.\n* `holidays` - Holiday schedule type."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "The schedule to which the event belongs."},
+		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The Unique identifier of the event to delete."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization from which to retrieve, update, or delete the schedule event."},
+	},
+}
+
+// CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents is "Create an Event in an Organization Schedule": POST /telephony/config/schedules/{scheduleType}/{scheduleId}/events.
+var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents = &Operation{
+	ID: "CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents", Area: "calling", Group: "org-schedules", Command: "create-event",
+	Summary:     "Create an Event in an Organization Schedule",
+	Description: "Creates an event in an organization-level schedule and returns its identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nCreating an organization schedule event requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/config/schedules/{scheduleType}/{scheduleId}/events",
+	Params: []Param{
+		{Name: "scheduleType", In: InPath, Flag: "schedule-type", Required: true, Usage: "Type of schedule.\n* `businessHours` - Business or working hours schedule type.\n* `holidays` - Holiday schedule type."},
+		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Identifier of the organization schedule receiving the event."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the schedule belongs."},
+	},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers is "Search Available Hot Desking Members": GET /telephony/config/people/{personId}/features/hotDesking/availableMembers.
+var CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers", Area: "calling", Group: "hot-desking-members", Command: "search-available",
+	Summary:     "Search Available Hot Desking Members",
+	Description: "Retrieve members available for assignment to a person's hot desking guest profile.\n\nAvailable members can include people, workspaces, and virtual lines that can be added as shared lines on the hot desking profile.\n\nThis API requires a full, user, device, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/features/hotDesking/availableMembers",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization, such as partners, may use this parameter. If not specified, the organization from the OAuth token is used."},
+		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "Return only available members in this location."},
+		{Name: "max", In: InQuery, Flag: "max", Usage: "Maximum number of records to return."},
+		{Name: "start", In: InQuery, Flag: "start", Usage: "Offset from the first result to fetch."},
+		{Name: "memberName", In: InQuery, Flag: "member-name", Usage: "Search for available members by name."},
+		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Search for available members by phone number."},
+		{Name: "extension", In: InQuery, Flag: "extension", Usage: "Search for available members by extension."},
+		{Name: "order", In: InQuery, Flag: "order", Usage: "Sort order for the available member list. Multiple order values may be provided."},
+	},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "members", OmitEmpty: true},
+}
+
+// CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers is "Get Hot Desking Members": GET /telephony/config/people/{personId}/features/hotDesking/members.
+var CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers = &Operation{
+	ID: "CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers", Area: "calling", Group: "hot-desking-members", Command: "get",
+	Summary:     "Get Hot Desking Members",
+	Description: "Retrieve the primary and shared-line members assigned to a person's hot desking guest profile.\n\nThis API requires a full, user, device, read-only, or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/config/people/{personId}/features/hotDesking/members",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization, such as partners, may use this parameter. If not specified, the organization from the OAuth token is used."},
+	},
+}
+
+// CallingPutTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers is "Update Hot Desking Members": PUT /telephony/config/people/{personId}/features/hotDesking/members.
+var CallingPutTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers = &Operation{
+	ID: "CallingPutTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers", Area: "calling", Group: "hot-desking-members", Command: "update",
+	Summary:     "Update Hot Desking Members",
+	Description: "Modify the primary and shared-line members assigned to a person's hot desking guest profile.\n\nThe request replaces the hot desking profile member list with the members supplied in the request body.\n\nThis API requires a full, user, device, or location administrator auth token with a scope of `spark-admin:telephony_config_write`.",
+	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/{personId}/features/hotDesking/members",
+	Params: []Param{
+		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Unique identifier for the person."},
+		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization, such as partners, may use this parameter. If not specified, the organization from the OAuth token is used."},
+	},
+	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\",\n      \"port\": \"<integer>\",\n      \"primaryOwner\": \"<boolean>\",\n      \"lineType\": \"HOTDESKING_GUEST\",\n      \"lineWeight\": \"<integer>\",\n      \"t38FaxCompressionEnabled\": \"<boolean>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"memberType\": \"USER\"\n    }\n  ]\n}"},
+}
+
+// CallingGetTelephonyWebhookInterestRegistrations is "Get Webhook Interest Registration": GET /telephony/webhookInterestRegistrations.
+var CallingGetTelephonyWebhookInterestRegistrations = &Operation{
+	ID: "CallingGetTelephonyWebhookInterestRegistrations", Area: "calling", Group: "webhook-interest-registrations", Command: "get",
+	Summary:     "Get Webhook Interest Registration",
+	Description: "Returns the webhook interest registration associated with the authenticated user and the client derived from the access token, including the list of interests and the date/time at which the registration expires. The client identifier is not supplied by the caller.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
+	Method:      "GET", Host: HostWebex, Path: "/telephony/webhookInterestRegistrations",
+}
+
+// CallingPostTelephonyWebhookInterestRegistrations is "Create a Webhook Interest Registration": POST /telephony/webhookInterestRegistrations.
+var CallingPostTelephonyWebhookInterestRegistrations = &Operation{
+	ID: "CallingPostTelephonyWebhookInterestRegistrations", Area: "calling", Group: "webhook-interest-registrations", Command: "create",
+	Summary:     "Create a Webhook Interest Registration",
+	Description: "Adds or updates a webhook interest registration associated with the authenticated user and the client derived from the access token. At least one item in `interests` is required and `duration` is optional. The client identifier is not supplied in the request. If a registration does not already exist for the authenticated user and client, it is created; otherwise, it is updated with the incoming registration information.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization. The API accepts `Workspaces` and `Virtual Lines` as actor interests, but these values do not currently control webhook event delivery.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
+	Method:      "POST", Host: HostWebex, Path: "/telephony/webhookInterestRegistrations",
+	Body: &Body{Example: "{\n  \"interests\": [\n    {\n      \"resource\": \"Hook Status\",\n      \"actor\": \"Workspaces\"\n    }\n  ],\n  \"duration\": \"<integer>\"\n}"},
+}
+
+// CallingDeleteTelephonyWebhookInterestRegistrations is "Delete Webhook Interest Registration": DELETE /telephony/webhookInterestRegistrations.
+var CallingDeleteTelephonyWebhookInterestRegistrations = &Operation{
+	ID: "CallingDeleteTelephonyWebhookInterestRegistrations", Area: "calling", Group: "webhook-interest-registrations", Command: "delete",
+	Summary:     "Delete Webhook Interest Registration",
+	Description: "Deletes the webhook interest registration associated with the authenticated user and the client derived from the access token. The client identifier is not supplied by the caller.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
+	Method:      "DELETE", Host: HostWebex, Path: "/telephony/webhookInterestRegistrations",
 }

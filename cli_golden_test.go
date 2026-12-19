@@ -221,16 +221,16 @@ func searchResponse(hasNextPage bool) string {
 // listItemFields are the item fields of the paged lists. A list that reads its
 // items from another field gets one page.
 var listItemFields = []string{
-	"agents", "announcements", "assistants", "autoAttendants", "backgroundImages", "baseStations",
-	"callParkExtensions", "callParks", "callPickups", "campaigns", "clusters", "data", "dectNetworks",
-	"devices", "dialPatterns", "dialPlans", "directories", "endpoints", "eventCategories",
-	"eventThresholds", "features", "groups", "handsets", "hosts", "huntGroups", "items",
-	"langsAndRuntimes", "languages", "lineKeyTemplates", "locationPaging", "locations", "members",
-	"nodes", "numbers", "operatingModes", "phoneNumbers", "playlists", "queues", "resources",
-	"Resources", "result", "routeGroups", "routeIdentities", "routeLists", "schedules",
-	"specifications", "supervisors", "tenants", "translationPatterns", "trunks", "trunkTypes",
-	"virtualExtensionRanges", "virtualExtensions", "virtualLines", "voicemailGroups", "voices",
-	"wrapupReasons",
+	"agents", "aiReceptionists", "announcements", "assistants", "autoAttendants", "backgroundImages",
+	"baseStations", "callParkExtensions", "callParks", "callPickups", "campaigns", "clusters", "data",
+	"dectNetworks", "devices", "dialPatterns", "dialPlans", "directories", "documents", "endpoints",
+	"eventCategories", "eventThresholds", "features", "groups", "handsets", "hosts", "huntGroups",
+	"items", "knowledgeBases", "langsAndRuntimes", "languages", "lineKeyTemplates", "locationPaging",
+	"locations", "members", "nodes", "numbers", "operatingModes", "phoneNumbers", "playlists",
+	"queues", "resources", "Resources", "result", "routeGroups", "routeIdentities", "routeLists",
+	"schedules", "specifications", "supervisors", "tenants", "translationPatterns", "trunks",
+	"trunkTypes", "usedBy", "virtualExtensionRanges", "virtualExtensions", "virtualLines",
+	"voicemailGroups", "voices", "wrapupReasons",
 }
 
 // goldenAudioFile is the upload commands' sample --file, made in each run's
@@ -419,12 +419,9 @@ func TestGoldenRequests(t *testing.T) {
 	for _, c := range leafCommands(root) {
 		path := strings.Fields(c.CommandPath())[1:]
 		area := path[0]
-		// Of two commands with the same path, Cobra always runs the first.
+		// Of two commands with the same path, Cobra runs only one.
 		if dispatched, _, err := root.Find(path); err != nil || dispatched != c {
-			byArea[area] = append(byArea[area], goldenRun{
-				Command: strings.Join(path, " "), Variant: "unreachable", Requests: []recordedRequest{},
-				Error: "another command has the same path and runs instead",
-			})
+			t.Errorf("%s: another command has the same path and runs instead", strings.Join(path, " "))
 			continue
 		}
 		var all, required []string
@@ -476,15 +473,8 @@ func TestGoldenFilesExerciseEachKindOfRequest(t *testing.T) {
 
 	// Lists with no item field, and lists with no total, each read a second page.
 	pagedTwice := map[string]bool{"admin partner-tags get-all-customers-set": false, "calling numbers list-manage-jobs": false}
-	var uploads, downloads, searches, searchPages, defaultGreeting, secondPages, linkQueryOnly, unreachable int
+	var uploads, downloads, searches, searchPages, defaultGreeting, secondPages, linkQueryOnly int
 	for _, r := range runs {
-		if r.Variant == "unreachable" {
-			unreachable++
-			if len(r.Requests) > 0 {
-				t.Errorf("%s: an unreachable command recorded requests", r.Command)
-			}
-			continue
-		}
 		if r.Variant == "paginate" && len(r.Requests) > 1 {
 			if _, ok := pagedTwice[r.Command]; ok {
 				pagedTwice[r.Command] = true
@@ -549,9 +539,9 @@ func TestGoldenFilesExerciseEachKindOfRequest(t *testing.T) {
 		}
 	}
 	if uploads == 0 || downloads == 0 || searches == 0 || searchPages == 0 || defaultGreeting == 0 ||
-		secondPages == 0 || linkQueryOnly == 0 || unreachable == 0 {
-		t.Errorf("uploads=%d downloads=%d searches=%d search pages=%d default greeting=%d second pages=%d link-query-only=%d unreachable=%d; each must be recorded",
-			uploads, downloads, searches, searchPages, defaultGreeting, secondPages, linkQueryOnly, unreachable)
+		secondPages == 0 || linkQueryOnly == 0 {
+		t.Errorf("uploads=%d downloads=%d searches=%d search pages=%d default greeting=%d second pages=%d link-query-only=%d; each must be recorded",
+			uploads, downloads, searches, searchPages, defaultGreeting, secondPages, linkQueryOnly)
 	}
 }
 

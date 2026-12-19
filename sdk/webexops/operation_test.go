@@ -144,14 +144,14 @@ func TestRequestRefusesArgumentsItCannotSend(t *testing.T) {
 }
 
 func TestARouteListedWithDifferentRequestsTakesEveryListingsParameters(t *testing.T) {
-	r := request(t, CallingGetWorkspacesByWorkspaceId, Args{Params: map[string]string{
-		"workspaceId": "w", "includeDevices": "true", "includeCapabilities": "true",
-	}})
-	if r.URL != "https://w/v1/workspaces/w?includeCapabilities=true&includeDevices=true" {
+	// One listing of this route has the organizationId query parameter and the
+	// other does not.
+	r := request(t, CcPostAdminV1ApiWorkspace, Args{Params: map[string]string{"organizationId": testUUID}})
+	if r.URL != "https://cc/admin/v1/api/workspace?organizationId="+testUUID {
 		t.Fatalf("URL %s", r.URL)
 	}
-	for _, op := range Operations("calling") {
-		if op == CallingGetWorkspacesByWorkspaceId {
+	for _, op := range Operations("cc") {
+		if op == CcPostAdminV1ApiWorkspace {
 			t.Fatal("the combined operation is listed as a CLI command")
 		}
 	}
@@ -210,6 +210,20 @@ func TestAQueryParameterCanBeSentMoreThanOnce(t *testing.T) {
 	}).URL
 	if got != "https://w/v1/adminAudit/events?eventCategories=a&eventCategories=b&max=5" {
 		t.Fatalf("URL %s", got)
+	}
+}
+
+func TestAPathParameterOfSeveralSegmentsKeepsItsSlashes(t *testing.T) {
+	op := &Operation{Method: "GET", Path: "/media/urls/{s3Path}/{id}", Params: []Param{
+		{Name: "s3Path", In: InPath, Flag: "s3-path", Slashes: true},
+		{Name: "id", In: InPath, Flag: "id"},
+	}}
+	got := request(t, op, Args{Params: map[string]string{"s3Path": "tmp/a b?", "id": "x/y"}}).URL
+	if got != "https://w/v1/media/urls/tmp/a%20b%3F/x%2Fy" {
+		t.Fatalf("URL %s", got)
+	}
+	if !CallingGetTelephonyConfigMediaUrlsByS3Path.Params[0].Slashes {
+		t.Fatalf("%s: s3Path does not keep its slashes", CallingGetTelephonyConfigMediaUrlsByS3Path.ID)
 	}
 }
 

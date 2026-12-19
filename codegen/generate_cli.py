@@ -163,9 +163,9 @@ SKIP_COMMANDS = {
         # Replaced by: cmd/calling/custom_announcements.go
         "announcement-repository": {
             "upload-binary-greeting",       # POST org-level announcement (create)
-            "upload-binary-greeting-2",     # POST location-level announcement (create)
+            "upload-binary-greeting-location",  # POST location-level announcement (create)
             "update-binary-greeting",       # PUT org-level announcement (update)
-            "update-binary-greeting-2",     # PUT location-level announcement (update)
+            "update-binary-greeting-location",  # PUT location-level announcement (update)
         },
         # Replaced by: cmd/calling/custom_voicemail_greetings.go
         "user-call": {
@@ -208,6 +208,10 @@ _CHANNEL_FORM = [
     {'name': 'logoFile', 'kind': 'PartFile', 'flag': 'logo-file',
      'usage': 'Path to the logo, a 20x20 pixel image, for a channel whose logoType is LOGO_URL'},
 ]
+_GREETING_FORM = [
+    {'name': 'file', 'kind': 'PartFile', 'flag': 'file', 'required': True,
+     'usage': 'Path to the greeting, a .wav file'},
+]
 UPLOADS = {
     ("Webex Contact Center", "POST", "/flow-store/{orgId}/project/{projectId}/flows:import"): [
         {'name': 'file', 'kind': 'PartFile', 'flag': 'file', 'required': True,
@@ -223,6 +227,19 @@ UPLOADS = {
         _BACKGROUND_IMAGE_FORM,
     ("Webex Device", "POST", "/telephony/config/devices/{deviceId}/actions/backgroundImageUpload/invoke"):
         _BACKGROUND_IMAGE_FORM,
+    ("Webex Cloud Calling", "POST", "/telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/upload/invoke"): [
+        {'name': 'file', 'kind': 'PartFile', 'flag': 'file', 'required': True,
+         'usage': 'Path to the document: a .pdf, .txt, .docx, .xlsx, .xls or .csv file of at most 10 MB'},
+    ],
+    ("Webex Cloud Calling", "POST",
+     "/telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/actions/uploadNoAnswerGreeting/invoke"):
+        _GREETING_FORM,
+    ("Webex Cloud Calling", "POST",
+     "/telephony/config/locations/{locationId}/queues/{queueId}/voicemail/actions/uploadNoAnswerGreeting/invoke"):
+        _GREETING_FORM,
+    ("Webex Cloud Calling", "POST",
+     "/telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/actions/uploadNoAnswerGreeting/invoke"):
+        _GREETING_FORM,
     # AI Agent Studio, from codegen/supplemental.
     ("Webex Contact Center", "POST", "/api/v1/kbDocuments/upload/"): [
         {'name': 'file', 'kind': 'PartFile', 'flag': 'file', 'required': True,
@@ -234,6 +251,10 @@ UPLOADS = {
 
 # The UPLOADS routes the collections still list, so codegen can name the others.
 UPLOADS_USED = set()
+
+# Routes whose body OpenAPI gives only as a multipart form, with no UPLOADS entry
+# or handwritten command, so their commands cannot send it.
+UNDESCRIBED_FORMS = []
 
 
 def part_example(ep, part):
@@ -302,6 +323,12 @@ def go_identifier(*names):
 BODY_CONTENT_TYPES = {
     ('PATCH', '/deviceConfigurations'): 'application/json-patch+json',
     ('PATCH', '/devices/{deviceId}'): 'application/json-patch+json',
+}
+
+# Path parameters whose values are several segments, by route. Webex refuses an
+# escaped slash (%2F) in the path with 400 before reading the request.
+PATH_PARAMS_WITH_SLASHES = {
+    '/telephony/config/media/urls/{s3Path}': {'s3Path'},
 }
 
 EPOCH_MS_PATHS = {
@@ -388,6 +415,7 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
         params.append({
             'name': p.get('_api_name', p['name']), 'in': 'InPath', 'flag': flag_for(p['name'], camel_to_kebab(p['name'])),
             'usage': p.get('description', ''), 'required': True, 'orgUUID': org_uuid(p),
+            'slashes': p['name'] in PATH_PARAMS_WITH_SLASHES.get(path, ()),
         })
     for p in query_params:
         params.append({
@@ -416,6 +444,8 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
                 raise SystemExit(f"{method} {path}: the form part {part['name']} has the flag "
                                  f"--{part['flag']}, which another flag already uses")
         upload = [dict(part, example=part_example(ep, part)) for part in upload]
+    elif ep.get('form'):
+        UNDESCRIBED_FORMS.append((collection_name, method, path))
 
     body = None
     if ep.get('has_body', False) and not upload:
@@ -445,9 +475,10 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
         'method': method, 'host': host, 'path': path, 'params': params, 'body': body, 'upload': upload,
         'bodyExample': ep.get('body_example', '') if body is not None else '',
         'paging': paging_literal(ep, host, paging_overrides), 'timeRange': time_range,
-        # This endpoint returns a non-JSON deletion acknowledgement. Restricting
-        # Accept to application/json causes the service to reject it with HTTP 406.
-        'accept': '*/*' if method == 'DELETE' and path == '/v1/usage-reports/{reportId}' else '',
+        # The usage report DELETE returns a non-JSON deletion acknowledgement.
+        # Restricting Accept to application/json causes the service to reject it
+        # with HTTP 406.
+        'accept': ep.get('accept') or ('*/*' if method == 'DELETE' and path == '/v1/usage-reports/{reportId}' else ''),
         'contentType': BODY_CONTENT_TYPES.get((method, path), ''),
         'redact': redacts_secrets(collection_name, ep['path']),
         'private': is_private_api(collection_name, ep['path']),
@@ -584,6 +615,8 @@ def operation_literal(op_id, area, group, op):
                 fields.append('Required: true')
             if p.get('orgUUID'):
                 fields.append('OrgUUID: true')
+            if p.get('slashes'):
+                fields.append('Slashes: true')
             if p.get('usage'):
                 fields.append(f'Usage: {go_string(p["usage"])}')
             lines.append('\t\t{' + ', '.join(fields) + '},')
@@ -775,6 +808,11 @@ def main():
     if unused:
         print("\nWARNING: no collection lists these UPLOADS routes in codegen/generate_cli.py. Remove them:")
         for collection_name, method, path in unused:
+            print(f"  {collection_name}: {method} {path}")
+    if UNDESCRIBED_FORMS:
+        print("\nWARNING: OpenAPI gives the body of these routes only as a multipart form, so their")
+        print("commands send none. Add each to UPLOADS in codegen/generate_cli.py, or to SKIP_COMMANDS:")
+        for collection_name, method, path in sorted(set(UNDESCRIBED_FORMS)):
             print(f"  {collection_name}: {method} {path}")
     orphaned = unused_notes(spec)
     if orphaned:

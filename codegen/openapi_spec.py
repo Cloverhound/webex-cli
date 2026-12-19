@@ -1,0 +1,337 @@
+"""Read the Webex OpenAPI specs into endpoints of the shape extract_api_spec.py uses.
+
+The specs are downloaded by download_specs.py into codegen/openapi/. An
+endpoint read here has the same keys as one read from a Postman request, so
+extract_api_spec.py can take either.
+"""
+
+import json
+import os
+import re
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SPEC_DIR = os.path.join(SCRIPT_DIR, 'openapi')
+
+# Collection name used throughout codegen → spec file in public-spec/
+SPEC_FILES = {
+    'Webex Admin': 'webex-admin.json',
+    'Webex Cloud Calling': 'webex-cloud-calling.json',
+    'Webex Contact Center': 'webex-contact-center.json',
+    'Webex Device': 'webex-device.json',
+    'Webex Meetings': 'webex-meeting.json',
+    'Webex Messaging': 'webex-messaging.json',
+}
+
+HTTP_METHODS = ('get', 'post', 'put', 'patch', 'delete')
+
+# Headers the HTTP client sets itself; never flags.
+STANDARD_HEADERS = {'content-type', 'accept', 'authorization'}
+
+# The specs mark most whole-number fields as plain "number"; only an explicit
+# float/double format means fractional values are expected.
+SCALAR_TYPES = {'string': 'string', 'integer': 'int64', 'number': 'int64', 'boolean': 'bool'}
+FRACTIONAL_FORMATS = {'float', 'double'}
+
+
+def route_key(method, path):
+    """A route's key for matching across sources: the method and the path with
+    every parameter written {} and no trailing slash."""
+    segments = []
+    for s in path.strip('/').split('/'):
+        s = re.sub(r'\{\{[^}]+\}\}', '{}', s)
+        s = re.sub(r'\{[^}]+\}', '{}', s)
+        s = re.sub(r'^:[A-Za-z_]\w*', '{}', s)
+        segments.append(s)
+    return method.upper() + ' /' + '/'.join(segments)
+
+
+def load(collection_name, spec_dir=SPEC_DIR):
+    """The OpenAPI document for a collection, or None when it has no spec."""
+    filename = SPEC_FILES.get(collection_name)
+    if filename is None:
+        return None
+    path = os.path.join(spec_dir, filename)
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
+# ── Schemas ──────────────────────────────────────────────────────────
+
+def resolve(doc, node):
+    """Follow local $ref pointers until reaching a concrete node."""
+    seen = set()
+    while isinstance(node, dict) and '$ref' in node:
+        ref = node['$ref']
+        if ref in seen or not ref.startswith('#/'):
+            return {}
+        seen.add(ref)
+        node = doc
+        for part in ref[2:].split('/'):
+            node = node.get(part.replace('~1', '/').replace('~0', '~'), {}) if isinstance(node, dict) else {}
+    return node if isinstance(node, dict) else {}
+
+
+def object_properties(doc, schema):
+    """An object schema's properties, including those of its allOf members."""
+    schema = resolve(doc, schema)
+    props = {}
+    for member in schema.get('allOf', []):
+        props.update(object_properties(doc, member))
+    props.update(schema.get('properties', {}))
+    return props
+
+
+def is_object_schema(doc, schema):
+    schema = resolve(doc, schema)
+    if schema.get('type') == 'object' or 'properties' in schema or 'additionalProperties' in schema:
+        return True
+    return any(is_object_schema(doc, m) for m in schema.get('allOf', []))
+
+
+def field_type(doc, schema):
+    """A property's flag type, or None when only --body can give it."""
+    schema = resolve(doc, schema)
+    if 'oneOf' in schema or 'anyOf' in schema:
+        return None
+    members = schema.get('allOf', [])
+    if members:
+        # allOf commonly wraps a single $ref (an enum) to attach a description.
+        if is_object_schema(doc, schema) or len(members) != 1:
+            return None
+        return field_type(doc, members[0])
+    kind = schema.get('type')
+    if kind == 'array':
+        return None if field_type(doc, schema.get('items', {})) is None else '[]string'
+    if kind == 'object' or 'properties' in schema or 'additionalProperties' in schema:
+        return None
+    if kind == 'number' and schema.get('format') in FRACTIONAL_FORMATS:
+        return 'float64'
+    return SCALAR_TYPES.get(kind, 'string')
+
+
+def body_properties(doc, schema):
+    """A JSON body's top-level properties, and whether it can have others.
+
+    A body that is only a choice of objects (oneOf or anyOf) gives the
+    properties every choice has with the same flag type. Returns (None, True)
+    when the body is not an object."""
+    own = object_properties(doc, schema)
+    choices = resolve(doc, schema).get('oneOf') or resolve(doc, schema).get('anyOf') or []
+    if own or not choices:
+        return (own, False) if is_object_schema(doc, schema) else (None, True)
+    if not all(is_object_schema(doc, c) for c in choices):
+        return None, True
+    each = [object_properties(doc, c) for c in choices]
+    shared = {name: prop for name, prop in each[0].items()
+              if all(name in other and field_type(doc, other[name]) == field_type(doc, prop) for other in each[1:])}
+    return shared, any(set(props) - set(shared) for props in each)
+
+
+def body_fields(doc, schema):
+    """A JSON body schema's top-level scalar properties as flag fields.
+
+    Returns (fields, complex_body): complex_body is True when part of the body
+    needs --body; a body with no scalar field at all has no fields."""
+    props, has_complex = body_properties(doc, schema)
+    if props is None:
+        return [], True
+    fields = []
+    for name, prop in props.items():
+        if resolve(doc, prop).get('readOnly'):
+            continue
+        go_type = field_type(doc, prop)
+        if go_type is None:
+            has_complex = True
+            continue
+        fields.append({'name': name, 'type': go_type})
+    if not fields and has_complex:
+        return [], True
+    return fields, has_complex
+
+
+def object_choices(doc, schema):
+    """An object schema's oneOf or anyOf choices, else those of its allOf members."""
+    schema = resolve(doc, schema)
+    choices = schema.get('oneOf') or schema.get('anyOf')
+    if choices:
+        return choices
+    for member in schema.get('allOf', []):
+        choices = object_choices(doc, member)
+        if choices:
+            return choices
+    return []
+
+
+def placeholder(doc, schema, depth=0):
+    """An example value for a schema, in the collections' style: "<string>" for a
+    type, or an enum's first value."""
+    schema = resolve(doc, schema)
+    if depth > 6:
+        return {}
+    choices = schema.get('oneOf') or schema.get('anyOf') or []
+    if choices and not object_properties(doc, schema):
+        return placeholder(doc, choices[0], depth + 1)
+    if is_object_schema(doc, schema):
+        # Beside an object's own properties, a choice constrains them and can
+        # require more; the first choice's other properties are shown so the
+        # example is valid.
+        props = dict(object_properties(doc, schema))
+        choices = object_choices(doc, schema)
+        for name, prop in (object_properties(doc, choices[0]) if choices else {}).items():
+            props.setdefault(name, prop)
+        return {name: placeholder(doc, prop, depth + 1)
+                for name, prop in props.items()
+                if not resolve(doc, prop).get('readOnly')}
+    members = schema.get('allOf', [])
+    if len(members) == 1:
+        return placeholder(doc, members[0], depth + 1)
+    if schema.get('enum'):
+        return schema['enum'][0]
+    kind = schema.get('type')
+    if kind == 'array':
+        return [placeholder(doc, schema.get('items', {}), depth + 1)]
+    if kind == 'number' and schema.get('format') in FRACTIONAL_FORMATS:
+        return '<number>'
+    return {'integer': '<integer>', 'number': '<integer>', 'boolean': '<boolean>'}.get(kind, '<string>')
+
+
+# ── Operations ───────────────────────────────────────────────────────
+
+def parameters(doc, op, path_item):
+    """Path-item and operation parameters; the operation's win on (name, in)."""
+    merged = {}
+    for raw in path_item.get('parameters', []) + op.get('parameters', []):
+        p = resolve(doc, raw)
+        if p.get('name') and p.get('in'):
+            merged[(p['name'], p['in'])] = p
+    return list(merged.values())
+
+
+def is_json(media_type):
+    return media_type.split(';')[0].strip().endswith('json')
+
+
+def json_body_schema(doc, op):
+    """The request body's JSON schema, or None when it has no JSON body."""
+    content = resolve(doc, op.get('requestBody', {})).get('content', {})
+    for media_type, media in content.items():
+        if is_json(media_type):
+            return media.get('schema', {})
+    return None
+
+
+def is_form_only(doc, op):
+    """Whether the request body can only be sent as a multipart form."""
+    content = resolve(doc, op.get('requestBody', {})).get('content', {})
+    return any(t.startswith('multipart/') for t in content) and not any(is_json(t) for t in content)
+
+
+def response_accept(doc, op):
+    """The Accept header for a route whose successful responses name only types
+    other than JSON, such as a file's bytes or plain text; else None. Webex
+    refuses such a route with 406 for application/json alone and for */*, and
+    answers a failure with a vaguer status when JSON is not accepted too."""
+    types = [t.split(';')[0].strip() for code, response in op.get('responses', {}).items() if code.startswith('2')
+             for t in resolve(doc, response).get('content', {})]
+    if not types or any(is_json(t) or t == '*/*' for t in types):
+        return None
+    return ', '.join(dict.fromkeys(types + ['application/json']))
+
+
+def response_list(doc, op):
+    """The item array of the first successful response schema, as Postman's
+    example_list gives it, or None when that response is not a list."""
+    from extract_api_spec import ITEM_KEYS, TOTAL_PAGES, TOTAL_ITEMS
+    for code, response in sorted(op.get('responses', {}).items()):
+        if not code.startswith('2'):
+            continue
+        content = resolve(doc, response).get('content', {})
+        schema = next((m.get('schema', {}) for t, m in content.items() if t.split(';')[0].endswith('json')), None)
+        if schema is None:
+            return None
+        schema = resolve(doc, schema)
+        if schema.get('type') == 'array':
+            return {'items': ''}
+        props = object_properties(doc, schema)
+        arrays = [k for k, v in props.items() if resolve(doc, v).get('type') == 'array' and k != 'schemas']
+        items = next((k for k in ITEM_KEYS if k in arrays), arrays[0] if len(arrays) == 1 else None)
+        if items is None:
+            return None
+        shape = {'items': items}
+        for kind, paths in (('totalPages', TOTAL_PAGES), ('totalItems', TOTAL_ITEMS)):
+            for path in paths:
+                head, _, tail = path.partition('.')
+                node = props.get(head)
+                if node is not None and tail:
+                    node = object_properties(doc, node).get(tail)
+                if node is not None and resolve(doc, node).get('type') in ('integer', 'number'):
+                    shape[kind] = path
+                    break
+        return shape
+    return None
+
+
+def summary(op):
+    """An operation's title, which command names are made from."""
+    if op.get('summary'):
+        return op['summary'].strip()
+    return re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', op.get('operationId', '')).strip()
+
+
+def endpoint(doc, path, method, op, path_item):
+    """An endpoint read from one OpenAPI operation."""
+    from extract_api_spec import extract_scopes
+    params = parameters(doc, op, path_item)
+    path_params = [{'name': p['name'], 'description': p.get('description', '')}
+                   for p in params if p['in'] == 'path']
+    declared = {p['name'] for p in path_params}
+    for name in re.findall(r'\{([^}]+)\}', path):
+        if name not in declared:
+            path_params.append({'name': name, 'description': ''})
+            declared.add(name)
+    # Some Contact Center writes document their JSON body as one object-typed query
+    # parameter; Webex takes it as the body, so it is no query flag.
+    query_params = [{'name': p['name'], 'description': p.get('description', '')}
+                    for p in params if p['in'] == 'query' and not is_object_schema(doc, p.get('schema', {}))]
+    extra_headers = [{'name': p['name'], 'description': p.get('description', '')}
+                     for p in params if p['in'] == 'header' and p['name'].lower() not in STANDARD_HEADERS]
+    schema = json_body_schema(doc, op)
+    fields, complex_body = body_fields(doc, schema) if schema is not None else ([], False)
+    description = op.get('description') or ''
+    codes = sorted(int(c) for c in op.get('responses', {}) if c.isdigit() and c.startswith('2'))
+    version = next((int(s[1:]) for s in path.split('/') if re.fullmatch(r'v\d+', s)), 0)
+    ep = {
+        'original_name': summary(op),
+        'method': method.upper(),
+        'path': path,
+        'version': version,
+        'path_params': path_params,
+        'query_params': query_params,
+        'body_fields': fields,
+        'complex_body': complex_body,
+        'has_body': schema is not None,
+        'description': description,
+        'scopes': extract_scopes(description),
+        'response_code': codes[0] if codes else None,
+        'example_list': response_list(doc, op) if method.upper() == 'GET' else None,
+        'extra_headers': extra_headers,
+    }
+    if complex_body:
+        ep['body_example'] = json.dumps(placeholder(doc, schema), indent=2, ensure_ascii=False)
+    if is_form_only(doc, op):
+        ep['form'] = True
+    accept = response_accept(doc, op)
+    if accept:
+        ep['accept'] = accept
+    return ep
+
+
+def operations(doc):
+    """Every operation in a spec, as (tag, endpoint), in document order."""
+    for path, path_item in doc.get('paths', {}).items():
+        for method in HTTP_METHODS:
+            op = path_item.get(method)
+            if op is not None:
+                yield (op.get('tags') or [''])[0], endpoint(doc, path, method, op, path_item)
