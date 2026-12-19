@@ -8,7 +8,7 @@ import (
 
 	"github.com/Cloverhound/webex-cli/internal/client"
 	"github.com/Cloverhound/webex-cli/internal/config"
-	"github.com/Cloverhound/webex-cli/pkg/aiagent"
+	"github.com/Cloverhound/webex-cli/sdk/aiagent"
 )
 
 // studioURL is read at call time, after the command has chosen the org's data

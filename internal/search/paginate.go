@@ -6,7 +6,7 @@ import (
 
 	"github.com/Cloverhound/webex-cli/internal/client"
 	"github.com/Cloverhound/webex-cli/internal/config"
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 // PaginateGraphQL reads every page of a search query and returns their items as

@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/Cloverhound/webex-cli/internal/aiagent"
-	"github.com/Cloverhound/webex-cli/pkg/webexops"
+	"github.com/Cloverhound/webex-cli/sdk/webexops"
 )
 
 func TestLongHelp(t *testing.T) {

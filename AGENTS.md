@@ -4,9 +4,11 @@ A CLI for Webex Admin, Calling, Contact Center, Devices, Meetings, and Messaging
 
 ## Project Layout
 
-- Go CLI at repo root (`main.go`, `cmd/`, `internal/`), built on the Go SDK in `pkg/`
-- `pkg/` — the Go SDK other programs import; see below
-- `codegen/` — Python scripts that generate the operation table (`pkg/webexops`) from Postman collections
+- Go CLI at repo root (`main.go`, `cmd/`, `internal/`), built on the Go SDK in `sdk/`
+- `sdk/` — the Go SDK other programs import; see below
+- `config/` — configuration logic shared by programs above the SDK; empty so far (see its `doc.go`)
+- `pkg/` — deprecated forwarders to `sdk/`, so programs written against releases before v0.19.0 still build
+- `codegen/` — Python scripts that generate the operation table (`sdk/webexops`) from Postman collections
 - `cmd/admin/`, `cmd/calling/`, `cmd/cc/`, `cmd/device/`, `cmd/meetings/`, `cmd/messaging/` — each area's `commands.go` builds its commands from the operation table (`internal/apicmd`)
 - `cmd/*.go` — handwritten root/area/auth/config/MCP entrypoints
 - `cmd/mcp/` — MCP server (stdio or loopback HTTP)
@@ -17,7 +19,7 @@ A CLI for Webex Admin, Calling, Contact Center, Devices, Meetings, and Messaging
 
 ## Code Generation Pipeline
 
-The generated `pkg/webexops/zz_*.go` files must not be edited by hand. Change `codegen/generate_cli.py`, `internal/apicmd` (how operations become commands), or a `custom_*.go` file instead.
+The generated `sdk/webexops/zz_*.go` files and `pkg/webexops/zz_forward.go` must not be edited by hand. Change `codegen/generate_cli.py`, `internal/apicmd` (how operations become commands), or a `custom_*.go` file instead.
 
 ```bash
 # Full pipeline (download + generate operations + generate skills + build):
@@ -37,19 +39,21 @@ make golden
 
 `testdata/golden/` pins the published CLI: every command's name, aliases, help and flags, and the request each API command sends for a fixed set of flags. `cli_golden_test.go` checks them with no network. A change meant to keep commands the same must pass `go test -run Golden .` unchanged; one that changes them needs `make golden` and a reviewed diff. The weekly workflow runs `make golden` after a collection refresh.
 
-## Go SDK (`pkg/`)
+## Go SDK (`sdk/`)
 
-Other Go programs, such as Webex Admin Studio, import these to call Webex the way the CLI does. They hold no process-wide state and take a context on every call.
+Other Go programs, such as Webex Admin Studio, import these to call Webex the way the CLI does. They hold no process-wide state and take a context on every call. `sdk/` and `config/` are directories of the CLI's module, with one version tag for everything; a program that imports them compiles none of the CLI's dependencies, which only appear in its `go.sum`. Their import paths would stay the same if they ever became modules of their own.
 
-- `pkg/webexapi/` — HTTP transport (bearer token, never following a redirect, one refresh after a 401, 429 Retry-After within limits, `APIError`, `RedirectError` and `WrongRegionError`), fail-closed list paging, `Hosts` for each data region and Contact Center data center, org ID conversion, multipart bodies
-- `pkg/webexops/` — the generated operation table: one exported `*Operation` per API call (route, host, parameters, body fields, paging, CLI names), with `Call` and `All`; `Request` and `List` refuse arguments the operation cannot send
-- `pkg/aiagent/` — AI Agent Studio: agent runtime token lookup, text preview conversations and credential redaction
+- `sdk/webexapi/` — HTTP transport (bearer token, never following a redirect, one refresh after a 401, 429 Retry-After within limits, `APIError`, `RedirectError` and `WrongRegionError`), fail-closed list paging, `Hosts` for each data region and Contact Center data center, org ID conversion, multipart bodies
+- `sdk/webexops/` — the generated operation table: one exported `*Operation` per API call (route, host, parameters, body fields, paging, CLI names), with `Call` and `All`; `Request` and `List` refuse arguments the operation cannot send
+- `sdk/aiagent/` — AI Agent Studio: agent runtime token lookup, text preview conversations and credential redaction
+
+`pkg/webexapi`, `pkg/webexops` and `pkg/aiagent` are deprecated forwarders: type aliases, wrapper functions, and (generated) the same `*Operation` for each name. Add a name to them only when it is added to `sdk/`; they go away once Studio imports `sdk/`.
 
 Each operation's Go name is built from its area, method and path (`CcGetOrganizationByOrgidV2Team`), never from its CLI command name, which the collection's order can change. Programs compile against these names, so a name always means the same request; a removed route's name disappears and the program fails to build. A route the collection lists more than once is exported once when every listing sends the same request; when they differ, it is exported as one operation with every listing's parameters, which is not a CLI command. Codegen warns and exports nothing for a route whose listings put a parameter in two places, or whose name is spelled like another route's. `codegen/operation_names.json` records each name ever exported and its route; codegen never exports a recorded name for another route (`/a-b` and `/a/b` are both spelled `GetAB`). Commit it with the generated files, and never remove entries.
 
 Codegen classifies every parameter whose name looks like an org ID (`ORG_ID_FORMS` in `codegen/generate_cli.py`): the org UUID or the base64 Webex org ID. It stops on one it cannot classify.
 
-Packages in `pkg/` import only the standard library and each other — never `internal/`, `cmd/`, cobra or the keyring; `pkg/imports_test.go` enforces it. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
+Dependencies point one way. `sdk/` imports only the standard library and itself — never `internal/`, `cmd/`, cobra or the keyring; `config/` imports only `sdk/`, the standard library and itself; the CLI imports both. `sdk/imports_test.go` and `config/imports_test.go` enforce it, since Go would allow these imports within one module. A third-party dependency for `sdk/` or `config/` needs a decision and an entry in that test. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
 
 For command naming exceptions, edit `codegen/naming_overrides.py`; see
 `docs/command-migration.md` for naming and compatibility conventions, and
@@ -116,11 +120,11 @@ gh release edit v0.X.0 --title "v0.X.0" --notes "## Improvements
 - `internal/config/` — Process-local flags (token, org, debug, dry-run, retry, regions and hosts)
 - `internal/output/` — JSON/table/csv/raw formatting
 - `internal/audio/` — Binary download from pre-signed URLs (no Webex token)
-- `internal/aiagent/` — The private-API notice, and `pkg/aiagent` with this run's login and hosts
+- `internal/aiagent/` — The private-API notice, and `sdk/aiagent` with this run's login and hosts
 - `codegen/supplemental/` — Hand-maintained Postman collections for APIs not in Cisco's collections
 - `codegen/extract_api_outline.py` — Postman → normalized CLI names
 - `codegen/extract_api_spec.py` — Postman → enriched API spec (params, body fields)
-- `codegen/generate_cli.py` — API spec → operation table (`pkg/webexops/zz_*.go`)
+- `codegen/generate_cli.py` — API spec → operation table (`sdk/webexops/zz_*.go`) and its forwarders (`pkg/webexops/zz_forward.go`)
 - `codegen/generate_skills.py` — API spec → Command Reference blocks in `skill/<area>/SKILL.md`
 - `codegen/diff_spec.py` — Changelog between two spec snapshots (used by the weekly workflow)
 

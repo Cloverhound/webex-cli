@@ -1,5 +1,5 @@
 // Package apicmd builds the CLI's API commands from the operation table in
-// pkg/webexops. Each operation becomes `webex <area> <group> <command>`, with a
+// sdk/webexops. Each operation becomes `webex <area> <group> <command>`, with a
 // flag per parameter and body field.
 package apicmd
 
@@ -18,8 +18,8 @@ import (
 	"github.com/Cloverhound/webex-cli/internal/config"
 	"github.com/Cloverhound/webex-cli/internal/output"
 	"github.com/Cloverhound/webex-cli/internal/timeutil"
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
-	"github.com/Cloverhound/webex-cli/pkg/webexops"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexops"
 	"github.com/spf13/cobra"
 )
 

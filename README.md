@@ -365,13 +365,13 @@ See the [docs](https://cloverhound.github.io/webex-cli/agent-skill/) for manual 
 
 ## Go SDK
 
-The CLI is built on a Go SDK that other programs can import: `pkg/webexapi` (transport, paging, hosts, org IDs), `pkg/webexops` (the operations generated from the collections; the handwritten upload, download and search commands are not in it) and `pkg/aiagent` (AI Agent Studio). See the [Go SDK docs](https://cloverhound.github.io/webex-cli/sdk/).
+The CLI is built on a Go SDK that other programs can import: `sdk/webexapi` (transport, paging, hosts, org IDs), `sdk/webexops` (the operations generated from the collections; the handwritten upload, download and search commands are not in it) and `sdk/aiagent` (AI Agent Studio). The SDK uses only the standard library. The old `pkg/` import paths still work but are deprecated. See the [Go SDK docs](https://cloverhound.github.io/webex-cli/sdk/).
 
 ## Development
 
 See [AGENTS.md](AGENTS.md) for project structure and development workflow.
 
-The API commands are built from the operation table in `pkg/webexops`, which is **generated** from Postman collections — do not edit it by hand. Run `make refresh` to re-download collections, regenerate the table, update skill documentation, and rebuild. See the [code generation pipeline](AGENTS.md#code-generation-pipeline) for details.
+The API commands are built from the operation table in `sdk/webexops`, which is **generated** from Postman collections — do not edit it by hand. Run `make refresh` to re-download collections, regenerate the table, update skill documentation, and rebuild. See the [code generation pipeline](AGENTS.md#code-generation-pipeline) for details.
 
 ## License
 

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexops"
+	"github.com/Cloverhound/webex-cli/sdk/webexops"
 )
 
 func TestIsReadScope(t *testing.T) {

@@ -3,7 +3,7 @@ package apicmd
 import (
 	"testing"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexops"
+	"github.com/Cloverhound/webex-cli/sdk/webexops"
 	"github.com/spf13/pflag"
 )
 

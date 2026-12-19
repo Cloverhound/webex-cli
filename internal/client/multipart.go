@@ -1,6 +1,6 @@
 package client
 
-import "github.com/Cloverhound/webex-cli/pkg/webexapi"
+import "github.com/Cloverhound/webex-cli/sdk/webexapi"
 
 // MaxMessageFileSize is the local message attachment limit (100 MiB).
 const MaxMessageFileSize int64 = 100 * 1024 * 1024

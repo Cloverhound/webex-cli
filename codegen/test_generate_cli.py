@@ -5,7 +5,16 @@ import re
 import tempfile
 import unittest
 
-from generate_cli import generate_area_file, go_string, load_names, operation, resolve_base_url
+from generate_cli import (generate_area_file, generate_forwards_file, go_string, load_names, operation,
+                          resolve_base_url)
+
+
+class ForwardsFileTest(unittest.TestCase):
+    def test_every_exported_operation_is_forwarded_and_no_unexported_one(self):
+        sources = ['var ZetaOp = &Operation{\n}\nvar hidden = &Operation{\n}\n',
+                   'var AlphaOp = &Operation{\n}\nvar callingGroups = []Group{\n}\n']
+        forwards = re.findall(r'^\t(\w+) = webexops\.(\w+)$', generate_forwards_file(sources), re.MULTILINE)
+        self.assertEqual(forwards, [('AlphaOp', 'AlphaOp'), ('ZetaOp', 'ZetaOp')])
 
 
 class GoStringTest(unittest.TestCase):

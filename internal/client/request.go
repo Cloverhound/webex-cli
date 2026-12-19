@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"os"
 
-	"github.com/Cloverhound/webex-cli/pkg/webexapi"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
 // Request builds an HTTP request for the Webex API.
