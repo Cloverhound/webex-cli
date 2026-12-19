@@ -6,10 +6,10 @@ description: Call the Webex APIs from Go the way the CLI does.
 The CLI is built on a Go SDK that other Go programs can import. It sends requests the way the CLI does: the same hosts, retries, paging and errors. It holds no process-wide state, and every call takes a context.
 
 ```bash
-go get github.com/Cloverhound/webex-cli/sdk
+go get github.com/Cloverhound/webex-cli/sdk/webexops
 ```
 
-The SDK is a module of its own, so it brings in none of the CLI's dependencies, such as Cobra and the OS keyring. Releases before `sdk/v0.19.0` had these packages under `github.com/Cloverhound/webex-cli/pkg/`; those paths still build, but are deprecated.
+That brings in `sdk/webexapi` too. The SDK uses only the standard library, so your program compiles none of the CLI's dependencies, such as Cobra and the OS keyring; they appear only in your `go.sum`. Releases before v0.19.0 had these packages under `github.com/Cloverhound/webex-cli/pkg/`; those paths still build, but are deprecated.
 
 | Package | What it does |
 |---|---|

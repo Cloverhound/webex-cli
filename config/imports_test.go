@@ -6,8 +6,8 @@ import (
 	"testing"
 )
 
-// The go.work at the repository root puts the CLI module in the same build,
-// so an import of it would compile here; only this test stops it.
+// The CLI's packages, internal/ included, are in the same module, so an import
+// of them would compile here; only this test stops it.
 func TestConfigImportsOnlyTheSDKTheStandardLibraryAndItself(t *testing.T) {
 	out, err := exec.Command("go", "list", "-deps", "-f", "{{if not .Standard}}{{.ImportPath}}{{end}}", "./...").CombinedOutput()
 	if err != nil {

@@ -5,9 +5,9 @@ A CLI for Webex Admin, Calling, Contact Center, Devices, Meetings, and Messaging
 ## Project Layout
 
 - Go CLI at repo root (`main.go`, `cmd/`, `internal/`), built on the Go SDK in `sdk/`
-- `sdk/` — the Go SDK other programs import, a module of its own; see below
-- `config/` — a module for configuration logic shared by programs above the SDK; empty so far (see its `doc.go`)
-- `pkg/` — deprecated forwarders to `sdk/`, so programs written against releases before the `sdk` module still build
+- `sdk/` — the Go SDK other programs import; see below
+- `config/` — configuration logic shared by programs above the SDK; empty so far (see its `doc.go`)
+- `pkg/` — deprecated forwarders to `sdk/`, so programs written against releases before v0.19.0 still build
 - `codegen/` — Python scripts that generate the operation table (`sdk/webexops`) from Postman collections
 - `cmd/admin/`, `cmd/calling/`, `cmd/cc/`, `cmd/device/`, `cmd/meetings/`, `cmd/messaging/` — each area's `commands.go` builds its commands from the operation table (`internal/apicmd`)
 - `cmd/*.go` — handwritten root/area/auth/config/MCP entrypoints
@@ -41,19 +41,19 @@ make golden
 
 ## Go SDK (`sdk/`)
 
-Other Go programs, such as Webex Admin Studio, import these to call Webex the way the CLI does. They hold no process-wide state and take a context on every call. The module `github.com/Cloverhound/webex-cli/sdk` is separate from the CLI's, so a program that imports it does not get the CLI's dependencies.
+Other Go programs, such as Webex Admin Studio, import these to call Webex the way the CLI does. They hold no process-wide state and take a context on every call. `sdk/` and `config/` are directories of the CLI's module, with one version tag for everything; a program that imports them compiles none of the CLI's dependencies, which only appear in its `go.sum`. Their import paths would stay the same if they ever became modules of their own.
 
 - `sdk/webexapi/` — HTTP transport (bearer token, never following a redirect, one refresh after a 401, 429 Retry-After within limits, `APIError`, `RedirectError` and `WrongRegionError`), fail-closed list paging, `Hosts` for each data region and Contact Center data center, org ID conversion, multipart bodies
 - `sdk/webexops/` — the generated operation table: one exported `*Operation` per API call (route, host, parameters, body fields, paging, CLI names), with `Call` and `All`; `Request` and `List` refuse arguments the operation cannot send
 - `sdk/aiagent/` — AI Agent Studio: agent runtime token lookup, text preview conversations and credential redaction
 
-`pkg/webexapi`, `pkg/webexops` and `pkg/aiagent` in the CLI module are deprecated forwarders: type aliases, wrapper functions, and (generated) the same `*Operation` for each name. Add a name to them only when it is added to `sdk/`; they go away once Studio imports `sdk/`.
+`pkg/webexapi`, `pkg/webexops` and `pkg/aiagent` are deprecated forwarders: type aliases, wrapper functions, and (generated) the same `*Operation` for each name. Add a name to them only when it is added to `sdk/`; they go away once Studio imports `sdk/`.
 
 Each operation's Go name is built from its area, method and path (`CcGetOrganizationByOrgidV2Team`), never from its CLI command name, which the collection's order can change. Programs compile against these names, so a name always means the same request; a removed route's name disappears and the program fails to build. A route the collection lists more than once is exported once when every listing sends the same request; when they differ, it is exported as one operation with every listing's parameters, which is not a CLI command. Codegen warns and exports nothing for a route whose listings put a parameter in two places, or whose name is spelled like another route's. `codegen/operation_names.json` records each name ever exported and its route; codegen never exports a recorded name for another route (`/a-b` and `/a/b` are both spelled `GetAB`). Commit it with the generated files, and never remove entries.
 
 Codegen classifies every parameter whose name looks like an org ID (`ORG_ID_FORMS` in `codegen/generate_cli.py`): the org UUID or the base64 Webex org ID. It stops on one it cannot classify.
 
-Dependencies point one way. `sdk/` imports only the standard library and itself — never `internal/`, `cmd/`, cobra or the keyring; `config/` imports only `sdk/`, the standard library and itself; the CLI imports both. `sdk/imports_test.go` and `config/imports_test.go` enforce it; the committed `go.work` builds all three modules together, so an upward import would otherwise compile. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
+Dependencies point one way. `sdk/` imports only the standard library and itself — never `internal/`, `cmd/`, cobra or the keyring; `config/` imports only `sdk/`, the standard library and itself; the CLI imports both. `sdk/imports_test.go` and `config/imports_test.go` enforce it, since Go would allow these imports within one module. A third-party dependency for `sdk/` or `config/` needs a decision and an entry in that test. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
 
 For command naming exceptions, edit `codegen/naming_overrides.py`; see
 `docs/command-migration.md` for naming and compatibility conventions, and
@@ -75,13 +75,10 @@ A weekly GitHub Actions workflow (`.github/workflows/update-collections.yml`) do
 
 ```bash
 go build -o webex .
-make check   # build + go vet of all three modules
-go test ./... ./sdk/... ./config/...
+make check   # build + go vet
 ```
 
-`./...` from the repo root stops at the `sdk` and `config` modules, so name them. The committed `go.work` makes the CLI build against `./sdk` as checked out, never a published SDK version.
-
-Module paths: `github.com/Cloverhound/webex-cli` (the CLI), `github.com/Cloverhound/webex-cli/sdk` and `github.com/Cloverhound/webex-cli/config`. Go version is the `go` directive in each `go.mod`.
+Module path: `github.com/Cloverhound/webex-cli`. Go version is the `go` directive in `go.mod`.
 
 ## Releasing
 
@@ -99,25 +96,6 @@ Tags with a prerelease suffix (`v0.X.0-rc.1`) publish under the `next` dist-tag.
 To check the packaging without secrets, run `goreleaser build --snapshot --clean`
 with dummy `WEBEX_CLIENT_*` values, then `node npm/stage.mjs` and `npm pack` the
 folders in `npm/build/`.
-
-The modules are tagged separately: the CLI as `v0.X.0`, the others with their
-directory as a prefix (`sdk/v0.X.0`, `config/v0.X.0`). Only `v*` tags start the
-release workflow. They started together at `v0.19.0` and are versioned
-independently after that; a module's tag is needed only when it has changed.
-
-`go install` and programs that import the CLI module build without `go.work`,
-from the SDK version the CLI's `go.mod` requires. When `sdk/` has changed since
-its last tag, release it first:
-
-1. Tag the main commit `sdk/v0.X.0` and push the tag.
-2. In a PR, require it: `GOWORK=off go get github.com/Cloverhound/webex-cli/sdk@v0.X.0`,
-   then `GOWORK=off go mod tidy`, so `go.sum` has its hashes. Drop any
-   `go.work` replace that named the previous version. Merge it.
-3. Tag that merge commit for the CLI.
-
-Before publishing, the release workflow fails when `sdk/` differs from the tag of
-the SDK version `go.mod` requires, or that tag is missing, so the binaries and
-`go install` build the same SDK. It then runs `GOWORK=off go build ./...`.
 
 ```bash
 git tag v0.X.0

@@ -13,9 +13,8 @@ codegen:
 
 refresh: download codegen build
 
-# ./... stops at the sdk and config modules, so they are named.
 check: build
-	go vet ./... ./sdk/... ./config/...
+	go vet ./...
 
 # Rewrite testdata/golden after an intended change to commands or requests.
 golden:

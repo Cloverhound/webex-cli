@@ -45,6 +45,6 @@ removes them afterwards.
 
 - A fact about one route goes in an overlay and becomes a field of its `*Operation`.
 - A fact that joins several routes, such as reading one object from two APIs,
-  belongs in the `config` module, not in the overlay.
+  belongs in `config/`, not in the overlay.
 - Until overlays exist, keep adding notes to `codegen/operation_notes.py`; they
   will move into overlays.

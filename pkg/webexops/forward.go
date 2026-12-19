@@ -1,8 +1,7 @@
-// Package webexops is the import path of releases before the sdk module.
+// Package webexops is the import path of releases before v0.19.0.
 //
-// Deprecated: Use github.com/Cloverhound/webex-cli/sdk/webexops, whose module
-// does not bring in the CLI's dependencies. Every name here is that package's,
-// and each operation is the same *Operation.
+// Deprecated: Use github.com/Cloverhound/webex-cli/sdk/webexops. Every name here
+// is that package's, and each operation is the same *Operation.
 package webexops
 
 import (

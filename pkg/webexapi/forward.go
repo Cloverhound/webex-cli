@@ -1,7 +1,7 @@
-// Package webexapi is the import path of releases before the sdk module.
+// Package webexapi is the import path of releases before v0.19.0.
 //
-// Deprecated: Use github.com/Cloverhound/webex-cli/sdk/webexapi, whose module
-// does not bring in the CLI's dependencies. Every name here is that package's.
+// Deprecated: Use github.com/Cloverhound/webex-cli/sdk/webexapi. Every name here
+// is that package's.
 package webexapi
 
 import (

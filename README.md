@@ -365,7 +365,7 @@ See the [docs](https://cloverhound.github.io/webex-cli/agent-skill/) for manual 
 
 ## Go SDK
 
-The CLI is built on a Go SDK that other programs can import, the module `github.com/Cloverhound/webex-cli/sdk`: `sdk/webexapi` (transport, paging, hosts, org IDs), `sdk/webexops` (the operations generated from the collections; the handwritten upload, download and search commands are not in it) and `sdk/aiagent` (AI Agent Studio). It does not bring in the CLI's dependencies. The old `pkg/` import paths still work but are deprecated. See the [Go SDK docs](https://cloverhound.github.io/webex-cli/sdk/).
+The CLI is built on a Go SDK that other programs can import: `sdk/webexapi` (transport, paging, hosts, org IDs), `sdk/webexops` (the operations generated from the collections; the handwritten upload, download and search commands are not in it) and `sdk/aiagent` (AI Agent Studio). The SDK uses only the standard library. The old `pkg/` import paths still work but are deprecated. See the [Go SDK docs](https://cloverhound.github.io/webex-cli/sdk/).
 
 ## Development
 

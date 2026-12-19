@@ -3,7 +3,6 @@ module github.com/Cloverhound/webex-cli
 go 1.26.0
 
 require (
-	github.com/Cloverhound/webex-cli/sdk v0.19.0
 	github.com/charmbracelet/huh v1.0.0
 	github.com/charmbracelet/lipgloss v1.1.0
 	github.com/mark3labs/mcp-go v0.50.0

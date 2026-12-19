@@ -1,7 +1,7 @@
-// Package aiagent is the import path of releases before the sdk module.
+// Package aiagent is the import path of releases before v0.19.0.
 //
-// Deprecated: Use github.com/Cloverhound/webex-cli/sdk/aiagent, whose module
-// does not bring in the CLI's dependencies. Every name here is that package's.
+// Deprecated: Use github.com/Cloverhound/webex-cli/sdk/aiagent. Every name here
+// is that package's.
 package aiagent
 
 import (
