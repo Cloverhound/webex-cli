@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"strings"
@@ -29,7 +30,7 @@ func ReadOnlyError(method, url string) error {
 // On a 401 it refreshes the token and retries once.
 // On a 429 it reads Retry-After and retries up to 3 times.
 func Do(req *Request) ([]byte, int, error) {
-	resp, err := API(req.path, req.logBody()).Send(context.Background(), req.sdkRequest())
+	resp, err := API(req.path, req.bodySummary).Send(context.Background(), req.sdkRequest())
 	if resp == nil {
 		return nil, 0, CLIError(err)
 	}
@@ -38,15 +39,21 @@ func Do(req *Request) ([]byte, int, error) {
 
 // API is a client set up by the command line: its token and refresh, 429 retry
 // limits, --debug output, read-only mode and --dry-run. template is the request's
-// unexpanded path, which is how read-only mode lists query endpoints, and logBody
-// stands in for the body in diagnostics.
-func API(template, logBody string) *webexapi.Client {
+// unexpanded path, which is how read-only mode lists query endpoints, and
+// bodySummary stands in for a multipart body in diagnostics; any other body is
+// shown as sent.
+func API(template, bodySummary string) *webexapi.Client {
 	c := &webexapi.Client{
 		Token:        func(context.Context) (string, error) { return config.Token(), nil },
 		MaxRetries:   config.MaxRetry(),
 		MaxRetryWait: time.Duration(config.MaxRetryTimer()) * time.Second,
 		BeforeSend: func(httpReq *http.Request) error {
 			url := httpReq.URL.String()
+			logBody := bodySummary
+			shown := config.Debug() || (config.DryRun() && isWriteMethod(httpReq.Method))
+			if logBody == "" && shown {
+				logBody = sentBody(httpReq)
+			}
 			if config.Debug() {
 				fmt.Fprintf(os.Stderr, "DEBUG: %s %s\n", httpReq.Method, url)
 				for k, v := range httpReq.Header {
@@ -94,6 +101,20 @@ func API(template, logBody string) *webexapi.Client {
 	return c
 }
 
+// sentBody is a request's body, read from a copy so the request keeps its own.
+func sentBody(httpReq *http.Request) string {
+	if httpReq.GetBody == nil {
+		return ""
+	}
+	body, err := httpReq.GetBody()
+	if err != nil {
+		return ""
+	}
+	defer body.Close()
+	data, _ := io.ReadAll(body)
+	return string(data)
+}
+
 // CLIError says how to fix a request sent to the wrong data region, keeping the
 // context of any error that wraps it, and returns any other error as it is.
 func CLIError(err error) error {
@@ -105,8 +126,12 @@ func CLIError(err error) error {
 	if wrongRegion.Endpoint != "" {
 		msg += fmt.Sprintf("; Webex says to use %s", wrongRegion.Endpoint)
 	}
-	msg = fmt.Sprintf("%s — rerun with --region <%s> (or: webex config set region <region>)",
-		msg, strings.Join(config.Regions, "|"))
+	if region := wrongRegion.Region(); region != "" {
+		msg = fmt.Sprintf("%s — rerun with --region %s (or save it: webex config set region %s)", msg, region, region)
+	} else {
+		msg = fmt.Sprintf("%s — rerun with --region <%s> (or: webex config set region <region>)",
+			msg, strings.Join(config.Regions, "|"))
+	}
 	return &cliError{msg: strings.Replace(err.Error(), wrongRegion.Error(), msg, 1), err: err}
 }
 

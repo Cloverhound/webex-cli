@@ -134,7 +134,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 			}
 
 			// An empty path flag is sent as its {name}, as the CLI always has.
-			call := webexops.Args{Params: map[string]string{}, AllowEmptyPath: true}
+			call := webexops.Args{Params: map[string]string{}, AllowEmptyPath: true, Org: config.OrgID()}
 			for _, p := range op.Params {
 				switch {
 				case p.Value != "":
@@ -148,7 +148,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					call.Params[p.Name] = values.text(p.Flag)
 				}
 			}
-			var logBody string
+			var bodySummary string
 			switch {
 			case op.Upload != nil:
 				form, err := uploadForm(op.Upload, values, bodyRaw, bodyFile)
@@ -156,7 +156,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					return err
 				}
 				// Diagnostics show a form's summary, not the files in it.
-				call.Body, call.ContentType, logBody = form.Body, form.ContentType, form.Summary
+				call.Body, call.ContentType, bodySummary = form.Body, form.ContentType, form.Summary
 			case op.Body != nil:
 				switch {
 				case bodyFile != "":
@@ -174,10 +174,9 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					}
 					call.Body = body
 				}
-				logBody = string(call.Body)
 			}
 
-			api := client.API(op.Path, logBody)
+			api := client.API(op.Path, bodySummary)
 			ctx := context.Background()
 			if op.Paging != nil && config.Paginate() {
 				items, err := webexops.All(ctx, api, config.Hosts(), op, call)

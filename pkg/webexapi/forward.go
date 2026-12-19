@@ -5,6 +5,7 @@
 package webexapi
 
 import (
+	"context"
 	"net/url"
 	"time"
 
@@ -24,6 +25,7 @@ type (
 	RedirectError    = webexapi.RedirectError
 	Request          = webexapi.Request
 	Response         = webexapi.Response
+	WrongOrgError    = webexapi.WrongOrgError
 	WrongRegionError = webexapi.WrongRegionError
 )
 
@@ -56,4 +58,7 @@ func EncodeMultipart(parts []MultipartPart) (Multipart, error) {
 }
 func MultipartFile(fields map[string]string, fieldName, path string, limit int64) (Multipart, error) {
 	return webexapi.MultipartFile(fields, fieldName, path, limit)
+}
+func FindCCRegion(ctx context.Context, c *Client, orgID string) (string, error) {
+	return webexapi.FindCCRegion(ctx, c, orgID)
 }

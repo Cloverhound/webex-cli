@@ -95,11 +95,11 @@ webex cc entry-point create --help
 | `--output json\|table\|csv\|raw` | Output format (default: json) |
 | `--debug` | Show HTTP request/response details |
 | `--paginate` | Return every item in a list as one array, reading all its pages. Fails with `incomplete list` rather than return part of a list. Commands that return one object ignore it |
-| `--cc-region us1\|eu1\|eu2\|anz1\|ca1\|jp1\|sg1\|in1` | Contact Center data center for `cc` commands (default: the organization's saved region, else `us1`) |
+| `--cc-region us1\|eu1\|eu2\|anz1\|ca1\|jp1\|sg1\|in1` | Contact Center data center for `cc` commands (default: the organization's saved region, else found and saved) |
 
 ## Contact Center data center
 
-Each organization's Contact Center, and its AI Agent Studio, is in one data center. `cc` commands use, in order: `--cc-region`, `WEBEX_CC_REGION`, the region saved for the organization, then `us1`. Save an organization's region once:
+Each organization's Contact Center, and its AI Agent Studio, is in one data center. `cc` commands use, in order: `--cc-region`, `WEBEX_CC_REGION`, then the region saved for the organization. With none of these, a `cc` command finds the organization's data center by asking each one, saves it for the organization and says so; if no data center answers, it uses `us1` and saves nothing. To set an organization's region yourself:
 
 ```bash
 webex config set cc-region eu1                       # the current organization

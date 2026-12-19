@@ -249,9 +249,12 @@ func goldenEnv(t *testing.T) *recorder {
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
-	for _, env := range []string{"WEBEX_TOKEN", "WEBEX_REFRESH_TOKEN", "WEBEX_USER", "WEBEX_REGION", "WEBEX_CC_REGION", "WEBEX_READ_ONLY", "WEBEX_LOGIN_MODE"} {
+	for _, env := range []string{"WEBEX_TOKEN", "WEBEX_REFRESH_TOKEN", "WEBEX_USER", "WEBEX_REGION", "WEBEX_READ_ONLY", "WEBEX_LOGIN_MODE"} {
 		t.Setenv(env, "")
 	}
+	// A named data center keeps the requests that find one out of every cc
+	// command's recording.
+	t.Setenv("WEBEX_CC_REGION", "us1")
 	// The OS keyring is shared with real logins; the file store lives in HOME.
 	t.Setenv("WEBEX_TOKEN_STORE", "file")
 	t.Setenv("WEBEX_CLI_NONINTERACTIVE", "1")

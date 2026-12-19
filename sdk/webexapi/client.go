@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -75,6 +76,13 @@ type Request struct {
 	// Redact removes credentials from a failed response's body before its error
 	// repeats it. The Response keeps the body as received.
 	Redact func([]byte) []byte
+
+	// Org is the organization the request is for, as a UUID or base64 Webex ID,
+	// when its URL does not name it. POST /people, POST /workspaces and PATCH
+	// /licenses/users take the organization only in the body: Send adds orgId to
+	// their JSON body, from Org or else the organization the URL names, unless the
+	// body has one.
+	Org string
 }
 
 // Response is the result of a request's last attempt.
@@ -91,7 +99,26 @@ type Response struct {
 //
 // A status of 400 or more returns the Response with an *APIError, or a
 // *WrongRegionError for a 451. A nil Response means no response was received.
+//
+// A GET whose URL names an organization, in its orgId or organizationId query
+// parameter or its path, returns the Response with a *WrongOrgError when the
+// answer names another in an orgId, organizationId or orgid field: its own, its
+// meta object's, or those of the objects in its top-level arrays. Routes whose
+// answers rightly name other organizations, such as /partner/..., are not
+// checked.
 func (c *Client) Send(ctx context.Context, r Request) (*Response, error) {
+	u, parseErr := url.Parse(r.URL)
+	if parseErr == nil {
+		r.Body = withOrgInBody(r.Method, u, r.Org, r.Body)
+	}
+	resp, err := c.send(ctx, r)
+	if err == nil && parseErr == nil {
+		err = checkOrg(r.Method, u, resp.Body)
+	}
+	return resp, err
+}
+
+func (c *Client) send(ctx context.Context, r Request) (*Response, error) {
 	resp, err := c.attempt(ctx, r)
 	if resp != nil && resp.Status == http.StatusUnauthorized && c.Refresh != nil {
 		if refreshErr := c.Refresh(ctx); refreshErr != nil {

@@ -175,6 +175,30 @@ func TestCallAndAllRedactAIAgentResponses(t *testing.T) {
 	}
 }
 
+func TestCallAndAllNameTheOperationOfAReadForAnotherOrg(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, `{"meta":{"orgid":"22222222-2222-4222-8222-222222222222","totalPages":1},"data":[]}`)
+	}))
+	defer srv.Close()
+	op := CcGetOrganizationByOrgidV2Team
+	hosts := webexapi.Hosts{CC: srv.URL}
+	args := Args{Params: map[string]string{"orgid": testUUID}}
+	var wrongOrg *webexapi.WrongOrgError
+	if _, err := Call(context.Background(), &webexapi.Client{}, hosts, op, args); !errors.As(err, &wrongOrg) || wrongOrg.Operation != op.ID {
+		t.Errorf("Call: %v", err)
+	}
+	if _, err := All(context.Background(), &webexapi.Client{}, hosts, op, args); !errors.As(err, &wrongOrg) || wrongOrg.Operation != op.ID {
+		t.Errorf("All: %v", err)
+	}
+}
+
+func TestRequestCarriesTheOrg(t *testing.T) {
+	r, err := AdminPostPeople.Request(testHosts, Args{Org: testUUID})
+	if err != nil || r.Org != testUUID {
+		t.Fatalf("request %+v, %v", r, err)
+	}
+}
+
 func TestAQueryParameterCanBeSentMoreThanOnce(t *testing.T) {
 	op := &Operation{Method: "GET", Path: "/adminAudit/events", Params: []Param{
 		{Name: "eventCategories", In: InQuery, Flag: "event-categories"},

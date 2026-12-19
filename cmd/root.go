@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -14,6 +15,7 @@ import (
 	"github.com/Cloverhound/webex-cli/internal/config"
 	"github.com/Cloverhound/webex-cli/internal/localconfig"
 	"github.com/Cloverhound/webex-cli/internal/output"
+	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 	"github.com/spf13/cobra"
 )
 
@@ -129,6 +131,9 @@ var rootCmd = &cobra.Command{
 		if err := resolveCCRegion(ccRegionFlag, ccOrg, cfg); err != nil {
 			return err
 		}
+		if ccOrg != "" && namedCCRegion(ccRegionFlag, ccOrg, cfg) == "" && topLevel(cmd).Name() == "cc" {
+			detectCCRegion(ccOrg)
+		}
 
 		// Auto-populate --org-id on non-CC commands from base64 org ID.
 		// These APIs require base64 format, so convert if needed.
@@ -177,9 +182,15 @@ func setRegion(region string) error {
 	return nil
 }
 
-// resolveCCRegion selects the Contact Center data center for orgID:
-// --cc-region flag > WEBEX_CC_REGION env > the region saved for the org > us1.
+// resolveCCRegion selects the Contact Center data center for orgID: the one
+// namedCCRegion gives, else us1.
 func resolveCCRegion(flag, orgID string, cfg *appconfig.Config) error {
+	return setCCRegion(namedCCRegion(flag, orgID, cfg))
+}
+
+// namedCCRegion is the Contact Center data center given for orgID: --cc-region
+// flag > WEBEX_CC_REGION env > the region saved for the org. Empty means none.
+func namedCCRegion(flag, orgID string, cfg *appconfig.Config) string {
 	region := strings.TrimSpace(flag)
 	if region == "" {
 		region = strings.TrimSpace(os.Getenv("WEBEX_CC_REGION"))
@@ -187,7 +198,54 @@ func resolveCCRegion(flag, orgID string, cfg *appconfig.Config) error {
 	if region == "" {
 		region = cfg.CCRegions[orgKey(orgID)]
 	}
-	return setCCRegion(region)
+	return region
+}
+
+// findCCRegion finds an org's Contact Center data center; tests replace it.
+var findCCRegion = func(orgID string) (string, error) {
+	return webexapi.FindCCRegion(context.Background(), client.API("/organization/{orgid}", ""), orgID)
+}
+
+// detectCCRegion finds the Contact Center data center of an org with none saved,
+// points this run at it and saves it for the org. When it cannot be found, the
+// run uses DefaultCCRegion, as it would without detection, and saves nothing.
+// The region is saved into the config file as it is now, not as this run loaded
+// it, since another run may have saved changes during the search; a region saved
+// for the org meanwhile is kept and used.
+func detectCCRegion(orgID string) {
+	region, err := findCCRegion(orgID)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Could not find the Contact Center data center of organization %s, so using %s: %v\n",
+			orgID, config.DefaultCCRegion, err)
+		return
+	}
+	latest, err := appconfig.Load()
+	if err == nil && latest.CCRegions[orgID] != "" {
+		config.SetCCRegion(latest.CCRegions[orgID])
+		return
+	}
+	config.SetCCRegion(region)
+	if err == nil {
+		if latest.CCRegions == nil {
+			latest.CCRegions = map[string]string{}
+		}
+		latest.CCRegions[orgID] = region
+		err = latest.Save()
+	}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Found the Contact Center data center of organization %s: %s; could not save it: %v\n", orgID, region, err)
+		return
+	}
+	fmt.Fprintf(os.Stderr, "Found the Contact Center data center of organization %s: %s; saved it (change it with: webex config set cc-region <region> --organization %s)\n",
+		orgID, region, orgID)
+}
+
+// topLevel is the command under the root that cmd belongs to.
+func topLevel(cmd *cobra.Command) *cobra.Command {
+	for cmd.HasParent() && cmd.Parent().HasParent() {
+		cmd = cmd.Parent()
+	}
+	return cmd
 }
 
 // requestOrgID returns the org a command names with a flag of its own, which can
@@ -300,7 +358,7 @@ func init() {
 	rootCmd.PersistentFlags().String("user", "", "Use a specific authenticated user (email)")
 	rootCmd.PersistentFlags().String("organization", "", "Override organization ID for this command")
 	rootCmd.PersistentFlags().String("region", "", "Data region for region-specific APIs: "+strings.Join(config.Regions, ", ")+" (default us)")
-	rootCmd.PersistentFlags().String("cc-region", "", "Contact Center data center: "+strings.Join(config.CCRegions, ", ")+" (default: the organization's saved region, else us1)")
+	rootCmd.PersistentFlags().String("cc-region", "", "Contact Center data center: "+strings.Join(config.CCRegions, ", ")+" (default: the organization's saved region, else found and saved)")
 	rootCmd.PersistentFlags().Int("max-retry", 3, "Max number of 429 retries before giving up (0 = no retries)")
 	rootCmd.PersistentFlags().Int("max-retry-timer", 60, "Max total seconds to wait across all 429 retries (0 = unlimited)")
 
@@ -326,12 +384,7 @@ func skipAuth(cmd *cobra.Command) bool {
 		return true
 	}
 
-	top := cmd
-	for top.Parent().HasParent() {
-		top = top.Parent()
-	}
-
-	switch top.Name() {
+	switch topLevel(cmd).Name() {
 	case "login", "logout", "config", "version", "update", "post-install", "agent-setup", "help", "completion":
 		return true
 	case "mcp":

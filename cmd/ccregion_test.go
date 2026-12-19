@@ -1,6 +1,9 @@
 package cmd
 
 import (
+	"errors"
+	"io"
+	"os"
 	"strings"
 	"testing"
 
@@ -23,6 +26,9 @@ func isolate(t *testing.T) {
 	for _, env := range []string{"WEBEX_CC_REGION", "WEBEX_USER", "WEBEX_TOKEN", "WEBEX_REFRESH_TOKEN", "WEBEX_REGION", readOnlyEnv} {
 		t.Setenv(env, "")
 	}
+	find := findCCRegion
+	findCCRegion = func(string) (string, error) { return "", errors.New("tests find no data center") }
+	t.Cleanup(func() { findCCRegion = find })
 	t.Cleanup(func() {
 		for _, flag := range []string{"organization", "cc-region", "token"} {
 			rootCmd.PersistentFlags().Set(flag, "")
@@ -175,6 +181,108 @@ func regionFor(t *testing.T, orgFlag, org string) string {
 		t.Fatal(err)
 	}
 	return host
+}
+
+func TestACCCommandFindsTheDataCenterOfAnOrgWithNoneSavedAndSavesIt(t *testing.T) {
+	isolate(t)
+	var asked []string
+	findCCRegion = func(org string) (string, error) { asked = append(asked, org); return "eu2", nil }
+
+	if got := regionFor(t, "orgid", config.EncodeOrgID(euOrg)); got != "https://api.wxcc-eu2.cisco.com" {
+		t.Errorf("CC host = %s, want eu2's", got)
+	}
+	cfg, _ := appconfig.Load()
+	if cfg.CCRegions[euOrg] != "eu2" {
+		t.Errorf("saved regions = %v, want eu2 for %s", cfg.CCRegions, euOrg)
+	}
+	regionFor(t, "orgid", config.EncodeOrgID(euOrg))
+	if len(asked) != 1 || asked[0] != euOrg {
+		t.Errorf("asked for %v, want %s once", asked, euOrg)
+	}
+}
+
+func TestAFoundDataCenterIsSavedIntoTheLatestConfig(t *testing.T) {
+	isolate(t)
+	// Another run saves its own changes while this one searches.
+	findCCRegion = func(string) (string, error) {
+		latest, _ := appconfig.Load()
+		latest.Region = "eu"
+		latest.CCRegions = map[string]string{usOrg: "anz1"}
+		if err := latest.Save(); err != nil {
+			t.Fatal(err)
+		}
+		return "eu2", nil
+	}
+
+	regionFor(t, "orgid", euOrg)
+	saved, _ := appconfig.Load()
+	if saved.Region != "eu" || saved.CCRegions[usOrg] != "anz1" || saved.CCRegions[euOrg] != "eu2" {
+		t.Errorf("saved region %q, CC regions %v; want eu, and anz1 and eu2", saved.Region, saved.CCRegions)
+	}
+}
+
+func TestARegionSavedForTheOrgDuringTheSearchIsKept(t *testing.T) {
+	isolate(t)
+	findCCRegion = func(string) (string, error) {
+		latest, _ := appconfig.Load()
+		latest.CCRegions = map[string]string{euOrg: "anz1"}
+		if err := latest.Save(); err != nil {
+			t.Fatal(err)
+		}
+		return "eu2", nil
+	}
+	if got := regionFor(t, "orgid", euOrg); got != "https://api.wxcc-anz1.cisco.com" {
+		t.Errorf("CC host = %s, want anz1's, as saved", got)
+	}
+	saved, _ := appconfig.Load()
+	if saved.CCRegions[euOrg] != "anz1" {
+		t.Errorf("saved regions = %v, want anz1 kept", saved.CCRegions)
+	}
+}
+
+func TestTheFoundMessageSaysHowToChangeThatOrgsRegion(t *testing.T) {
+	isolate(t)
+	findCCRegion = func(string) (string, error) { return "eu2", nil }
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stderr := os.Stderr
+	os.Stderr = w
+	detectCCRegion(euOrg)
+	os.Stderr = stderr
+	w.Close()
+	out, _ := io.ReadAll(r)
+	if want := "webex config set cc-region <region> --organization " + euOrg; !strings.Contains(string(out), want) {
+		t.Errorf("message %q lacks %q", out, want)
+	}
+}
+
+func TestAnUnfoundDataCenterUsesTheDefaultAndSavesNothing(t *testing.T) {
+	isolate(t)
+	if got := regionFor(t, "orgid", euOrg); got != "https://api.wxcc-us1.cisco.com" {
+		t.Errorf("CC host = %s, want us1's", got)
+	}
+	cfg, _ := appconfig.Load()
+	if len(cfg.CCRegions) != 0 {
+		t.Errorf("saved regions = %v, want none", cfg.CCRegions)
+	}
+}
+
+func TestANamedDataCenterOrACommandOutsideCCFindsNone(t *testing.T) {
+	isolate(t)
+	findCCRegion = func(string) (string, error) { t.Error("searched for a data center"); return "", nil }
+	t.Setenv("WEBEX_CC_REGION", "eu1")
+	regionFor(t, "orgid", euOrg)
+	t.Setenv("WEBEX_CC_REGION", "")
+
+	probe := &cobra.Command{Use: "region-probe", RunE: func(*cobra.Command, []string) error { return nil }}
+	probe.Flags().String("orgid", "", "")
+	AdminCmd.AddCommand(probe)
+	t.Cleanup(func() { AdminCmd.RemoveCommand(probe) })
+	if _, err := run(t, "admin", "region-probe", "--token", "dummy", "--orgid="+euOrg); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestEveryWayACommandNamesItsOrgSelectsThatOrgsRegion(t *testing.T) {

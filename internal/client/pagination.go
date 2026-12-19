@@ -44,5 +44,5 @@ func (r *Request) DoPaginated(p Paging) ([]byte, int, error) {
 // and stops as soon as visit returns false.
 func (r *Request) Visit(p Paging, visit func(items []json.RawMessage) bool) error {
 	r.Finalize()
-	return CLIError(API(r.path, r.logBody()).Visit(context.Background(), r.sdkList(), p, visit))
+	return CLIError(API(r.path, r.bodySummary).Visit(context.Background(), r.sdkList(), p, visit))
 }
