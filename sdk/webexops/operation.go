@@ -253,7 +253,7 @@ type Operation struct {
 
 	// Notes are API behaviour seen on live calls that the collection leaves out
 	// or gets wrong, such as a field that another field needs. They come from
-	// codegen/operation_notes.py.
+	// x-webex-notes in codegen/overlays.
 	Notes string
 
 	Method string
