@@ -6,9 +6,26 @@ import (
 	"strings"
 )
 
+// agentQueueFilters are the filters --agent-id and --queue-id become in each
+// query type, each with %q for the ID. The datasets name these fields
+// differently, and an empty filter means the dataset has no such field.
+var agentQueueFilters = map[QueryType]struct{ agent, queue string }{
+	QueryTask:           {`{ owner: { id: { equals: %q } } }`, `{ lastQueue: { id: { equals: %q } } }`},
+	QueryTaskDetails:    {`{ owner: { id: { equals: %q } } }`, `{ lastQueue: { id: { equals: %q } } }`},
+	QueryTaskLegDetails: {`{ owner: { id: { equals: %q } } }`, `{ queue: { id: { equals: %q } } }`},
+	QueryAgentSession:   {agent: `{ agentId: { equals: %q } }`},
+}
+
+// FiltersByAgentAndQueue reports whether a query type can be filtered by agent
+// and by queue.
+func FiltersByAgentAndQueue(queryType QueryType) (agent, queue bool) {
+	f := agentQueueFilters[queryType]
+	return f.agent != "", f.queue != ""
+}
+
 // BuildFilter constructs a GraphQL filter string from convenience flags and an optional raw JSON filter.
 // Convenience flags and raw filter are AND-merged when both are provided.
-func BuildFilter(channel, direction, status, agentID, queueID, rawJSON string) (string, error) {
+func BuildFilter(queryType QueryType, channel, direction, status, agentID, queueID, rawJSON string) (string, error) {
 	var parts []string
 
 	if channel != "" {
@@ -20,11 +37,18 @@ func BuildFilter(channel, direction, status, agentID, queueID, rawJSON string) (
 	if status != "" {
 		parts = append(parts, fmt.Sprintf(`{ status: { equals: "%s" } }`, status))
 	}
-	if agentID != "" {
-		parts = append(parts, fmt.Sprintf(`{ owner: { id: { equals: "%s" } } }`, agentID))
-	}
-	if queueID != "" {
-		parts = append(parts, fmt.Sprintf(`{ lastQueue: { id: { equals: "%s" } } }`, queueID))
+	filters := agentQueueFilters[queryType]
+	for _, f := range []struct{ flag, id, filter string }{
+		{"agent-id", agentID, filters.agent},
+		{"queue-id", queueID, filters.queue},
+	} {
+		if f.id == "" {
+			continue
+		}
+		if f.filter == "" {
+			return "", fmt.Errorf("--%s does not apply to %s queries", f.flag, queryType)
+		}
+		parts = append(parts, fmt.Sprintf(f.filter, f.id))
 	}
 
 	// Parse raw JSON filter if provided

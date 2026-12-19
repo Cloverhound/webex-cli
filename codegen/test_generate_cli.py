@@ -126,6 +126,19 @@ class UsageReportNegotiationTest(unittest.TestCase):
                 self.assertEqual(operation(endpoint, 'Webex Contact Center', 'cc', False)['accept'], expected)
 
 
+class BodyContentTypeTest(unittest.TestCase):
+    def test_only_measured_routes_send_another_body_type(self):
+        for method, path, expected in [
+            ('PATCH', '/deviceConfigurations', 'application/json-patch+json'),
+            ('PATCH', '/devices/{deviceId}', 'application/json-patch+json'),
+            ('GET', '/devices/{deviceId}', ''),
+            ('PATCH', '/meetings/{meetingId}', ''),
+        ]:
+            with self.subTest(method=method, path=path):
+                endpoint = {'command': 'example', 'method': method, 'path': path}
+                self.assertEqual(operation(endpoint, 'Webex Device', 'device', False)['contentType'], expected)
+
+
 class PaginationTest(unittest.TestCase):
     def paging(self, host, command, query_params, example=None, path='/things'):
         endpoint = {

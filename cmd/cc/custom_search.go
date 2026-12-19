@@ -60,8 +60,9 @@ type searchFlags struct {
 	orgID, trackingID        string
 }
 
-// registerCommonFlags adds all common search flags to a cobra command.
-func registerCommonFlags(c *cobra.Command, f *searchFlags) {
+// registerCommonFlags adds the search flags to a cobra command: --agent-id and
+// --queue-id only when its query type can be filtered by them.
+func registerCommonFlags(c *cobra.Command, f *searchFlags, queryType search.QueryType) {
 	c.Flags().StringVar(&f.from, "from", "", "Start time (epoch ms, ISO 8601, YYYY-MM-DD, or relative like -24h)")
 	c.Flags().StringVar(&f.to, "to", "", "End time (same formats as --from, or \"now\")")
 	c.Flags().StringVar(&f.last, "last", "", "Time range shorthand (e.g. 24h, 7d). Sets --from/--to automatically")
@@ -70,8 +71,13 @@ func registerCommonFlags(c *cobra.Command, f *searchFlags) {
 	c.Flags().StringVar(&f.channel, "channel", "", "Filter by channel type: telephony, email, chat, social")
 	c.Flags().StringVar(&f.direction, "direction", "", "Filter by direction: inbound, outbound")
 	c.Flags().StringVar(&f.status, "status", "", "Filter by status: new, parked, connected, ended")
-	c.Flags().StringVar(&f.agentID, "agent-id", "", "Filter by agent/owner ID")
-	c.Flags().StringVar(&f.queueID, "queue-id", "", "Filter by queue ID")
+	byAgent, byQueue := search.FiltersByAgentAndQueue(queryType)
+	if byAgent {
+		c.Flags().StringVar(&f.agentID, "agent-id", "", "Filter by agent/owner ID")
+	}
+	if byQueue {
+		c.Flags().StringVar(&f.queueID, "queue-id", "", "Filter by queue ID")
+	}
 	c.Flags().StringVar(&f.fields, "fields", "", "GraphQL field selection (overrides defaults)")
 	c.Flags().StringVar(&f.cursor, "cursor", "", "Pagination cursor (from previous response's endCursor)")
 	c.Flags().IntVar(&f.pageSize, "page-size", 0, "Page size (for flow queries)")
@@ -136,7 +142,7 @@ func buildAndExecute(f *searchFlags, queryType search.QueryType) error {
 	}
 
 	// Build filter
-	filterStr, err := search.BuildFilter(f.channel, f.direction, f.status, f.agentID, f.queueID, f.filter)
+	filterStr, err := search.BuildFilter(queryType, f.channel, f.direction, f.status, f.agentID, f.queueID, f.filter)
 	if err != nil {
 		return err
 	}
@@ -280,7 +286,7 @@ Examples:
 			return buildAndExecute(f, search.QueryTask)
 		},
 	}
-	registerCommonFlags(c, f)
+	registerCommonFlags(c, f, search.QueryTask)
 	parent.AddCommand(c)
 }
 
@@ -309,7 +315,7 @@ Examples:
 			return buildAndExecute(f, search.QueryTaskDetails)
 		},
 	}
-	registerCommonFlags(c, f)
+	registerCommonFlags(c, f, search.QueryTaskDetails)
 	parent.AddCommand(c)
 }
 
@@ -325,7 +331,7 @@ Key fields: id, taskId, status, channelType, direction, origin, destination,
   entryPoint {id name}, queue {id name}, owner {id name}, site {id name},
   callLegType (main/consult/conference), handleType (short/abandoned/normal/dequeued),
   isTaskLegHandled, isWithinServiceLevel, connectedDuration, holdDuration,
-  queueDuration, wrapupDuration
+  wrapupDuration, ringingDuration
 
 Examples:
   webex cc search task-leg-details --last 24h
@@ -335,7 +341,7 @@ Examples:
 			return buildAndExecute(f, search.QueryTaskLegDetails)
 		},
 	}
-	registerCommonFlags(c, f)
+	registerCommonFlags(c, f, search.QueryTaskLegDetails)
 	parent.AddCommand(c)
 }
 
@@ -365,7 +371,7 @@ Examples:
 			return buildAndExecute(f, search.QueryAgentSession)
 		},
 	}
-	registerCommonFlags(c, f)
+	registerCommonFlags(c, f, search.QueryAgentSession)
 	parent.AddCommand(c)
 }
 
@@ -382,8 +388,8 @@ Fields, under interactions { }: interactionId, flowId, flowVersionId,
 Paging, under pageInfo { }: pageSize, currentPage, totalPages, totalRecords
 
 --filter can match interactionId, flowId, flowVersionId, flowStartTime and
-tagId, combined with and, or and not. --channel, --direction, --status,
---agent-id and --queue-id do not apply to flow queries.
+tagId, combined with and, or and not. --channel, --direction and --status do
+not apply to flow queries.
 
 Without --paginate, this returns the first page: --page-size items, or 20.
 
@@ -394,7 +400,7 @@ Examples:
 			return buildAndExecute(f, search.QueryFlowInteractions)
 		},
 	}
-	registerCommonFlags(c, f)
+	registerCommonFlags(c, f, search.QueryFlowInteractions)
 	parent.AddCommand(c)
 }
 
@@ -413,8 +419,7 @@ Fields, under traces { }: interactionId, flowId, flowVersionId, activityName,
 Paging, under pageInfo { }: pageSize, currentPage, totalPages, totalRecords
 
 --filter can match interactionId, flowId and flowVersionId, combined with and,
-or and not. --channel, --direction, --status, --agent-id and --queue-id do not
-apply to flow queries.
+or and not. --channel, --direction and --status do not apply to flow queries.
 
 Without --paginate, this returns the first page: --page-size items, or 10.
 
@@ -425,6 +430,6 @@ Examples:
 			return buildAndExecute(f, search.QueryFlowTraceEvents)
 		},
 	}
-	registerCommonFlags(c, f)
+	registerCommonFlags(c, f, search.QueryFlowTraceEvents)
 	parent.AddCommand(c)
 }

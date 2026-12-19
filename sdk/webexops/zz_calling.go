@@ -6918,6 +6918,7 @@ var CallingPatchDevicesByDeviceId = &Operation{
 		{Name: "path", Flag: "path", Type: "string"},
 		{Name: "value", Flag: "value", Type: "[]string"},
 	}},
+	ContentType: "application/json-patch+json",
 }
 
 // CallingPostDevicesActivationCode is "Create a Device Activation Code": POST /devices/activationCode.

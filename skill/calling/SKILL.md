@@ -152,8 +152,10 @@ webex calling auto-attendant delete --location-id <id> --auto-attendant-id <id>
 # List numbers in the org
 webex calling numbers get-phone-org [--location-id <id>] [--phone-number <num>] [--state <state>] [--paginate]
 
-# Add/remove numbers from a location
-webex calling numbers create-phone-location --location-id <id> --body '{"phoneNumbers":[{"number":"+15555551234"}]}'
+# Add/remove numbers from a location. Adding DID and toll-free numbers is only for
+# non-integrated PSTN (Local Gateway, non-integrated CCP); Cisco warns never to use
+# it with Cisco Calling Plans or Integrated CCP, since backend data issues may occur.
+webex calling numbers create-phone-location --location-id <id> --body '{"phoneNumbers":["+15555551234"],"numberType":"DID","state":"ACTIVE"}'
 webex calling numbers delete-phone-location --location-id <id> --body '{...}'
 
 # Validate before adding

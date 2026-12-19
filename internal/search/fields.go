@@ -59,7 +59,7 @@ var DefaultFields = map[QueryType]string{
     }
     pageInfo { hasNextPage endCursor }`,
 
-	QueryTaskLegDetails: `tasks {
+	QueryTaskLegDetails: `taskLegs {
       id
       taskId
       status
@@ -81,7 +81,6 @@ var DefaultFields = map[QueryType]string{
       isWithinServiceLevel
       connectedDuration
       holdDuration
-      queueDuration
       wrapupDuration
       ringingDuration
       aggregation { name value }

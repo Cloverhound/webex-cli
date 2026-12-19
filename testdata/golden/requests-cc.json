@@ -23841,7 +23841,6 @@
    "--from=2026-01-01T00:00:00.000Z",
    "--interval=DAILY",
    "--page-size=7",
-   "--queue-id=s-queue-id",
    "--status=s-status",
    "--time-comparator=createdTime",
    "--timezone=s-timezone",
@@ -23858,7 +23857,7 @@
      "Content-Type": "application/json",
      "Trackingid": "s-tracking-id"
     },
-    "body": "{\"query\":\"{ agentSession(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { owner: { id: { equals: \\\"s-agent-id\\\" } } }, { lastQueue: { id: { equals: \\\"s-queue-id\\\" } } }, { golden: true }] }, pagination: { cursor: \\\"s-cursor\\\" }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
+    "body": "{\"query\":\"{ agentSession(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { agentId: { equals: \\\"s-agent-id\\\" } }, { golden: true }] }, pagination: { cursor: \\\"s-cursor\\\" }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
    }
   ]
  },
@@ -23938,7 +23937,6 @@
   "command": "cc search flow-interactions",
   "variant": "all-flags",
   "args": [
-   "--agent-id=s-agent-id",
    "--aggregate=s-field:count:s-name",
    "--channel=s-channel",
    "--cursor=s-cursor",
@@ -23948,7 +23946,6 @@
    "--from=2026-01-01T00:00:00.000Z",
    "--interval=DAILY",
    "--page-size=7",
-   "--queue-id=s-queue-id",
    "--status=s-status",
    "--time-comparator=createdTime",
    "--timezone=s-timezone",
@@ -23965,7 +23962,7 @@
      "Content-Type": "application/json",
      "Trackingid": "s-tracking-id"
     },
-    "body": "{\"query\":\"{ flowInteractions(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { owner: { id: { equals: \\\"s-agent-id\\\" } } }, { lastQueue: { id: { equals: \\\"s-queue-id\\\" } } }, { golden: true }] }, pagination: { pageSize: 7, currentPage: 0 }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
+    "body": "{\"query\":\"{ flowInteractions(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { golden: true }] }, pagination: { pageSize: 7, currentPage: 0 }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
    }
   ]
  },
@@ -24045,7 +24042,6 @@
   "command": "cc search flow-trace",
   "variant": "all-flags",
   "args": [
-   "--agent-id=s-agent-id",
    "--aggregate=s-field:count:s-name",
    "--channel=s-channel",
    "--cursor=s-cursor",
@@ -24055,7 +24051,6 @@
    "--from=2026-01-01T00:00:00.000Z",
    "--interval=DAILY",
    "--page-size=7",
-   "--queue-id=s-queue-id",
    "--status=s-status",
    "--time-comparator=createdTime",
    "--timezone=s-timezone",
@@ -24072,7 +24067,7 @@
      "Content-Type": "application/json",
      "Trackingid": "s-tracking-id"
     },
-    "body": "{\"query\":\"{ flowTraceEvents(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { owner: { id: { equals: \\\"s-agent-id\\\" } } }, { lastQueue: { id: { equals: \\\"s-queue-id\\\" } } }, { golden: true }] }, pagination: { pageSize: 7, currentPage: 0 }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
+    "body": "{\"query\":\"{ flowTraceEvents(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { golden: true }] }, pagination: { pageSize: 7, currentPage: 0 }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
    }
   ]
  },
@@ -24380,7 +24375,7 @@
      "Content-Type": "application/json",
      "Trackingid": "s-tracking-id"
     },
-    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { owner: { id: { equals: \\\"s-agent-id\\\" } } }, { lastQueue: { id: { equals: \\\"s-queue-id\\\" } } }, { golden: true }] }, pagination: { cursor: \\\"s-cursor\\\" }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
+    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000, timeComparator: createdTime, filter: { and: [{ channelType: { equals: s-channel } }, { direction: { equals: \\\"s-direction\\\" } }, { status: { equals: \\\"s-status\\\" } }, { owner: { id: { equals: \\\"s-agent-id\\\" } } }, { queue: { id: { equals: \\\"s-queue-id\\\" } } }, { golden: true }] }, pagination: { cursor: \\\"s-cursor\\\" }, aggregations: [{ field: \\\"s-field\\\", type: count, name: \\\"s-name\\\" }], aggregationInterval: { interval: DAILY, timezone: \\\"s-timezone\\\" }) { s-fields } }\"}"
    }
   ]
  },
@@ -24400,7 +24395,7 @@
      "Authorization": "Bearer golden-token",
      "Content-Type": "application/json"
     },
-    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000) { tasks {\\n      id\\n      taskId\\n      status\\n      channelType\\n      direction\\n      createdTime\\n      endedTime\\n      isActive\\n      origin\\n      destination\\n      entryPoint { id name }\\n      queue { id name }\\n      owner { id name }\\n      site { id name }\\n      team { id name }\\n      callLegType\\n      handleType\\n      isTaskLegHandled\\n      isWithinServiceLevel\\n      connectedDuration\\n      holdDuration\\n      queueDuration\\n      wrapupDuration\\n      ringingDuration\\n      aggregation { name value }\\n      intervalStartTime\\n    }\\n    pageInfo { hasNextPage endCursor } } }\"}"
+    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000) { taskLegs {\\n      id\\n      taskId\\n      status\\n      channelType\\n      direction\\n      createdTime\\n      endedTime\\n      isActive\\n      origin\\n      destination\\n      entryPoint { id name }\\n      queue { id name }\\n      owner { id name }\\n      site { id name }\\n      team { id name }\\n      callLegType\\n      handleType\\n      isTaskLegHandled\\n      isWithinServiceLevel\\n      connectedDuration\\n      holdDuration\\n      wrapupDuration\\n      ringingDuration\\n      aggregation { name value }\\n      intervalStartTime\\n    }\\n    pageInfo { hasNextPage endCursor } } }\"}"
    }
   ]
  },
@@ -24442,7 +24437,7 @@
      "Authorization": "Bearer golden-token",
      "Content-Type": "application/json"
     },
-    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000) { tasks {\\n      id\\n      taskId\\n      status\\n      channelType\\n      direction\\n      createdTime\\n      endedTime\\n      isActive\\n      origin\\n      destination\\n      entryPoint { id name }\\n      queue { id name }\\n      owner { id name }\\n      site { id name }\\n      team { id name }\\n      callLegType\\n      handleType\\n      isTaskLegHandled\\n      isWithinServiceLevel\\n      connectedDuration\\n      holdDuration\\n      queueDuration\\n      wrapupDuration\\n      ringingDuration\\n      aggregation { name value }\\n      intervalStartTime\\n    }\\n    pageInfo { hasNextPage endCursor } } }\"}"
+    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000) { taskLegs {\\n      id\\n      taskId\\n      status\\n      channelType\\n      direction\\n      createdTime\\n      endedTime\\n      isActive\\n      origin\\n      destination\\n      entryPoint { id name }\\n      queue { id name }\\n      owner { id name }\\n      site { id name }\\n      team { id name }\\n      callLegType\\n      handleType\\n      isTaskLegHandled\\n      isWithinServiceLevel\\n      connectedDuration\\n      holdDuration\\n      wrapupDuration\\n      ringingDuration\\n      aggregation { name value }\\n      intervalStartTime\\n    }\\n    pageInfo { hasNextPage endCursor } } }\"}"
    },
    {
     "method": "POST",
@@ -24452,7 +24447,7 @@
      "Authorization": "Bearer golden-token",
      "Content-Type": "application/json"
     },
-    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000, pagination: { cursor: \\\"golden-cursor\\\" }) { tasks {\\n      id\\n      taskId\\n      status\\n      channelType\\n      direction\\n      createdTime\\n      endedTime\\n      isActive\\n      origin\\n      destination\\n      entryPoint { id name }\\n      queue { id name }\\n      owner { id name }\\n      site { id name }\\n      team { id name }\\n      callLegType\\n      handleType\\n      isTaskLegHandled\\n      isWithinServiceLevel\\n      connectedDuration\\n      holdDuration\\n      queueDuration\\n      wrapupDuration\\n      ringingDuration\\n      aggregation { name value }\\n      intervalStartTime\\n    }\\n    pageInfo { hasNextPage endCursor } } }\"}"
+    "body": "{\"query\":\"{ taskLegDetails(from: 1767225600000, to: 1767312000000, pagination: { cursor: \\\"golden-cursor\\\" }) { taskLegs {\\n      id\\n      taskId\\n      status\\n      channelType\\n      direction\\n      createdTime\\n      endedTime\\n      isActive\\n      origin\\n      destination\\n      entryPoint { id name }\\n      queue { id name }\\n      owner { id name }\\n      site { id name }\\n      team { id name }\\n      callLegType\\n      handleType\\n      isTaskLegHandled\\n      isWithinServiceLevel\\n      connectedDuration\\n      holdDuration\\n      wrapupDuration\\n      ringingDuration\\n      aggregation { name value }\\n      intervalStartTime\\n    }\\n    pageInfo { hasNextPage endCursor } } }\"}"
    }
   ]
  },

@@ -218,6 +218,10 @@ type Operation struct {
 	// Accept, when set, replaces application/json as the accepted type.
 	Accept string
 
+	// ContentType, when set, replaces application/json as the type of the body,
+	// unless Args gives one.
+	ContentType string
+
 	// Redact means responses carry AI agent credentials; see
 	// aiagent.RedactSecrets. Call redacts them from errors, and the caller from
 	// what it shows.
@@ -349,6 +353,9 @@ func (op *Operation) list(hosts webexapi.Hosts, args Args) webexapi.List {
 		Name:   op.Path,
 	}
 	l.Body, l.ContentType = args.Body, args.ContentType
+	if l.ContentType == "" {
+		l.ContentType = op.ContentType
+	}
 	if op.Redact {
 		l.Redact = aiagent.RedactSecrets
 	}

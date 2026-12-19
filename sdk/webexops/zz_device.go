@@ -1078,6 +1078,7 @@ var DevicePatchDeviceConfigurations = &Operation{
 		{Name: "op", Flag: "op", Type: "string"},
 		{Name: "path", Flag: "path", Type: "string"},
 	}},
+	ContentType: "application/json-patch+json",
 }
 
 // DeviceGetDevices is "List Devices": GET /devices.
@@ -1169,6 +1170,7 @@ var DevicePatchDevicesByDeviceId = &Operation{
 		{Name: "path", Flag: "path", Type: "string"},
 		{Name: "value", Flag: "value", Type: "[]string"},
 	}},
+	ContentType: "application/json-patch+json",
 }
 
 // DevicePostDevicesActivationCode is "Create a Device Activation Code": POST /devices/activationCode.
