@@ -135,16 +135,10 @@ class UploadTest(unittest.TestCase):
             operation(ep, 'Webex Contact Center', 'cc', False)
 
 
-class UsageReportNegotiationTest(unittest.TestCase):
-    def test_only_report_delete_accepts_non_json_acknowledgement(self):
-        for method, path, expected in [
-            ('DELETE', '/v1/usage-reports/{reportId}', '*/*'),
-            ('GET', '/v1/usage-reports/{reportId}', ''),
-            ('DELETE', '/v1/tasks/{taskId}', ''),
-        ]:
-            with self.subTest(method=method, path=path):
-                endpoint = {'command': 'example', 'method': method, 'path': path}
-                self.assertEqual(operation(endpoint, 'Webex Contact Center', 'cc', False)['accept'], expected)
+class AcceptTest(unittest.TestCase):
+    def test_a_route_with_neither_an_accept_fact_nor_a_derived_accept_sends_json(self):
+        endpoint = {'command': 'example', 'method': 'DELETE', 'path': '/v1/usage-reports/{reportId}'}
+        self.assertEqual(operation(endpoint, 'Webex Contact Center', 'cc', False)['accept'], '')
 
     def test_a_route_sends_the_accept_its_endpoint_gives(self):
         endpoint = {'command': 'download', 'method': 'POST', 'path': '/files/{fileId}/download',
@@ -164,19 +158,6 @@ class PathSlashesTest(unittest.TestCase):
         other = operation({'command': 'get', 'method': 'GET', 'path': '/things/{thingId}', 'path_params': [{'name': 'thingId'}]},
                           'Webex Cloud Calling', 'webex', True)
         self.assertFalse(other['params'][0].get('slashes'))
-
-
-class BodyContentTypeTest(unittest.TestCase):
-    def test_only_measured_routes_send_another_body_type(self):
-        for method, path, expected in [
-            ('PATCH', '/deviceConfigurations', 'application/json-patch+json'),
-            ('PATCH', '/devices/{deviceId}', 'application/json-patch+json'),
-            ('GET', '/devices/{deviceId}', ''),
-            ('PATCH', '/meetings/{meetingId}', ''),
-        ]:
-            with self.subTest(method=method, path=path):
-                endpoint = {'command': 'example', 'method': method, 'path': path}
-                self.assertEqual(operation(endpoint, 'Webex Device', 'device', False)['contentType'], expected)
 
 
 class PaginationTest(unittest.TestCase):

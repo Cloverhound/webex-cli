@@ -1,0 +1,79 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Contact Center API facts", "version": "1"},
+  "extends": "webex-contact-center.json",
+  "actions": [
+    {
+      "target": "$.paths['/v1/usage-reports/{reportId}'].delete",
+      "description": "The deletion acknowledgement is not JSON; Webex answers 406 when Accept is only application/json.",
+      "update": {"x-webex-accept": "*/*"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-10-09", "source": "PR #10"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/team'].post",
+      "description": "The spec gives the team as the object query parameter teamDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "teamDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/team/{id}'].put",
+      "description": "The spec gives the team as the object query parameter teamDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "teamDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/agent-profile'].post",
+      "description": "The spec gives the profile as the object query parameter agentProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "agentProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/agent-profile/{id}'].put",
+      "description": "The spec gives the profile as the object query parameter agentProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "agentProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill-profile'].post",
+      "description": "The spec gives the profile as the object query parameter skillProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "skillProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill-profile/{id}'].put",
+      "description": "The spec gives the profile as the object query parameter skillProfileDTO; Webex takes it as the JSON body.",
+      "update": {"x-webex-body-in-query": "skillProfileDTO"},
+      "x-webex-evidence": {"kind": "production", "date": "2026-12-19", "source": "PR #51"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/user'].get",
+      "description": "When a newly licensed agent appears, and what it lacks.",
+      "update": {"x-webex-notes": "A user appears here about 30 seconds after a Contact Center agent license is assigned, with `contactCenterEnabled` false and no `siteId`, `teamIds`, `agentProfileId` or `multimediaProfileId`. Set those with `cc users update`."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/user/{id}'].get",
+      "description": "The user record has no organizationId.",
+      "update": {"x-webex-notes": "The record has no `organizationId` field, unlike most Contact Center objects."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/user/{id}'].put",
+      "description": "What an update of a user needs.",
+      "update": {"x-webex-notes": "Send the whole record from `cc users get`, with your changes. Setting `contactCenterEnabled` to true needs `agentCapabilitiesEnabled` or `supervisorCapabilitiesEnabled` set to true in the same body, or the request fails with 400. `dynamicSkills` replaces all of the user's dynamic skills. Each entry is a `skillId` with the value field of its skill's type: `proficiencyValue`, `booleanValue`, `textValue` or `enumSkillValues`."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-09", "source": "PR #46"}
+    },
+    {
+      "target": "$",
+      "description": "Contact Center answers a gone object with a 404 such as {\"error\":{\"key\":\"404\",\"reason\":\"Not Found\"}}.",
+      "update": {"x-webex-errors": {"not-found": {"status": 404, "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "Contact Center refuses a resource by ID that is gone: \"... does not allow access to resource (cc_user) with id: [...]\".",
+      "update": {"x-webex-errors": {"no-access-to-resource": {"status": 403, "contains": "does not allow access to resource", "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    }
+  ]
+}

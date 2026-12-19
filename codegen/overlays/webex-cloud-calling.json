@@ -1,0 +1,73 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Cloud Calling API facts", "version": "1"},
+  "extends": "webex-cloud-calling.json",
+  "actions": [
+    {
+      "target": "$.paths['/people'].post",
+      "description": "Creating a person takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/workspaces'].post",
+      "description": "Creating a workspace takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/devices/{deviceId}'].patch",
+      "description": "Webex answers 415 to a JSON body.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #50"}
+    },
+    {
+      "target": "$.paths['/partner/reports'].get",
+      "description": "Partner reports cover the partner's customers.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/reports/{reportId}'].get",
+      "description": "Partner reports cover the partner's customers.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/partner/reports/templates'].get",
+      "description": "Partner report templates belong to the partner.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "A 404 for an object that is gone, such as \"Hunt Group not found.\" or \"No workspace found for id\".",
+      "update": {"x-webex-errors": {"not-found": {"status": 404, "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "A 404 for a route that does not exist: \"No static resource hydra/v1/telephony/... for request\".",
+      "update": {"x-webex-errors": {"no-static-resource": {"status": 404, "contains": "no static resource", "means": "no-route"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "Some Calling routes answer a gone object with a bare HTML 403 page.",
+      "update": {"x-webex-errors": {"html-forbidden": {"status": 403, "startsWith": "<!doctype html", "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "A 400 that says an ID is not valid: \"<id> is not a valid ID.\".",
+      "update": {"x-webex-errors": {"not-a-valid-id": {"status": 400, "contains": "is not a valid id", "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$",
+      "description": "A 400 that says an object was not found.",
+      "update": {"x-webex-errors": {"bad-request-not-found": {"status": 400, "contains": "not found", "means": "gone"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    }
+  ]
+}

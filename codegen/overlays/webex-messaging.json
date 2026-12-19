@@ -1,0 +1,37 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Messaging API facts", "version": "1"},
+  "extends": "webex-messaging.json",
+  "actions": [
+    {
+      "target": "$.paths['/people'].post",
+      "description": "Creating a person takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/events'].get",
+      "description": "Compliance events can belong to any organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/events/{eventId}'].get",
+      "description": "Compliance events can belong to any organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/hds/organizations/{organizationId}/tenants'].get",
+      "description": "Hybrid Data Security tenants are customer organizations.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/hds/organizations/{organizationId}/multiTenant'].get",
+      "description": "Hybrid Data Security tenants are customer organizations.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    }
+  ]
+}

@@ -11931,6 +11931,7 @@ var CallingGetPartnerReports = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Single},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // CallingPostPartnerReports is "Create a Report": POST /partner/reports.
@@ -11960,6 +11961,7 @@ var CallingGetPartnerReportsByReportId = &Operation{
 		{Name: "reportId", In: InPath, Flag: "report-id", Required: true, Usage: "The unique identifier for the report."},
 		{Name: "onBehalfOfSubPartnerOrgId", In: InQuery, Flag: "on-behalf-of-sub-partner-org-id", Usage: "The encoded organization ID for the sub partner."},
 	},
+	OtherOrgs: true,
 }
 
 // CallingDeletePartnerReportsByReportId is "Delete a Report": DELETE /partner/reports/{reportId}.
@@ -11983,7 +11985,8 @@ var CallingGetPartnerReportsTemplates = &Operation{
 	Params: []Param{
 		{Name: "onBehalfOfSubPartnerOrgId", In: InQuery, Flag: "on-behalf-of-sub-partner-org-id", Usage: "The encoded organization ID for the sub partner."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single},
+	OtherOrgs: true,
 }
 
 // CallingGetPeople is "List People": GET /people.
@@ -12016,7 +12019,8 @@ var CallingPostPeople = &Operation{
 		{Name: "callingData", In: InQuery, Flag: "calling-data", Usage: "Include Webex Calling user details in the response."},
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details and returning only the ID in the response when successful. If unsuccessful the response will have optional error details."},
 	},
-	Body: &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	OrgInBody: true,
 }
 
 // CallingGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -17495,7 +17499,8 @@ var CallingPostWorkspaces = &Operation{
 	Summary:     "Create a Workspace",
 	Description: "Create a workspace.\n\nThe `locationId`, `workspaceLocationId`, `floorId`, `indoorNavigation`, `capacity`, `type`, `notes` and `hotdeskingStatus` parameters are optional, and omitting them will result in the creation of a workspace without these values set, or set to their default. A `locationId` must be provided when the `floorId` is set. Calendar and calling can also be set for a new workspace. Omitting them will default to free calling and no calendaring. The `orgId` parameter can only be used by admin users of another organization (such as partners).\n\n* Information for Webex Calling fields may be found here: [locations](/docs/api/v1/locations/list-locations), [available numbers](/docs/api/v1/numbers/get-phone-numbers-for-an-organization-with-given-criterias) and [licenses](/docs/api/v1/licenses).\n\n* The `locationId` and `supportedDevices` fields cannot be changed once configured.\n\n* When creating a `webexCalling` workspace that is not hot desk only, a `locationId` and either a `phoneNumber` or `extension` or both is required. Furthermore, it is possible to set the `licenses` field with a list of Webex Calling license IDs, if desired. If multiple license IDs are provided, the oldest suitable one will be applied. If no licenses are supplied, the oldest suitable one from the active subscriptions will be automaticaly applied.\n\n* When creating a hot desk only workspace, `phoneNumber` and `extension` fields are not applicable. Furthermore, `deviceHostedMeetingsEnabled`, and `calendar` services are not applicable. If any of these fields are provided the API will return an error. The `calling` type is `webexCalling`.\n\n* Enabling Enhanced AI requires `calling.type` to be `webexCalling` with a Professional workspace license. Common Area, Hotdesk Only, and other calling types are not supported. To enable Enhanced AI, set `enhancedAI.enabled` to `true`. Specify an Enhanced AI license in `enhancedAI.license`, or omit `license` to automatically select a license from the oldest suitable subscription with available capacity. Omitting `enhancedAI` creates the workspace without Enhanced AI.",
 	Method:      "POST", Host: HostWebex, Path: "/workspaces",
-	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"notSet\",\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"hybridCalling\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"off\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"supportedDevices\": \"collaborationDevices\",\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
+	Body:      &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"notSet\",\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"hybridCalling\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"off\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"supportedDevices\": \"collaborationDevices\",\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
+	OrgInBody: true,
 }
 
 // CallingGetWorkspacesByWorkspaceId is "Get Workspace Details": GET /workspaces/{workspaceId}.

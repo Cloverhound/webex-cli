@@ -109,6 +109,33 @@ func TestEveryPageOfAListIsChecked(t *testing.T) {
 	}
 }
 
+func TestTheOrgFieldsOfARouteAreChecked(t *testing.T) {
+	saved := orgFieldRoutes
+	t.Cleanup(func() { orgFieldRoutes = saved })
+	orgFieldRoutes = []orgFieldRoute{{route{"GET", []string{"identity", "scim", "*", "v2", "Users"}},
+		[]string{"meta.organizationID", "Resources[].meta.organizationID"}}}
+	cases := map[string]struct {
+		path, body string
+		wrong      bool
+	}{
+		"an object's field":       {"/identity/scim/" + orgA + "/v2/Users", `{"meta":{"organizationID":"` + orgB + `"}}`, true},
+		"a list item's field":     {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"meta":{"organizationID":"` + orgA + `"}},{"meta":{"organizationID":"` + orgB + `"}}]}`, true},
+		"the same org":            {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"meta":{"organizationID":"` + orgA + `"}}]}`, false},
+		"another route's answer":  {"/identity/scim/" + orgA + "/v2/Groups", `{"meta":{"organizationID":"` + orgB + `"}}`, false},
+		"a field that is missing": {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"id":"u"}]}`, false},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			srv, _ := answerServer(t, tc.body)
+			_, err := (&Client{}).Send(context.Background(), Request{Method: "GET", URL: srv.URL + tc.path})
+			var wrongOrg *WrongOrgError
+			if errors.As(err, &wrongOrg) != tc.wrong {
+				t.Fatalf("err %v, want a *WrongOrgError: %v", err, tc.wrong)
+			}
+		})
+	}
+}
+
 func TestOrgIsAddedToTheBodyOfRoutesThatTakeItOnlyThere(t *testing.T) {
 	wantOrg := `{"orgId":"` + EncodeOrgID(orgA) + `"`
 	cases := map[string]struct {

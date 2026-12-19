@@ -536,6 +536,7 @@ var AdminGetEvents = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "items", OmitEmpty: true},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // AdminGetEventsByEventId is "Get Event Details": GET /events/{eventId}.
@@ -547,6 +548,7 @@ var AdminGetEventsByEventId = &Operation{
 	Params: []Param{
 		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The unique identifier for the event."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminPostGroups is "Create a Group": POST /groups.
@@ -767,7 +769,8 @@ var AdminPatchLicensesUsers = &Operation{
 	Description: "Assign licenses and attendee `siteUrls` to existing users. Only an admin can assign licenses. Only existing users can be assigned a license. Assign meeting licenses to users outside your organization (Status will be pending until the user accepts the invite)\n\nAt least one of the following body parameters is required to assign license to the user: `email`, `personId`. For Calling license assignment, properties `phoneNumber` or `extension` are required. If `phoneNumber` is not provided then `locationId` is mandatory.\n\nWhen assigning licenses and attendee siteUrls to a user who does not belong to the organization, the licenses and siteUrls remain in pending state until the user accepts them. The `pendingLicenses` and `pendingSiteUrls` are part of the response.",
 	Notes:       "Each license is given by its ID: `{\"email\": \"<email>\", \"licenses\": [{\"id\": \"<license ID>\", \"operation\": \"add\"}]}`. An organization can have more than one subscription of a license, each with its own license ID. The response can still list the user's old licenses, so read the person back to confirm the change.",
 	Method:      "PATCH", Host: HostWebex, Path: "/licenses/users",
-	Body: &Body{Example: "{\n  \"email\": \"<string>\",\n  \"personId\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"licenses\": [\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    }\n  ],\n  \"siteUrls\": [\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    },\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    }\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"email\": \"<string>\",\n  \"personId\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"licenses\": [\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"operation\": \"add\",\n      \"properties\": {\n        \"locationId\": \"<string>\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    }\n  ],\n  \"siteUrls\": [\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    },\n    {\n      \"siteUrl\": \"<string>\",\n      \"accountType\": \"attendee\",\n      \"operation\": \"add\"\n    }\n  ]\n}"},
+	OrgInBody: true,
 }
 
 // AdminGetMeetingQualities is "Get Meeting Qualities": GET /meeting/qualities.
@@ -883,7 +886,8 @@ var AdminGetOrganizations = &Operation{
 	Summary:     "List Organizations",
 	Description: "List all organizations visible by your account. The results will not be [paginated](/docs/basics#pagination).",
 	Method:      "GET", Host: HostWebex, Path: "/organizations",
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single, Items: "items", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // AdminGetOrganizationsByOrgId is "Get Organization Details": GET /organizations/{orgId}.
@@ -917,6 +921,7 @@ var AdminGetPartnerOrganizations = &Operation{
 	Params: []Param{
 		{Name: "managedBy", In: InQuery, Flag: "managed-by", Usage: "List customer orgs associated with this person ID."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminGetPartnerOrganizationsByOrgIdPartnerAdmins is "Get all partner admins assigned to a customer": GET /partner/organizations/{orgId}/partnerAdmins.
@@ -928,6 +933,7 @@ var AdminGetPartnerOrganizationsByOrgIdPartnerAdmins = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "List partner admins associated with this customer org ID."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerOrganizationsByOrgIdPartnerAdminByPersonIdAssign is "Assign partner admin to a customer": POST /partner/organizations/{orgId}/partnerAdmin/{personId}/assign.
@@ -981,6 +987,7 @@ var AdminGetPartnerReports = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Single},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerReports is "Create a Report": POST /partner/reports.
@@ -1010,6 +1017,7 @@ var AdminGetPartnerReportsByReportId = &Operation{
 		{Name: "reportId", In: InPath, Flag: "report-id", Required: true, Usage: "The unique identifier for the report."},
 		{Name: "onBehalfOfSubPartnerOrgId", In: InQuery, Flag: "on-behalf-of-sub-partner-org-id", Usage: "The encoded organization ID for the sub partner."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminDeletePartnerReportsByReportId is "Delete a Report": DELETE /partner/reports/{reportId}.
@@ -1033,7 +1041,8 @@ var AdminGetPartnerReportsTemplates = &Operation{
 	Params: []Param{
 		{Name: "onBehalfOfSubPartnerOrgId", In: InQuery, Flag: "on-behalf-of-sub-partner-org-id", Usage: "The encoded organization ID for the sub partner."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single},
+	OtherOrgs: true,
 }
 
 // AdminGetPeople is "List People": GET /people.
@@ -1066,7 +1075,8 @@ var AdminPostPeople = &Operation{
 		{Name: "callingData", In: InQuery, Flag: "calling-data", Usage: "Include Webex Calling user details in the response."},
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details and returning only the ID in the response when successful. If unsuccessful the response will have optional error details."},
 	},
-	Body: &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	OrgInBody: true,
 }
 
 // AdminGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -1857,6 +1867,7 @@ var AdminGetPartnerTags = &Operation{
 	Params: []Param{
 		{Name: "type", In: InQuery, Flag: "type", Usage: "List tags associated with an organization."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerTagsOrganizationsByOrgIdAssignTags is "Create or Replace existing customer tags with the provided ones": POST /partner/tags/organizations/{orgId}/assignTags.
@@ -1880,6 +1891,7 @@ var AdminGetPartnerTagsOrganizationsByOrgId = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "Fetch all customers and associated tags for the customer."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminGetPartnerTagsOrganizations is "Fetch all customers for a given set of tags": GET /partner/tags/organizations.
@@ -1892,7 +1904,8 @@ var AdminGetPartnerTagsOrganizations = &Operation{
 		{Name: "tags", In: InQuery, Flag: "tags", Usage: "A comma separated list of tags to filter by."},
 		{Name: "max", In: InQuery, Flag: "max", Usage: "Value must be between 1 and 100, inclusive."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // AdminPostPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionIdAssignTags is "Create or Replace existing subscription tags with the provided ones": POST /partner/tags/organizations/{orgId}/subscriptions/{subscriptionId}/assignTags.
@@ -1918,7 +1931,8 @@ var AdminGetPartnerTagsSubscriptions = &Operation{
 		{Name: "tags", In: InQuery, Flag: "tags", Usage: "A comma separated list of tags to filter by."},
 		{Name: "max", In: InQuery, Flag: "max", Usage: "Value must be between 1 and 100, inclusive."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // AdminGetPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionId is "Fetch a Subscription": GET /partner/tags/organizations/{orgId}/subscriptions/{subscriptionId}.
@@ -1931,6 +1945,7 @@ var AdminGetPartnerTagsOrganizationsByOrgIdSubscriptionsBySubscriptionId = &Oper
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, Usage: "The unique identifier for the customer organization."},
 		{Name: "subscriptionId", In: InPath, Flag: "subscription-id", Required: true, Usage: "The unique identifier for the subscription."},
 	},
+	OtherOrgs: true,
 }
 
 // AdminGetWorkspaceLocations is "List Workspace Locations": GET /workspaceLocations.

@@ -223,8 +223,22 @@ type Operation struct {
 	Accept string
 
 	// ContentType, when set, replaces application/json as the type of the body,
-	// unless Args gives one.
+	// unless Args gives one: a type tested live, else the one Cisco's spec
+	// documents.
 	ContentType string
+
+	// OrgInBody means the write takes the organization only as orgId in its JSON
+	// body; webexapi.Client.Send adds it from the request's Org.
+	OrgInBody bool
+
+	// OtherOrgs means the answer rightly names other organizations, so Send does
+	// not check it against the organization the request names.
+	OtherOrgs bool
+
+	// OrgFields are where the answer names its organization, besides the orgId
+	// fields Send always reads: paths such as meta.organizationID, with []
+	// for each item of a list, as in Resources[].meta.organizationID.
+	OrgFields []string
 
 	// Redact means responses carry AI agent credentials; see
 	// aiagent.RedactSecrets. Call redacts them from errors, and the caller from

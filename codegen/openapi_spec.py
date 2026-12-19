@@ -222,6 +222,16 @@ def json_body_schema(doc, op):
     return None
 
 
+def documented_content_type(doc, op):
+    """The JSON type the spec documents for the request body when that is not
+    application/json itself, such as application/json-patch+json; else None."""
+    content = resolve(doc, op.get('requestBody', {})).get('content', {})
+    types = [t.split(';')[0].strip() for t in content]
+    if not types or 'application/json' in types:
+        return None
+    return next((t for t in types if is_json(t)), None)
+
+
 def is_form_only(doc, op):
     """Whether the request body can only be sent as a multipart form."""
     content = resolve(doc, op.get('requestBody', {})).get('content', {})
@@ -292,9 +302,10 @@ def endpoint(doc, path, method, op, path_item):
             path_params.append({'name': name, 'description': ''})
             declared.add(name)
     # Some Contact Center writes document their JSON body as one object-typed query
-    # parameter; Webex takes it as the body, so it is no query flag.
+    # parameter. It is no query flag; x-webex-body-in-query says what it is.
+    object_query = [p['name'] for p in params if p['in'] == 'query' and is_object_schema(doc, p.get('schema', {}))]
     query_params = [{'name': p['name'], 'description': p.get('description', '')}
-                    for p in params if p['in'] == 'query' and not is_object_schema(doc, p.get('schema', {}))]
+                    for p in params if p['in'] == 'query' and p['name'] not in object_query]
     extra_headers = [{'name': p['name'], 'description': p.get('description', '')}
                      for p in params if p['in'] == 'header' and p['name'].lower() not in STANDARD_HEADERS]
     schema = json_body_schema(doc, op)
@@ -325,13 +336,29 @@ def endpoint(doc, path, method, op, path_item):
     accept = response_accept(doc, op)
     if accept:
         ep['accept'] = accept
+    content_type = documented_content_type(doc, op)
+    if content_type:
+        ep['content_type'] = content_type
+    if object_query:
+        ep['object_query'] = object_query
     return ep
 
 
 def operations(doc):
-    """Every operation in a spec, as (tag, endpoint), in document order."""
+    """Every operation in a spec, as (tag, endpoint), in document order. An
+    endpoint carries its operation's facts from codegen/overlays as facts, and a
+    route only Postman has, which the spec holds only for its facts, is marked
+    stub."""
     for path, path_item in doc.get('paths', {}).items():
         for method in HTTP_METHODS:
             op = path_item.get(method)
-            if op is not None:
-                yield (op.get('tags') or [''])[0], endpoint(doc, path, method, op, path_item)
+            if op is None:
+                continue
+            facts = {k: v for k, v in op.items() if k.startswith('x-webex-') and k != 'x-webex-source'}
+            if op.get('x-webex-source') == 'postman':
+                ep = {'method': method.upper(), 'path': path, 'stub': True}
+            else:
+                ep = endpoint(doc, path, method, op, path_item)
+            if facts:
+                ep['facts'] = facts
+            yield (op.get('tags') or [''])[0], ep

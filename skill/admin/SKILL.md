@@ -266,7 +266,7 @@ webex admin service-apps create-access-token --application-id <id> \
 <!-- codegen:start -->
 ## Command Reference
 
-> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. Run `make codegen` to update.
+> Auto-generated from Postman collections, Cisco's OpenAPI specs and the facts in codegen/overlays. Run `make codegen` to update.
 > Organization defaults to the authenticated account; use `--organization` to override.
 
 ### admin-audit

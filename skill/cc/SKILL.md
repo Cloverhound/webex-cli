@@ -408,7 +408,7 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 <!-- codegen:start -->
 ## Command Reference
 
-> Auto-generated from Postman collections and the notes in codegen/operation_notes.py. Run `make codegen` to update.
+> Auto-generated from Postman collections, Cisco's OpenAPI specs and the facts in codegen/overlays. Run `make codegen` to update.
 > Organization defaults to the authenticated account; use `--organization` to override.
 > The flow project ID is fixed internally; no project flag is needed.
 

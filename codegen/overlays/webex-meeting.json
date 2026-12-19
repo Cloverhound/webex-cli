@@ -1,0 +1,31 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Meetings API facts", "version": "1"},
+  "extends": "webex-meeting.json",
+  "actions": [
+    {
+      "target": "$.paths['/people'].post",
+      "description": "Creating a person takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/meetings/{meetingId}'].patch",
+      "description": "The spec documents application/json-patch+json, but Webex takes a JSON body here.",
+      "update": {"x-webex-content-type": "application/json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #50"}
+    },
+    {
+      "target": "$.paths['/meetingParticipants'].get",
+      "description": "Meeting participants can belong to any organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/meetingParticipants/{participantId}'].get",
+      "description": "Meeting participants can belong to any organization.",
+      "update": {"x-webex-org-in-answer": "other-orgs"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    }
+  ]
+}

@@ -196,6 +196,7 @@ var MessagingGetEvents = &Operation{
 	},
 	Paging:    &webexapi.Paging{Mode: webexapi.Link, Size: "max", Items: "items", OmitEmpty: true},
 	TimeRange: TimeISO,
+	OtherOrgs: true,
 }
 
 // MessagingGetEventsByEventId is "Get Event Details": GET /events/{eventId}.
@@ -207,6 +208,7 @@ var MessagingGetEventsByEventId = &Operation{
 	Params: []Param{
 		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "The unique identifier for the event."},
 	},
+	OtherOrgs: true,
 }
 
 // MessagingGetMemberships is "List Memberships": GET /memberships.
@@ -375,7 +377,8 @@ var MessagingPostPeople = &Operation{
 		{Name: "callingData", In: InQuery, Flag: "calling-data", Usage: "Include Webex Calling user details in the response."},
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details and returning only the ID in the response when successful. If unsuccessful the response will have optional error details."},
 	},
-	Body: &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	OrgInBody: true,
 }
 
 // MessagingGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -840,6 +843,7 @@ var MessagingGetHdsOrganizationsByOrganizationIdMultiTenant = &Operation{
 	Params: []Param{
 		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the HDS organization."},
 	},
+	OtherOrgs: true,
 }
 
 // MessagingGetHdsClustersByClusterIdAvailability is "Get availability details for HDS cluster": GET /hds/clusters/{clusterId}/availability.
@@ -876,7 +880,8 @@ var MessagingGetHdsOrganizationsByOrganizationIdTenants = &Operation{
 	Params: []Param{
 		{Name: "organizationId", In: InPath, Flag: "organization-id", Required: true, Usage: "Unique ID of the Hybrid Data Security organization."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Single, Items: "tenants", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Single, Items: "tenants", OmitEmpty: true},
+	OtherOrgs: true,
 }
 
 // MessagingGetHdsClustersByClusterIdNodes is "List nodes for an HDS cluster": GET /hds/clusters/{clusterId}/nodes.

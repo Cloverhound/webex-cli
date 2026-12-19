@@ -1,0 +1,184 @@
+"""Checks the API facts in codegen/overlays and how codegen applies them."""
+import copy
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+import openapi_spec
+import overlays
+from extract_api_spec import load_collections, merge_openapi
+from generate_cli import generate_area_file, generate_facts_file, operation, served_route
+from generate_skills import generate_command_reference
+
+EVIDENCE = {'kind': 'live-probe', 'date': '2026-12-20', 'source': 'PR #1'}
+
+
+def action(target, update, evidence=EVIDENCE):
+    a = {'target': target, 'update': update}
+    if evidence is not None:
+        a['x-webex-evidence'] = evidence
+    return a
+
+
+def spec(paths):
+    return {'openapi': '3.0.0', 'paths': paths}
+
+
+class TargetTest(unittest.TestCase):
+    def test_names_quoted_names_and_indexes(self):
+        self.assertEqual(overlays.parse_target("$.paths['/a/{id}'].get.parameters[0]"),
+                         ['paths', '/a/{id}', 'get', 'parameters', 0])
+        self.assertEqual(overlays.parse_target('$'), [])
+        self.assertEqual(overlays.parse_target("$.components.schemas['It\\'s']"), ['components', 'schemas', "It's"])
+
+    def test_wildcards_filters_and_descent_are_refused(self):
+        for target in ('$.paths.*', "$.paths[?(@.get)]", '$..get', 'paths.x', "$.paths['/a'].get[*]"):
+            with self.assertRaises(ValueError, msg=target):
+                overlays.parse_target(target)
+
+
+class ApplyTest(unittest.TestCase):
+    def test_an_update_merges_objects_and_replaces_other_values(self):
+        doc = spec({'/a': {'get': {'summary': 'old', 'tags': ['x'], 'x-webex-errors': {'one': {}}}}})
+        overlays.apply(doc, {'actions': [
+            action("$.paths['/a'].get", {'summary': 'new', 'tags': ['y'], 'x-webex-errors': {'two': {}}})]})
+        self.assertEqual(doc['paths']['/a']['get'],
+                         {'summary': 'new', 'tags': ['y'], 'x-webex-errors': {'one': {}, 'two': {}}})
+
+    def test_a_target_that_matches_nothing_fails(self):
+        with self.assertRaisesRegex(ValueError, 'matches no object'):
+            overlays.apply(spec({}), {'actions': [action("$.paths['/gone'].get", {'x-webex-org-in-body': True})]})
+
+    def test_an_action_without_evidence_fails(self):
+        doc = spec({'/a': {'get': {}}})
+        with self.assertRaisesRegex(ValueError, 'no x-webex-evidence'):
+            overlays.apply(doc, {'actions': [action("$.paths['/a'].get", {'x-webex-notes': 'n'}, evidence=None)]})
+        for evidence, message in (
+                (dict(EVIDENCE, kind='hunch'), 'kind must be'),
+                (dict(EVIDENCE, date='December'), 'needs a date'),
+                ({'kind': 'docs', 'date': '2026-12-20'}, 'needs a probe script or a source'),
+                ({'kind': 'live-probe', 'date': '2026-12-20', 'probe': 'probes/x.sh', 'org': 'Acme'}, 'needs an org'),
+                ({'kind': 'live-probe', 'date': '2026-12-20', 'probe': 'probes/missing.sh', 'org': 'dev'},
+                 'does not exist')):
+            with self.assertRaisesRegex(ValueError, message):
+                overlays.apply(doc, {'actions': [action("$.paths['/a'].get", {'x-webex-notes': 'n'}, evidence)]})
+
+    def test_remove_deletes_the_node(self):
+        doc = spec({'/a': {'patch': {'requestBody': {'content': {'application/json-patch+json': {}}}}}})
+        overlays.apply(doc, {'actions': [
+            {'target': "$.paths['/a'].patch.requestBody.content['application/json-patch+json']", 'remove': True,
+             'x-webex-evidence': EVIDENCE}]})
+        self.assertEqual(doc['paths']['/a']['patch']['requestBody']['content'], {})
+
+
+class StubTest(unittest.TestCase):
+    def test_a_route_only_postman_has_gets_an_empty_operation(self):
+        doc = spec({'/a/{aId}': {'get': {'summary': 'Get'}}})
+        overlays.add_stubs(doc, [{'method': 'GET', 'path': '/a/{id}'}, {'method': 'DELETE', 'path': '/a/{id}'},
+                                 {'method': 'GET', 'path': '/b/{id}/'}])
+        self.assertEqual(doc['paths']['/a/{aId}'], {'get': {'summary': 'Get'}, 'delete': {'x-webex-source': 'postman'}})
+        self.assertEqual(doc['paths']['/b/{id}/'], {'get': {'x-webex-source': 'postman'}})
+
+    def test_a_stubs_facts_reach_its_postman_endpoint_and_it_adds_no_command(self):
+        doc = spec({'/a': {'get': {'summary': 'Get a', 'responses': {}}}})
+        pm = {'method': 'GET', 'path': '/b', 'version': 0, 'command': 'get'}
+        overlays.add_stubs(doc, [pm])
+        overlays.apply(doc, {'actions': [action("$.paths['/b'].get", {'x-webex-notes': 'A note.'})]})
+        additions, _ = merge_openapi('Webex Admin', [{'group': 'b', 'endpoints': [pm]}], doc)
+        self.assertEqual(pm['facts'], {'x-webex-notes': 'A note.'})
+        self.assertEqual([ep['path'] for _, ep in additions], ['/a'])
+
+
+class RepositoryOverlaysTest(unittest.TestCase):
+    def test_every_overlay_applies_to_its_pinned_spec(self):
+        here = Path(__file__).parent
+        collections = load_collections(here / 'postman', here / 'supplemental')
+        for name, spec_file in openapi_spec.SPEC_FILES.items():
+            with self.subTest(spec_file):
+                doc = openapi_spec.load(name)
+                overlays.add_stubs(doc, [ep for f in collections[name] for ep in f['endpoints']])
+                overlay = overlays.load(spec_file)
+                self.assertIsNotNone(overlay, f'codegen/overlays/{spec_file} is missing')
+                overlays.apply(doc, overlay)
+
+    def test_every_overlay_extends_its_own_spec(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'webex-admin.json'), 'w') as f:
+                json.dump({'overlay': '1.0.0', 'extends': 'webex-device.json', 'actions': []}, f)
+            with self.assertRaisesRegex(ValueError, 'extends must be webex-admin.json'):
+                overlays.load('webex-admin.json', d)
+
+    def test_notes_are_single_paragraphs(self):
+        for spec_file in openapi_spec.SPEC_FILES.values():
+            for a in overlays.load(spec_file)['actions']:
+                self.assertNotIn('\n', a.get('update', {}).get('x-webex-notes', ''))
+
+
+def endpoint(method='GET', path='/organization/{orgid}/user/{id}', **extra):
+    return dict({'command': 'get', 'method': method, 'path': path}, **extra)
+
+
+class GeneratedFactsTest(unittest.TestCase):
+    def op(self, ep, collection='Webex Contact Center'):
+        return operation(copy.deepcopy(ep), collection, 'webex', collection != 'Webex Contact Center', {})
+
+    def test_a_note_reaches_the_operation_table_and_the_skill_reference(self):
+        ep = endpoint(facts={'x-webex-notes': 'The record has no `organizationId`.'})
+        source, _, _ = generate_area_file('cc', 'Webex Contact Center', 'cc', False,
+                                          [{'group': 'users', 'endpoints': [ep]}], paging_overrides={})
+        self.assertIn('Notes: "The record has no `organizationId`."', source)
+        block = generate_command_reference('cc', [{'group': 'users', 'endpoints': [ep]}], 'Webex Contact Center')
+        self.assertIn('| `get` | — |\n\n- `get`: The record has no `organizationId`.\n', block)
+
+    def test_a_route_without_a_note_has_none(self):
+        source, _, _ = generate_area_file('cc', 'Webex Contact Center', 'cc', False,
+                                          [{'group': 'users', 'endpoints': [endpoint()]}], paging_overrides={})
+        self.assertNotIn('Notes:', source)
+
+    def test_a_tested_content_type_wins_over_the_documented_one(self):
+        documented = 'application/json-patch+json'
+        self.assertEqual(self.op(endpoint('PATCH', content_type=documented))['contentType'], documented)
+        tested = endpoint('PATCH', content_type=documented, facts={'x-webex-content-type': 'application/json'})
+        self.assertEqual(self.op(tested)['contentType'], '')
+        self.assertEqual(self.op(endpoint('PATCH'))['contentType'], '')
+
+    def test_an_accept_fact_wins_over_the_derived_one(self):
+        ep = endpoint('DELETE', accept='text/csv, application/json', facts={'x-webex-accept': '*/*'})
+        self.assertEqual(self.op(ep)['accept'], '*/*')
+
+    def test_org_facts_reach_the_operation(self):
+        source, _, _ = generate_area_file('admin', 'Webex Admin', 'webex', True, [{'group': 'people', 'endpoints': [
+            endpoint('POST', '/people', command='create', facts={'x-webex-org-in-body': True}),
+            endpoint('GET', '/partner/tags', command='list', facts={'x-webex-org-in-answer': 'other-orgs'}),
+            endpoint('GET', '/identity/scim/{orgId}/v2/Users', command='search',
+                     facts={'x-webex-org-in-answer': ['meta.organizationID']}),
+        ]}], paging_overrides={})
+        self.assertIn('OrgInBody: true', source)
+        self.assertIn('OtherOrgs: true', source)
+        self.assertIn('OrgFields: []string{"meta.organizationID"}', source)
+
+
+class FactsFileTest(unittest.TestCase):
+    def test_a_served_route_drops_v1_and_names_no_parameter(self):
+        self.assertEqual(served_route('GET', '/v1/{orgId}/functions'), ('GET', ('*', 'functions')))
+        self.assertEqual(served_route('POST', '/people'), ('POST', ('people',)))
+        with self.assertRaises(SystemExit):
+            served_route('POST', '/flows/{flowId}:publish')
+
+    def test_known_errors_are_written_lower_case_with_no_route_first_class(self):
+        source = generate_facts_file({
+            'gone': {'status': 404, 'means': 'gone'},
+            'static': {'status': 404, 'contains': 'No Static Resource', 'means': 'no-route'},
+            'html': {'status': 403, 'startsWith': '<!DOCTYPE html', 'means': 'gone'},
+        })
+        self.assertIn('{Status: 403, StartsWith: "<!doctype html"}, // html', source)
+        self.assertIn('{Status: 404, Contains: "no static resource", NoRoute: true}, // static', source)
+        self.assertIn('{Status: 404}, // gone', source)
+        with self.assertRaises(SystemExit):
+            generate_facts_file({'odd': {'status': 400, 'means': 'maybe'}})
+
+
+if __name__ == '__main__':
+    unittest.main()

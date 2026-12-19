@@ -31,28 +31,40 @@ func (e *WrongOrgError) Error() string {
 // orgKeys are the fields that name the organization of an object Webex returns.
 var orgKeys = []string{"orgId", "organizationId", "orgid"}
 
-// otherOrgRoutes are read routes whose answers rightly name other organizations,
-// so they are not checked. A path segment * stands for one segment, and a final **
-// for any number, none included. Paths are as served, without the /v1 prefix of
-// the Webex host.
-var otherOrgRoutes = [][]string{
-	// The organizations the login manages, and a partner's customers and admins.
-	{"organizations"},
-	{"partner", "**"},
-	// Hybrid Data Security tenants are customer organizations.
-	{"hds", "organizations", "*", "tenants"},
-	{"hds", "organizations", "*", "multiTenant"},
-	// Meeting participants and compliance events can belong to any organization.
-	{"meetingParticipants", "**"},
-	{"events", "**"},
+// route is a method and the segments of a path as served, without a leading v1,
+// where * stands for one segment. The tables of routes are generated from
+// codegen/overlays into zz_facts.go.
+type route struct {
+	method   string
+	segments []string
 }
 
-// orgInBodyRoutes take the organization a write is for only in the body. Each is
-// a method and path without the /v1 prefix.
-var orgInBodyRoutes = map[string]bool{
-	"POST /people":          true,
-	"POST /workspaces":      true,
-	"PATCH /licenses/users": true,
+// orgFieldRoute is a read whose answer names its organization in fields, given as
+// paths such as meta.organizationID, with [] for each item of a list.
+type orgFieldRoute struct {
+	route
+	fields []string
+}
+
+func (r route) matches(method string, segments []string) bool {
+	if r.method != method || len(segments) != len(r.segments) {
+		return false
+	}
+	for i, s := range r.segments {
+		if s != "*" && s != segments[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func matchesAny(routes []route, method string, segments []string) bool {
+	for _, r := range routes {
+		if r.matches(method, segments) {
+			return true
+		}
+	}
+	return false
 }
 
 // requestedOrg is the organization a URL names: its orgId or organizationId query
@@ -99,23 +111,33 @@ func sameOrg(a, b string) bool {
 	return a == b
 }
 
-// matchesRoute reports whether path segments match a pattern of otherOrgRoutes.
-func matchesRoute(segments, pattern []string) bool {
-	for i, p := range pattern {
-		if p == "**" {
-			return true
+// fieldValues are the strings at a field path in a JSON value, such as
+// meta.organizationID or Resources[].meta.organizationID.
+func fieldValues(v any, path string) []string {
+	if path == "" {
+		if s, ok := v.(string); ok && s != "" {
+			return []string{s}
 		}
-		if i >= len(segments) || (p != "*" && p != segments[i]) {
-			return false
-		}
+		return nil
 	}
-	return len(segments) == len(pattern)
+	name, rest, _ := strings.Cut(path, ".")
+	fields, _ := v.(map[string]any)
+	if list, ok := strings.CutSuffix(name, "[]"); ok {
+		items, _ := fields[list].([]any)
+		var out []string
+		for _, item := range items {
+			out = append(out, fieldValues(item, rest)...)
+		}
+		return out
+	}
+	return fieldValues(fields[name], rest)
 }
 
 // checkOrg returns a *WrongOrgError when a read's answer names another
 // organization than the one its URL names. It looks at the answer's own org
 // fields, those of its meta object, and those of each object in its top-level
-// arrays, or in the answer itself when it is an array.
+// arrays, or in the answer itself when it is an array, and at the fields
+// orgFieldRoutes give the route.
 func checkOrg(method string, u *url.URL, body []byte) error {
 	if method == "" {
 		// net/http sends a request with no method as a GET.
@@ -129,14 +151,24 @@ func checkOrg(method string, u *url.URL, body []byte) error {
 		return nil
 	}
 	segments := pathSegments(u)
-	for _, pattern := range otherOrgRoutes {
-		if matchesRoute(segments, pattern) {
-			return nil
-		}
+	if matchesAny(otherOrgRoutes, method, segments) {
+		return nil
 	}
 	var answer any
 	if json.Unmarshal(body, &answer) != nil {
 		return nil
+	}
+	for _, r := range orgFieldRoutes {
+		if !r.matches(method, segments) {
+			continue
+		}
+		for _, field := range r.fields {
+			for _, answered := range fieldValues(answer, field) {
+				if !sameOrg(requested, answered) {
+					return &WrongOrgError{Operation: method + " " + u.Path, Requested: requested, Answered: answered}
+				}
+			}
+		}
 	}
 	var objects []any
 	switch answer := answer.(type) {
@@ -170,7 +202,7 @@ func withOrgInBody(method string, u *url.URL, org string, body []byte) []byte {
 	if org == "" {
 		org = requestedOrg(u)
 	}
-	if org == "" || !orgInBodyRoutes[method+" /"+strings.Join(pathSegments(u), "/")] {
+	if org == "" || !matchesAny(orgInBodyRoutes, method, pathSegments(u)) {
 		return body
 	}
 	var fields map[string]json.RawMessage

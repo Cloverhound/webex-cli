@@ -1,0 +1,57 @@
+# API facts
+
+Cisco's OpenAPI specs and Postman collections describe routes, parameters and example bodies. They leave out, or get wrong, behaviour that every program calling Webex has to know: where the organization really goes, which content type a write takes, how to clear a field. Each such fact is recorded here once, against the route or schema it is about, with the evidence it was found on.
+
+Each file is an [OpenAPI Overlay 1.0](https://spec.openapis.org/overlay/v1.0.0.html) document for the spec file its `extends` names, in `codegen/openapi/`. `codegen/overlays.py` applies it before `extract_api_spec.py` combines the spec with the collections. Codegen records each fact on the route's `*Operation` in `sdk/webexops`, and writes the facts `webexapi.Client.Send` acts on for every request into `sdk/webexapi/zz_facts.go`.
+
+## Actions
+
+```json
+{
+  "target": "$.paths['/people'].post",
+  "description": "Creating a person takes the organization only as orgId in the body.",
+  "update": {"x-webex-org-in-body": true},
+  "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+}
+```
+
+- One action sets one fact and carries the evidence for it.
+- A target is `$` followed by names (`.name` or `['name']`) and array indexes: one node, never a wildcard, filter or `..`.
+- `update` merges into the node: objects key by key, any other value replaced. `remove: true` deletes the node.
+- A target that matches nothing stops codegen. When Cisco renames or removes a route, move or delete its facts.
+- A route only Postman has is in the spec as an empty operation under Postman's path, so a fact can name it the same way. A Postman path that matches a spec path apart from parameter names goes under the spec's path.
+
+## Evidence
+
+```json
+"x-webex-evidence": {
+  "kind": "live-probe",
+  "date": "2026-12-20",
+  "org": "dev",
+  "probe": "probes/calling-clear-with-null.sh",
+  "observed": "PUT with \"\" answered 400; PUT with null answered 204 and cleared the field"
+}
+```
+
+- `kind`: `live-probe` (a live test), `docs` (Cisco documentation; `source` is its URL) or `production` (seen in real use).
+- `date`: when the fact was last confirmed.
+- `source` or `probe`: where it was found, such as the PR that measured it, or the script in `probes/` that tests it.
+- `org`: for a probe, the test organization, by label: `dev` or `partner`. Organizations are never named or identified here.
+- `observed`: briefly, the statuses and error text seen, without IDs, names or other tenant data.
+
+A probe runs the `webex` CLI with `--user "$WEBEX_PROBE_USER"`, writes only to objects it creates, named `zz-probe-…`, and deletes them when it exits, even when it fails.
+
+## Facts about sending a request
+
+`Send` and `Operation.Request` act on these.
+
+| Fact | On | Meaning | `Operation` field |
+|---|---|---|---|
+| `x-webex-org-in-body: true` | operation | The write takes the organization only as `orgId` in its JSON body; `Send` adds it when the body has none. | `OrgInBody` |
+| `x-webex-content-type: "<type>"` | operation | The type the body is sent as, tested live. Without one, the JSON type the spec documents is used, else `application/json`. | `ContentType` |
+| `x-webex-accept: "<types>"` | operation | The `Accept` header, where the response types the spec gives lead to the wrong one. | `Accept` |
+| `x-webex-org-in-answer: "other-orgs"` | GET operation | The answer rightly names other organizations, so it is not checked against the one the request names. | `OtherOrgs` |
+| `x-webex-org-in-answer: ["<path>", ...]` | GET operation | Where the answer names its organization, besides the `orgId` fields always read: `meta.organizationID`, with `[]` for each item of a list. | `OrgFields` |
+| `x-webex-errors: {"<name>": {...}}` | `$` | An answer Webex gives for an object that is gone (`"means": "gone"`) or for a route that does not exist (`"means": "no-route"`), by `status` and the text its body `contains` or `startsWith`, case ignored. `APIError.MaybeGone` reads them. | — |
+| `x-webex-body-in-query: "<parameter>"` | operation | The spec gives the JSON body as this object-typed query parameter. Codegen stops on an object-typed query parameter no fact names. | — |
+| `x-webex-notes: "<text>"` | operation | What a caller needs to know that the sources leave out, in one paragraph, for `--help` and the skill's Command Reference. | `Notes` |

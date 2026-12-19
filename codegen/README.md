@@ -18,8 +18,8 @@ Define route-specific group names, command names, and compatibility aliases in `
 
 Preserve aliases when a name changes without changing the operation. Do not reuse an alias for a different operation or request format. Keep legacy FDL import/export distinct from current typed flow documents. Duplicate route exclusions must identify a replacement; extraction fails if that replacement disappears.
 
-## Operation notes
+## API facts
 
-`operation_notes.py` holds API behaviour seen on live calls that a collection leaves out or gets wrong, keyed by collection, HTTP method, and route. Each note goes into the operation table, the command's `--help`, and the skill's Command Reference. A note's route must be in a collection; the tests and `make codegen` report one that is not.
+[`overlays/`](overlays/README.md) holds API behaviour that neither source describes or that one gets wrong, such as a route that takes the organization only in its body, a content type, or a note for `--help`. Each file is an OpenAPI Overlay for one spec, and each fact carries the evidence it was found on. `extract_api_spec.py` applies them to the specs before combining them with the collections; a route only Postman has gets an empty operation first, so facts can name it. A fact whose route is gone, or that has no evidence, stops codegen.
 
 After changes, run `make codegen`, `make check`, and `python3 -m unittest discover -s codegen -p 'test_*.py'`. Update the [command migration reference](../docs/command-migration.md), [command inventory](../docs/command-inventory.md), and affected documentation/skills when public commands change.

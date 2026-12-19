@@ -5662,7 +5662,8 @@ var CcPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operati
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
-	Body: &Body{Example: "[\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
+	Body:        &Body{Example: "[\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"update\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
+	ContentType: "application/json-patch+json",
 }
 
 // CcPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId is "Add one/more Identities to a person": PATCH /admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}.
@@ -5681,6 +5682,7 @@ var CcPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPerson
 		{Name: "temporaryId", Flag: "temporary-id", Type: "[]string"},
 		{Name: "customerId", Flag: "customer-id", Type: "[]string"},
 	}},
+	ContentType: "application/json-patch+json",
 }
 
 // CcGetAdminV1ApiWxccSubscriptionWorkspaceIdByWorkspaceId is "Get WXCC Subscription": GET /admin/v1/api/wxcc-subscription/workspace-id/{workspaceId}.
@@ -6733,7 +6735,8 @@ var ccPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId_2 = &Opera
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
-	Body: &Body{Example: "[\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
+	Body:        &Body{Example: "[\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
+	ContentType: "application/json-patch+json",
 }
 
 // ccPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId_2 is "Add one/more Identities to a person": PATCH /admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}.
@@ -6752,6 +6755,7 @@ var ccPatchAdminV1ApiPersonAddIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPerson
 		{Name: "temporaryId", Flag: "temporary-id", Type: "[]string"},
 		{Name: "customerId", Flag: "customer-id", Type: "[]string"},
 	}},
+	ContentType: "application/json-patch+json",
 }
 
 // CcPatchAdminV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId is "Remove one/more Identities from a person": PATCH /admin/v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}.
@@ -6764,7 +6768,8 @@ var CcPatchAdminV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPer
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
-	Body: &Body{Example: "[\n  \"<string>\",\n  \"<string>\"\n]"},
+	Body:        &Body{Example: "[\n  \"<string>\",\n  \"<string>\"\n]"},
+	ContentType: "application/json-patch+json",
 }
 
 // ccGetAdminV1ApiPersonWorkspaceIdByWorkspaceId_2 is "Get all or a specific Person Details": GET /admin/v1/api/person/workspace-id/{workspaceId}.

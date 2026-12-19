@@ -1,0 +1,25 @@
+{
+  "overlay": "1.0.0",
+  "info": {"title": "Webex Device API facts", "version": "1"},
+  "extends": "webex-device.json",
+  "actions": [
+    {
+      "target": "$.paths['/workspaces'].post",
+      "description": "Creating a workspace takes the organization only as orgId in the body.",
+      "update": {"x-webex-org-in-body": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.paths['/devices/{deviceId}'].patch",
+      "description": "Webex answers 415 to a JSON body.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #50"}
+    },
+    {
+      "target": "$.paths['/deviceConfigurations'].patch",
+      "description": "Webex answers \"Unsupported Content-Type header\" to a JSON body.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #50"}
+    }
+  ]
+}
