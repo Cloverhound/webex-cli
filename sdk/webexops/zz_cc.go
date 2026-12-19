@@ -643,6 +643,9 @@ var CcPostV1AgentburnoutSubscribe = &Operation{
 		{Name: "secret", Flag: "secret", Type: "string"},
 		{Name: "orgId", Flag: "org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destinationUrl", "eventTypes", "name"},
+	},
 }
 
 // CcPostV1AgentburnoutAction is "Record the realtime burnout events": POST /v1/agentburnout/action.
@@ -689,6 +692,9 @@ var CcPutOrganizationByOrgidAgentBurnoutById = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"agentInclusionType", "enabled"},
+	},
 }
 
 // CcGetOrganizationByOrgidV2AgentBurnout is "List Agent Burnout resource(s)": GET /organization/{orgid}/v2/agent-burnout.
@@ -726,6 +732,9 @@ var CcPostOrganizationByOrgidAutoCsatByAutoCsatIdQuestion = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"questionId", "questionnaireId"},
+	},
 }
 
 // CcPostOrganizationByOrgidAutoCsatByAutoCsatIdQuestionBulk is "Bulk save Auto CSAT mapped Question(s)": POST /organization/{orgid}/auto-csat/{autoCsatId}/question/bulk.
@@ -739,6 +748,9 @@ var CcPostOrganizationByOrgidAutoCsatByAutoCsatIdQuestionBulk = &Operation{
 		{Name: "autoCsatId", In: InPath, Flag: "auto-csat-id", Required: true, Usage: "Resource ID of the Auto CSAT resource"},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"questionId\": \"<string>\",\n        \"questionnaireId\": \"<string>\",\n        \"organizationId\": \"f7C43EB6-7919578d-Aca9B7dD3e2eE5c7\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"questionId\": \"<string>\",\n        \"questionnaireId\": \"<string>\",\n        \"organizationId\": \"23d6e73F-caeB-2FdFa51A-4e1beEAEe879\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/questionId", "items[]/item/questionnaireId"},
+	},
 }
 
 // CcGetOrganizationByOrgidAutoCsatByAutoCsatIdQuestionById is "Get specific Auto CSAT mapped Question by ID": GET /organization/{orgid}/auto-csat/{autoCsatId}/question/{id}.
@@ -802,6 +814,9 @@ var CcPutOrganizationByOrgidAutoCsatById = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"agentInclusionType", "enabled", "selectedGlobalVariableId", "surveyDataSource"},
+	},
 }
 
 // CcGetOrganizationByOrgidV2AutoCsat is "List Auto CSAT resource(s)": GET /organization/{orgid}/v2/auto-csat.
@@ -920,6 +935,9 @@ var CcPostOrganizationByOrgidBusinessHours = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"Cr24930eHx7\",\n  \"timezone\": \"<string>\",\n  \"workingHours\": [\n    {\n      \"days\": [\n        \"WED\",\n        \"MON\"\n      ],\n      \"name\": \"ameuEYlRbOY1zoKVVXc7nyq3qGfkQy3_m J9u0E\\rLsopOu-lzR\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    {\n      \"days\": [\n        \"SUN\",\n        \"FRI\"\n      ],\n      \"name\": \"1ZyD60\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    }\n  ],\n  \"organizationId\": \"3E1Fa44E-eb1AdAdf3A221fA2baed6EB5\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"holidaysId\": \"<string>\",\n  \"overridesId\": \"<string>\",\n  \"workingHoursCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "timezone", "workingHours", "workingHours[]/days", "workingHours[]/name"},
+	},
 }
 
 // CcPostOrganizationByOrgidBusinessHoursBulk is "Bulk save Business Hours resources": POST /organization/{orgid}/business-hours/bulk.
@@ -932,6 +950,9 @@ var CcPostOrganizationByOrgidBusinessHoursBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"uEItTYKFIn z9᠎5KEEmR69_6vPou OP\",\n        \"timezone\": \"<string>\",\n        \"workingHours\": [\n          {\n            \"days\": [\n              \"WED\",\n              \"SUN\"\n            ],\n            \"name\": \"_khN　Q9bh EmW3AwGmUS8_Nl\\rccf6CDSvKYSr9\\nw omu-jA\",\n            \"startTime\": \"<string>\",\n            \"endTime\": \"<string>\"\n          },\n          {\n            \"days\": [\n              \"MON\",\n              \"WED\"\n            ],\n            \"name\": \"-ov1gcQAULg6jWbjd 1yfrox\\f27ppdcXXE1Vdq3 HPTPrTQ\",\n            \"startTime\": \"<string>\",\n            \"endTime\": \"<string>\"\n          }\n        ],\n        \"organizationId\": \"4C41B5e4bb3fEa9f-9bF72dCcADCD8728\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"holidaysId\": \"<string>\",\n        \"overridesId\": \"<string>\",\n        \"workingHoursCount\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"-4Li4_bBM2c AhyPmRpgXk5d_l dD6xXL19t\\fW1HdgjQ\",\n        \"timezone\": \"<string>\",\n        \"workingHours\": [\n          {\n            \"days\": [\n              \"SAT\",\n              \"SUN\"\n            ],\n            \"name\": \"m7wTQQz n8EVRgsJALCYh8JBPxB\",\n            \"startTime\": \"<string>\",\n            \"endTime\": \"<string>\"\n          },\n          {\n            \"days\": [\n              \"THU\",\n              \"SAT\"\n            ],\n            \"name\": \"81K7WTAxOr3tUKAfPd-\",\n            \"startTime\": \"<string>\",\n            \"endTime\": \"<string>\"\n          }\n        ],\n        \"organizationId\": \"80FD6ebF05e9-9Ff7eEc4-9C6520C35163\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"holidaysId\": \"<string>\",\n        \"overridesId\": \"<string>\",\n        \"workingHoursCount\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/name", "items[]/item/timezone", "items[]/item/workingHours", "items[]/item/workingHours[]/days", "items[]/item/workingHours[]/name"},
+	},
 }
 
 // CcGetOrganizationByOrgidBusinessHoursBulkExport is "Bulk export Business Hours resource(s)": GET /organization/{orgid}/business-hours/bulk-export.
@@ -973,6 +994,9 @@ var CcPutOrganizationByOrgidBusinessHoursById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Business Hour."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"Cr24930eHx7\",\n  \"timezone\": \"<string>\",\n  \"workingHours\": [\n    {\n      \"days\": [\n        \"WED\",\n        \"MON\"\n      ],\n      \"name\": \"ameuEYlRbOY1zoKVVXc7nyq3qGfkQy3_m J9u0E\\rLsopOu-lzR\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    {\n      \"days\": [\n        \"SUN\",\n        \"FRI\"\n      ],\n      \"name\": \"1ZyD60\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    }\n  ],\n  \"organizationId\": \"3E1Fa44E-eb1AdAdf3A221fA2baed6EB5\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"holidaysId\": \"<string>\",\n  \"overridesId\": \"<string>\",\n  \"workingHoursCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "timezone", "workingHours", "workingHours[]/days", "workingHours[]/name"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidBusinessHoursById is "Delete specific Business Hours resource by ID": DELETE /organization/{orgid}/business-hours/{id}.
@@ -1034,6 +1058,9 @@ var CcPostOrganizationByOrgidHolidayList = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"holidays\": [\n    {\n      \"name\": \"3l-z1TXGw YViM 0v2sGNcaGlSo\\u000b4-Ov2HcE8o2vO1DDenkIer\\npd2-DoJSN\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\"\n    },\n    {\n      \"name\": \"atJ jObtKgkb7Wd5emoNkHGb\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\"\n    }\n  ],\n  \"name\": \"cMM0J_3 -l\",\n  \"organizationId\": \"5EEbfc6CAcA3-6522-F8c45a8d7fe7fC52\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"holidaysCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"holidays", "name", "holidays[]/name", "holidays[]/recurrence/interval"},
+	},
 }
 
 // CcPostOrganizationByOrgidHolidayListBulk is "Bulk save Holiday Lists": POST /organization/{orgid}/holiday-list/bulk.
@@ -1046,6 +1073,9 @@ var CcPostOrganizationByOrgidHolidayListBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"holidays\": [\n          {\n            \"name\": \"cms4mlt8g\",\n            \"startDate\": \"<string>\",\n            \"endDate\": \"<string>\"\n          },\n          {\n            \"name\": \"sPxB3cns3 9Yf 6Vl-4jb2IwV59POdXJRlA7MibKsWy_ 1KbHZI\",\n            \"startDate\": \"<string>\",\n            \"endDate\": \"<string>\"\n          }\n        ],\n        \"name\": \"7ym05l_ cCaoK HAg5mmgmdrc\\u000b-kSQ1BylxVlQrjzr\\f45TqIQPiDv\",\n        \"organizationId\": \"E39AAdDA48aA-ffbabd42e5093E2d204f\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"holidaysCount\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"holidays\": [\n          {\n            \"name\": \"dXnr\ufeffD1WrYxL_G60l R\ufeffA6X_\\tIgdZQsox4rKXn5gnE0pPcUE02E\",\n            \"startDate\": \"<string>\",\n            \"endDate\": \"<string>\"\n          },\n          {\n            \"name\": \"Z1QBOSVHqO\\rZnZ96HI\ufeffNfox2frak1m tliNywEIztZHoY6QpUyhyt yYVn3wO6ic_ AeEctu5A\",\n            \"startDate\": \"<string>\",\n            \"endDate\": \"<string>\"\n          }\n        ],\n        \"name\": \"QHg7dJbrW\\tcZEGpe_Xif8YeCbO9KRogUA- tOxy\",\n        \"organizationId\": \"F5f5bA188F110Ad3-0b8ed4FCbAFA9c28\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"holidaysCount\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/holidays", "items[]/item/name", "items[]/item/holidays[]/name", "items[]/item/holidays[]/recurrence/interval"},
+	},
 }
 
 // CcGetOrganizationByOrgidHolidayListBulkExport is "Bulk export Holiday List(s)": GET /organization/{orgid}/holiday-list/bulk-export.
@@ -1087,6 +1117,9 @@ var CcPutOrganizationByOrgidHolidayListById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Holiday List."},
 	},
 	Body: &Body{Example: "{\n  \"holidays\": [\n    {\n      \"name\": \"3l-z1TXGw YViM 0v2sGNcaGlSo\\u000b4-Ov2HcE8o2vO1DDenkIer\\npd2-DoJSN\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\"\n    },\n    {\n      \"name\": \"atJ jObtKgkb7Wd5emoNkHGb\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\"\n    }\n  ],\n  \"name\": \"cMM0J_3 -l\",\n  \"organizationId\": \"5EEbfc6CAcA3-6522-F8c45a8d7fe7fC52\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"holidaysCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"holidays", "name", "holidays[]/name", "holidays[]/recurrence/interval"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidHolidayListById is "Delete specific Holiday List by ID": DELETE /organization/{orgid}/holiday-list/{id}.
@@ -1148,6 +1181,13 @@ var CcPostOrganizationByOrgidOverrides = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"sxkm_0C01ap5 A\\rn78Jx5L0　80c9at jwBLB0 fXT_-O4vTG fioUyP4IWW0E0JZ\",\n  \"overrides\": [\n    {\n      \"name\": \"CwUeQ-MZJZI p3ds1\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    },\n    {\n      \"name\": \"znZDuCRJw9\\nwqJDTS-0VEE5\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"organizationId\": \"Ed8DBffbc134-A026DfCD-dcBe24FFe1eF\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"latestOverride\": {\n    \"name\": \"Dmz fZ\",\n    \"workingHours\": \"<boolean>\",\n    \"startDateTime\": \"<string>\",\n    \"endDateTime\": \"<string>\",\n    \"frequency\": \"DontRepeat\",\n    \"recurrence\": {\n      \"interval\": \"<integer>\",\n      \"occurrenceInTheMonth\": \"FOURTH\",\n      \"daysOfWeek\": [\n        \"MON\",\n        \"THU\",\n        \"SAT\",\n        \"SUN\",\n        \"MON\",\n        \"TUE\",\n        \"THU\"\n      ],\n      \"specificDayOfMonth\": \"<integer>\",\n      \"specificMonth\": \"JUL\",\n      \"endDate\": \"9544-14-72\"\n    }\n  },\n  \"overridesCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "overrides", "timezone", "overrides[]/name", "overrides[]/workingHours", "overrides[]/type", "overrides[]/recurrence/interval", "latestOverride/name", "latestOverride/workingHours", "latestOverride/type", "latestOverride/recurrence/interval"},
+		Fields: []FieldFacts{
+			{Path: "overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}},
+			{Path: "latestOverride/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidOverridesBulk is "Bulk save Overrides resource(s)": POST /organization/{orgid}/overrides/bulk.
@@ -1160,6 +1200,13 @@ var CcPostOrganizationByOrgidOverridesBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"Gb_x3i 9MFmxAG6ezR oFgyizqjA -w\\n0vdT9UvT Y AqJT\",\n        \"overrides\": [\n          {\n            \"name\": \"rQE 340gjK97pL eaS BjF9BGV70uoZY4ZBZU 2K8\\u000br64zEslWEAOdlo0\\nQr8E\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          },\n          {\n            \"name\": \"2aUQApwWUHitWqZ-Ip-XENUT3a yGctBM6DF\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          }\n        ],\n        \"timezone\": \"<string>\",\n        \"organizationId\": \"9C9FB5dcF815-E2D9E77f4Ec64F61c342\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"latestOverride\": {\n          \"name\": \"3AnaJTxlSA H2ALzaVLmUm4fcVB1DDe-P\",\n          \"workingHours\": \"<boolean>\",\n          \"startDateTime\": \"<string>\",\n          \"endDateTime\": \"<string>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"oBi\\rwuuEFXo34 K3 hxdAL3NaOlWouAUoXZ3 UWV1fI3ZUC\",\n        \"overrides\": [\n          {\n            \"name\": \"h1IHOp5LLa\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          },\n          {\n            \"name\": \"ZMNEjpwosuS1KADMkiFpSp\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          }\n        ],\n        \"timezone\": \"<string>\",\n        \"organizationId\": \"A5aAfbCd-3E6f-ADE6D6Dd7c304efe10b0\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"latestOverride\": {\n          \"name\": \"o1EM3uJAnIj_iG7nE\",\n          \"workingHours\": \"<boolean>\",\n          \"startDateTime\": \"<string>\",\n          \"endDateTime\": \"<string>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/name", "items[]/item/overrides", "items[]/item/timezone", "items[]/item/overrides[]/name", "items[]/item/overrides[]/workingHours", "items[]/item/overrides[]/type", "items[]/item/overrides[]/recurrence/interval", "items[]/item/latestOverride/name", "items[]/item/latestOverride/workingHours", "items[]/item/latestOverride/type", "items[]/item/latestOverride/recurrence/interval"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}},
+			{Path: "items[]/item/latestOverride/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidOverridesBulkExport is "Bulk export Overrides resource(s)": GET /organization/{orgid}/overrides/bulk-export.
@@ -1201,6 +1248,13 @@ var CcPutOrganizationByOrgidOverridesById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Overrides resource."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"sxkm_0C01ap5 A\\rn78Jx5L0　80c9at jwBLB0 fXT_-O4vTG fioUyP4IWW0E0JZ\",\n  \"overrides\": [\n    {\n      \"name\": \"CwUeQ-MZJZI p3ds1\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    },\n    {\n      \"name\": \"znZDuCRJw9\\nwqJDTS-0VEE5\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"organizationId\": \"Ed8DBffbc134-A026DfCD-dcBe24FFe1eF\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"latestOverride\": {\n    \"name\": \"Dmz fZ\",\n    \"workingHours\": \"<boolean>\",\n    \"startDateTime\": \"<string>\",\n    \"endDateTime\": \"<string>\",\n    \"frequency\": \"DontRepeat\",\n    \"recurrence\": {\n      \"interval\": \"<integer>\",\n      \"occurrenceInTheMonth\": \"FOURTH\",\n      \"daysOfWeek\": [\n        \"MON\",\n        \"THU\",\n        \"SAT\",\n        \"SUN\",\n        \"MON\",\n        \"TUE\",\n        \"THU\"\n      ],\n      \"specificDayOfMonth\": \"<integer>\",\n      \"specificMonth\": \"JUL\",\n      \"endDate\": \"9544-14-72\"\n    }\n  },\n  \"overridesCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "overrides", "timezone", "overrides[]/name", "overrides[]/workingHours", "overrides[]/type", "overrides[]/recurrence/interval", "latestOverride/name", "latestOverride/workingHours", "latestOverride/type", "latestOverride/recurrence/interval"},
+		Fields: []FieldFacts{
+			{Path: "overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}},
+			{Path: "latestOverride/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidOverridesById is "Delete specific Overrides resource by ID": DELETE /organization/{orgid}/overrides/{id}.
@@ -1267,6 +1321,13 @@ var CcPostOrganizationByOrgidV3AddressBook = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "siteId", Flag: "site-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "parentType"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidAddressBookBulkExport is "Bulk export Address Book(s)": GET /organization/{orgid}/address-book/bulk-export.
@@ -1300,6 +1361,13 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntry = &Operation{
 		{Name: "id", Flag: "id", Type: "string"},
 		{Name: "version", Flag: "version", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "number"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidAddressBookByAddressBookIdEntryBulk is "Bulk save Address Book Entry(s)": POST /organization/{orgid}/address-book/{addressBookId}/entry/bulk.
@@ -1313,6 +1381,13 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntryBulk = &Operation{
 		{Name: "addressBookId", In: InPath, Flag: "address-book-id", Required: true, Usage: "Resource ID of the Address Book"},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"Hg\",\n        \"number\": \"2676+-19()-\",\n        \"organizationId\": \"9e6c1bd5-0aca78faFf999Acf2c4c19FE\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"tXwz9dPS4\",\n        \"number\": \")38582879+\",\n        \"organizationId\": \"2efe975f9DE2Dcb8-Feb2-C1AfDF94Dd6e\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/name", "items[]/item/number"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidAddressBookByAddressBookIdEntryById is "Get specific Address Book Entry by ID": GET /organization/{orgid}/address-book/{addressBookId}/entry/{id}.
@@ -1346,6 +1421,13 @@ var CcPutOrganizationByOrgidAddressBookByAddressBookIdEntryById = &Operation{
 		{Name: "id", Flag: "id", Type: "string"},
 		{Name: "version", Flag: "version", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "number"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidAddressBookByAddressBookIdEntryById is "Delete specific Address Book Entry by ID": DELETE /organization/{orgid}/address-book/{addressBookId}/entry/{id}.
@@ -1394,6 +1476,13 @@ var CcPutOrganizationByOrgidV3AddressBookById = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "siteId", Flag: "site-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "parentType"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidV3AddressBookById is "Delete specific Address Book by ID": DELETE /organization/{orgid}/v3/address-book/{id}.
@@ -1453,6 +1542,13 @@ var CcPostOrganizationByOrgidAudioFile = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"audioFile\": \"<binary>\",\n  \"audioFileInfo\": {\n    \"contentType\": \"TEXT_HTML\",\n    \"name\": \"_se\",\n    \"organizationId\": \"544cBbA17AA1AA57-291ef5F76F790bf1\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"blobId\": \"<string>\",\n    \"url\": \"<url>\",\n    \"description\": \"<string>\",\n    \"systemDefault\": \"<boolean>\",\n    \"audioFile\": \"<binary>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"audioFile", "audioFileInfo", "audioFileInfo/contentType", "audioFileInfo/name"},
+		Fields: []FieldFacts{
+			{Path: "audioFileInfo/createdTime", ReadOnly: true},
+			{Path: "audioFileInfo/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidAudioFileById is "Get specific Audio File by ID": GET /organization/{orgid}/audio-file/{id}.
@@ -1481,6 +1577,13 @@ var CcPutOrganizationByOrgidAudioFileById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Audio File."},
 	},
 	Body: &Body{Example: "{\n  \"audioFile\": \"<binary>\",\n  \"audioFileInfo\": {\n    \"contentType\": \"TEXT_HTML\",\n    \"name\": \"_se\",\n    \"organizationId\": \"544cBbA17AA1AA57-291ef5F76F790bf1\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"blobId\": \"<string>\",\n    \"url\": \"<url>\",\n    \"description\": \"<string>\",\n    \"systemDefault\": \"<boolean>\",\n    \"audioFile\": \"<binary>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"audioFile", "audioFileInfo", "audioFileInfo/contentType", "audioFileInfo/name"},
+		Fields: []FieldFacts{
+			{Path: "audioFileInfo/createdTime", ReadOnly: true},
+			{Path: "audioFileInfo/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidAudioFileById is "Delete specific Audio File by ID": DELETE /organization/{orgid}/audio-file/{id}.
@@ -1587,6 +1690,13 @@ var CcPostOrganizationByOrgidAuxiliaryCode = &Operation{
 		{Name: "burnoutInclusion", Flag: "burnout-inclusion", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "defaultCode", "name", "workTypeCode", "workTypeId"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidAuxiliaryCodeBulk is "Bulk save Auxiliary Code(s)": POST /organization/{orgid}/auxiliary-code/bulk.
@@ -1599,6 +1709,13 @@ var CcPostOrganizationByOrgidAuxiliaryCodeBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"defaultCode\": \"<boolean>\",\n        \"name\": \"\\nBjQ \\fr)Fi\",\n        \"workTypeCode\": \"IDLE_CODE\",\n        \"workTypeId\": \"<string>\",\n        \"organizationId\": \"C53835044aB7-Da8EEe0a-dcf2b5AB6e23\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"isSystemCode\": \"<boolean>\",\n        \"burnoutInclusion\": \"INCLUDED\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"defaultCode\": \"<boolean>\",\n        \"name\": \"T\\t C\\n\",\n        \"workTypeCode\": \"IDLE_CODE\",\n        \"workTypeId\": \"<string>\",\n        \"organizationId\": \"3094FbAf2ee7Db0dd7a0-4b5b5AfE90cE\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"isSystemCode\": \"<boolean>\",\n        \"burnoutInclusion\": \"EXCLUDED\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/defaultCode", "items[]/item/name", "items[]/item/workTypeCode", "items[]/item/workTypeId"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPatchOrganizationByOrgidAuxiliaryCodeBulk is "Bulk partial update Auxiliary Code(s)": PATCH /organization/{orgid}/auxiliary-code/bulk.
@@ -1611,6 +1728,13 @@ var CcPatchOrganizationByOrgidAuxiliaryCodeBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"defaultCode\": \"<boolean>\",\n        \"name\": \"\\nBjQ \\fr)Fi\",\n        \"workTypeCode\": \"IDLE_CODE\",\n        \"workTypeId\": \"<string>\",\n        \"organizationId\": \"C53835044aB7-Da8EEe0a-dcf2b5AB6e23\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"isSystemCode\": \"<boolean>\",\n        \"burnoutInclusion\": \"INCLUDED\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"defaultCode\": \"<boolean>\",\n        \"name\": \"T\\t C\\n\",\n        \"workTypeCode\": \"IDLE_CODE\",\n        \"workTypeId\": \"<string>\",\n        \"organizationId\": \"3094FbAf2ee7Db0dd7a0-4b5b5AfE90cE\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"isSystemCode\": \"<boolean>\",\n        \"burnoutInclusion\": \"EXCLUDED\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/defaultCode", "items[]/item/name", "items[]/item/workTypeCode", "items[]/item/workTypeId"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidAuxiliaryCodeBulkExport is "Bulk export Auxiliary Code(s)": GET /organization/{orgid}/auxiliary-code/bulk-export.
@@ -1677,6 +1801,13 @@ var CcPutOrganizationByOrgidAuxiliaryCodeById = &Operation{
 		{Name: "burnoutInclusion", Flag: "burnout-inclusion", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "defaultCode", "name", "workTypeCode", "workTypeId"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidAuxiliaryCodeById is "Delete specific Auxiliary Code by ID": DELETE /organization/{orgid}/auxiliary-code/{id}.
@@ -1723,6 +1854,13 @@ var CcPostOrganizationByOrgidContactNumber = &Operation{
 		{Name: "id", Flag: "id", Type: "string"},
 		{Name: "version", Flag: "version", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"number"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidContactNumberAllNumbers is "List all contact numbers(property - number)": GET /organization/{orgid}/contact-number/all-numbers.
@@ -1747,6 +1885,13 @@ var CcPostOrganizationByOrgidContactNumberBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"number\": \"00303013\",\n        \"organizationId\": \"44da1424-eDb2-BC29-9aeE-BAC09eaeCbD3\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"number\": \"26221\",\n        \"organizationId\": \"4bf49d64dc7c71ed-45F936c3D1962dFB\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/number"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidContactNumberBulkExport is "Bulk export Contact Number(s)": GET /organization/{orgid}/contact-number/bulk-export.
@@ -1793,6 +1938,13 @@ var CcPutOrganizationByOrgidContactNumberById = &Operation{
 		{Name: "id", Flag: "id", Type: "string"},
 		{Name: "version", Flag: "version", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"number"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidContactNumberById is "Delete specific Contact Number by ID": DELETE /organization/{orgid}/contact-number/{id}.
@@ -1856,6 +2008,15 @@ var CcPostOrganizationByOrgidV2ContactServiceQueue = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"callDistributionGroups\": [\n    {\n      \"agentGroups\": [\n        {\n          \"teamId\": \"<string>\"\n        },\n        {\n          \"teamId\": \"<string>\"\n        }\n      ],\n      \"order\": \"<integer>\",\n      \"duration\": 0\n    },\n    {\n      \"agentGroups\": [\n        {\n          \"teamId\": \"<string>\"\n        },\n        {\n          \"teamId\": \"<string>\"\n        }\n      ],\n      \"order\": \"<integer>\",\n      \"duration\": 0\n    }\n  ],\n  \"channelType\": \"SOCIAL_CHANNEL\",\n  \"checkAgentAvailability\": \"<boolean>\",\n  \"maxActiveContacts\": \"<integer>\",\n  \"maxTimeInQueue\": \"<integer>\",\n  \"name\": \"  \",\n  \"queueRoutingType\": \"TEAM_BASED\",\n  \"queueType\": \"OUTBOUND\",\n  \"routingType\": \"LONGEST_AVAILABLE_AGENT\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"organizationId\": \"51d38AEBC77A03c755eA-a1616D2f4cA3\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"socialChannelType\": \"MESSAGEBIRD\",\n  \"defaultMusicInQueueMediaFileId\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"outdialCampaignEnabled\": \"<boolean>\",\n  \"monitoringPermitted\": \"<boolean>\",\n  \"parkingPermitted\": \"<boolean>\",\n  \"recordingPermitted\": \"<boolean>\",\n  \"recordingAllCallsPermitted\": \"<boolean>\",\n  \"pauseRecordingPermitted\": \"<boolean>\",\n  \"recordingPauseDuration\": \"<integer>\",\n  \"controlFlowScriptUrl\": \"<string>\",\n  \"ivrRequeueUrl\": \"<string>\",\n  \"overflowNumber\": \"\",\n  \"vendorId\": \" 0dJt\\u000bb\",\n  \"skillBasedRoutingType\": \"BEST_AVAILABLE_AGENT\",\n  \"queueSkillRequirements\": [\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"cf3b6b4c-e5fa-b4CA-0beD-E0D651CB0d3C\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\"\n    },\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"f2DE701A-e2FeeC2c-bD2bD0bfdfF59ec6\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\"\n    }\n  ],\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"ciUserId\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"ciUserId\": \"<string>\"\n    }\n  ],\n  \"xspVersion\": \"<string>\",\n  \"subscriptionId\": \"<string>\",\n  \"assistantSkill\": {\n    \"assistantSkillId\": \"<string>\"\n  },\n  \"systemDefault\": \"<boolean>\",\n  \"manuallyAssignable\": \"<boolean>\",\n  \"agentsLastUpdatedByUserName\": \"<string>\",\n  \"agentsLastUpdatedByUserEmailPrefix\": \"<string>\",\n  \"agentsLastUpdatedTime\": \"<long>\",\n  \"queueLevelSummariesInclusion\": \"<string>\",\n  \"queueLevelSentimentAnalysisInclusion\": \"<string>\",\n  \"queueLevelPredictedWaitTimeInclusion\": \"<string>\",\n  \"queueLevelAutoCsatInclusion\": \"<string>\",\n  \"queueLevelRealTimeTranscriptionsInclusion\": \"<string>\",\n  \"personalizedAIRouting\": {\n    \"aiRoutingMode\": \"NONE\",\n    \"aiRoutingKPIId\": \"<string>\"\n  },\n  \"pauseAndResume\": {\n    \"enabled\": \"<boolean>\",\n    \"pauseTimeout\": {\n      \"days\": \"<integer>\",\n      \"hours\": \"<integer>\",\n      \"minutes\": \"<integer>\"\n    }\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "callDistributionGroups", "channelType", "checkAgentAvailability", "maxActiveContacts", "maxTimeInQueue", "name", "queueRoutingType", "queueType", "routingType", "serviceLevelThreshold", "queueSkillRequirements[]/condition", "queueSkillRequirements[]/skillId", "queueSkillRequirements[]/skillValue", "agents[]/id"},
+		Fields: []FieldFacts{
+			{Path: "businessHoursName", ReadOnly: true},
+			{Path: "queueSkillRequirements", NotNull: true},
+			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
+			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidContactServiceQueueV2Bulk is "Bulk save Contact Service Queues": POST /organization/{orgid}/contact-service-queue/v2/bulk.
@@ -1880,6 +2041,14 @@ var CcPatchOrganizationByOrgidContactServiceQueueBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"callDistributionGroups\": [\n          {\n            \"agentGroups\": [\n              {\n                \"teamId\": \"<string>\"\n              },\n              {\n                \"teamId\": \"<string>\"\n              }\n            ],\n            \"order\": \"<integer>\",\n            \"duration\": 0\n          },\n          {\n            \"agentGroups\": [\n              {\n                \"teamId\": \"<string>\"\n              },\n              {\n                \"teamId\": \"<string>\"\n              }\n            ],\n            \"order\": \"<integer>\",\n            \"duration\": 0\n          }\n        ],\n        \"channelType\": \"EMAIL\",\n        \"checkAgentAvailability\": \"<boolean>\",\n        \"controlFlowScriptUrl\": \"<string>\",\n        \"defaultMusicInQueueMediaFileId\": \"<string>\",\n        \"ivrRequeueUrl\": \"<string>\",\n        \"maxActiveContacts\": \"<integer>\",\n        \"maxTimeInQueue\": \"<integer>\",\n        \"monitoringPermitted\": \"<boolean>\",\n        \"name\": \"R8\",\n        \"parkingPermitted\": \"<boolean>\",\n        \"pauseRecordingPermitted\": \"<boolean>\",\n        \"queueRoutingType\": \"AGENT_BASED\",\n        \"queueType\": \"INBOUND\",\n        \"recordingAllCallsPermitted\": \"<boolean>\",\n        \"recordingPermitted\": \"<boolean>\",\n        \"routingType\": \"CIRCULAR\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"organizationId\": \"Ee1Bbf2379BC93db-F282-bAc3d9ef454c\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"socialChannelType\": \"WHATSAPP\",\n        \"timezone\": \"<string>\",\n        \"outdialCampaignEnabled\": \"<boolean>\",\n        \"recordingPauseDuration\": \"<integer>\",\n        \"overflowNumber\": \"908\",\n        \"vendorId\": \"\",\n        \"skillBasedRoutingType\": \"BEST_AVAILABLE_AGENT\",\n        \"queueSkillRequirements\": [\n          {\n            \"condition\": \"<string>\",\n            \"skillId\": \"<string>\",\n            \"skillValue\": \"<string>\",\n            \"organizationId\": \"ba0ae5ddBeEc241abbB3-caeB5F7DE9D8\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"skillName\": \"<string>\",\n            \"skillType\": \"<string>\"\n          },\n          {\n            \"condition\": \"<string>\",\n            \"skillId\": \"<string>\",\n            \"skillValue\": \"<string>\",\n            \"organizationId\": \"A9EebE27D3Da7c9eDE9E-D64B6eaf8886\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"skillName\": \"<string>\",\n            \"skillType\": \"<string>\"\n          }\n        ],\n        \"agents\": [\n          {\n            \"id\": \"<string>\",\n            \"ciUserId\": \"<string>\"\n          },\n          {\n            \"id\": \"<string>\",\n            \"ciUserId\": \"<string>\"\n          }\n        ],\n        \"xspVersion\": \"<string>\",\n        \"subscriptionId\": \"<string>\",\n        \"assistantSkill\": {\n          \"assistantSkillId\": \"<string>\"\n        },\n        \"systemDefault\": \"<boolean>\",\n        \"manuallyAssignable\": \"<boolean>\",\n        \"agentsLastUpdatedByUserName\": \"<string>\",\n        \"agentsLastUpdatedByUserEmailPrefix\": \"<string>\",\n        \"agentsLastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"callDistributionGroups\": [\n          {\n            \"agentGroups\": [\n              {\n                \"teamId\": \"<string>\"\n              },\n              {\n                \"teamId\": \"<string>\"\n              }\n            ],\n            \"order\": \"<integer>\",\n            \"duration\": 0\n          },\n          {\n            \"agentGroups\": [\n              {\n                \"teamId\": \"<string>\"\n              },\n              {\n                \"teamId\": \"<string>\"\n              }\n            ],\n            \"order\": \"<integer>\",\n            \"duration\": 0\n          }\n        ],\n        \"channelType\": \"TELEPHONY\",\n        \"checkAgentAvailability\": \"<boolean>\",\n        \"controlFlowScriptUrl\": \"<string>\",\n        \"defaultMusicInQueueMediaFileId\": \"<string>\",\n        \"ivrRequeueUrl\": \"<string>\",\n        \"maxActiveContacts\": \"<integer>\",\n        \"maxTimeInQueue\": \"<integer>\",\n        \"monitoringPermitted\": \"<boolean>\",\n        \"name\": \"9\",\n        \"parkingPermitted\": \"<boolean>\",\n        \"pauseRecordingPermitted\": \"<boolean>\",\n        \"queueRoutingType\": \"TEAM_BASED\",\n        \"queueType\": \"OUTBOUND\",\n        \"recordingAllCallsPermitted\": \"<boolean>\",\n        \"recordingPermitted\": \"<boolean>\",\n        \"routingType\": \"LONGEST_AVAILABLE_AGENT\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"organizationId\": \"E9c40F5C1Db568DEBbcD20FeF266bBE3\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"socialChannelType\": \"GOOGLE_BUSINESS_MESSAGES\",\n        \"timezone\": \"<string>\",\n        \"outdialCampaignEnabled\": \"<boolean>\",\n        \"recordingPauseDuration\": \"<integer>\",\n        \"overflowNumber\": \"816\",\n        \"vendorId\": \" \\nTcuQ \",\n        \"skillBasedRoutingType\": \"BEST_AVAILABLE_AGENT\",\n        \"queueSkillRequirements\": [\n          {\n            \"condition\": \"<string>\",\n            \"skillId\": \"<string>\",\n            \"skillValue\": \"<string>\",\n            \"organizationId\": \"eDdCB71EF6a78A6d-B09226Ed3e24BdA4\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"skillName\": \"<string>\",\n            \"skillType\": \"<string>\"\n          },\n          {\n            \"condition\": \"<string>\",\n            \"skillId\": \"<string>\",\n            \"skillValue\": \"<string>\",\n            \"organizationId\": \"eACCB76833cc4B78-aD27-6fFbB76e1FcC\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"skillName\": \"<string>\",\n            \"skillType\": \"<string>\"\n          }\n        ],\n        \"agents\": [\n          {\n            \"id\": \"<string>\",\n            \"ciUserId\": \"<string>\"\n          },\n          {\n            \"id\": \"<string>\",\n            \"ciUserId\": \"<string>\"\n          }\n        ],\n        \"xspVersion\": \"<string>\",\n        \"subscriptionId\": \"<string>\",\n        \"assistantSkill\": {\n          \"assistantSkillId\": \"<string>\"\n        },\n        \"systemDefault\": \"<boolean>\",\n        \"manuallyAssignable\": \"<boolean>\",\n        \"agentsLastUpdatedByUserName\": \"<string>\",\n        \"agentsLastUpdatedByUserEmailPrefix\": \"<string>\",\n        \"agentsLastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/id", "items[]/item/queueSkillRequirements[]/condition", "items[]/item/queueSkillRequirements[]/skillId", "items[]/item/queueSkillRequirements[]/skillValue", "items[]/item/agents[]/id"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/businessHoursName", ReadOnly: true},
+			{Path: "items[]/item/assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
+			{Path: "items[]/item/personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidContactServiceQueueBulkExport is "Bulk export Contact Service Queue(s)": GET /organization/{orgid}/contact-service-queue/bulk-export.
@@ -1980,6 +2149,15 @@ var CcPutOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Contact Service Queue."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"callDistributionGroups\": [\n    {\n      \"agentGroups\": [\n        {\n          \"teamId\": \"<string>\"\n        },\n        {\n          \"teamId\": \"<string>\"\n        }\n      ],\n      \"order\": \"<integer>\",\n      \"duration\": 0\n    },\n    {\n      \"agentGroups\": [\n        {\n          \"teamId\": \"<string>\"\n        },\n        {\n          \"teamId\": \"<string>\"\n        }\n      ],\n      \"order\": \"<integer>\",\n      \"duration\": 0\n    }\n  ],\n  \"channelType\": \"SOCIAL_CHANNEL\",\n  \"checkAgentAvailability\": \"<boolean>\",\n  \"maxActiveContacts\": \"<integer>\",\n  \"maxTimeInQueue\": \"<integer>\",\n  \"name\": \"  \",\n  \"queueRoutingType\": \"TEAM_BASED\",\n  \"queueType\": \"OUTBOUND\",\n  \"routingType\": \"LONGEST_AVAILABLE_AGENT\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"organizationId\": \"51d38AEBC77A03c755eA-a1616D2f4cA3\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"socialChannelType\": \"MESSAGEBIRD\",\n  \"defaultMusicInQueueMediaFileId\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"outdialCampaignEnabled\": \"<boolean>\",\n  \"monitoringPermitted\": \"<boolean>\",\n  \"parkingPermitted\": \"<boolean>\",\n  \"recordingPermitted\": \"<boolean>\",\n  \"recordingAllCallsPermitted\": \"<boolean>\",\n  \"pauseRecordingPermitted\": \"<boolean>\",\n  \"recordingPauseDuration\": \"<integer>\",\n  \"controlFlowScriptUrl\": \"<string>\",\n  \"ivrRequeueUrl\": \"<string>\",\n  \"overflowNumber\": \"\",\n  \"vendorId\": \" 0dJt\\u000bb\",\n  \"skillBasedRoutingType\": \"BEST_AVAILABLE_AGENT\",\n  \"queueSkillRequirements\": [\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"cf3b6b4c-e5fa-b4CA-0beD-E0D651CB0d3C\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\"\n    },\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"f2DE701A-e2FeeC2c-bD2bD0bfdfF59ec6\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\"\n    }\n  ],\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"ciUserId\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"ciUserId\": \"<string>\"\n    }\n  ],\n  \"xspVersion\": \"<string>\",\n  \"subscriptionId\": \"<string>\",\n  \"assistantSkill\": {\n    \"assistantSkillId\": \"<string>\"\n  },\n  \"systemDefault\": \"<boolean>\",\n  \"manuallyAssignable\": \"<boolean>\",\n  \"agentsLastUpdatedByUserName\": \"<string>\",\n  \"agentsLastUpdatedByUserEmailPrefix\": \"<string>\",\n  \"agentsLastUpdatedTime\": \"<long>\",\n  \"queueLevelSummariesInclusion\": \"<string>\",\n  \"queueLevelSentimentAnalysisInclusion\": \"<string>\",\n  \"queueLevelPredictedWaitTimeInclusion\": \"<string>\",\n  \"queueLevelAutoCsatInclusion\": \"<string>\",\n  \"queueLevelRealTimeTranscriptionsInclusion\": \"<string>\",\n  \"personalizedAIRouting\": {\n    \"aiRoutingMode\": \"NONE\",\n    \"aiRoutingKPIId\": \"<string>\"\n  },\n  \"pauseAndResume\": {\n    \"enabled\": \"<boolean>\",\n    \"pauseTimeout\": {\n      \"days\": \"<integer>\",\n      \"hours\": \"<integer>\",\n      \"minutes\": \"<integer>\"\n    }\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "callDistributionGroups", "channelType", "checkAgentAvailability", "maxActiveContacts", "maxTimeInQueue", "name", "queueRoutingType", "queueType", "routingType", "serviceLevelThreshold", "queueSkillRequirements[]/condition", "queueSkillRequirements[]/skillId", "queueSkillRequirements[]/skillValue", "agents[]/id"},
+		Fields: []FieldFacts{
+			{Path: "businessHoursName", ReadOnly: true},
+			{Path: "queueSkillRequirements", NotNull: true},
+			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
+			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidContactServiceQueueById is "Delete specific Contact Service Queue by ID": DELETE /organization/{orgid}/contact-service-queue/{id}.
@@ -2203,6 +2381,9 @@ var CcPostOrganizationByOrgidDesktopLayout = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"defaultJsonModified", "editedBy", "global", "jsonFileContent", "jsonFileName", "name", "status", "validated"},
+	},
 }
 
 // CcPostOrganizationByOrgidDesktopLayoutBulk is "Bulk save Desktop Layout(s)": POST /organization/{orgid}/desktop-layout/bulk.
@@ -2215,6 +2396,9 @@ var CcPostOrganizationByOrgidDesktopLayoutBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"defaultJsonModified\": \"<boolean>\",\n        \"editedBy\": \"<string>\",\n        \"global\": \"<boolean>\",\n        \"jsonFileContent\": \"<string>\",\n        \"jsonFileName\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"<boolean>\",\n        \"validated\": \"<boolean>\",\n        \"organizationId\": \"4f872fA0Dd371BC5-8CCf45eC336Cdc04\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"validatedTime\": \"<long>\",\n        \"defaultJsonModifiedTime\": \"<long>\",\n        \"modifiedTime\": \"<long>\",\n        \"teamIds\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"defaultJsonModified\": \"<boolean>\",\n        \"editedBy\": \"<string>\",\n        \"global\": \"<boolean>\",\n        \"jsonFileContent\": \"<string>\",\n        \"jsonFileName\": \"<string>\",\n        \"name\": \"<string>\",\n        \"status\": \"<boolean>\",\n        \"validated\": \"<boolean>\",\n        \"organizationId\": \"315d301426b0ccAd-b7D8-CDCEFFBDaeed\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"validatedTime\": \"<long>\",\n        \"defaultJsonModifiedTime\": \"<long>\",\n        \"modifiedTime\": \"<long>\",\n        \"teamIds\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/defaultJsonModified", "items[]/item/editedBy", "items[]/item/global", "items[]/item/jsonFileContent", "items[]/item/jsonFileName", "items[]/item/name", "items[]/item/status", "items[]/item/validated"},
+	},
 }
 
 // CcGetOrganizationByOrgidDesktopLayoutBulkExport is "Bulk export Desktop Layout(s)": GET /organization/{orgid}/desktop-layout/bulk-export.
@@ -2288,6 +2472,9 @@ var CcPutOrganizationByOrgidDesktopLayoutById = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"defaultJsonModified", "editedBy", "global", "jsonFileContent", "jsonFileName", "name", "status", "validated"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidDesktopLayoutById is "Delete specific Desktop Layout by ID": DELETE /organization/{orgid}/desktop-layout/{id}.
@@ -2430,6 +2617,9 @@ var CcPostOrganizationByOrgidAgentProfileBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"accessBuddyTeam\": \"SPECIFIC\",\n        \"accessEntryPoint\": \"PROVISIONED_VALUE\",\n        \"accessIdleCode\": \"SPECIFIC\",\n        \"accessQueue\": \"PROVISIONED_VALUE\",\n        \"accessWrapUpCode\": \"NONE\",\n        \"active\": \"<boolean>\",\n        \"agentDNValidation\": \"ALL\",\n        \"name\": \"F\",\n        \"parentType\": \"ORGANIZATION\",\n        \"viewableStatistics\": {\n          \"accessQueueStats\": \"NONE\",\n          \"accessTeamStats\": \"SPECIFIC\",\n          \"organizationId\": \"dd34A813-Ae89-FDfc0D6eEF711f90DD95\",\n          \"id\": \"<string>\",\n          \"version\": \"<integer>\",\n          \"agentStats\": \"<boolean>\",\n          \"contactServiceQueues\": [\n            \"<string>\",\n            \"<string>\"\n          ],\n          \"loggedInTeamStats\": \"<boolean>\",\n          \"teams\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        },\n        \"organizationId\": \"DcC975B2a731-0f2a-0DcA-835E9777EDBc\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"siteId\": \"<string>\",\n        \"screenPopup\": \"<boolean>\",\n        \"lastAgentRouting\": \"<boolean>\",\n        \"autoWrapUp\": \"<boolean>\",\n        \"autoAnswer\": \"<boolean>\",\n        \"autoWrapAfterSeconds\": \"<integer>\",\n        \"agentAvailableAfterOutdial\": \"<boolean>\",\n        \"allowAutoWrapUpExtension\": \"<boolean>\",\n        \"wrapUpCodes\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"idleCodes\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"queues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"entryPoints\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"buddyTeams\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"consultToQueue\": \"<boolean>\",\n        \"outdialEnabled\": \"<boolean>\",\n        \"outdialEntryPointId\": \"<string>\",\n        \"outdialANIId\": \"<string>\",\n        \"addressBookId\": \"<string>\",\n        \"dialPlanEnabled\": \"<boolean>\",\n        \"dialPlans\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"agentDNValidationCriteria\": \"SPECIFIC\",\n        \"agentDNValidationCriterions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"loginVoiceOptions\": [\n          \"AGENT_DN\",\n          \"AGENT_DN\"\n        ],\n        \"thresholdRules\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"timeoutDesktopInactivityCustomEnabled\": \"<boolean>\",\n        \"showUserDetailsMS\": \"<boolean>\",\n        \"stateSynchronizationMS\": \"<boolean>\",\n        \"showUserDetailsWebex\": \"<boolean>\",\n        \"stateSynchronizationWebex\": \"<boolean>\",\n        \"timeoutDesktopInactivityMins\": \"<integer>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"accessBuddyTeam\": \"SPECIFIC\",\n        \"accessEntryPoint\": \"SPECIFIC\",\n        \"accessIdleCode\": \"SPECIFIC\",\n        \"accessQueue\": \"ALL\",\n        \"accessWrapUpCode\": \"PROVISIONED_VALUE\",\n        \"active\": \"<boolean>\",\n        \"agentDNValidation\": \"NONE\",\n        \"name\": \"_Uv 2CQl\",\n        \"parentType\": \"ORGANIZATION\",\n        \"viewableStatistics\": {\n          \"accessQueueStats\": \"PROVISIONED_VALUE\",\n          \"accessTeamStats\": \"SPECIFIC\",\n          \"organizationId\": \"DfAd6efd4e75-4dcfbfbC-c5eEEbD801f1\",\n          \"id\": \"<string>\",\n          \"version\": \"<integer>\",\n          \"agentStats\": \"<boolean>\",\n          \"contactServiceQueues\": [\n            \"<string>\",\n            \"<string>\"\n          ],\n          \"loggedInTeamStats\": \"<boolean>\",\n          \"teams\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        },\n        \"organizationId\": \"BB1Ece34-d0dcCbd8AFbf-d2EaEb36b0E3\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"siteId\": \"<string>\",\n        \"screenPopup\": \"<boolean>\",\n        \"lastAgentRouting\": \"<boolean>\",\n        \"autoWrapUp\": \"<boolean>\",\n        \"autoAnswer\": \"<boolean>\",\n        \"autoWrapAfterSeconds\": \"<integer>\",\n        \"agentAvailableAfterOutdial\": \"<boolean>\",\n        \"allowAutoWrapUpExtension\": \"<boolean>\",\n        \"wrapUpCodes\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"idleCodes\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"queues\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"entryPoints\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"buddyTeams\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"consultToQueue\": \"<boolean>\",\n        \"outdialEnabled\": \"<boolean>\",\n        \"outdialEntryPointId\": \"<string>\",\n        \"outdialANIId\": \"<string>\",\n        \"addressBookId\": \"<string>\",\n        \"dialPlanEnabled\": \"<boolean>\",\n        \"dialPlans\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"agentDNValidationCriteria\": \"NONE\",\n        \"agentDNValidationCriterions\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"loginVoiceOptions\": [\n          \"AGENT_DN\",\n          \"EXTENSION\"\n        ],\n        \"thresholdRules\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"timeoutDesktopInactivityCustomEnabled\": \"<boolean>\",\n        \"showUserDetailsMS\": \"<boolean>\",\n        \"stateSynchronizationMS\": \"<boolean>\",\n        \"showUserDetailsWebex\": \"<boolean>\",\n        \"stateSynchronizationWebex\": \"<boolean>\",\n        \"timeoutDesktopInactivityMins\": \"<integer>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/accessBuddyTeam", "items[]/item/accessEntryPoint", "items[]/item/accessIdleCode", "items[]/item/accessQueue", "items[]/item/accessWrapUpCode", "items[]/item/active", "items[]/item/agentDNValidation", "items[]/item/name", "items[]/item/parentType", "items[]/item/viewableStatistics", "items[]/item/viewableStatistics/accessQueueStats", "items[]/item/viewableStatistics/accessTeamStats"},
+	},
 }
 
 // CcGetOrganizationByOrgidAgentProfileBulkExport is "Bulk export Desktop Profile(s)": GET /organization/{orgid}/agent-profile/bulk-export.
@@ -2610,6 +2800,9 @@ var CcPostOrganizationByOrgidDialNumber = &Operation{
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 		{Name: "dialledNumberDigits", Flag: "dialled-number-digits", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"entryPointId", "entryPointName"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidDialNumber is "Delete all Dialed Number Mapping(s)": DELETE /organization/{orgid}/dial-number.
@@ -2633,6 +2826,9 @@ var CcPostOrganizationByOrgidDialNumberBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"dialledNumber\": \"15472.4-.16\",\n        \"entryPointId\": \"<string>\",\n        \"entryPointName\": \"<string>\",\n        \"organizationId\": \"AfCBF38edcbd-028c473F3bFb29B92cDD\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"routePointId\": \"<string>\",\n        \"defaultAni\": \"<boolean>\",\n        \"location\": \"<string>\",\n        \"regionId\": \"<string>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"dialledNumber\": \"3536923289097-910768\",\n        \"entryPointId\": \"<string>\",\n        \"entryPointName\": \"<string>\",\n        \"organizationId\": \"04CfA51fF92E-992C-c2EF-7747F20a57b2\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"routePointId\": \"<string>\",\n        \"defaultAni\": \"<boolean>\",\n        \"location\": \"<string>\",\n        \"regionId\": \"<string>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/entryPointId", "items[]/item/entryPointName"},
+	},
 }
 
 // CcGetOrganizationByOrgidDialNumberBulkExport is "Bulk export Dialed Number Mapping(s)": GET /organization/{orgid}/dial-number/bulk-export.
@@ -2701,6 +2897,9 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 		{Name: "dialledNumberDigits", Flag: "dialled-number-digits", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"entryPointId", "entryPointName"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidDialNumberById is "Delete specific Dialed Number Mapping by ID": DELETE /organization/{orgid}/dial-number/{id}.
@@ -2771,6 +2970,9 @@ var CcPostOrganizationByOrgidDialPlan = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "regularExpression"},
+	},
 }
 
 // CcPostOrganizationByOrgidDialPlanBulk is "Bulk save Dial Plans": POST /organization/{orgid}/dial-plan/bulk.
@@ -2783,6 +2985,9 @@ var CcPostOrganizationByOrgidDialPlanBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \" _ cwt5N\",\n        \"regularExpression\": \"<string>\",\n        \"organizationId\": \"b8d5CABd-91ADb2c2-39ECDa8Fc911DCDC\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"prefix\": \"<string>\",\n        \"strippedChars\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"A\",\n        \"regularExpression\": \"<string>\",\n        \"organizationId\": \"E3bCfe8edfF099e7f87Cc332e5d5b4ec\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"prefix\": \"<string>\",\n        \"strippedChars\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/regularExpression"},
+	},
 }
 
 // CcGetOrganizationByOrgidDialPlanBulkExport is "Bulk export Dial Plan(s)": GET /organization/{orgid}/dial-plan/bulk-export.
@@ -2837,6 +3042,9 @@ var CcPutOrganizationByOrgidDialPlanById = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "regularExpression"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidDialPlanById is "Delete specific Dial Plan by ID": DELETE /organization/{orgid}/dial-plan/{id}.
@@ -2902,6 +3110,12 @@ var CcPostOrganizationByOrgidEntryPoint = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"assetId\": \"<string>\",\n  \"channelType\": \"FAX\",\n  \"controlFlowScriptUrl\": \"<string>\",\n  \"entryPointType\": \"INBOUND\",\n  \"imiOrgType\": \"IMI\",\n  \"maximumActiveContacts\": \"<integer>\",\n  \"name\": \"M \",\n  \"overflowNumber\": \"443\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"socialChannelType\": \"GOOGLE_BUSINESS_MESSAGES\",\n  \"organizationId\": \"ACf3E0AF-c3EB-E00c1Cb2-9EFc9a7fCAB9\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"xspVersion\": \"<string>\",\n  \"subscriptionId\": \"<string>\",\n  \"routePointId\": \"<string>\",\n  \"flowId\": \"<string>\",\n  \"flowTagId\": \"<string>\",\n  \"musicOnHoldId\": \"<string>\",\n  \"outdialQueueId\": \"<string>\",\n  \"systemDefault\": \"<boolean>\",\n  \"callbackEnabled\": \"<boolean>\",\n  \"outdialTransferToQueueEnabled\": \"<boolean>\",\n  \"dnEpMappingCount\": \"<long>\",\n  \"flowOverrideSettings\": [\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"entityType\": \"<string>\",\n      \"entityId\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"entityType\": \"<string>\",\n      \"entityId\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "channelType", "entryPointType", "maximumActiveContacts", "name", "serviceLevelThreshold", "flowOverrideSettings[]/name", "flowOverrideSettings[]/type"},
+		RequiredWhen: []RequiredWhen{
+			{Field: "channelType", In: []string{"CHAT", "EMAIL", "SOCIAL_CHANNEL"}, Required: []string{"assetId", "imiOrgType"}},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidEntryPointBulk is "Bulk save Entry Point(s)": POST /organization/{orgid}/entry-point/bulk.
@@ -2914,6 +3128,9 @@ var CcPostOrganizationByOrgidEntryPointBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"assetId\": \"<string>\",\n        \"channelType\": \"TELEPHONY\",\n        \"controlFlowScriptUrl\": \"<string>\",\n        \"entryPointType\": \"INBOUND\",\n        \"imiOrgType\": \"MIXED_MODE\",\n        \"maximumActiveContacts\": \"<integer>\",\n        \"name\": \" Hq\",\n        \"overflowNumber\": \"28849\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"socialChannelType\": \"MESSAGEBIRD\",\n        \"organizationId\": \"be907feCBe870873-7aFE-001f6Bd69a7a\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"timezone\": \"<string>\",\n        \"xspVersion\": \"<string>\",\n        \"subscriptionId\": \"<string>\",\n        \"routePointId\": \"<string>\",\n        \"flowId\": \"<string>\",\n        \"flowTagId\": \"<string>\",\n        \"musicOnHoldId\": \"<string>\",\n        \"outdialQueueId\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"callbackEnabled\": \"<boolean>\",\n        \"outdialTransferToQueueEnabled\": \"<boolean>\",\n        \"dnEpMappingCount\": \"<long>\",\n        \"flowOverrideSettings\": [\n          {\n            \"name\": \"<string>\",\n            \"type\": \"<string>\",\n            \"entityType\": \"<string>\",\n            \"entityId\": \"<string>\",\n            \"value\": \"<string>\"\n          },\n          {\n            \"name\": \"<string>\",\n            \"type\": \"<string>\",\n            \"entityType\": \"<string>\",\n            \"entityId\": \"<string>\",\n            \"value\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"assetId\": \"<string>\",\n        \"channelType\": \"CHAT\",\n        \"controlFlowScriptUrl\": \"<string>\",\n        \"entryPointType\": \"OUTBOUND\",\n        \"imiOrgType\": \"MIXED_MODE\",\n        \"maximumActiveContacts\": \"<integer>\",\n        \"name\": \"2f\",\n        \"overflowNumber\": \"082\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"socialChannelType\": \"WHATSAPP\",\n        \"organizationId\": \"3EaE7fd7F9DedE50-bC4c-C6AdC2D9f80b\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"timezone\": \"<string>\",\n        \"xspVersion\": \"<string>\",\n        \"subscriptionId\": \"<string>\",\n        \"routePointId\": \"<string>\",\n        \"flowId\": \"<string>\",\n        \"flowTagId\": \"<string>\",\n        \"musicOnHoldId\": \"<string>\",\n        \"outdialQueueId\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"callbackEnabled\": \"<boolean>\",\n        \"outdialTransferToQueueEnabled\": \"<boolean>\",\n        \"dnEpMappingCount\": \"<long>\",\n        \"flowOverrideSettings\": [\n          {\n            \"name\": \"<string>\",\n            \"type\": \"<string>\",\n            \"entityType\": \"<string>\",\n            \"entityId\": \"<string>\",\n            \"value\": \"<string>\"\n          },\n          {\n            \"name\": \"<string>\",\n            \"type\": \"<string>\",\n            \"entityType\": \"<string>\",\n            \"entityId\": \"<string>\",\n            \"value\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/channelType", "items[]/item/entryPointType", "items[]/item/maximumActiveContacts", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/flowOverrideSettings[]/name", "items[]/item/flowOverrideSettings[]/type"},
+	},
 }
 
 // CcGetOrganizationByOrgidEntryPointBulkExport is "Bulk export Entry Point(s)": GET /organization/{orgid}/entry-point/bulk-export.
@@ -2969,6 +3186,9 @@ var CcPutOrganizationByOrgidEntryPointById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Entry Point."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"assetId\": \"<string>\",\n  \"channelType\": \"FAX\",\n  \"controlFlowScriptUrl\": \"<string>\",\n  \"entryPointType\": \"INBOUND\",\n  \"imiOrgType\": \"IMI\",\n  \"maximumActiveContacts\": \"<integer>\",\n  \"name\": \"M \",\n  \"overflowNumber\": \"443\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"socialChannelType\": \"GOOGLE_BUSINESS_MESSAGES\",\n  \"organizationId\": \"ACf3E0AF-c3EB-E00c1Cb2-9EFc9a7fCAB9\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"xspVersion\": \"<string>\",\n  \"subscriptionId\": \"<string>\",\n  \"routePointId\": \"<string>\",\n  \"flowId\": \"<string>\",\n  \"flowTagId\": \"<string>\",\n  \"musicOnHoldId\": \"<string>\",\n  \"outdialQueueId\": \"<string>\",\n  \"systemDefault\": \"<boolean>\",\n  \"callbackEnabled\": \"<boolean>\",\n  \"outdialTransferToQueueEnabled\": \"<boolean>\",\n  \"dnEpMappingCount\": \"<long>\",\n  \"flowOverrideSettings\": [\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"entityType\": \"<string>\",\n      \"entityId\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"entityType\": \"<string>\",\n      \"entityId\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "channelType", "entryPointType", "maximumActiveContacts", "name", "serviceLevelThreshold", "flowOverrideSettings[]/name", "flowOverrideSettings[]/type"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidEntryPointById is "Delete specific Entry Point by ID": DELETE /organization/{orgid}/entry-point/{id}.
@@ -3040,6 +3260,13 @@ var CcPostOrganizationByOrgidCadVariable = &Operation{
 		{Name: "desktopLabel", Flag: "desktop-label", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "agentEditable", "agentViewable", "defaultValue", "name", "reportable", "variableType"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidCadVariableBulk is "Bulk save Global Variable(s)": POST /organization/{orgid}/cad-variable/bulk.
@@ -3052,6 +3279,13 @@ var CcPostOrganizationByOrgidCadVariableBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"agentEditable\": \"<boolean>\",\n        \"agentViewable\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"name\": \"WqS\",\n        \"reportable\": \"<boolean>\",\n        \"variableType\": \"DateTime\",\n        \"organizationId\": \"8d8500C7-cf5B359ef31D-77aC6cfdD6e2\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"sensitive\": \"<boolean>\",\n        \"desktopLabel\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"agentEditable\": \"<boolean>\",\n        \"agentViewable\": \"<boolean>\",\n        \"defaultValue\": \"<string>\",\n        \"name\": \"aFjGYso\",\n        \"reportable\": \"<boolean>\",\n        \"variableType\": \"Integer\",\n        \"organizationId\": \"FfEaeD09FC27ec72-2fFD71d55DECDcC7\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"sensitive\": \"<boolean>\",\n        \"desktopLabel\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/agentEditable", "items[]/item/agentViewable", "items[]/item/defaultValue", "items[]/item/name", "items[]/item/reportable", "items[]/item/variableType"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidCadVariableBulkExport is "Bulk export Global Variable(s)": GET /organization/{orgid}/cad-variable/bulk-export.
@@ -3131,6 +3365,13 @@ var CcPutOrganizationByOrgidCadVariableById = &Operation{
 		{Name: "desktopLabel", Flag: "desktop-label", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "agentEditable", "agentViewable", "defaultValue", "name", "reportable", "variableType"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidCadVariableById is "Delete specific Global Variable by ID": DELETE /organization/{orgid}/cad-variable/{id}.
@@ -3206,6 +3447,9 @@ var CcPostOrganizationByOrgidMultimediaProfile = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"blendingMode\": \"<string>\",\n  \"blendingModeEnabled\": \"<boolean>\",\n  \"chat\": \"<integer>\",\n  \"email\": \"<integer>\",\n  \"name\": \" WnsH4\",\n  \"social\": \"<integer>\",\n  \"telephony\": \"<integer>\",\n  \"organizationId\": \"C7eA8c8E-9Af40Ceb-D616-CE8f2ac8FEF4\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"systemDefault\": \"<boolean>\",\n  \"manuallyAssignable\": {\n    \"chat\": \"<integer>\",\n    \"email\": \"<integer>\",\n    \"social\": \"<integer>\",\n    \"telephony\": \"<integer>\",\n    \"organizationId\": \"fb8AAB353bD8b4e41FBd5BEB7030fE28\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "blendingMode", "blendingModeEnabled", "chat", "email", "name", "social", "telephony", "manuallyAssignable", "manuallyAssignable/chat", "manuallyAssignable/email", "manuallyAssignable/social", "manuallyAssignable/telephony", "pauseAndResume/email", "pauseAndResume/social"},
+	},
 }
 
 // CcPostOrganizationByOrgidMultimediaProfileBulk is "Bulk save Multimedia Profile(s)": POST /organization/{orgid}/multimedia-profile/bulk.
@@ -3218,6 +3462,9 @@ var CcPostOrganizationByOrgidMultimediaProfileBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"blendingMode\": \"<string>\",\n        \"blendingModeEnabled\": \"<boolean>\",\n        \"chat\": \"<integer>\",\n        \"email\": \"<integer>\",\n        \"name\": \"Kauo\\u000b K6\ufeff\",\n        \"social\": \"<integer>\",\n        \"telephony\": \"<integer>\",\n        \"organizationId\": \"bBcb9D2c2193-8bbffA17-ad7Bab75B1Ee\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"manuallyAssignable\": {\n          \"chat\": \"<integer>\",\n          \"email\": \"<integer>\",\n          \"social\": \"<integer>\",\n          \"telephony\": \"<integer>\",\n          \"organizationId\": \"d8CfF916-5FADc8f1-afDB7cafeE55f265\",\n          \"id\": \"<string>\",\n          \"version\": \"<integer>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"blendingMode\": \"<string>\",\n        \"blendingModeEnabled\": \"<boolean>\",\n        \"chat\": \"<integer>\",\n        \"email\": \"<integer>\",\n        \"name\": \"F\",\n        \"social\": \"<integer>\",\n        \"telephony\": \"<integer>\",\n        \"organizationId\": \"89A429C904A6da9Fa3f87e2a1e2ADD8F\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"manuallyAssignable\": {\n          \"chat\": \"<integer>\",\n          \"email\": \"<integer>\",\n          \"social\": \"<integer>\",\n          \"telephony\": \"<integer>\",\n          \"organizationId\": \"4E2576Dd37A4-9F7ecbEB-5202FF9D7DFB\",\n          \"id\": \"<string>\",\n          \"version\": \"<integer>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/blendingMode", "items[]/item/blendingModeEnabled", "items[]/item/chat", "items[]/item/email", "items[]/item/name", "items[]/item/social", "items[]/item/telephony", "items[]/item/manuallyAssignable", "items[]/item/manuallyAssignable/chat", "items[]/item/manuallyAssignable/email", "items[]/item/manuallyAssignable/social", "items[]/item/manuallyAssignable/telephony", "items[]/item/pauseAndResume/email", "items[]/item/pauseAndResume/social"},
+	},
 }
 
 // CcGetOrganizationByOrgidMultimediaProfileBulkExport is "Bulk export Multimedia Profile(s)": GET /organization/{orgid}/multimedia-profile/bulk-export.
@@ -3271,6 +3518,9 @@ var CcPutOrganizationByOrgidMultimediaProfileById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Multimedia Profile."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"blendingMode\": \"<string>\",\n  \"blendingModeEnabled\": \"<boolean>\",\n  \"chat\": \"<integer>\",\n  \"email\": \"<integer>\",\n  \"name\": \" WnsH4\",\n  \"social\": \"<integer>\",\n  \"telephony\": \"<integer>\",\n  \"organizationId\": \"C7eA8c8E-9Af40Ceb-D616-CE8f2ac8FEF4\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"systemDefault\": \"<boolean>\",\n  \"manuallyAssignable\": {\n    \"chat\": \"<integer>\",\n    \"email\": \"<integer>\",\n    \"social\": \"<integer>\",\n    \"telephony\": \"<integer>\",\n    \"organizationId\": \"fb8AAB353bD8b4e41FBd5BEB7030fE28\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "blendingMode", "blendingModeEnabled", "chat", "email", "name", "social", "telephony", "manuallyAssignable", "manuallyAssignable/chat", "manuallyAssignable/email", "manuallyAssignable/social", "manuallyAssignable/telephony", "pauseAndResume/email", "pauseAndResume/social"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidMultimediaProfileById is "Delete specific Multimedia Profile by ID": DELETE /organization/{orgid}/multimedia-profile/{id}.
@@ -3330,6 +3580,9 @@ var CcPostOrganizationByOrgidOutdialAni = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"ug2o \",\n  \"organizationId\": \"bCf93ac8e26A-13B5-05e36386bA5ce9fa\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"outdialANIEntries\": [\n    {\n      \"name\": \"5 U   w\",\n      \"number\": \"<string>\",\n      \"organizationId\": \"1DD2A0df-0ff29bfb782fb5faBfa13f70\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\"\n    },\n    {\n      \"name\": \"\",\n      \"number\": \"<string>\",\n      \"organizationId\": \"3fd45e1e05E9dAEe022b-7A7bFAdD27aF\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "outdialANIEntries[]/name", "outdialANIEntries[]/number"},
+	},
 }
 
 // CcPostOrganizationByOrgidOutdialAniBulk is "Bulk save Outdial ANIs": POST /organization/{orgid}/outdial-ani/bulk.
@@ -3342,6 +3595,9 @@ var CcPostOrganizationByOrgidOutdialAniBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \" \ufeff. w7X3O\",\n        \"organizationId\": \"B439278B-3ae7e0fDD8Fb-faF40befBEDB\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"outdialANIEntries\": [\n          {\n            \"name\": \" \",\n            \"number\": \"<string>\",\n            \"organizationId\": \"d13E587d-f212723B9557DACFeB02303c\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          },\n          {\n            \"name\": \" \\tv\",\n            \"number\": \"<string>\",\n            \"organizationId\": \"15f4BB9B-0AA1-6Df4e33ceaae9Ca1673E\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \" 0S\",\n        \"organizationId\": \"aEE0657BEc0E-9CeB-fcB1c38Fc41FDFde\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"outdialANIEntries\": [\n          {\n            \"name\": \"V\",\n            \"number\": \"<string>\",\n            \"organizationId\": \"561075f2acf022F2-41AF3b274cCea2b5\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          },\n          {\n            \"name\": \" ijl\",\n            \"number\": \"<string>\",\n            \"organizationId\": \"caC3A5c63B8a-9c96-A2baf4aBF449eA1D\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/name", "items[]/item/outdialANIEntries[]/name", "items[]/item/outdialANIEntries[]/number"},
+	},
 }
 
 // CcGetOrganizationByOrgidOutdialAniBulkExport is "Bulk export Outdial ANI(s)": GET /organization/{orgid}/outdial-ani/bulk-export.
@@ -3401,6 +3657,9 @@ var CcPutOrganizationByOrgidOutdialAniById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Outdial ANI."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"ug2o \",\n  \"organizationId\": \"bCf93ac8e26A-13B5-05e36386bA5ce9fa\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"outdialANIEntries\": [\n    {\n      \"name\": \"5 U   w\",\n      \"number\": \"<string>\",\n      \"organizationId\": \"1DD2A0df-0ff29bfb782fb5faBfa13f70\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\"\n    },\n    {\n      \"name\": \"\",\n      \"number\": \"<string>\",\n      \"organizationId\": \"3fd45e1e05E9dAEe022b-7A7bFAdD27aF\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "outdialANIEntries[]/name", "outdialANIEntries[]/number"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidOutdialAniById is "Delete specific Outdial ANI by ID": DELETE /organization/{orgid}/outdial-ani/{id}.
@@ -3452,6 +3711,9 @@ var CcPostOrganizationByOrgidOutdialAniByOutDialAniIdEntry = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "number"},
+	},
 }
 
 // CcPostOrganizationByOrgidOutdialAniByOutDialAniIdEntryBulk is "Bulk save Outdial ANI Entries": POST /organization/{orgid}/outdial-ani/{outDialAniId}/entry/bulk.
@@ -3466,6 +3728,9 @@ var CcPostOrganizationByOrgidOutdialAniByOutDialAniIdEntryBulk = &Operation{
 		{Name: "outDialAniId", In: InPath, Flag: "out-dial-ani-id", Required: true, Usage: "Resource ID of the Outdial ANI"},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"᠎j\\tMI I5uE\",\n        \"number\": \"<string>\",\n        \"organizationId\": \"6B499F66D6a5-599E-cE8F-F288C0b1Eaf0\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"sCFhK\",\n        \"number\": \"<string>\",\n        \"organizationId\": \"0EEfef5F-371dd94C-aBe1-3bE78fC6FB17\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/name", "items[]/item/number"},
+	},
 }
 
 // CcGetOrganizationByOrgidOutdialAniByOutDialAniIdEntryById is "Get specific Outdial ANI Entry by ID": GET /organization/{orgid}/outdial-ani/{outDialAniId}/entry/{id}.
@@ -3502,6 +3767,9 @@ var CcPutOrganizationByOrgidOutdialAniByOutDialAniIdEntryById = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "number"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidOutdialAniByOutDialAniIdEntryById is "Delete specific Outdial ANI Entry by ID": DELETE /organization/{orgid}/outdial-ani/{outDialAniId}/entry/{id}.
@@ -3571,6 +3839,13 @@ var CcPostOrganizationByOrgidSite = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "multimediaProfileId", "name"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidSiteBulk is "Bulk save Site(s)": POST /organization/{orgid}/site/bulk.
@@ -3583,6 +3858,13 @@ var CcPostOrganizationByOrgidSiteBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"multimediaProfileId\": \"<string>\",\n        \"name\": \"v\",\n        \"organizationId\": \"c6ad25fbccf24C9ca6c8-ff8EFD3E73F3\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"multimediaProfileId\": \"<string>\",\n        \"name\": \" ab2\",\n        \"organizationId\": \"629579a45EDafA154C4F-44413a72Ae7e\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/multimediaProfileId", "items[]/item/name"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidSiteBulkExport is "Bulk export Site(s)": GET /organization/{orgid}/site/bulk-export.
@@ -3645,6 +3927,13 @@ var CcPutOrganizationByOrgidSiteById = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "multimediaProfileId", "name"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidSiteById is "Delete specific Site by ID": DELETE /organization/{orgid}/site/{id}.
@@ -3705,6 +3994,9 @@ var CcPostOrganizationByOrgidSkill = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \" stw3j6\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"skillType\": \"enum\",\n  \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"enumSkillValues\": [\n    {\n      \"name\": \"DQ-\",\n      \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    },\n    {\n      \"name\": \"᠎dGO O\",\n      \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    }\n  ],\n  \"dynamicSkill\": \"<boolean>\",\n  \"systemDefault\": \"<boolean>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "serviceLevelThreshold", "skillType", "enumSkillValues[]/name"},
+	},
 }
 
 // CcPostOrganizationByOrgidSkillBulk is "Bulk save Skills": POST /organization/{orgid}/skill/bulk.
@@ -3717,6 +4009,9 @@ var CcPostOrganizationByOrgidSkillBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"skillType\": \"Proficiency\",\n        \"organizationId\": \"eC7c3FDe-1aA2-80B8EEEAf5c7DaD9CECe\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"enumSkillValues\": [\n          {\n            \"name\": \"  e\",\n            \"organizationId\": \"FcF4B233EF6c4CB9bfC1-ce13cDaaAEB2\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          },\n          {\n            \"name\": \"\ufeffWX᠎Gje1 \",\n            \"organizationId\": \"15abcd4e7104b341-4eD7D18ffa78a0da\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"5wj 8\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"skillType\": \"enum\",\n        \"organizationId\": \"2872405c-4da35a5f9b4595d2a36dDbf6\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"enumSkillValues\": [\n          {\n            \"name\": \"\ufeffYU\",\n            \"organizationId\": \"97C85ABe-dB22b09A6A533C0FaD07F6e7\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          },\n          {\n            \"name\": \"p5\",\n            \"organizationId\": \"1Ab291E0791D0e1e4a76A4Dc25636757\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/skillType", "items[]/item/enumSkillValues[]/name"},
+	},
 }
 
 // CcGetOrganizationByOrgidSkillBulkExport is "Bulk export Skill(s)": GET /organization/{orgid}/skill/bulk-export.
@@ -3770,6 +4065,9 @@ var CcPutOrganizationByOrgidSkillById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Skill."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \" stw3j6\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"skillType\": \"enum\",\n  \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"enumSkillValues\": [\n    {\n      \"name\": \"DQ-\",\n      \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    },\n    {\n      \"name\": \"᠎dGO O\",\n      \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    }\n  ],\n  \"dynamicSkill\": \"<boolean>\",\n  \"systemDefault\": \"<boolean>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "serviceLevelThreshold", "skillType", "enumSkillValues[]/name"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidSkillById is "Delete specific Skill by ID": DELETE /organization/{orgid}/skill/{id}.
@@ -3861,6 +4159,9 @@ var CcPostOrganizationByOrgidSkillProfileBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"activeSkills\": [\n          {\n            \"booleanValue\": \"<boolean>\",\n            \"skillId\": \"<string>\",\n            \"organizationId\": \"daBFD5CD4AC9FbBcAD9Ac2fee2c5a6f9\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"textValue\": \"<string>\",\n            \"proficiencyValue\": \"<integer>\",\n            \"skillName\": \"<string>\"\n          },\n          {\n            \"booleanValue\": \"<boolean>\",\n            \"skillId\": \"<string>\",\n            \"organizationId\": \"8e6E90d9-93A5eAaC442B3FD37d46Bd0e\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"textValue\": \"<string>\",\n            \"proficiencyValue\": \"<integer>\",\n            \"skillName\": \"<string>\"\n          }\n        ],\n        \"name\": \"NPK bs5M\",\n        \"organizationId\": \"e0b47eC04dcfB58C2FAdFCa078F04E19\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"activeEnumSkills\": [\n          {\n            \"enumSkillValueId\": \"<string>\",\n            \"organizationId\": \"19a89abA7bf8-ffDFcaFCdDfEAcc2d189\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"enumSkillName\": \"<string>\",\n            \"enumSkillValue\": \"<string>\",\n            \"enumSkillId\": \"<string>\"\n          },\n          {\n            \"enumSkillValueId\": \"<string>\",\n            \"organizationId\": \"06A2DFAD-cA0C-D086967d0e3CBAFdce10\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"enumSkillName\": \"<string>\",\n            \"enumSkillValue\": \"<string>\",\n            \"enumSkillId\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"activeSkills\": [\n          {\n            \"booleanValue\": \"<boolean>\",\n            \"skillId\": \"<string>\",\n            \"organizationId\": \"1C412CDeD8AE-9cb0-8Bd6b9acCeC4bdc9\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"textValue\": \"<string>\",\n            \"proficiencyValue\": \"<integer>\",\n            \"skillName\": \"<string>\"\n          },\n          {\n            \"booleanValue\": \"<boolean>\",\n            \"skillId\": \"<string>\",\n            \"organizationId\": \"d408a0a8e80C-681C-da9E-33D6Be085e26\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"textValue\": \"<string>\",\n            \"proficiencyValue\": \"<integer>\",\n            \"skillName\": \"<string>\"\n          }\n        ],\n        \"name\": \"u \",\n        \"organizationId\": \"B7Fd49ee-Dd4cf18F8d702CBE5ADd5d11\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"activeEnumSkills\": [\n          {\n            \"enumSkillValueId\": \"<string>\",\n            \"organizationId\": \"418bbce3-CD14-66722ac39a77e37A22af\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"enumSkillName\": \"<string>\",\n            \"enumSkillValue\": \"<string>\",\n            \"enumSkillId\": \"<string>\"\n          },\n          {\n            \"enumSkillValueId\": \"<string>\",\n            \"organizationId\": \"0c76939D-d827fbBCD24F-45D3DdBc2D28\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"enumSkillName\": \"<string>\",\n            \"enumSkillValue\": \"<string>\",\n            \"enumSkillId\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/activeSkills", "items[]/item/name", "items[]/item/activeSkills[]/booleanValue", "items[]/item/activeSkills[]/skillId", "items[]/item/activeEnumSkills[]/enumSkillValueId"},
+	},
 }
 
 // CcGetOrganizationByOrgidSkillProfileBulkExport is "Bulk export Skill Profile(s)": GET /organization/{orgid}/skill-profile/bulk-export.
@@ -4005,6 +4306,9 @@ var CcPostOrganizationByOrgidTeamBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"dialedNumber\": \"<string>\",\n        \"name\": \"5\",\n        \"rankQueuesForTeam\": \"<boolean>\",\n        \"siteId\": \"<string>\",\n        \"teamStatus\": \"NOT_AVAILABLE\",\n        \"teamType\": \"CAPACITY\",\n        \"organizationId\": \"79B67B786ffd-48aC-Eea9DFBc10Da7c2c\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"capacity\": \"<integer>\",\n        \"desktopLayoutId\": \"<string>\",\n        \"skillProfileId\": \"<string>\",\n        \"multiMediaProfileId\": \"<string>\",\n        \"userIds\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"queueRankings\": [\n          {\n            \"queueId\": \"<string>\",\n            \"rank\": \"<integer>\",\n            \"organizationId\": \"E3ED6e28-CEFa-0bB4-14eBED62F53626AC\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          },\n          {\n            \"queueId\": \"<string>\",\n            \"rank\": \"<integer>\",\n            \"organizationId\": \"Fac729059fdff61D-0cEa-6A9EB38CD801\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"dialedNumber\": \"<string>\",\n        \"name\": \"a\\nI Qt\\rR p\",\n        \"rankQueuesForTeam\": \"<boolean>\",\n        \"siteId\": \"<string>\",\n        \"teamStatus\": \"IN_SERVICE\",\n        \"teamType\": \"AGENT\",\n        \"organizationId\": \"eE9bCeAB9Abd-C8C8-55f3-fDe8E1237aBe\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"capacity\": \"<integer>\",\n        \"desktopLayoutId\": \"<string>\",\n        \"skillProfileId\": \"<string>\",\n        \"multiMediaProfileId\": \"<string>\",\n        \"userIds\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"queueRankings\": [\n          {\n            \"queueId\": \"<string>\",\n            \"rank\": \"<integer>\",\n            \"organizationId\": \"e453c4b9fFf44Cfa-CEEc-Be4be91af2cf\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          },\n          {\n            \"queueId\": \"<string>\",\n            \"rank\": \"<integer>\",\n            \"organizationId\": \"De58ECC9D8ECEA051f7b-5e24bCAD59Df\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/rankQueuesForTeam", "items[]/item/siteId", "items[]/item/teamStatus", "items[]/item/teamType", "items[]/item/queueRankings[]/queueId", "items[]/item/queueRankings[]/rank"},
+	},
 }
 
 // CcGetOrganizationByOrgidTeamBulkExport is "Bulk export Team(s)": GET /organization/{orgid}/team/bulk-export.
@@ -4136,6 +4440,9 @@ var CcPostOrganizationByOrgidV3UserProfileBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \" \\f\",\n        \"permissionAccessLevel\": \"ALL\",\n        \"profileType\": \"ADMINISTRATOR_ONLY\",\n        \"resourceAccessLevel\": \"NONE\",\n        \"organizationId\": \"664724C1-cbFb7CfadEBe-E8E6d073Ffd5\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"permissions\": [\n          {\n            \"name\": \"<string>\",\n            \"id\": \"<string>\",\n            \"access\": \"VIEW\"\n          },\n          {\n            \"name\": \"<string>\",\n            \"id\": \"<string>\",\n            \"access\": \"EDIT\"\n          }\n        ],\n        \"editableFolderIds\": [\n          \"<integer>\",\n          \"<integer>\"\n        ],\n        \"viewableFolderIds\": [\n          \"<integer>\",\n          \"<integer>\"\n        ],\n        \"nonViewableFolderIds\": [\n          \"<integer>\",\n          \"<integer>\"\n        ],\n        \"systemDefault\": \"<boolean>\",\n        \"defaultResourceCollectionId\": \"<string>\",\n        \"resourceCollections\": [\n          {\n            \"name\": \"VZ vj \",\n            \"organizationId\": \"CE9adD0EDAFdDf4b6bA9-6Fa90da3aACF\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"resources\": [\n              {\n                \"accessLevel\": \"SPECIFIC\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              },\n              {\n                \"accessLevel\": \"ALL\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              }\n            ],\n            \"resourceCount\": \"<long>\"\n          },\n          {\n            \"name\": \"Efl\",\n            \"organizationId\": \"2F0A5FC6-e24b-Ba06-C6bDba424577c2F6\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"resources\": [\n              {\n                \"accessLevel\": \"ALL\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              },\n              {\n                \"accessLevel\": \"PROVISIONED_VALUE\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              }\n            ],\n            \"resourceCount\": \"<long>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \" \\n\\r\",\n        \"permissionAccessLevel\": \"PROVISIONED_VALUE\",\n        \"profileType\": \"ADMINISTRATOR\",\n        \"resourceAccessLevel\": \"ALL\",\n        \"organizationId\": \"cba44B35Be39-566f-3Ab75abb4dDd6C09\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"permissions\": [\n          {\n            \"name\": \"<string>\",\n            \"id\": \"<string>\",\n            \"access\": \"ENABLED\"\n          },\n          {\n            \"name\": \"<string>\",\n            \"id\": \"<string>\",\n            \"access\": \"NONE\"\n          }\n        ],\n        \"editableFolderIds\": [\n          \"<integer>\",\n          \"<integer>\"\n        ],\n        \"viewableFolderIds\": [\n          \"<integer>\",\n          \"<integer>\"\n        ],\n        \"nonViewableFolderIds\": [\n          \"<integer>\",\n          \"<integer>\"\n        ],\n        \"systemDefault\": \"<boolean>\",\n        \"defaultResourceCollectionId\": \"<string>\",\n        \"resourceCollections\": [\n          {\n            \"name\": \"YP 9q ji\ufeffnJ\",\n            \"organizationId\": \"b8d028f6881d-9005-Be3d-Bf7bff7A88fC\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"resources\": [\n              {\n                \"accessLevel\": \"SPECIFIC\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              },\n              {\n                \"accessLevel\": \"NONE\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              }\n            ],\n            \"resourceCount\": \"<long>\"\n          },\n          {\n            \"name\": \" eI\",\n            \"organizationId\": \"566D64a5-5B5567dC-5Cac96DDfAbfB03B\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"resources\": [\n              {\n                \"accessLevel\": \"SPECIFIC\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              },\n              {\n                \"accessLevel\": \"PROVISIONED_VALUE\",\n                \"name\": \"<string>\",\n                \"ids\": [\n                  \"<string>\",\n                  \"<string>\"\n                ]\n              }\n            ],\n            \"resourceCount\": \"<long>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/permissionAccessLevel", "items[]/item/profileType", "items[]/item/resourceAccessLevel", "items[]/item/permissions[]/name", "items[]/item/resourceCollections[]/name", "items[]/item/resourceCollections[]/resources[]/accessLevel", "items[]/item/resourceCollections[]/resources[]/name"},
+	},
 }
 
 // CcGetOrganizationByOrgidV3UserProfileBulkExport is "Bulk export User Profiles": GET /organization/{orgid}/v3/user-profile/bulk-export.
@@ -4190,6 +4497,9 @@ var CcPutOrganizationByOrgidV3UserProfileById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the User Profile."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \"H\",\n  \"permissionAccessLevel\": \"SPECIFIC\",\n  \"profileType\": \"STANDARD_AGENT\",\n  \"resourceAccessLevel\": \"NONE\",\n  \"organizationId\": \"ACDDD24A-aF45-08D4C8320bcFc1da7efA\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"permissions\": [\n    {\n      \"name\": \"<string>\",\n      \"id\": \"<string>\",\n      \"access\": \"EDIT\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"id\": \"<string>\",\n      \"access\": \"VIEW\"\n    }\n  ],\n  \"editableFolderIds\": [\n    \"<integer>\",\n    \"<integer>\"\n  ],\n  \"viewableFolderIds\": [\n    \"<integer>\",\n    \"<integer>\"\n  ],\n  \"nonViewableFolderIds\": [\n    \"<integer>\",\n    \"<integer>\"\n  ],\n  \"systemDefault\": \"<boolean>\",\n  \"defaultResourceCollectionId\": \"<string>\",\n  \"resourceCollections\": [\n    {\n      \"name\": \"7_\\t -F᠎  \",\n      \"organizationId\": \"d36b0Af6-5fF82588-466DAD346eBa9178\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"resources\": [\n        {\n          \"accessLevel\": \"PROVISIONED_VALUE\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        },\n        {\n          \"accessLevel\": \"SPECIFIC\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        }\n      ],\n      \"resourceCount\": \"<long>\"\n    },\n    {\n      \"name\": \" ZfQ cs\",\n      \"organizationId\": \"F227652D-d0AEcA923FFb-57c94aCa7E92\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"resources\": [\n        {\n          \"accessLevel\": \"PROVISIONED_VALUE\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        },\n        {\n          \"accessLevel\": \"PROVISIONED_VALUE\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        }\n      ],\n      \"resourceCount\": \"<long>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "permissionAccessLevel", "profileType", "resourceAccessLevel", "permissions[]/name", "resourceCollections[]/name", "resourceCollections[]/resources[]/accessLevel", "resourceCollections[]/resources[]/name"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidV3UserProfileById is "Delete specific User Profile by ID": DELETE /organization/{orgid}/v3/user-profile/{id}.
@@ -4231,6 +4541,9 @@ var CcPostOrganizationByOrgidV3UserProfile = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \"H\",\n  \"permissionAccessLevel\": \"SPECIFIC\",\n  \"profileType\": \"STANDARD_AGENT\",\n  \"resourceAccessLevel\": \"NONE\",\n  \"organizationId\": \"ACDDD24A-aF45-08D4C8320bcFc1da7efA\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"permissions\": [\n    {\n      \"name\": \"<string>\",\n      \"id\": \"<string>\",\n      \"access\": \"EDIT\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"id\": \"<string>\",\n      \"access\": \"VIEW\"\n    }\n  ],\n  \"editableFolderIds\": [\n    \"<integer>\",\n    \"<integer>\"\n  ],\n  \"viewableFolderIds\": [\n    \"<integer>\",\n    \"<integer>\"\n  ],\n  \"nonViewableFolderIds\": [\n    \"<integer>\",\n    \"<integer>\"\n  ],\n  \"systemDefault\": \"<boolean>\",\n  \"defaultResourceCollectionId\": \"<string>\",\n  \"resourceCollections\": [\n    {\n      \"name\": \"7_\\t -F᠎  \",\n      \"organizationId\": \"d36b0Af6-5fF82588-466DAD346eBa9178\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"resources\": [\n        {\n          \"accessLevel\": \"PROVISIONED_VALUE\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        },\n        {\n          \"accessLevel\": \"SPECIFIC\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        }\n      ],\n      \"resourceCount\": \"<long>\"\n    },\n    {\n      \"name\": \" ZfQ cs\",\n      \"organizationId\": \"F227652D-d0AEcA923FFb-57c94aCa7E92\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"resources\": [\n        {\n          \"accessLevel\": \"PROVISIONED_VALUE\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        },\n        {\n          \"accessLevel\": \"PROVISIONED_VALUE\",\n          \"name\": \"<string>\",\n          \"ids\": [\n            \"<string>\",\n            \"<string>\"\n          ]\n        }\n      ],\n      \"resourceCount\": \"<long>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "permissionAccessLevel", "profileType", "resourceAccessLevel", "permissions[]/name", "resourceCollections[]/name", "resourceCollections[]/resources[]/accessLevel", "resourceCollections[]/resources[]/name"},
+	},
 }
 
 // CcGetOrganizationByOrgidV3UserProfileByIdAcl is "Get specific User Profile ACL by ID": GET /organization/{orgid}/v3/user-profile/{id}/acl.
@@ -4281,6 +4594,9 @@ var CcPatchOrganizationByOrgidUserBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"agentProfileId\": \"<string>\",\n        \"ciUserId\": \"<string>\",\n        \"contactCenterEnabled\": \"<boolean>\",\n        \"email\": \"<string>\",\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"siteId\": \"<string>\",\n        \"userProfileId\": \"<string>\",\n        \"organizationId\": \"bd9f06582e47CdACa1df7bEAEb3d624e\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"workPhone\": \"<string>\",\n        \"mobile\": \"<string>\",\n        \"broadCloudUserId\": \"<string>\",\n        \"timezone\": \"<string>\",\n        \"xspVersion\": \"<string>\",\n        \"subscriptionId\": \"<string>\",\n        \"teamIds\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"skillProfileId\": \"<string>\",\n        \"multimediaProfileId\": \"<string>\",\n        \"deafultDialledNumber\": \"<string>\",\n        \"externalIdentifier\": \"<string>\",\n        \"imiUserCreated\": \"<boolean>\",\n        \"preferredSupervisorTeamId\": \"<string>\",\n        \"userLevelBurnoutInclusion\": \"INCLUDED\",\n        \"userLevelAutoCSATInclusion\": \"INCLUDED\",\n        \"userLevelWellnessBreakReminders\": \"DISABLED\",\n        \"userLevelSummariesInclusion\": \"INCLUDED\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"agentProfileId\": \"<string>\",\n        \"ciUserId\": \"<string>\",\n        \"contactCenterEnabled\": \"<boolean>\",\n        \"email\": \"<string>\",\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"siteId\": \"<string>\",\n        \"userProfileId\": \"<string>\",\n        \"organizationId\": \"b2Ce18Ff-cDd6ebAdb5FDB33E49fff3b3\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"workPhone\": \"<string>\",\n        \"mobile\": \"<string>\",\n        \"broadCloudUserId\": \"<string>\",\n        \"timezone\": \"<string>\",\n        \"xspVersion\": \"<string>\",\n        \"subscriptionId\": \"<string>\",\n        \"teamIds\": [\n          \"<string>\",\n          \"<string>\"\n        ],\n        \"skillProfileId\": \"<string>\",\n        \"multimediaProfileId\": \"<string>\",\n        \"deafultDialledNumber\": \"<string>\",\n        \"externalIdentifier\": \"<string>\",\n        \"imiUserCreated\": \"<boolean>\",\n        \"preferredSupervisorTeamId\": \"<string>\",\n        \"userLevelBurnoutInclusion\": \"INCLUDED\",\n        \"userLevelAutoCSATInclusion\": \"INCLUDED\",\n        \"userLevelWellnessBreakReminders\": \"DISABLED\",\n        \"userLevelSummariesInclusion\": \"INCLUDED\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/ciUserId", "items[]/item/contactCenterEnabled", "items[]/item/email", "items[]/item/firstName", "items[]/item/lastName", "items[]/item/userProfileId", "items[]/item/dynamicSkills[]/skillId"},
+	},
 }
 
 // CcGetOrganizationByOrgidUserBulkExport is "Bulk export User(s)": GET /organization/{orgid}/user/bulk-export.
@@ -4325,6 +4641,9 @@ var CcPostOrganizationByOrgidUserFetchBySkillRequirements = &Operation{
 		{Name: "pageSize", In: InQuery, Flag: "page-size", Usage: "Defines the number of items to be displayed on a page. If the number specified is more than allowed max page size, the API will automatically adjust the page size to the max page size."},
 	},
 	Body: &Body{Example: "{\n  \"skillRequirements\": [\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"da74a0c2BCce-acE3-A8cfD8a8DCC54FCE\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\",\n      \"weight\": \"<integer>\",\n      \"dynamicSkill\": \"<boolean>\",\n      \"createdTime\": \"<long>\",\n      \"lastUpdatedTime\": \"<long>\"\n    },\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"E1ED851Ffe77-1dDAf15501E1ff7aC25C\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\",\n      \"weight\": \"<integer>\",\n      \"dynamicSkill\": \"<boolean>\",\n      \"createdTime\": \"<long>\",\n      \"lastUpdatedTime\": \"<long>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"skillRequirements[]/condition", "skillRequirements[]/skillId", "skillRequirements[]/skillValue"},
+	},
 }
 
 // CcPostOrganizationByOrgidUserFetchUserDetailsByIds is "List Users with details": POST /organization/{orgid}/user/fetch-user-details-by-ids.
@@ -4404,6 +4723,9 @@ var CcPutOrganizationByOrgidUserById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the User."},
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"ciUserId\": \"<string>\",\n  \"contactCenterEnabled\": \"<boolean>\",\n  \"email\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"userProfileId\": \"<string>\",\n  \"organizationId\": \"4A79a48bFCdD010e-a7b4c333f4e0f3f6\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"workPhone\": \"<string>\",\n  \"mobile\": \"<string>\",\n  \"broadCloudUserId\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"xspVersion\": \"<string>\",\n  \"subscriptionId\": \"<string>\",\n  \"siteId\": \"<string>\",\n  \"teamIds\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"skillProfileId\": \"<string>\",\n  \"agentProfileId\": \"<string>\",\n  \"multimediaProfileId\": \"<string>\",\n  \"deafultDialledNumber\": \"<string>\",\n  \"externalIdentifier\": \"<string>\",\n  \"imiUserCreated\": \"<boolean>\",\n  \"preferredSupervisorTeamId\": \"<string>\",\n  \"userLevelBurnoutInclusion\": \"INCLUDED\",\n  \"userLevelAutoCSATInclusion\": \"INCLUDED\",\n  \"userLevelWellnessBreakReminders\": \"ENABLED\",\n  \"userLevelSummariesInclusion\": \"INCLUDED\",\n  \"supervisorCapabilitiesEnabled\": \"<boolean>\",\n  \"agentCapabilitiesEnabled\": \"<boolean>\",\n  \"dynamicSkills\": [\n    {\n      \"skillId\": \"<string>\",\n      \"organizationId\": \"0b943fb6FbE17FA1ebabaEC0F0d1BB3B\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"textValue\": \"<string>\",\n      \"booleanValue\": \"<boolean>\",\n      \"proficiencyValue\": \"<integer>\",\n      \"enumSkillValues\": \"<string>\",\n      \"skillName\": \"<string>\",\n      \"createdTime\": \"<long>\",\n      \"lastUpdatedTime\": \"<long>\"\n    },\n    {\n      \"skillId\": \"<string>\",\n      \"organizationId\": \"888B755Bfb70CF6A-44ED3e2742DF68bf\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"textValue\": \"<string>\",\n      \"booleanValue\": \"<boolean>\",\n      \"proficiencyValue\": \"<integer>\",\n      \"enumSkillValues\": \"<string>\",\n      \"skillName\": \"<string>\",\n      \"createdTime\": \"<long>\",\n      \"lastUpdatedTime\": \"<long>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "ciUserId", "contactCenterEnabled", "email", "firstName", "lastName", "userProfileId", "dynamicSkills[]/skillId"},
+	},
 }
 
 // CcPatchOrganizationByOrgidUserById is "Partially update User by ID": PATCH /organization/{orgid}/user/{id}.
@@ -4516,6 +4838,13 @@ var CcPostOrganizationByOrgidWorkType = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "workTypeCode"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidWorkTypeBulk is "Bulk save Work Type(s)": POST /organization/{orgid}/work-type/bulk.
@@ -4528,6 +4857,13 @@ var CcPostOrganizationByOrgidWorkTypeBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"rOU\",\n        \"workTypeCode\": \"<string>\",\n        \"organizationId\": \"a3f34091-ABb1bC17B3B621963AA8F956\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"9iYf\",\n        \"workTypeCode\": \"<string>\",\n        \"organizationId\": \"B8a6dc3d-c2A1b1D873FcE7c3bc15fBB0\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/workTypeCode"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/createdTime", ReadOnly: true},
+			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidWorkTypeBulkExport is "Bulk export Work Type(s)": GET /organization/{orgid}/work-type/bulk-export.
@@ -4590,6 +4926,13 @@ var CcPutOrganizationByOrgidWorkTypeById = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "systemDefault", Flag: "system-default", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"active", "name", "workTypeCode"},
+		Fields: []FieldFacts{
+			{Path: "createdTime", ReadOnly: true},
+			{Path: "lastUpdatedTime", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidWorkTypeById is "Delete specific Work Type by ID": DELETE /organization/{orgid}/work-type/{id}.
@@ -4829,6 +5172,9 @@ var CcPostV1Subscriptions = &Operation{
 		{Name: "secret", Flag: "secret", Type: "string"},
 		{Name: "orgId", Flag: "org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destinationUrl", "eventTypes", "name"},
+	},
 }
 
 // CcPostV2Subscriptions is "Register Subscription": POST /v2/subscriptions.
@@ -4849,6 +5195,9 @@ var CcPostV2Subscriptions = &Operation{
 		{Name: "secret", Flag: "secret", Type: "string"},
 		{Name: "orgId", Flag: "org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destinationUrl", "eventTypes", "name", "resourceVersion"},
+	},
 }
 
 // CcGetV1SubscriptionsById is "Get Subscription": GET /v1/subscriptions/{id}.
@@ -4942,6 +5291,9 @@ var CcPatchV2SubscriptionsById = &Operation{
 		{Name: "secret", Flag: "secret", Type: "string"},
 		{Name: "orgId", Flag: "org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"resourceVersion"},
+	},
 }
 
 // CcGetV1EventTypes is "List Event Types": GET /v1/event-types.
@@ -4984,6 +5336,9 @@ var CcPostV2AgentsLogin = &Operation{
 		{Name: "deviceType", Flag: "device-type", Type: "string"},
 		{Name: "deviceId", Flag: "device-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"dialNumber", "roles"},
+	},
 }
 
 // CcPutV2AgentsLogout is "Logout": PUT /v2/agents/logout.
@@ -4996,6 +5351,9 @@ var CcPutV2AgentsLogout = &Operation{
 		{Name: "logoutReason", Flag: "logout-reason", Type: "string"},
 		{Name: "agentId", Flag: "agent-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"logoutReason"},
+	},
 }
 
 // CcPutV2AgentsSessionState is "State Change": PUT /v2/agents/session/state.
@@ -5011,6 +5369,9 @@ var CcPutV2AgentsSessionState = &Operation{
 		{Name: "reason", Flag: "reason", Type: "string"},
 		{Name: "agentId", Flag: "agent-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"channelType", "state"},
+	},
 }
 
 // CcPostV2AgentsReload is "Reload": POST /v2/agents/reload.
@@ -5032,6 +5393,9 @@ var CcPostV1AgentsBuddyList = &Operation{
 		{Name: "mediaType", Flag: "media-type", Type: "string"},
 		{Name: "state", Flag: "state", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"agentProfileId", "mediaType"},
+	},
 }
 
 // CcGetV1AgentsActivities is "Get Agent Activities": GET /v1/agents/activities.
@@ -5148,6 +5512,9 @@ var CcPostV1Monitor = &Operation{
 		{Name: "trackingId", Flag: "tracking-id", Type: "string"},
 		{Name: "invisibleMode", Flag: "invisible-mode", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"id", "monitorType"},
+	},
 }
 
 // CcPostV1MonitorByTaskIdBargeIn is "BargeIn Request": POST /v1/monitor/{taskId}/bargeIn.
@@ -5268,6 +5635,9 @@ var CcPatchV1TasksByTaskId = &Operation{
 		{Name: "taskId", In: InPath, Flag: "task-id", Required: true, Usage: "The unique ID represents the task that the user is currently working on. It will be generated automatically during the creation of a new task."},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": {}\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"attributes"},
+	},
 }
 
 // CcPostV1TasksByTaskIdAccept is "Accept Task": POST /v1/tasks/{taskId}/accept.
@@ -5305,6 +5675,9 @@ var CcPostV1TasksByTaskIdWrapup = &Operation{
 		{Name: "wrapUpReason", Flag: "wrap-up-reason", Type: "string"},
 		{Name: "auxCodeId", Flag: "aux-code-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"wrapUpReason", "auxCodeId"},
+	},
 }
 
 // CcPostV1TasksByTaskIdHold is "Hold Task": POST /v1/tasks/{taskId}/hold.
@@ -5319,6 +5692,9 @@ var CcPostV1TasksByTaskIdHold = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "mediaResourceId", Flag: "media-resource-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mediaResourceId"},
+	},
 }
 
 // CcPostV1TasksByTaskIdUnhold is "Unhold Task": POST /v1/tasks/{taskId}/unhold.
@@ -5334,6 +5710,9 @@ var CcPostV1TasksByTaskIdUnhold = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "mediaResourceId", Flag: "media-resource-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mediaResourceId"},
+	},
 }
 
 // CcPostV1TasksByTaskIdReject is "Reject Task": POST /v1/tasks/{taskId}/reject.
@@ -5348,6 +5727,9 @@ var CcPostV1TasksByTaskIdReject = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "mediaResourceId", Flag: "media-resource-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mediaResourceId"},
+	},
 }
 
 // CcPostV1TasksByTaskIdRecordPause is "Pause Recording Task": POST /v1/tasks/{taskId}/record/pause.
@@ -5373,6 +5755,9 @@ var CcPostV1TasksByTaskIdRecordResume = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "autoResumed", Flag: "auto-resumed", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"autoResumed"},
+	},
 }
 
 // CcPostV1TasksByTaskIdTransfer is "Transfer Task": POST /v1/tasks/{taskId}/transfer.
@@ -5388,6 +5773,9 @@ var CcPostV1TasksByTaskIdTransfer = &Operation{
 		{Name: "to", Flag: "to", Type: "string"},
 		{Name: "destinationType", Flag: "destination-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"to", "destinationType"},
+	},
 }
 
 // CcPostV1TasksByTaskIdConsult is "Consult Task": POST /v1/tasks/{taskId}/consult.
@@ -5404,6 +5792,9 @@ var CcPostV1TasksByTaskIdConsult = &Operation{
 		{Name: "destinationType", Flag: "destination-type", Type: "string"},
 		{Name: "holdParticipants", Flag: "hold-participants", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"to", "destinationType"},
+	},
 }
 
 // CcPostV1TasksByTaskIdConsultConference is "Consult Conference Task": POST /v1/tasks/{taskId}/consult/conference.
@@ -5420,6 +5811,9 @@ var CcPostV1TasksByTaskIdConsultConference = &Operation{
 		{Name: "agentId", Flag: "agent-id", Type: "string"},
 		{Name: "destinationType", Flag: "destination-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"to"},
+	},
 }
 
 // CcPostV1TasksByTaskIdConsultTransfer is "Consult Transfer Task": POST /v1/tasks/{taskId}/consult/transfer.
@@ -5435,6 +5829,9 @@ var CcPostV1TasksByTaskIdConsultTransfer = &Operation{
 		{Name: "to", Flag: "to", Type: "string"},
 		{Name: "destinationType", Flag: "destination-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"to", "destinationType"},
+	},
 }
 
 // CcPostV1TasksByTaskIdConsultAccept is "Consult Accept Task": POST /v1/tasks/{taskId}/consult/accept.
@@ -5590,6 +5987,9 @@ var CcPutAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"description", "name"},
+	},
 }
 
 // CcDeleteAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId is "Delete Workspace": DELETE /admin/v1/api/workspace/workspace-id/{workspaceId}.
@@ -5626,6 +6026,9 @@ var CcPutAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTempla
 		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": [\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    },\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    }\n  ],\n  \"name\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"attributes", "name", "attributes[]/aggregationMode", "attributes[]/displayName", "attributes[]/event", "attributes[]/limit", "attributes[]/lookBackDurationType", "attributes[]/lookBackPeriod", "attributes[]/metaData", "attributes[]/metaDataType", "attributes[]/verbose", "attributes[]/version"},
+	},
 }
 
 // CcDeleteAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId is "Delete Template by template Id": DELETE /admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-id/{templateId}.
@@ -5747,6 +6150,9 @@ var ccPostAdminV1ApiWorkspace_1 = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"description", "name"},
+	},
 }
 
 // CcGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId is "Get All Template Details.": GET /admin/v1/api/profile-view-template/workspace-id/{workspaceId}.
@@ -5776,6 +6182,9 @@ var CcPostAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId = &Operation{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": [\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    },\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    }\n  ],\n  \"name\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"attributes", "name", "attributes[]/aggregationMode", "attributes[]/displayName", "attributes[]/event", "attributes[]/limit", "attributes[]/lookBackDurationType", "attributes[]/lookBackPeriod", "attributes[]/metaData", "attributes[]/metaDataType", "attributes[]/verbose", "attributes[]/version"},
+	},
 }
 
 // CcGetAdminV1ApiPersonWorkspaceIdByWorkspaceId is "Get all or a specific Person Details": GET /admin/v1/api/person/workspace-id/{workspaceId}.
@@ -5828,6 +6237,9 @@ var CcPostAdminV1ApiPersonMergeWorkspaceIdByWorkspaceIdPrimaryPersonIdByPrimaryP
 	Body: &Body{Fields: []BodyField{
 		{Name: "personIdsToMerge", Flag: "person-ids-to-merge", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"personIdsToMerge"},
+	},
 }
 
 // CcPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId is "Creates or merges aliases to an Individual in JDS.": POST /admin/v1/api/person/merge-identities/workspace-id/{workspaceId}.
@@ -5919,6 +6331,9 @@ var CcPostAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId
 		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"rules\": {\n    \"logic\": \"<string>\",\n    \"args\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"cooldownPeriodInMinutes\": \"<integer>\",\n  \"actionTriggers\": [\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    }\n  ],\n  \"isActive\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "rules", "actionTriggers[]/type"},
+	},
 }
 
 // CcGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionNameByActionName is "Get specific Journey Action By Name": GET /admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-name/{actionName}.
@@ -5959,6 +6374,9 @@ var CcPutAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdA
 		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "Action ID"},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"rules\": {\n    \"logic\": \"<string>\",\n    \"args\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"cooldownPeriodInMinutes\": \"<integer>\",\n  \"actionTriggers\": [\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"agentId\": \"<string>\",\n      \"title\": \"<string>\",\n      \"welcomeMessage\": \"<string>\"\n    }\n  ],\n  \"isActive\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "rules", "actionTriggers[]/type"},
+	},
 }
 
 // CcDeleteAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId is "Delete Journey Action configuration By ActionId.": DELETE /admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-id/{actionId}.
@@ -6108,6 +6526,9 @@ var CcPostPublishV1ApiEvent = &Operation{
 		{Name: "workspaceId", In: InQuery, Flag: "workspace-id", Usage: "Workspace ID"},
 	},
 	Body: &Body{Example: "{\n  \"data\": {\n    \"agentId\": \"<string>\",\n    \"destination\": \"<string>\",\n    \"profileType\": \"<string>\",\n    \"currentState\": \"<string>\",\n    \"idleCodeId\": \"<string>\",\n    \"createdTime\": \"<string>\"\n  },\n  \"datacontenttype\": \"<string>\",\n  \"id\": \"<string>\",\n  \"identity\": \"<string>\",\n  \"identitytype\": \"<string>\",\n  \"source\": \"<string>\",\n  \"specversion\": \"<string>\",\n  \"type\": \"<string>\",\n  \"time\": \"<string>\",\n  \"previousidentity\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"data", "datacontenttype", "id", "identity", "identitytype", "source", "specversion", "type"},
+	},
 }
 
 // CcPostV1DialerCampaign is "Start Campaign Request": POST /v1/dialer/campaign.
@@ -6117,6 +6538,9 @@ var CcPostV1DialerCampaign = &Operation{
 	Description: "A start campaign API allows businesses to programmatically start outbound campaigns using their own software applications. This type of API typically allows businesses to set up the parameters for a campaign, such as the list of phone numbers to call, the message or script to deliver, and the time of day or day of the week to call. Requires 'cjp.config_write' scope and one of the following roles: 'cjp.admin','id_full_admin','atlas-portal.partner.salesadmin','atlas-portal.partner.provision_admin' for authorization.",
 	Method:      "POST", Host: HostCC, Path: "/v1/dialer/campaign",
 	Body: &Body{Example: "{\n  \"id\": \"<string>\",\n  \"vendorVersion\": \"<string>\",\n  \"campaignType\": \"<string>\",\n  \"dialingRate\": \"<float>\",\n  \"entryPointId\": \"<string>\",\n  \"dialingListFetchURL\": \"<string>\",\n  \"outdialANI\": \"<string>\",\n  \"recordCount\": \"<integer>\",\n  \"campaignName\": \"<string>\",\n  \"authToken\": \"<string>\",\n  \"noAnswerRingLimit\": \"<integer>\",\n  \"maxDialingRate\": \"<float>\",\n  \"abandonRatePercentage\": \"<float>\",\n  \"predictiveCorrectionPace\": \"<integer>\",\n  \"predictiveGain\": \"<float>\",\n  \"reservationPercentage\": \"<integer>\",\n  \"callProgressAnalysisParams\": {\n    \"cpaEnabled\": \"<boolean>\",\n    \"amdEnabled\": \"<boolean>\",\n    \"minSilencePeriod\": \"<integer>\",\n    \"analysisPeriod\": \"<integer>\",\n    \"minimumValidSpeech\": \"<integer>\",\n    \"maxTimeAnalysis\": \"<integer>\",\n    \"maxTermToneAnalysis\": \"<integer>\",\n    \"terminatingToneDetect\": \"<boolean>\"\n  },\n  \"ivrPorts\": \"<integer>\",\n  \"previewOfferTimeout\": \"<integer>\",\n  \"previewOfferTimeoutAutoAction\": \"<string>\",\n  \"previewActionsDisabled\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"validCampaignTimes\": {\n    \"timeZone\": \"<string>\",\n    \"weeklySchedule\": {\n      \"monday\": [\n        {\n          \"start\": \"21:50\",\n          \"end\": \"10:27\"\n        },\n        {\n          \"start\": \"23:18\",\n          \"end\": \"16:41\"\n        }\n      ],\n      \"tuesday\": [\n        {\n          \"start\": \"20:39\",\n          \"end\": \"10:58\"\n        },\n        {\n          \"start\": \"08:38\",\n          \"end\": \"20:59\"\n        }\n      ],\n      \"wednesday\": [\n        {\n          \"start\": \"08:04\",\n          \"end\": \"21:57\"\n        },\n        {\n          \"start\": \"21:23\",\n          \"end\": \"13:08\"\n        }\n      ],\n      \"thursday\": [\n        {\n          \"start\": \"22:49\",\n          \"end\": \"23:07\"\n        },\n        {\n          \"start\": \"20:04\",\n          \"end\": \"23:46\"\n        }\n      ],\n      \"friday\": [\n        {\n          \"start\": \"17:07\",\n          \"end\": \"19:49\"\n        },\n        {\n          \"start\": \"17:49\",\n          \"end\": \"09:44\"\n        }\n      ],\n      \"saturday\": [\n        {\n          \"start\": \"20:26\",\n          \"end\": \"23:49\"\n        },\n        {\n          \"start\": \"21:55\",\n          \"end\": \"23:11\"\n        }\n      ],\n      \"sunday\": [\n        {\n          \"start\": \"01:50\",\n          \"end\": \"20:02\"\n        },\n        {\n          \"start\": \"00:44\",\n          \"end\": \"23:04\"\n        }\n      ]\n    },\n    \"dateOverrides\": [\n      {\n        \"date\": \"4101-04-03\",\n        \"shiftTimes\": [\n          {\n            \"start\": \"21:17\",\n            \"end\": \"20:47\"\n          },\n          {\n            \"start\": \"18:47\",\n            \"end\": \"23:28\"\n          }\n        ]\n      },\n      {\n        \"date\": \"0608-81-36\",\n        \"shiftTimes\": [\n          {\n            \"start\": \"15:47\",\n            \"end\": \"01:18\"\n          },\n          {\n            \"start\": \"23:37\",\n            \"end\": \"01:02\"\n          }\n        ]\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"id", "vendorVersion", "campaignType", "dialingRate", "entryPointId", "dialingListFetchURL", "outdialANI", "recordCount", "validCampaignTimes/timeZone", "validCampaignTimes/weeklySchedule", "validCampaignTimes/weeklySchedule/monday", "validCampaignTimes/weeklySchedule/tuesday", "validCampaignTimes/weeklySchedule/wednesday", "validCampaignTimes/weeklySchedule/thursday", "validCampaignTimes/weeklySchedule/friday", "validCampaignTimes/weeklySchedule/saturday", "validCampaignTimes/weeklySchedule/sunday", "validCampaignTimes/weeklySchedule/monday[]/start", "validCampaignTimes/weeklySchedule/monday[]/end", "validCampaignTimes/weeklySchedule/tuesday[]/start", "validCampaignTimes/weeklySchedule/tuesday[]/end", "validCampaignTimes/weeklySchedule/wednesday[]/start", "validCampaignTimes/weeklySchedule/wednesday[]/end", "validCampaignTimes/weeklySchedule/thursday[]/start", "validCampaignTimes/weeklySchedule/thursday[]/end", "validCampaignTimes/weeklySchedule/friday[]/start", "validCampaignTimes/weeklySchedule/friday[]/end", "validCampaignTimes/weeklySchedule/saturday[]/start", "validCampaignTimes/weeklySchedule/saturday[]/end", "validCampaignTimes/weeklySchedule/sunday[]/start", "validCampaignTimes/weeklySchedule/sunday[]/end", "validCampaignTimes/dateOverrides[]/date", "validCampaignTimes/dateOverrides[]/shiftTimes", "validCampaignTimes/dateOverrides[]/shiftTimes[]/start", "validCampaignTimes/dateOverrides[]/shiftTimes[]/end"},
+	},
 }
 
 // CcPutV1DialerCampaignByCampaignId is "Update Campaign Request": PUT /v1/dialer/campaign/{campaignId}.
@@ -6129,6 +6553,9 @@ var CcPutV1DialerCampaignByCampaignId = &Operation{
 		{Name: "campaignId", In: InPath, Flag: "campaign-id", Required: true, Usage: "The unique request id of the campaign that needs to be updated"},
 	},
 	Body: &Body{Example: "{\n  \"dialingRate\": \"<float>\",\n  \"dialingListFetchURL\": \"<string>\",\n  \"outdialANI\": \"<string>\",\n  \"campaignName\": \"<string>\",\n  \"authToken\": \"<string>\",\n  \"noAnswerRingLimit\": \"<integer>\",\n  \"maxDialingRate\": \"<float>\",\n  \"reservationPercentage\": \"<integer>\",\n  \"previewOfferTimeout\": \"<integer>\",\n  \"previewOfferTimeoutAutoAction\": \"<string>\",\n  \"previewActionsDisabled\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"validCampaignTimes\": {\n    \"timeZone\": \"<string>\",\n    \"weeklySchedule\": {\n      \"monday\": [\n        {\n          \"start\": \"00:07\",\n          \"end\": \"13:06\"\n        },\n        {\n          \"start\": \"07:04\",\n          \"end\": \"03:00\"\n        }\n      ],\n      \"tuesday\": [\n        {\n          \"start\": \"20:00\",\n          \"end\": \"22:28\"\n        },\n        {\n          \"start\": \"00:29\",\n          \"end\": \"17:06\"\n        }\n      ],\n      \"wednesday\": [\n        {\n          \"start\": \"06:55\",\n          \"end\": \"17:21\"\n        },\n        {\n          \"start\": \"05:36\",\n          \"end\": \"20:37\"\n        }\n      ],\n      \"thursday\": [\n        {\n          \"start\": \"16:22\",\n          \"end\": \"23:55\"\n        },\n        {\n          \"start\": \"23:46\",\n          \"end\": \"09:01\"\n        }\n      ],\n      \"friday\": [\n        {\n          \"start\": \"18:50\",\n          \"end\": \"22:33\"\n        },\n        {\n          \"start\": \"22:49\",\n          \"end\": \"21:54\"\n        }\n      ],\n      \"saturday\": [\n        {\n          \"start\": \"14:31\",\n          \"end\": \"20:21\"\n        },\n        {\n          \"start\": \"13:42\",\n          \"end\": \"00:08\"\n        }\n      ],\n      \"sunday\": [\n        {\n          \"start\": \"23:30\",\n          \"end\": \"23:50\"\n        },\n        {\n          \"start\": \"17:40\",\n          \"end\": \"09:21\"\n        }\n      ]\n    },\n    \"dateOverrides\": [\n      {\n        \"date\": \"7797-94-57\",\n        \"shiftTimes\": [\n          {\n            \"start\": \"20:34\",\n            \"end\": \"23:52\"\n          },\n          {\n            \"start\": \"10:38\",\n            \"end\": \"21:36\"\n          }\n        ]\n      },\n      {\n        \"date\": \"2274-60-85\",\n        \"shiftTimes\": [\n          {\n            \"start\": \"19:32\",\n            \"end\": \"11:57\"\n          },\n          {\n            \"start\": \"22:28\",\n            \"end\": \"15:18\"\n          }\n        ]\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"dialingRate", "dialingListFetchURL", "outdialANI", "validCampaignTimes/timeZone", "validCampaignTimes/weeklySchedule", "validCampaignTimes/weeklySchedule/monday", "validCampaignTimes/weeklySchedule/tuesday", "validCampaignTimes/weeklySchedule/wednesday", "validCampaignTimes/weeklySchedule/thursday", "validCampaignTimes/weeklySchedule/friday", "validCampaignTimes/weeklySchedule/saturday", "validCampaignTimes/weeklySchedule/sunday", "validCampaignTimes/weeklySchedule/monday[]/start", "validCampaignTimes/weeklySchedule/monday[]/end", "validCampaignTimes/weeklySchedule/tuesday[]/start", "validCampaignTimes/weeklySchedule/tuesday[]/end", "validCampaignTimes/weeklySchedule/wednesday[]/start", "validCampaignTimes/weeklySchedule/wednesday[]/end", "validCampaignTimes/weeklySchedule/thursday[]/start", "validCampaignTimes/weeklySchedule/thursday[]/end", "validCampaignTimes/weeklySchedule/friday[]/start", "validCampaignTimes/weeklySchedule/friday[]/end", "validCampaignTimes/weeklySchedule/saturday[]/start", "validCampaignTimes/weeklySchedule/saturday[]/end", "validCampaignTimes/weeklySchedule/sunday[]/start", "validCampaignTimes/weeklySchedule/sunday[]/end", "validCampaignTimes/dateOverrides[]/date", "validCampaignTimes/dateOverrides[]/shiftTimes", "validCampaignTimes/dateOverrides[]/shiftTimes[]/start", "validCampaignTimes/dateOverrides[]/shiftTimes[]/end"},
+	},
 }
 
 // CcDeleteV1DialerCampaignByCampaignId is "Stop Campaign Request": DELETE /v1/dialer/campaign/{campaignId}.
@@ -6164,6 +6591,9 @@ var CcPostV1CapturesQuery = &Operation{
 	Description: "Retrieve a list of Captures given a set of task IDs.\n\n### Captures Availability\n\nNot all tasks will have captures by default and they will be available based on the organization's configurations and retention policy. Querying closed tasks is recommended, as open tasks may return incomplete data.\n\nTranscripts retrieved through this API are post-interaction artifacts.\n- For voice transcripts are available when at least one transcript based configuration/feature is enabled such as Auto CSAT, Agent Well Being, Call Drop Summary, Topics Analytics, Real Time Transcription etc. Please refer the [guide to get started with the transcripts](/docs/guide-for-contact-center-transcripts).\n\n- For digital channels such as Chat, Email, Social, Work Item, and Custom Messaging, transcripts are generated from the conversation messages. Please refer [guide for digital transcripts](/docs/guide-for-digital-transcripts) for more details\n\n### URL Expiry\n\nThe maximum duration of validity of pre signed URL or default value when no value is passed for urlExpiration is 60 minutes.\n\n### Authentication & Authorization\n\nThis API requires a valid bearer token. The caller must satisfy the scope and role requirements for one of the following:\n\n#### Service App\n- **Required Scope:** `cjp:config_read`\n- The `orgId` must be provided in the request body and must match the token's org.\n- For service app setup, refer to [Contact Center Service Apps](/docs/contact-center-service-apps).\n\n#### Org Admin\n- **Required Scopes:** `Identity:SCIM` and `Identity:Organization`\n- **Required Role (one of):** `id_full_admin`, `id_readonly_admin`, `cjp.admin`, or `atlas-portal.partner.provision_admin`\n- The user must belong to the organization being queried. If `orgId` is provided in the request body, it must match the token's org. If `orgId` is omitted, it is inferred from the token.\n\n#### Partner Admin\n- **Required Scope:** `Identity:SCIM` for the managed org\n- **Required Role:** `atlas-portal.partner.salesadmin`\n- The org ID must be included in the managed org list. This is accomplished by adding the org to the `Managed customer orgs` list in control hub.\n\n#### Supervisor\n- **Required Role:** `cjp.supervisor`\n- The user must belong to the organization being queried. If `orgId` is provided in the request body, it must match the token's org. If `orgId` is omitted, it is inferred from the token.\n\n**Note:** Please refer to the contact center setup documentation for the configuration details.\n\n",
 	Method:      "POST", Host: HostCC, Path: "/v1/captures/query",
 	Body: &Body{Example: "{\n  \"query\": {\n    \"taskIds\": [\n      \"<uuid>\",\n      \"<uuid>\"\n    ],\n    \"orgId\": \"<string>\",\n    \"urlExpiration\": \"<integer>\",\n    \"includeSegments\": \"<boolean>\",\n    \"includeVARecordings\": \"<boolean>\",\n    \"includeScreenRecordings\": \"<boolean>\",\n    \"includeAllDigitalVersions\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"query", "query/taskIds"},
+	},
 }
 
 // CcGetFlowStoreByOrgIdProjectByProjectIdFlowsByFlowIdExport is "Export a Flow or Subflow": GET /flow-store/{orgId}/project/{projectId}/flows/{flowId}:export.
@@ -6428,6 +6858,9 @@ var CcPostV1CallbacksOrganizationByOrgIdScheduledCallback = &Operation{
 		{Name: "sourceInteraction", Flag: "source-interaction", Type: "string"},
 		{Name: "assigneeAgent", Flag: "assignee-agent", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"customerName", "callbackNumber", "timezone", "scheduleDate", "startTime", "endTime", "queueId"},
+	},
 }
 
 // CcGetV1CallbacksOrganizationByOrgIdScheduledCallback is "Get scheduled callbacks": GET /v1/callbacks/organization/{orgId}/scheduled-callback.
@@ -6483,6 +6916,9 @@ var CcPutV1CallbacksOrganizationByOrgIdScheduledCallbackById = &Operation{
 		{Name: "sourceInteraction", Flag: "source-interaction", Type: "string"},
 		{Name: "assigneeAgent", Flag: "assignee-agent", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"id", "customerName", "callbackNumber", "timezone", "scheduleDate", "startTime", "endTime", "queueId"},
+	},
 }
 
 // CcDeleteV1CallbacksOrganizationByOrgIdScheduledCallbackById is "Delete scheduled callback by Id": DELETE /v1/callbacks/organization/{orgId}/scheduled-callback/{id}.
@@ -6522,6 +6958,9 @@ var CcPatchOrganizationByOrgidAiFeatureById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the AI Feature resource."},
 	},
 	Body: &Body{Example: "{\n  \"organizationId\": \"459b3cDfF1d7fCdbbc25-9eB78613c8Ab\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"realtimeTranscripts\": {\n    \"enable\": \"<boolean>\",\n    \"agentInclusionType\": \"ALL\",\n    \"queuesInclusionType\": \"SPECIFIC\"\n  },\n  \"suggestedResponses\": {\n    \"enable\": \"<boolean>\"\n  },\n  \"generatedSummaries\": {\n    \"callDropSummariesEnabled\": \"<boolean>\",\n    \"virtualAgentTransferSummariesEnabled\": \"<boolean>\",\n    \"consultTransferSummariesEnabled\": \"<boolean>\",\n    \"wrapUpSummariesEnabled\": \"<boolean>\",\n    \"queuesInclusionType\": \"ALL\"\n  },\n  \"agentWellbeing\": {\n    \"agentInclusionType\": \"SPECIFIC\",\n    \"enable\": \"<boolean>\",\n    \"wellnessBreakReminders\": \"ENABLED\"\n  },\n  \"autoCSAT\": {\n    \"enable\": \"<boolean>\",\n    \"queuesInclusionType\": \"SPECIFIC\",\n    \"selectedGlobalVariableId\": \"<string>\",\n    \"surveyDataSource\": \"EXPERIENCE_MANAGEMENT\"\n  },\n  \"coachingInsights\": {\n    \"enable\": \"<boolean>\"\n  },\n  \"evaluationsAndAnalytics\": {\n    \"enable\": \"<boolean>\"\n  },\n  \"sentimentAnalysis\": {\n    \"enable\": \"<boolean>\",\n    \"queuesInclusionType\": \"SPECIFIC\"\n  },\n  \"predictedWaitTime\": {\n    \"enable\": \"<boolean>\",\n    \"queuesInclusionType\": \"SPECIFIC\"\n  },\n  \"personalizedAIRouting\": {\n    \"enable\": \"<boolean>\",\n    \"cjdsWorkspaceId\": \"<string>\",\n    \"cjdsProfileTemplateId\": \"<string>\"\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"realtimeTranscripts/enable", "suggestedResponses/enable", "agentWellbeing/agentInclusionType", "agentWellbeing/enable", "autoCSAT/enable", "coachingInsights/enable", "evaluationsAndAnalytics/enable", "sentimentAnalysis/enable", "aiAgentSentimentAnalysis/enable", "aiAgentEvaluationsAndAnalytics/enable", "predictedWaitTime/enable"},
+	},
 }
 
 // CcGetOrganizationByOrgidV2AiFeature is "List AI Feature resource(s)": GET /organization/{orgid}/v2/ai-feature.
@@ -6558,6 +6997,9 @@ var CcPostOrganizationByOrgidAiFeatureAutoCsatQuestion = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"questionId", "questionnaireId"},
+	},
 }
 
 // CcPostOrganizationByOrgidAiFeatureAutoCsatQuestionBulk is "Bulk save Question mapped to AutoCSAT": POST /organization/{orgid}/ai-feature/auto-csat/question/bulk.
@@ -6570,6 +7012,9 @@ var CcPostOrganizationByOrgidAiFeatureAutoCsatQuestionBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"questionId\": \"<string>\",\n        \"questionnaireId\": \"<string>\",\n        \"organizationId\": \"def7efCb-eC7EAEAeb3ad793eF09Aa717\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"createdTime\": \"<long>\",\n        \"lastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"questionId\": \"<string>\",\n        \"questionnaireId\": \"<string>\",\n        \"organizationId\": \"EfBFCe2F-0fc49Ba5Ea4086A8fc844CdE\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"createdTime\": \"<long>\",\n        \"lastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/questionId", "items[]/item/questionnaireId"},
+	},
 }
 
 // CcGetOrganizationByOrgidAiFeatureAutoCsatQuestionById is "Get specific Question mapped to AutoCSAT by ID": GET /organization/{orgid}/ai-feature/auto-csat/question/{id}.
@@ -6623,6 +7068,9 @@ var CcPostOrganizationByOrgidV2AgentPersonalGreeting = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"agentPersonalGreetingInfo\": {\n    \"agentId\": \"<string>\",\n    \"contentType\": \"AUDIO_X_WAV\",\n    \"name\": \"\ufeffzh-z\\u000btrt\",\n    \"organizationId\": \"CdEA0EaeF10eeCD35Eb2-2142C7166fA5\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"blobId\": \"<string>\",\n    \"url\": \"<url>\",\n    \"firstName\": \"<string>\",\n    \"lastName\": \"<string>\",\n    \"email\": \"<string>\",\n    \"agentActive\": \"<boolean>\",\n    \"ciUserId\": \"<string>\",\n    \"greetingPurposeId\": \"<string>\",\n    \"greetingPurposeName\": \"<string>\",\n    \"audioFile\": \"<binary>\",\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  },\n  \"audioFile\": \"<binary>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"agentPersonalGreetingInfo", "audioFile", "agentPersonalGreetingInfo/agentId", "agentPersonalGreetingInfo/contentType", "agentPersonalGreetingInfo/name"},
+	},
 }
 
 // CcPostOrganizationByOrgidAgentPersonalGreetingDeleteReference is "Delete references of an agent from greeting files": POST /organization/{orgid}/agent-personal-greeting/delete-reference.
@@ -6663,6 +7111,9 @@ var CcPutOrganizationByOrgidV2AgentPersonalGreetingById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Greeting File."},
 	},
 	Body: &Body{Example: "{\n  \"agentPersonalGreetingInfo\": {\n    \"agentId\": \"<string>\",\n    \"contentType\": \"AUDIO_X_WAV\",\n    \"name\": \"\ufeffzh-z\\u000btrt\",\n    \"organizationId\": \"CdEA0EaeF10eeCD35Eb2-2142C7166fA5\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"blobId\": \"<string>\",\n    \"url\": \"<url>\",\n    \"firstName\": \"<string>\",\n    \"lastName\": \"<string>\",\n    \"email\": \"<string>\",\n    \"agentActive\": \"<boolean>\",\n    \"ciUserId\": \"<string>\",\n    \"greetingPurposeId\": \"<string>\",\n    \"greetingPurposeName\": \"<string>\",\n    \"audioFile\": \"<binary>\",\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  },\n  \"audioFile\": \"<binary>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"agentPersonalGreetingInfo", "audioFile", "agentPersonalGreetingInfo/agentId", "agentPersonalGreetingInfo/contentType", "agentPersonalGreetingInfo/name"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidV2AgentPersonalGreetingById is "Delete specific Greeting File by ID": DELETE /organization/{orgid}/v2/agent-personal-greeting/{id}.
@@ -6822,6 +7273,9 @@ var ccPostAdminV1ApiPersonMergeWorkspaceIdByWorkspaceIdPrimaryPersonIdByPrimaryP
 	Body: &Body{Fields: []BodyField{
 		{Name: "personIdsToMerge", Flag: "person-ids-to-merge", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"personIdsToMerge"},
+	},
 }
 
 // ccPostAdminV1ApiPersonMergeIdentitiesWorkspaceIdByWorkspaceId_2 is "Creates or merges aliases to an Individual in JDS": POST /admin/v1/api/person/merge-identities/workspace-id/{workspaceId}.
@@ -6872,6 +7326,9 @@ var ccPostPublishV1ApiEvent_2 = &Operation{
 		{Name: "workspaceId", In: InQuery, Flag: "workspace-id", Usage: "Workspace ID"},
 	},
 	Body: &Body{Example: "{\n  \"data\": {\n    \"agentId\": \"<string>\",\n    \"destination\": \"<string>\",\n    \"profileType\": \"<string>\",\n    \"currentState\": \"<string>\",\n    \"idleCodeId\": \"<string>\",\n    \"createdTime\": \"<string>\"\n  },\n  \"datacontenttype\": \"<string>\",\n  \"id\": \"<string>\",\n  \"identity\": \"<string>\",\n  \"identitytype\": \"<string>\",\n  \"source\": \"<string>\",\n  \"specversion\": \"<string>\",\n  \"type\": \"<string>\",\n  \"time\": \"<string>\",\n  \"previousidentity\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"data", "datacontenttype", "id", "identity", "identitytype", "source", "specversion", "type"},
+	},
 }
 
 // ccGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId_2 is "Get A specific Template searched by template id": GET /admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-id/{templateId}.
@@ -6897,6 +7354,9 @@ var ccPutAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTempla
 		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": [\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    },\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    }\n  ],\n  \"name\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"attributes", "name", "attributes[]/aggregationMode", "attributes[]/displayName", "attributes[]/event", "attributes[]/limit", "attributes[]/lookBackDurationType", "attributes[]/lookBackPeriod", "attributes[]/metaData", "attributes[]/metaDataType", "attributes[]/verbose", "attributes[]/version"},
+	},
 }
 
 // ccDeleteAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateIdByTemplateId_2 is "Delete Template by template Id": DELETE /admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-id/{templateId}.
@@ -6938,6 +7398,9 @@ var ccPostAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceId_2 = &Operation{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 	},
 	Body: &Body{Example: "{\n  \"attributes\": [\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    },\n    {\n      \"aggregationMode\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"event\": \"<string>\",\n      \"limit\": \"<integer>\",\n      \"lookBackDurationType\": \"<string>\",\n      \"lookBackPeriod\": \"<integer>\",\n      \"metaData\": \"<string>\",\n      \"metaDataType\": \"<string>\",\n      \"verbose\": \"<boolean>\",\n      \"version\": \"<string>\",\n      \"widgetAttributes\": {\n        \"type\": \"<string>\"\n      },\n      \"rules\": {\n        \"logic\": \"<string>\",\n        \"args\": [\n          \"<string>\",\n          \"<string>\"\n        ]\n      }\n    }\n  ],\n  \"name\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"attributes", "name", "attributes[]/aggregationMode", "attributes[]/displayName", "attributes[]/event", "attributes[]/limit", "attributes[]/lookBackDurationType", "attributes[]/lookBackPeriod", "attributes[]/metaData", "attributes[]/metaDataType", "attributes[]/verbose", "attributes[]/version"},
+	},
 }
 
 // ccGetAdminV1ApiProfileViewTemplateWorkspaceIdByWorkspaceIdTemplateNameByTemplateName_2 is "Get A specific Template searched by template name": GET /admin/v1/api/profile-view-template/workspace-id/{workspaceId}/template-name/{templateName}.
@@ -7135,6 +7598,9 @@ var ccPostAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateId
 		{Name: "templateId", In: InPath, Flag: "template-id", Required: true, Usage: "Template ID"},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"rules\": {\n    \"logic\": \"<string>\",\n    \"args\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"cooldownPeriodInMinutes\": \"<integer>\",\n  \"actionTriggers\": [\n    {\n      \"type\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\"\n    }\n  ],\n  \"isActive\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "rules", "actionTriggers[]/type"},
+	},
 }
 
 // ccGetAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionNameByActionName_2 is "Get specific Journey Action By Name": GET /admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-name/{actionName}.
@@ -7175,6 +7641,9 @@ var ccPutAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdA
 		{Name: "actionId", In: InPath, Flag: "action-id", Required: true, Usage: "Action ID"},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"rules\": {\n    \"logic\": \"<string>\",\n    \"args\": [\n      \"<string>\",\n      \"<string>\"\n    ]\n  },\n  \"cooldownPeriodInMinutes\": \"<integer>\",\n  \"actionTriggers\": [\n    {\n      \"type\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\"\n    }\n  ],\n  \"isActive\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "rules", "actionTriggers[]/type"},
+	},
 }
 
 // ccDeleteAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId_2 is "Delete Journey Action configuration By ActionId": DELETE /admin/v1/api/journey-actions/workspace-id/{workspaceId}/template-id/{templateId}/action-id/{actionId}.
@@ -7214,6 +7683,9 @@ var ccPutAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId_2 = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"description", "name"},
+	},
 }
 
 // ccDeleteAdminV1ApiWorkspaceWorkspaceIdByWorkspaceId_2 is "Delete Workspace": DELETE /admin/v1/api/workspace/workspace-id/{workspaceId}.
@@ -7253,6 +7725,9 @@ var ccPostAdminV1ApiWorkspace_2 = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"description", "name"},
+	},
 }
 
 // CcPostV3CampaignManagementDncListByDncListNamePhoneNumber is "Add Phone Number to DNC List": POST /v3/campaign-management/dncList/{dncListName}/phoneNumber.
@@ -7269,6 +7744,9 @@ var CcPostV3CampaignManagementDncListByDncListNamePhoneNumber = &Operation{
 		{Name: "source", Flag: "source", Type: "string"},
 		{Name: "reason", Flag: "reason", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumber", "source"},
+	},
 }
 
 // CcGetV3CampaignManagementDncListByDncListNamePhoneNumberByPhoneNumber is "Get Phone Number from DNC List": GET /v3/campaign-management/dncList/{dncListName}/phoneNumber/{phoneNumber}.
@@ -7305,6 +7783,9 @@ var CcPostOrganizationByOrgidResourceCollection = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"Lmppj Cz V\\n\",\n  \"organizationId\": \"aD768bd6-0C1b5cD3D06B03A5Df055fDE\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"resources\": [\n    {\n      \"accessLevel\": \"ALL\",\n      \"name\": \"<string>\",\n      \"ids\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"accessLevel\": \"PROVISIONED_VALUE\",\n      \"name\": \"<string>\",\n      \"ids\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"resourceCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "resources[]/accessLevel", "resources[]/name"},
+	},
 }
 
 // CcPatchOrganizationByOrgidResourceCollectionBulk is "Bulk partial update Resource Collections": PATCH /organization/{orgid}/resource-collection/bulk.
@@ -7329,6 +7810,9 @@ var CcPostOrganizationByOrgidResourceCollectionUpdateResource = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"resourceId\": \"<string>\",\n  \"resourceType\": \"<string>\",\n  \"resourceCollections\": [\n    {\n      \"id\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"resourceId", "resourceType", "resourceCollections[]/id"},
+	},
 }
 
 // CcGetOrganizationByOrgidResourceCollectionById is "Get specific Resource Collection by ID": GET /organization/{orgid}/resource-collection/{id}.
@@ -7356,6 +7840,9 @@ var CcPutOrganizationByOrgidResourceCollectionById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Resource Collection."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"Lmppj Cz V\\n\",\n  \"organizationId\": \"aD768bd6-0C1b5cD3D06B03A5Df055fDE\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"resources\": [\n    {\n      \"accessLevel\": \"ALL\",\n      \"name\": \"<string>\",\n      \"ids\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"accessLevel\": \"PROVISIONED_VALUE\",\n      \"name\": \"<string>\",\n      \"ids\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"resourceCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "resources[]/accessLevel", "resources[]/name"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidResourceCollectionById is "Delete specific Resource Collection by ID": DELETE /organization/{orgid}/resource-collection/{id}.
@@ -7418,6 +7905,9 @@ var CcPostV3CampaignManagementCampaignsByCampaignIdContactList = &Operation{
 		{Name: "activationTimeLagMinutes", Flag: "activation-time-lag-minutes", Type: "int64"},
 		{Name: "activationDateTime", Flag: "activation-date-time", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"supportedChannels"},
+	},
 }
 
 // CcPostV3CampaignManagementCampaignsByCampaignIdContactListByContactListIdContacts is "Create contacts within a contact list": POST /v3/campaign-management/campaigns/{campaignId}/contact-list/{contactListId}/contacts.
@@ -7493,6 +7983,9 @@ var CcPatchV3CampaignManagementCampaignsByCampaignIdContactsByContactId = &Opera
 		{Name: "contactStatus", Flag: "contact-status", Type: "string"},
 		{Name: "searchAcrossTheCampaignChain", Flag: "search-across-the-campaign-chain", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"contactStatus"},
+	},
 }
 
 // CcPostSummaryList is "List summaries": POST /summary/list.
@@ -7819,6 +8312,13 @@ var CcPostOrganizationByOrgidAsset = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"businessAddress\": \"(KVBD\",\n  \"channelId\": \"<string>\",\n  \"channelType\": \"EMAIL\",\n  \"name\": \"D(P\",\n  \"organizationId\": \"c1B67db6-B1d4-1ccaE6c5c26fC35Fb4ae\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"dataSchema\": [\n    {\n      \"displayName\": \"EtzUcL2jTE᠎28B2gSsYZo- qxD-Q3aXxJWXoFfDPUtI3p14W\",\n      \"fieldKey\": \"-v94TsS8\",\n      \"isViewable\": false,\n      \"isRequired\": false\n    },\n    {\n      \"displayName\": \"_uHW fjAwo0L0\",\n      \"fieldKey\": \"Gx 5v8dlCjN5gQncx4\",\n      \"isViewable\": false,\n      \"isRequired\": false\n    }\n  ],\n  \"webhookConfig\": {\n    \"webhookUrl\": \"<string>\",\n    \"webhookSecret\": \"<string>\"\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"businessAddress", "channelId", "channelType", "name", "dataSchema[]/displayName", "dataSchema[]/fieldKey"},
+		Fields: []FieldFacts{
+			{Path: "channelName", ReadOnly: true},
+			{Path: "dataSchema[]/id", ReadOnly: true},
+		},
+	},
 }
 
 // CcPostOrganizationByOrgidAssetBulk is "Bulk save Assets": POST /organization/{orgid}/asset/bulk.
@@ -7831,6 +8331,13 @@ var CcPostOrganizationByOrgidAssetBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"businessAddress\": \"y+/vw`\",\n        \"channelId\": \"<string>\",\n        \"channelType\": \"WORK_ITEM\",\n        \"name\": \"colNi  \",\n        \"organizationId\": \"418595C2cEa2-b109-0eC3-2eCA46edBa2b\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"dataSchema\": [\n          {\n            \"displayName\": \"gE1s5ctg912T6PSPsjIrTRG8GLpb\",\n            \"fieldKey\": \"9pZ_QS0HS-BhoNrSXVB0WKDrM_ 34aNz4ejnk_UCuf\",\n            \"isViewable\": false,\n            \"isRequired\": false\n          },\n          {\n            \"displayName\": \"EVrQhYZZ6dwR RIalhADM\",\n            \"fieldKey\": \"P2JAnEU1OH0qyn_SY_\",\n            \"isViewable\": false,\n            \"isRequired\": false\n          }\n        ],\n        \"webhookConfig\": {\n          \"webhookUrl\": \"<string>\",\n          \"webhookSecret\": \"<string>\"\n        },\n        \"createdTime\": \"<long>\",\n        \"lastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"businessAddress\": \"xxEkiNjcW~\",\n        \"channelId\": \"<string>\",\n        \"channelType\": \"SOCIAL_CHANNEL\",\n        \"name\": \"g(QUCd \",\n        \"organizationId\": \"d3Dc97c3-2B4d-8e09FBd6-abbf3C4Bd7f1\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"dataSchema\": [\n          {\n            \"displayName\": \"i24S 7zXj9P\\nw8VZ5j qy4PX_sVwVdofH-n5mrUlX\\rw IrflI6GxLzg 2VD_v9z\",\n            \"fieldKey\": \"HvsELSdUBL\",\n            \"isViewable\": false,\n            \"isRequired\": false\n          },\n          {\n            \"displayName\": \"yxKQ 8\\n6r-n3BjJw\\tj4\ufeff-t63TMJSUDpJ5w5\\fsDR6r2ScZk T2htxfDTq9r᠎Wb4v\",\n            \"fieldKey\": \"mmSt\",\n            \"isViewable\": false,\n            \"isRequired\": false\n          }\n        ],\n        \"webhookConfig\": {\n          \"webhookUrl\": \"<string>\",\n          \"webhookSecret\": \"<string>\"\n        },\n        \"createdTime\": \"<long>\",\n        \"lastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/businessAddress", "items[]/item/channelId", "items[]/item/channelType", "items[]/item/name", "items[]/item/dataSchema[]/displayName", "items[]/item/dataSchema[]/fieldKey"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/channelName", ReadOnly: true},
+			{Path: "items[]/item/dataSchema[]/id", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidAssetById is "Get specific Asset by ID": GET /organization/{orgid}/asset/{id}.
@@ -7859,6 +8366,13 @@ var CcPutOrganizationByOrgidAssetById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Asset"},
 	},
 	Body: &Body{Example: "{\n  \"businessAddress\": \"(KVBD\",\n  \"channelId\": \"<string>\",\n  \"channelType\": \"EMAIL\",\n  \"name\": \"D(P\",\n  \"organizationId\": \"c1B67db6-B1d4-1ccaE6c5c26fC35Fb4ae\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"dataSchema\": [\n    {\n      \"displayName\": \"EtzUcL2jTE᠎28B2gSsYZo- qxD-Q3aXxJWXoFfDPUtI3p14W\",\n      \"fieldKey\": \"-v94TsS8\",\n      \"isViewable\": false,\n      \"isRequired\": false\n    },\n    {\n      \"displayName\": \"_uHW fjAwo0L0\",\n      \"fieldKey\": \"Gx 5v8dlCjN5gQncx4\",\n      \"isViewable\": false,\n      \"isRequired\": false\n    }\n  ],\n  \"webhookConfig\": {\n    \"webhookUrl\": \"<string>\",\n    \"webhookSecret\": \"<string>\"\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"businessAddress", "channelId", "channelType", "name", "dataSchema[]/displayName", "dataSchema[]/fieldKey"},
+		Fields: []FieldFacts{
+			{Path: "channelName", ReadOnly: true},
+			{Path: "dataSchema[]/id", ReadOnly: true},
+		},
+	},
 }
 
 // CcDeleteOrganizationByOrgidAssetById is "Delete specific Asset by ID": DELETE /organization/{orgid}/asset/{id}.
@@ -7953,6 +8467,13 @@ var CcPostOrganizationByOrgidChannelBulk = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"channelType\": \"OTHERS\",\n        \"logoType\": \"MOMENTUM\",\n        \"name\": \"62\",\n        \"organizationId\": \"8819EfBE8b6d9d5F-d6B7-5b2bdEcEf59c\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"logoIconName\": \"<string>\",\n        \"numberOfAsset\": \"<long>\",\n        \"messagingPolicy\": {\n          \"allowFileAttachments\": \"<boolean>\",\n          \"maxMessageCharacters\": \"<integer>\",\n          \"maxNumberOfAttachments\": \"<integer>\",\n          \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n          \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n          \"allowedFileTypes\": {\n            \"key_0\": [\n              \"xlt\",\n              \"xml\"\n            ]\n          }\n        },\n        \"createdTime\": \"<long>\",\n        \"lastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"channelType\": \"FAX\",\n        \"logoType\": \"LOGO_URL\",\n        \"name\": \"Xzq- A nVQ\",\n        \"organizationId\": \"9DCE9fdFad7F0182-7Fe4CEb78Daa6D8F\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"logoIconName\": \"<string>\",\n        \"numberOfAsset\": \"<long>\",\n        \"messagingPolicy\": {\n          \"allowFileAttachments\": \"<boolean>\",\n          \"maxMessageCharacters\": \"<integer>\",\n          \"maxNumberOfAttachments\": \"<integer>\",\n          \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n          \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n          \"allowedFileTypes\": {\n            \"key_0\": [\n              \"flv\",\n              \"msg\"\n            ],\n            \"key_1\": [\n              \"mht\",\n              \"eml\"\n            ]\n          }\n        },\n        \"createdTime\": \"<long>\",\n        \"lastUpdatedTime\": \"<long>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/item/channelType", "items[]/item/logoType", "items[]/item/name", "items[]/item/messagingPolicy/allowFileAttachments", "items[]/item/messagingPolicy/maxMessageCharacters"},
+		Fields: []FieldFacts{
+			{Path: "items[]/item/logoUrl", ReadOnly: true},
+			{Path: "items[]/item/logoUrlVersioned", ReadOnly: true},
+		},
+	},
 }
 
 // CcGetOrganizationByOrgidChannelById is "Get specific Channel by ID": GET /organization/{orgid}/channel/{id}.
@@ -8136,6 +8657,9 @@ var CcPutV1DataUpdateExternal = &Operation{
 		{Name: "TrackingId", In: InHeader, Flag: "tracking-id", Usage: "Optional identifier used for request traceability, debugging, and error reporting."},
 	},
 	Body: &Body{Example: "{\n  \"orgId\": \"0E6A4797-fdaE-2FeB-8df4-649dF31D19aE\",\n  \"updateType\": \"contact\",\n  \"data\": [\n    {\n      \"id\": \"DD7AbFd0-Ea4b-2E41-BC69-C9E4EdB9e9f4\",\n      \"startTimestamp\": \"8712-01-58T72:63:03.463Z\",\n      \"endTimestamp\": \"1338-41-38T48:20:76.830Z\",\n      \"globalVariables\": [\n        {\n          \"name\": \"<string>\",\n          \"value\": \"<number>\"\n        }\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"orgId", "updateType", "data", "data[]/id", "data[]/startTimestamp", "data[]/endTimestamp", "data[]/globalVariables", "data[]/globalVariables[]/name", "data[]/globalVariables[]/value"},
+	},
 }
 
 // CcPostOrganizationByOrgidCallMonitoring is "Create a new Call Monitoring": POST /organization/{orgid}/call-monitoring.
@@ -8148,6 +8672,9 @@ var CcPostOrganizationByOrgidCallMonitoring = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Body: &Body{Example: "{\n  \"contactServiceQueues\": [\n    {\n      \"id\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"endTimestamp\": \"<long>\",\n  \"name\": \"h1D g KU 2a\",\n  \"paused\": \"<boolean>\",\n  \"recurrence\": \"<boolean>\",\n  \"startTimestamp\": \"<long>\",\n  \"teams\": [\n    {\n      \"id\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"userId\": \"<string>\",\n  \"organizationId\": \"85F23a94Ac87-b8C3-343c-2FB2087A5Cfe\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"daysOfWeek\": [\n    \"SAT\",\n    \"SAT\"\n  ],\n  \"agentsAccessType\": \"<string>\",\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"userDetails\": {\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"email\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"userDetails\": {\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"email\": \"<string>\"\n      }\n    }\n  ],\n  \"userDetails\": {\n    \"firstName\": \"<string>\",\n    \"lastName\": \"<string>\",\n    \"email\": \"<string>\"\n  },\n  \"filtersCount\": {\n    \"specificAgents\": \"<integer>\",\n    \"specificCsqs\": \"<integer>\",\n    \"specificTeams\": \"<integer>\"\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"contactServiceQueues", "endTimestamp", "name", "paused", "recurrence", "startTimestamp", "teams", "timezone", "userId"},
+	},
 }
 
 // CcPostOrganizationByOrgidCallMonitoringDeleteReference is "delete References Call Monitoring": POST /organization/{orgid}/call-monitoring/delete-reference.
@@ -8185,6 +8712,9 @@ var CcPutOrganizationByOrgidCallMonitoringById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Call Monitoring."},
 	},
 	Body: &Body{Example: "{\n  \"contactServiceQueues\": [\n    {\n      \"id\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"endTimestamp\": \"<long>\",\n  \"name\": \"h1D g KU 2a\",\n  \"paused\": \"<boolean>\",\n  \"recurrence\": \"<boolean>\",\n  \"startTimestamp\": \"<long>\",\n  \"teams\": [\n    {\n      \"id\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"userId\": \"<string>\",\n  \"organizationId\": \"85F23a94Ac87-b8C3-343c-2FB2087A5Cfe\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"daysOfWeek\": [\n    \"SAT\",\n    \"SAT\"\n  ],\n  \"agentsAccessType\": \"<string>\",\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"userDetails\": {\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"email\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"userDetails\": {\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"email\": \"<string>\"\n      }\n    }\n  ],\n  \"userDetails\": {\n    \"firstName\": \"<string>\",\n    \"lastName\": \"<string>\",\n    \"email\": \"<string>\"\n  },\n  \"filtersCount\": {\n    \"specificAgents\": \"<integer>\",\n    \"specificCsqs\": \"<integer>\",\n    \"specificTeams\": \"<integer>\"\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"contactServiceQueues", "endTimestamp", "name", "paused", "recurrence", "startTimestamp", "teams", "timezone", "userId"},
+	},
 }
 
 // CcDeleteOrganizationByOrgidCallMonitoringById is "Delete specific Call Monitoring by ID": DELETE /organization/{orgid}/call-monitoring/{id}.
@@ -8210,6 +8740,9 @@ var CcPatchOrganizationByOrgidCallMonitoringById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Call Monitoring."},
 	},
 	Body: &Body{Example: "{\n  \"contactServiceQueues\": [\n    {\n      \"id\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"endTimestamp\": \"<long>\",\n  \"name\": \"h1D g KU 2a\",\n  \"paused\": \"<boolean>\",\n  \"recurrence\": \"<boolean>\",\n  \"startTimestamp\": \"<long>\",\n  \"teams\": [\n    {\n      \"id\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"userId\": \"<string>\",\n  \"organizationId\": \"85F23a94Ac87-b8C3-343c-2FB2087A5Cfe\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"daysOfWeek\": [\n    \"SAT\",\n    \"SAT\"\n  ],\n  \"agentsAccessType\": \"<string>\",\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"userDetails\": {\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"email\": \"<string>\"\n      }\n    },\n    {\n      \"id\": \"<string>\",\n      \"userDetails\": {\n        \"firstName\": \"<string>\",\n        \"lastName\": \"<string>\",\n        \"email\": \"<string>\"\n      }\n    }\n  ],\n  \"userDetails\": {\n    \"firstName\": \"<string>\",\n    \"lastName\": \"<string>\",\n    \"email\": \"<string>\"\n  },\n  \"filtersCount\": {\n    \"specificAgents\": \"<integer>\",\n    \"specificCsqs\": \"<integer>\",\n    \"specificTeams\": \"<integer>\"\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"contactServiceQueues", "endTimestamp", "name", "paused", "recurrence", "startTimestamp", "teams", "timezone", "userId"},
+	},
 }
 
 // CcGetOrganizationByOrgidV2CallMonitoring is "List Call Monitoring Configurations": GET /organization/{orgid}/v2/call-monitoring.
@@ -8272,6 +8805,9 @@ var CcPutOrganizationByOrgidOrganizationSettingById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "ID of this contact center resource."},
 	},
 	Body: &Body{Example: "{\n  \"allowAgentThresholds\": \"<boolean>\",\n  \"analyticsEnabled\": \"<boolean>\",\n  \"campaignManagerEnabled\": \"<boolean>\",\n  \"campaignManagerOverage\": \"<boolean>\",\n  \"cccEnabled\": \"<boolean>\",\n  \"checkAgentAvailability\": \"<boolean>\",\n  \"ciscoPstnDID\": \"<boolean>\",\n  \"ciscoPstnTF\": \"<boolean>\",\n  \"configureSpeechEnabledIVREnabled\": \"<boolean>\",\n  \"digitalContactSurgeFactor\": \"<double>\",\n  \"flowBuilderEnabled\": \"<boolean>\",\n  \"inboundMaximumActiveCalls\": \"<integer>\",\n  \"ivrParkUrl\": \"<string>\",\n  \"jukeboxEnabled\": \"<boolean>\",\n  \"lastAgentRouting\": \"<boolean>\",\n  \"legRecordingEnabled\": \"<boolean>\",\n  \"lostCallThreshold\": \"<integer>\",\n  \"maxChannels\": \"<integer>\",\n  \"maximumActiveCalls\": \"<integer>\",\n  \"maximumAddressBooks\": \"<integer>\",\n  \"maximumCallbackAttempts\": \"<integer>\",\n  \"maximumSkills\": \"<integer>\",\n  \"maximumTextSkills\": \"<integer>\",\n  \"maximumVirtualTeams\": \"<integer>\",\n  \"multiMediaEnabled\": \"<boolean>\",\n  \"multipleTimeZoneEnabled\": \"<boolean>\",\n  \"numberOfCadVariables\": \"<integer>\",\n  \"offerCode\": \"CJPDIG\",\n  \"outdialMaximumActiveCalls\": \"<integer>\",\n  \"pauseResumeEnabled\": \"<boolean>\",\n  \"pruningStrategy\": \"AGENT_MINUTES\",\n  \"pruningValue\": \"<integer>\",\n  \"qualityManagement\": \"<boolean>\",\n  \"qualityManagementOverage\": \"<boolean>\",\n  \"recordAllCalls\": \"<boolean>\",\n  \"recordingPauseDuration\": \"<integer>\",\n  \"resourcesCreated\": \"<boolean>\",\n  \"retryCallbackInterval\": \"<integer>\",\n  \"sbrEnabled\": \"<boolean>\",\n  \"shortCallThreshold\": \"<integer>\",\n  \"socialChannel\": \"<boolean>\",\n  \"speechEnabledIVROverage\": \"<boolean>\",\n  \"steeringDigitsEnabled\": \"<boolean>\",\n  \"tenantXmlUrl\": \"<string>\",\n  \"thresholdAlertsEnabled\": \"<boolean>\",\n  \"voiceCallBackEnabled\": \"<boolean>\",\n  \"voiceContactSurgeFactor\": \"<double>\",\n  \"webCallBackEnabled\": \"<boolean>\",\n  \"webexManagementEnabled\": \"<boolean>\",\n  \"wfoAnalyticsOverage\": \"<boolean>\",\n  \"wfoAnalyticsWithTranscription\": \"<boolean>\",\n  \"wfoAnalyticsWithTranscriptionOverage\": \"<boolean>\",\n  \"wfoBundle\": \"<boolean>\",\n  \"wfoBundleOverage\": \"<boolean>\",\n  \"wfoEnabled\": \"<boolean>\",\n  \"wfoOverage\": \"<boolean>\",\n  \"organizationId\": \"2259Fa7ad88D9D49-bCFF-8eE11c97ddBB\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"concurrentVoiceContactEntitlement\": \"<integer>\",\n  \"concurrentDigitalContactEntitlement\": \"<integer>\",\n  \"basicNativeVirtualAgentQuantity\": \"<integer>\",\n  \"maximumThresholdRules\": \"<integer>\",\n  \"recordingMode\": \"AUDIO_ONLY\",\n  \"webexManagementUrl\": \"<string>\",\n  \"licenseVersion\": \"<string>\",\n  \"adapterId\": \"<string>\",\n  \"otgId\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"voicePrefix\": \"<string>\",\n  \"wfoBundleAgents\": \"<integer>\",\n  \"speechEnabledIVRPorts\": \"<integer>\",\n  \"orderId\": \"<string>\",\n  \"license\": \"<string>\",\n  \"serviceProvisioningId\": \"<string>\",\n  \"orderSubscriptionId\": \"<string>\",\n  \"billingGroupId\": \"<string>\",\n  \"outboundSipDomain\": \"<string>\",\n  \"purgeAllowed\": \"<boolean>\",\n  \"purgeInactiveEntitiesInterval\": \"<integer>\",\n  \"inactivateEntitiesPurgedOn\": \"<dateTime>\",\n  \"webRtcEnabled\": \"<boolean>\",\n  \"maskSensitiveData\": \"<boolean>\",\n  \"aiAssistantQuantity\": \"<integer>\",\n  \"routingToSameAgent\": \"DISABLED\",\n  \"byovaOfferQuantity\": \"<integer>\",\n  \"wholesaleOrder\": \"<boolean>\",\n  \"homeRegion\": \"<string>\",\n  \"multiRegionEnabled\": \"<boolean>\",\n  \"workforceManagementEnabled\": \"<boolean>\",\n  \"transcriptsKmsKeyMetadata\": {\n    \"keyUrl\": \"<string>\",\n    \"kroUrl\": \"<string>\",\n    \"updatedTimestamp\": \"<dateTime>\"\n  },\n  \"offerDetails\": [\n    {\n      \"licenseVolume\": \"<integer>\",\n      \"offerCode\": \"<string>\"\n    },\n    {\n      \"licenseVolume\": \"<integer>\",\n      \"offerCode\": \"<string>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"allowAgentThresholds", "analyticsEnabled", "campaignManagerEnabled", "campaignManagerOverage", "cccEnabled", "checkAgentAvailability", "ciscoPstnDID", "ciscoPstnTF", "configureSpeechEnabledIVREnabled", "digitalContactSurgeFactor", "flowBuilderEnabled", "inboundMaximumActiveCalls", "ivrParkUrl", "jukeboxEnabled", "lastAgentRouting", "legRecordingEnabled", "lostCallThreshold", "maxChannels", "maximumActiveCalls", "maximumAddressBooks", "maximumCallbackAttempts", "maximumSkills", "maximumTextSkills", "maximumVirtualTeams", "multiMediaEnabled", "multipleTimeZoneEnabled", "numberOfCadVariables", "offerCode", "outdialMaximumActiveCalls", "pauseResumeEnabled", "pruningStrategy", "pruningValue", "qualityManagement", "qualityManagementOverage", "recordAllCalls", "recordingPauseDuration", "resourcesCreated", "retryCallbackInterval", "sbrEnabled", "shortCallThreshold", "socialChannel", "speechEnabledIVROverage", "steeringDigitsEnabled", "tenantXmlUrl", "thresholdAlertsEnabled", "voiceCallBackEnabled", "voiceContactSurgeFactor", "webCallBackEnabled", "webexManagementEnabled", "wfoAnalyticsOverage", "wfoAnalyticsWithTranscription", "wfoAnalyticsWithTranscriptionOverage", "wfoBundle", "wfoBundleOverage", "wfoEnabled", "wfoOverage", "offerDetails[]/licenseVolume", "offerDetails[]/offerCode"},
+	},
 }
 
 // CcPatchOrganizationByOrgidOrganizationSettingById is "Partially update Organization Setting by ID": PATCH /organization/{orgid}/organization-setting/{id}.
@@ -8285,6 +8821,9 @@ var CcPatchOrganizationByOrgidOrganizationSettingById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "ID of this contact center resource."},
 	},
 	Body: &Body{Example: "{\n  \"allowAgentThresholds\": \"<boolean>\",\n  \"analyticsEnabled\": \"<boolean>\",\n  \"campaignManagerEnabled\": \"<boolean>\",\n  \"campaignManagerOverage\": \"<boolean>\",\n  \"cccEnabled\": \"<boolean>\",\n  \"checkAgentAvailability\": \"<boolean>\",\n  \"ciscoPstnDID\": \"<boolean>\",\n  \"ciscoPstnTF\": \"<boolean>\",\n  \"configureSpeechEnabledIVREnabled\": \"<boolean>\",\n  \"digitalContactSurgeFactor\": \"<double>\",\n  \"flowBuilderEnabled\": \"<boolean>\",\n  \"inboundMaximumActiveCalls\": \"<integer>\",\n  \"ivrParkUrl\": \"<string>\",\n  \"jukeboxEnabled\": \"<boolean>\",\n  \"lastAgentRouting\": \"<boolean>\",\n  \"legRecordingEnabled\": \"<boolean>\",\n  \"lostCallThreshold\": \"<integer>\",\n  \"maxChannels\": \"<integer>\",\n  \"maximumActiveCalls\": \"<integer>\",\n  \"maximumAddressBooks\": \"<integer>\",\n  \"maximumCallbackAttempts\": \"<integer>\",\n  \"maximumSkills\": \"<integer>\",\n  \"maximumTextSkills\": \"<integer>\",\n  \"maximumVirtualTeams\": \"<integer>\",\n  \"multiMediaEnabled\": \"<boolean>\",\n  \"multipleTimeZoneEnabled\": \"<boolean>\",\n  \"numberOfCadVariables\": \"<integer>\",\n  \"offerCode\": \"CJPDIG\",\n  \"outdialMaximumActiveCalls\": \"<integer>\",\n  \"pauseResumeEnabled\": \"<boolean>\",\n  \"pruningStrategy\": \"AGENT_MINUTES\",\n  \"pruningValue\": \"<integer>\",\n  \"qualityManagement\": \"<boolean>\",\n  \"qualityManagementOverage\": \"<boolean>\",\n  \"recordAllCalls\": \"<boolean>\",\n  \"recordingPauseDuration\": \"<integer>\",\n  \"resourcesCreated\": \"<boolean>\",\n  \"retryCallbackInterval\": \"<integer>\",\n  \"sbrEnabled\": \"<boolean>\",\n  \"shortCallThreshold\": \"<integer>\",\n  \"socialChannel\": \"<boolean>\",\n  \"speechEnabledIVROverage\": \"<boolean>\",\n  \"steeringDigitsEnabled\": \"<boolean>\",\n  \"tenantXmlUrl\": \"<string>\",\n  \"thresholdAlertsEnabled\": \"<boolean>\",\n  \"voiceCallBackEnabled\": \"<boolean>\",\n  \"voiceContactSurgeFactor\": \"<double>\",\n  \"webCallBackEnabled\": \"<boolean>\",\n  \"webexManagementEnabled\": \"<boolean>\",\n  \"wfoAnalyticsOverage\": \"<boolean>\",\n  \"wfoAnalyticsWithTranscription\": \"<boolean>\",\n  \"wfoAnalyticsWithTranscriptionOverage\": \"<boolean>\",\n  \"wfoBundle\": \"<boolean>\",\n  \"wfoBundleOverage\": \"<boolean>\",\n  \"wfoEnabled\": \"<boolean>\",\n  \"wfoOverage\": \"<boolean>\",\n  \"organizationId\": \"2259Fa7ad88D9D49-bCFF-8eE11c97ddBB\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"concurrentVoiceContactEntitlement\": \"<integer>\",\n  \"concurrentDigitalContactEntitlement\": \"<integer>\",\n  \"basicNativeVirtualAgentQuantity\": \"<integer>\",\n  \"maximumThresholdRules\": \"<integer>\",\n  \"recordingMode\": \"AUDIO_ONLY\",\n  \"webexManagementUrl\": \"<string>\",\n  \"licenseVersion\": \"<string>\",\n  \"adapterId\": \"<string>\",\n  \"otgId\": \"<string>\",\n  \"externalId\": \"<string>\",\n  \"voicePrefix\": \"<string>\",\n  \"wfoBundleAgents\": \"<integer>\",\n  \"speechEnabledIVRPorts\": \"<integer>\",\n  \"orderId\": \"<string>\",\n  \"license\": \"<string>\",\n  \"serviceProvisioningId\": \"<string>\",\n  \"orderSubscriptionId\": \"<string>\",\n  \"billingGroupId\": \"<string>\",\n  \"outboundSipDomain\": \"<string>\",\n  \"purgeAllowed\": \"<boolean>\",\n  \"purgeInactiveEntitiesInterval\": \"<integer>\",\n  \"inactivateEntitiesPurgedOn\": \"<dateTime>\",\n  \"webRtcEnabled\": \"<boolean>\",\n  \"maskSensitiveData\": \"<boolean>\",\n  \"aiAssistantQuantity\": \"<integer>\",\n  \"routingToSameAgent\": \"DISABLED\",\n  \"byovaOfferQuantity\": \"<integer>\",\n  \"wholesaleOrder\": \"<boolean>\",\n  \"homeRegion\": \"<string>\",\n  \"multiRegionEnabled\": \"<boolean>\",\n  \"workforceManagementEnabled\": \"<boolean>\",\n  \"transcriptsKmsKeyMetadata\": {\n    \"keyUrl\": \"<string>\",\n    \"kroUrl\": \"<string>\",\n    \"updatedTimestamp\": \"<dateTime>\"\n  },\n  \"offerDetails\": [\n    {\n      \"licenseVolume\": \"<integer>\",\n      \"offerCode\": \"<string>\"\n    },\n    {\n      \"licenseVolume\": \"<integer>\",\n      \"offerCode\": \"<string>\"\n    }\n  ],\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"allowAgentThresholds", "analyticsEnabled", "campaignManagerEnabled", "campaignManagerOverage", "cccEnabled", "checkAgentAvailability", "ciscoPstnDID", "ciscoPstnTF", "configureSpeechEnabledIVREnabled", "digitalContactSurgeFactor", "flowBuilderEnabled", "inboundMaximumActiveCalls", "ivrParkUrl", "jukeboxEnabled", "lastAgentRouting", "legRecordingEnabled", "lostCallThreshold", "maxChannels", "maximumActiveCalls", "maximumAddressBooks", "maximumCallbackAttempts", "maximumSkills", "maximumTextSkills", "maximumVirtualTeams", "multiMediaEnabled", "multipleTimeZoneEnabled", "numberOfCadVariables", "offerCode", "outdialMaximumActiveCalls", "pauseResumeEnabled", "pruningStrategy", "pruningValue", "qualityManagement", "qualityManagementOverage", "recordAllCalls", "recordingPauseDuration", "resourcesCreated", "retryCallbackInterval", "sbrEnabled", "shortCallThreshold", "socialChannel", "speechEnabledIVROverage", "steeringDigitsEnabled", "tenantXmlUrl", "thresholdAlertsEnabled", "voiceCallBackEnabled", "voiceContactSurgeFactor", "webCallBackEnabled", "webexManagementEnabled", "wfoAnalyticsOverage", "wfoAnalyticsWithTranscription", "wfoAnalyticsWithTranscriptionOverage", "wfoBundle", "wfoBundleOverage", "wfoEnabled", "wfoOverage", "offerDetails[]/licenseVolume", "offerDetails[]/offerCode"},
+	},
 }
 
 // CcGetOrganizationByOrgidV2TenantConfiguration is "List Tenant Configuration": GET /organization/{orgid}/v2/tenant-configuration.
@@ -8379,6 +8918,9 @@ var CcPutOrganizationByOrgidTenantConfigurationById = &Operation{
 		{Name: "createdTime", Flag: "created-time", Type: "int64"},
 		{Name: "lastUpdatedTime", Flag: "last-updated-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"timeoutRonaChatSeconds", "timeoutRonaEmailSeconds", "timeoutRonaSocialSeconds", "timeoutRonaTelephonySeconds"},
+	},
 }
 
 // CcGetApiV2OrganizationsByOrgIdAgents is "List AI agents": GET /api/v2/organizations/{orgId}/agents/.
@@ -8840,4 +9382,7 @@ var CcPostAdminV1ApiWorkspace = &Operation{
 		{Name: "description", Flag: "description", Type: "string"},
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"description", "name"},
+	},
 }

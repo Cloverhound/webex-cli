@@ -12,7 +12,7 @@ ws=${1:?give a journey workspace ID}
 
 person=$("$webex" cc journey create-person --user "$user" --workspace-id "$ws" \
   --first-name zzprobe --last-name Probe --email zz-probe@example.com | jq -r .data.id)
-trap '"$webex" cc journey delete-person-id --user "$user" --workspace-id "$ws" --person-id "$person" >/dev/null' EXIT
+trap '"$webex" cc journey delete-person-id --user "$user" --workspace-id "$ws" --person-id "$person" >/dev/null 2>&1' EXIT
 
 "$webex" cc journey create-one-more-identities-person --user "$user" --workspace-id "$ws" \
   --person-id "$person" --temporary-id zz-probe-t1 >/dev/null

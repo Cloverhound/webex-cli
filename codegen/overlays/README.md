@@ -55,3 +55,19 @@ A probe runs the `webex` CLI with `--user "$WEBEX_PROBE_USER"`, writes only to o
 | `x-webex-errors: {"<name>": {...}}` | `$` | An answer Webex gives for an object that is gone (`"means": "gone"`) or for a route that does not exist (`"means": "no-route"`), by `status` and the text its body `contains` or `startsWith`, case ignored. `APIError.MaybeGone` reads them. | — |
 | `x-webex-body-in-query: "<parameter>"` | operation | The spec gives the JSON body as this object-typed query parameter. Codegen stops on an object-typed query parameter no fact names. | — |
 | `x-webex-notes: "<text>"` | operation | What a caller needs to know that the sources leave out, in one paragraph, for `--help` and the skill's Command Reference. | `Notes` |
+
+## Facts about bodies
+
+These are recorded on `Operation` for callers that build bodies, such as Studio; nothing in the SDK acts on them. Codegen reads them from the JSON body schema of each write, with the spec's own `required` and `readOnly`, into `Operation.BodyFacts`. A field's path is its names separated by `/`, with `[]` for each item of a list, such as `overrides[]/type`.
+
+| Fact | On | Meaning | Go |
+|---|---|---|---|
+| `required: [...]` | schema | The fields a write needs. An update replaces the whole list, so a fact that adds a field repeats the spec's list with it. | `BodyFacts.Required` |
+| `readOnly: true` | schema property | Reads return the field; a write must not send it. | `FieldFacts.ReadOnly` |
+| `nullable: false` | schema property | A write must not send null; send the empty value or leave the field out. | `FieldFacts.NotNull` |
+| `x-webex-clear: "either" \| "never"` | schema property | How the value is removed: `either` null or `""` removes it; `never` means it cannot be removed, because Webex refuses both or answers success and keeps the value. | `FieldFacts.Clear` |
+| `x-webex-write-enum: [...]` | schema property | The values a write accepts, when fewer than the `enum` that reads return. | `FieldFacts.WriteEnum` |
+| `x-webex-required-when: [{"field", "in", "required"}]` | operation | Fields a write needs when another field has one of the values in `in`. | `BodyFacts.RequiredWhen` |
+| `x-webex-put: "keep-omitted"` | PUT operation | A field the body leaves out keeps its value. | `Operation.Put` |
+
+Add a value or a new key only with a fact that needs it, tested live.

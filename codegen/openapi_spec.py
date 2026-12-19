@@ -197,6 +197,46 @@ def placeholder(doc, schema, depth=0):
     return {'integer': '<integer>', 'number': '<integer>', 'boolean': '<boolean>'}.get(kind, '<string>')
 
 
+def body_facts(doc, schema):
+    """What a JSON body schema says about its fields, with codegen/overlays'
+    facts applied: the paths of the fields a write needs, and the fields that are
+    read-only, must not be null, have a way to clear them, or take fewer values
+    on a write than reads return. A path is field names separated by /, with []
+    for each item of a list, as webexops writes it."""
+    required, fields = [], []
+
+    def walk(node, prefix, depth, seen):
+        ref = node.get('$ref') if isinstance(node, dict) else None
+        if depth > 8 or ref in seen:
+            return
+        node = resolve(doc, node)
+        members = [node] + [resolve(doc, m) for m in node.get('allOf', [])]
+        names = [n for m in members for n in m.get('required', [])]
+        required.extend(prefix + n for n in dict.fromkeys(names))
+        for m in members:
+            for name, prop in m.get('properties', {}).items():
+                target = resolve(doc, prop)
+                facts = {}
+                if prop.get('readOnly') or target.get('readOnly'):
+                    facts['readOnly'] = True
+                if prop.get('nullable', target.get('nullable')) is False:
+                    facts['notNull'] = True
+                for key, out in (('x-webex-clear', 'clear'), ('x-webex-write-enum', 'writeEnum')):
+                    if key in prop or key in target:
+                        facts[out] = prop.get(key, target.get(key))
+                if facts:
+                    fields.append(dict(path=prefix + name, **facts))
+                inner = seen | {ref} if ref else seen
+                if target.get('type') == 'array':
+                    walk(target.get('items', {}), f'{prefix}{name}[]/', depth + 1, inner | {prop.get('$ref')})
+                elif object_properties(doc, target) or target.get('allOf'):
+                    walk(prop, f'{prefix}{name}/', depth + 1, inner)
+
+    if schema is not None and resolve(doc, schema).get('type') != 'array':
+        walk(schema, '', 0, frozenset())
+    return {'required': required, 'fields': fields}
+
+
 # ── Operations ───────────────────────────────────────────────────────
 
 def parameters(doc, op, path_item):
@@ -341,6 +381,9 @@ def endpoint(doc, path, method, op, path_item):
         ep['content_type'] = content_type
     if object_query:
         ep['object_query'] = object_query
+    facts = body_facts(doc, schema)
+    if facts['required'] or facts['fields']:
+        ep['body_facts'] = facts
     return ep
 
 

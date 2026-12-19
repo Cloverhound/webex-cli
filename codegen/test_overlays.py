@@ -160,6 +160,55 @@ class GeneratedFactsTest(unittest.TestCase):
         self.assertIn('OrgFields: []string{"Resources[]/meta/organizationId"}', source)
 
 
+class BodyFactsTest(unittest.TestCase):
+    DOC = {'components': {'schemas': {
+        'Override': {'type': 'object', 'required': ['name', 'type'], 'properties': {
+            'name': {'type': 'string', 'x-webex-clear': 'never'},
+            'type': {'type': 'string', 'enum': ['A', 'B', 'UNSET'], 'x-webex-write-enum': ['A', 'B']}}},
+        'Set': {'allOf': [{'$ref': '#/components/schemas/Base'}, {'type': 'object', 'required': ['overrides'], 'properties': {
+            'overrides': {'type': 'array', 'items': {'$ref': '#/components/schemas/Override'}},
+            'skills': {'type': 'array', 'nullable': False, 'items': {'type': 'string'}},
+            'parent': {'$ref': '#/components/schemas/Set'}}}]},
+        'Base': {'type': 'object', 'required': ['id'], 'properties': {'id': {'type': 'string', 'readOnly': True}}},
+    }}}
+
+    def test_required_fields_and_field_facts_are_found_through_refs_all_of_and_lists(self):
+        facts = openapi_spec.body_facts(self.DOC, {'$ref': '#/components/schemas/Set'})
+        self.assertEqual(facts['required'][:4], ['id', 'overrides', 'overrides[]/name', 'overrides[]/type'])
+        self.assertIn({'path': 'id', 'readOnly': True}, facts['fields'])
+        self.assertIn({'path': 'overrides[]/name', 'clear': 'never'}, facts['fields'])
+        self.assertIn({'path': 'overrides[]/type', 'writeEnum': ['A', 'B']}, facts['fields'])
+        self.assertIn({'path': 'skills', 'notNull': True}, facts['fields'])
+
+    def test_a_schema_that_holds_itself_is_walked_to_a_limit(self):
+        facts = openapi_spec.body_facts(self.DOC, {'$ref': '#/components/schemas/Set'})
+        self.assertLess(max(p.count('/') for p in facts['required']), 10)
+
+    def test_a_list_body_has_no_facts(self):
+        self.assertEqual(openapi_spec.body_facts(self.DOC, {'type': 'array', 'items': {'type': 'string'}}),
+                         {'required': [], 'fields': []})
+
+    def test_body_facts_and_put_mode_reach_the_operation_literal(self):
+        ep = endpoint('PUT', '/things/{id}', command='update', has_body=True, body_fields=[], complex_body=True,
+                      body_facts={'required': ['name'], 'fields': [{'path': 'name', 'clear': 'never'}]},
+                      facts={'x-webex-put': 'keep-omitted',
+                             'x-webex-required-when': [{'field': 'kind', 'in': ['X'], 'required': ['ref']}]})
+        source, _, _ = generate_area_file('calling', 'Webex Cloud Calling', 'webex', True,
+                                          [{'group': 'things', 'endpoints': [ep]}], paging_overrides={})
+        self.assertIn('Put:', source)
+        self.assertIn('PutKeepOmitted', source)
+        self.assertIn('Required: []string{"name"}', source)
+        self.assertIn('{Field: "kind", In: []string{"X"}, Required: []string{"ref"}}', source)
+        self.assertIn('{Path: "name", Clear: ClearNever}', source)
+
+    def test_an_unknown_put_mode_or_clear_stops_codegen(self):
+        for extra in ({'facts': {'x-webex-put': 'merge-ish'}},
+                      {'body_facts': {'required': [], 'fields': [{'path': 'a', 'clear': 'sometimes'}]}}):
+            ep = endpoint('PUT', '/things/{id}', command='update', has_body=True, body_fields=[], complex_body=True, **extra)
+            with self.assertRaises(SystemExit):
+                operation(ep, 'Webex Cloud Calling', 'webex', True, {})
+
+
 class FactsFileTest(unittest.TestCase):
     def test_a_served_route_drops_v1_and_names_no_parameter(self):
         self.assertEqual(served_route('GET', '/v1/{orgId}/functions'), ('GET', ('*', 'functions')))

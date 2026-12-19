@@ -478,9 +478,72 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
         'orgInBody': bool(facts.get('x-webex-org-in-body')),
         'otherOrgs': org_in_answer == 'other-orgs',
         'orgFields': org_in_answer if isinstance(org_in_answer, list) else [],
+        'put': put_mode(ep, facts),
+        'bodyFacts': body_facts_of(ep, facts) if body is not None else None,
         'redact': redacts_secrets(collection_name, ep['path']),
         'private': is_private_api(collection_name, ep['path']),
     }
+
+
+# Go constants for the values of x-webex-put and x-webex-clear.
+PUT_MODES = {'keep-omitted': 'PutKeepOmitted'}
+CLEARS = {'either': 'ClearEither', 'never': 'ClearNever'}
+
+
+def put_mode(ep, facts):
+    """The Go constant for an endpoint's x-webex-put, or ''."""
+    mode = facts.get('x-webex-put')
+    if mode is None:
+        return ''
+    if mode not in PUT_MODES:
+        raise SystemExit(f"{ep['method']} {ep['path']}: x-webex-put {mode!r} is not one of {', '.join(PUT_MODES)}")
+    return PUT_MODES[mode]
+
+
+def body_facts_of(ep, facts):
+    """An endpoint's body facts, with x-webex-required-when, or None when there
+    are none."""
+    found = ep.get('body_facts', {})
+    when = facts.get('x-webex-required-when', [])
+    for field in found.get('fields', []):
+        if field.get('clear') and field['clear'] not in CLEARS:
+            raise SystemExit(f"{ep['method']} {ep['path']}: x-webex-clear {field['clear']!r} on {field['path']} "
+                             f"is not one of {', '.join(CLEARS)}")
+    if not (found.get('required') or found.get('fields') or when):
+        return None
+    return {'required': found.get('required', []), 'fields': found.get('fields', []), 'requiredWhen': when}
+
+
+def go_strings(values):
+    return '[]string{' + ', '.join(go_string(v) for v in values) + '}'
+
+
+def body_facts_literal(facts):
+    """The &BodyFacts{...} lines of an operation literal."""
+    lines = ['\tBodyFacts: &BodyFacts{']
+    if facts['required']:
+        lines.append(f'\t\tRequired: {go_strings(facts["required"])},')
+    if facts['requiredWhen']:
+        lines.append('\t\tRequiredWhen: []RequiredWhen{')
+        for w in facts['requiredWhen']:
+            lines.append(f'\t\t\t{{Field: {go_string(w["field"])}, In: {go_strings(w["in"])}, '
+                         f'Required: {go_strings(w["required"])}}},')
+        lines.append('\t\t},')
+    if facts['fields']:
+        lines.append('\t\tFields: []FieldFacts{')
+        for f in facts['fields']:
+            parts = [f'Path: {go_string(f["path"])}']
+            if f.get('readOnly'):
+                parts.append('ReadOnly: true')
+            if f.get('notNull'):
+                parts.append('NotNull: true')
+            if f.get('clear'):
+                parts.append(f'Clear: {CLEARS[f["clear"]]}')
+            if f.get('writeEnum'):
+                parts.append(f'WriteEnum: {go_strings(f["writeEnum"])}')
+            lines.append('\t\t\t{' + ', '.join(parts) + '},')
+        lines.append('\t\t},')
+    return lines + ['\t},']
 
 
 # The routes of the facts webexapi.Client.Send acts on, gathered from every
@@ -742,6 +805,10 @@ def operation_literal(op_id, area, group, op):
         lines.append('\tOtherOrgs: true,')
     if op['orgFields']:
         lines.append('\tOrgFields: []string{' + ', '.join(go_string(f) for f in op['orgFields']) + '},')
+    if op['put']:
+        lines.append(f'\tPut: {op["put"]},')
+    if op['bodyFacts']:
+        lines.extend(body_facts_literal(op['bodyFacts']))
     if op['redact']:
         lines.append('\tRedact: true,')
     if op['private']:

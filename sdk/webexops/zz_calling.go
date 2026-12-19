@@ -1367,6 +1367,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdDectNetworks = &Operation{
 		{Name: "defaultAccessCode", Flag: "default-access-code", Type: "string"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "model", "defaultAccessCodeEnabled", "defaultAccessCode"},
+	},
 }
 
 // CallingGetTelephonyConfigDectNetworks is "Get the List of DECT Networks for an organization": GET /telephony/config/dectNetworks.
@@ -1413,6 +1416,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId = 
 		{Name: "defaultAccessCode", Flag: "default-access-code", Type: "string"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "defaultAccessCodeEnabled", "defaultAccessCode"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId is "Delete DECT Network": DELETE /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}.
@@ -1442,6 +1448,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBa
 	Body: &Body{Fields: []BodyField{
 		{Name: "baseStationMacs", Flag: "base-station-macs", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"baseStationMacs"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdBaseStations is "Get a list of DECT Network Base Stations": GET /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/baseStations.
@@ -1515,6 +1524,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHa
 		{Name: "customDisplayName", Flag: "custom-display-name", Type: "string"},
 		{Name: "line2MemberId", Flag: "line2-member-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"line1MemberId", "customDisplayName"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsets is "Get List of Handsets for a DECT Network ID": GET /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets.
@@ -1564,6 +1576,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHan
 		{Name: "customDisplayName", Flag: "custom-display-name", Type: "string"},
 		{Name: "line2MemberId", Flag: "line2-member-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"line1MemberId", "customDisplayName"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsByHandsetId is "Delete specific DECT Network Handset Details": DELETE /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets/{handsetId}.
@@ -1595,6 +1610,9 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkId
 		{Name: "handsetIds", Flag: "handset-ids", Type: "[]string"},
 		{Name: "deleteAll", Flag: "delete-all", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"handsetIds"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHandsetsBulk is "Add a List of Handsets to a DECT Network": POST /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/handsets/bulk.
@@ -1609,6 +1627,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdHa
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Add handsets in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"line1MemberId\": \"<string>\",\n      \"customDisplayName\": \"<string>\",\n      \"line2MemberId\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items", "items[]/line1MemberId", "items[]/customDisplayName"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdDectNetworks is "GET List of DECT networks associated with a Person": GET /telephony/config/people/{personId}/dectNetworks.
@@ -1698,6 +1719,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdSer
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdDebugLevel is "Update DECT Network Debug Level": PUT /telephony/config/locations/{locationId}/dectNetworks/{dectNetworkId}/debugLevel.
@@ -1714,6 +1738,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdDectNetworksByDectNetworkIdDeb
 	Body: &Body{Fields: []BodyField{
 		{Name: "debugLevel", Flag: "debug-level", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"debugLevel"},
+	},
 }
 
 // CallingPostTelephonyCallsDial is "Dial": POST /telephony/calls/dial.
@@ -1728,6 +1755,9 @@ var CallingPostTelephonyCallsDial = &Operation{
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destination"},
+	},
 }
 
 // CallingPostTelephonyCallsAnswer is "Answer": POST /telephony/calls/answer.
@@ -1741,6 +1771,9 @@ var CallingPostTelephonyCallsAnswer = &Operation{
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsReject is "Reject": POST /telephony/calls/reject.
@@ -1754,6 +1787,9 @@ var CallingPostTelephonyCallsReject = &Operation{
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsHangup is "Hangup": POST /telephony/calls/hangup.
@@ -1766,6 +1802,9 @@ var CallingPostTelephonyCallsHangup = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsHold is "Hold": POST /telephony/calls/hold.
@@ -1778,6 +1817,9 @@ var CallingPostTelephonyCallsHold = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsResume is "Resume": POST /telephony/calls/resume.
@@ -1790,6 +1832,9 @@ var CallingPostTelephonyCallsResume = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMute is "Mute": POST /telephony/calls/mute.
@@ -1802,6 +1847,9 @@ var CallingPostTelephonyCallsMute = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsUnmute is "Unmute": POST /telephony/calls/unmute.
@@ -1814,6 +1862,9 @@ var CallingPostTelephonyCallsUnmute = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsDivert is "Divert": POST /telephony/calls/divert.
@@ -1828,6 +1879,9 @@ var CallingPostTelephonyCallsDivert = &Operation{
 		{Name: "toVoicemail", Flag: "to-voicemail", Type: "bool"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsTransfer is "Transfer": POST /telephony/calls/transfer.
@@ -1856,6 +1910,9 @@ var CallingPostTelephonyCallsPark = &Operation{
 		{Name: "isGroupPark", Flag: "is-group-park", Type: "bool"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsRetrieve is "Retrieve": POST /telephony/calls/retrieve.
@@ -1971,6 +2028,9 @@ var CallingPostTelephonyCallsBargeIn = &Operation{
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"target"},
+	},
 }
 
 // CallingGetTelephonyCalls is "List Calls": GET /telephony/calls.
@@ -2024,6 +2084,9 @@ var CallingPostTelephonyCallsMembersByMemberIdDial = &Operation{
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destination"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdAnswer is "Answer by Member ID": POST /telephony/calls/members/{memberId}/answer.
@@ -2040,6 +2103,9 @@ var CallingPostTelephonyCallsMembersByMemberIdAnswer = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdHangup is "Hangup by Member ID": POST /telephony/calls/members/{memberId}/hangup.
@@ -2055,6 +2121,9 @@ var CallingPostTelephonyCallsMembersByMemberIdHangup = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingGetTelephonyCallsMembersByMemberIdCalls is "List Calls by Member ID": GET /telephony/calls/members/{memberId}/calls.
@@ -2182,6 +2251,9 @@ var CallingPostTelephonyCallsMembersByMemberIdBargeIn = &Operation{
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"target"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdDivert is "Divert by Member ID": POST /telephony/calls/members/{memberId}/divert.
@@ -2199,6 +2271,9 @@ var CallingPostTelephonyCallsMembersByMemberIdDivert = &Operation{
 		{Name: "destination", Flag: "destination", Type: "string"},
 		{Name: "toVoicemail", Flag: "to-voicemail", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdPush is "Push by Member ID": POST /telephony/calls/members/{memberId}/push.
@@ -2229,6 +2304,9 @@ var CallingPostTelephonyCallsMembersByMemberIdHold = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingGetTelephonyCallsMembersByMemberIdHistory is "List Call History by Member ID": GET /telephony/calls/members/{memberId}/history.
@@ -2258,6 +2336,9 @@ var CallingPostTelephonyCallsMembersByMemberIdMute = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdPark is "Park by Member ID": POST /telephony/calls/members/{memberId}/park.
@@ -2275,6 +2356,9 @@ var CallingPostTelephonyCallsMembersByMemberIdPark = &Operation{
 		{Name: "destination", Flag: "destination", Type: "string"},
 		{Name: "isGroupPark", Flag: "is-group-park", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdPickup is "Pickup by Member ID": POST /telephony/calls/members/{memberId}/pickup.
@@ -2323,6 +2407,9 @@ var CallingPostTelephonyCallsMembersByMemberIdReject = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "action", Flag: "action", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdResume is "Resume by Member ID": POST /telephony/calls/members/{memberId}/resume.
@@ -2338,6 +2425,9 @@ var CallingPostTelephonyCallsMembersByMemberIdResume = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdRetrieve is "Retrieve by Member ID": POST /telephony/calls/members/{memberId}/retrieve.
@@ -2403,6 +2493,9 @@ var CallingPostTelephonyCallsMembersByMemberIdUnmute = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersByMemberIdWrapupreasons is "Set Wrap-up Reasons by Member ID": POST /telephony/calls/members/{memberId}/wrapupreasons.
@@ -2432,6 +2525,9 @@ var CallingPostTelephonyCallsMembersMeDial = &Operation{
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destination"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMeAnswer is "Answer": POST /telephony/calls/members/me/answer.
@@ -2445,6 +2541,9 @@ var CallingPostTelephonyCallsMembersMeAnswer = &Operation{
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMeHangup is "Hangup": POST /telephony/calls/members/me/hangup.
@@ -2457,6 +2556,9 @@ var CallingPostTelephonyCallsMembersMeHangup = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingGetTelephonyCallsMembersMeCalls is "List Calls": GET /telephony/calls/members/me/calls.
@@ -2542,6 +2644,9 @@ var CallingPostTelephonyCallsMembersMeReject = &Operation{
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMeBargeIn is "Barge In": POST /telephony/calls/members/me/bargeIn.
@@ -2556,6 +2661,9 @@ var CallingPostTelephonyCallsMembersMeBargeIn = &Operation{
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"target"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMeDivert is "Divert": POST /telephony/calls/members/me/divert.
@@ -2570,6 +2678,9 @@ var CallingPostTelephonyCallsMembersMeDivert = &Operation{
 		{Name: "toVoicemail", Flag: "to-voicemail", Type: "bool"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMePush is "Push": POST /telephony/calls/members/me/push.
@@ -2594,6 +2705,9 @@ var CallingPostTelephonyCallsMembersMeHold = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingGetTelephonyCallsMembersMeHistory is "List Call History": GET /telephony/calls/members/me/history.
@@ -2618,6 +2732,9 @@ var CallingPostTelephonyCallsMembersMeMute = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMePark is "Park": POST /telephony/calls/members/me/park.
@@ -2632,6 +2749,9 @@ var CallingPostTelephonyCallsMembersMePark = &Operation{
 		{Name: "isGroupPark", Flag: "is-group-park", Type: "bool"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMePickup is "Pickup": POST /telephony/calls/members/me/pickup.
@@ -2670,6 +2790,9 @@ var CallingPostTelephonyCallsMembersMeResume = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMeRetrieve is "Retrieve": POST /telephony/calls/members/me/retrieve.
@@ -2723,6 +2846,9 @@ var CallingPostTelephonyCallsMembersMeUnmute = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyCallsMembersMeWrapupreasons is "Set Wrap-up Reasons": POST /telephony/calls/members/me/wrapupreasons.
@@ -2752,6 +2878,9 @@ var CallingPostTelephonyConfigActionsTestCallRoutingInvoke = &Operation{
 		{Name: "originatorNumber", Flag: "originator-number", Type: "string"},
 		{Name: "includeAppliedServices", Flag: "include-applied-services", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"originatorId", "originatorType", "destination"},
+	},
 }
 
 // CallingGetTelephonyConfigPremisePstnTrunksByTrunkIdUsageDialPlan is "Get Local Gateway Dial Plan Usage for a Trunk": GET /telephony/config/premisePstn/trunks/{trunkId}/usageDialPlan.
@@ -2833,6 +2962,9 @@ var CallingPostTelephonyConfigPremisePstnActionsValidateDialPatternsInvoke = &Op
 	Body: &Body{Fields: []BodyField{
 		{Name: "dialPatterns", Flag: "dial-patterns", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"dialPatterns"},
+	},
 }
 
 // CallingGetTelephonyConfigPremisePstnDialPlans is "Read the List of Dial Plans": GET /telephony/config/premisePstn/dialPlans.
@@ -2868,6 +3000,9 @@ var CallingPostTelephonyConfigPremisePstnDialPlans = &Operation{
 		{Name: "routeType", Flag: "route-type", Type: "string"},
 		{Name: "dialPatterns", Flag: "dial-patterns", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "routeId", "routeType"},
+	},
 }
 
 // CallingGetTelephonyConfigPremisePstnDialPlansByDialPlanId is "Get a Dial Plan": GET /telephony/config/premisePstn/dialPlans/{dialPlanId}.
@@ -2897,6 +3032,9 @@ var CallingPutTelephonyConfigPremisePstnDialPlansByDialPlanId = &Operation{
 		{Name: "routeId", Flag: "route-id", Type: "string"},
 		{Name: "routeType", Flag: "route-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "routeId", "routeType"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPremisePstnDialPlansByDialPlanId is "Delete a Dial Plan": DELETE /telephony/config/premisePstn/dialPlans/{dialPlanId}.
@@ -2970,6 +3108,9 @@ var CallingPostTelephonyConfigPremisePstnTrunks = &Operation{
 		{Name: "pChargeInfoSupportPolicy", Flag: "p-charge-info-support-policy", Type: "string"},
 		{Name: "peerIdentity", Flag: "peer-identity", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "locationId", "password", "trunkType"},
+	},
 }
 
 // CallingGetTelephonyConfigPremisePstnTrunksByTrunkId is "Get a Trunk": GET /telephony/config/premisePstn/trunks/{trunkId}.
@@ -3001,6 +3142,9 @@ var CallingPutTelephonyConfigPremisePstnTrunksByTrunkId = &Operation{
 		{Name: "maxConcurrentCalls", Flag: "max-concurrent-calls", Type: "int64"},
 		{Name: "pChargeInfoSupportPolicy", Flag: "p-charge-info-support-policy", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "password"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPremisePstnTrunksByTrunkId is "Delete a Trunk": DELETE /telephony/config/premisePstn/trunks/{trunkId}.
@@ -3053,6 +3197,9 @@ var CallingPostTelephonyConfigPremisePstnRouteGroups = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the Route Group belongs."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"localGateways\": [\n    {\n      \"id\": \"<string>\",\n      \"priority\": \"<number>\",\n      \"name\": \"<string>\",\n      \"locationId\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"priority\": \"<number>\",\n      \"name\": \"<string>\",\n      \"locationId\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "localGateways", "localGateways[]/id", "localGateways[]/priority"},
+	},
 }
 
 // CallingGetTelephonyConfigPremisePstnRouteGroupsByRouteGroupId is "Read a Route Group for a Organization": GET /telephony/config/premisePstn/routeGroups/{routeGroupId}.
@@ -3078,6 +3225,9 @@ var CallingPutTelephonyConfigPremisePstnRouteGroupsByRouteGroupId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization of the Route Group."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"localGateways\": [\n    {\n      \"id\": \"<string>\",\n      \"priority\": \"<number>\",\n      \"name\": \"<string>\",\n      \"locationId\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"priority\": \"<number>\",\n      \"name\": \"<string>\",\n      \"locationId\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "localGateways", "localGateways[]/id", "localGateways[]/priority"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPremisePstnRouteGroupsByRouteGroupId is "Remove a Route Group from an Organization": DELETE /telephony/config/premisePstn/routeGroups/{routeGroupId}.
@@ -3205,6 +3355,9 @@ var CallingPostTelephonyConfigPremisePstnRouteLists = &Operation{
 		{Name: "locationId", Flag: "location-id", Type: "string"},
 		{Name: "routeGroupId", Flag: "route-group-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "locationId", "routeGroupId"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPremisePstnRouteListsByRouteListId is "Delete a Route List": DELETE /telephony/config/premisePstn/routeLists/{routeListId}.
@@ -3258,6 +3411,9 @@ var CallingPutTelephonyConfigPremisePstnRouteListsByRouteListIdNumbers = &Operat
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the Route List belongs."},
 	},
 	Body: &Body{Example: "{\n  \"numbers\": [\n    {\n      \"number\": \"<string>\",\n      \"action\": \"DELETE\"\n    },\n    {\n      \"number\": \"<string>\",\n      \"action\": \"ADD\"\n    }\n  ],\n  \"deleteAllNumbers\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"numbers[]/number", "numbers[]/action"},
+	},
 }
 
 // CallingGetTelephonyConfigPremisePstnRouteListsByRouteListIdNumbers is "Get Numbers assigned to a Route List": GET /telephony/config/premisePstn/routeLists/{routeListId}/numbers.
@@ -3309,6 +3465,9 @@ var CallingPostTelephonyConfigCallRoutingTranslationPatterns = &Operation{
 		{Name: "matchingPattern", Flag: "matching-pattern", Type: "string"},
 		{Name: "replacementPattern", Flag: "replacement-pattern", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "matchingPattern", "replacementPattern"},
+	},
 }
 
 // CallingGetTelephonyConfigCallRoutingTranslationPatterns is "Retrieve the list of Translation Patterns": GET /telephony/config/callRouting/translationPatterns.
@@ -3386,6 +3545,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdCallRoutingTranslationPattern
 		{Name: "matchingPattern", Flag: "matching-pattern", Type: "string"},
 		{Name: "replacementPattern", Flag: "replacement-pattern", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "matchingPattern", "replacementPattern"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdCallRoutingTranslationPatternsByTranslationId is "Retrieve a specific Translation Pattern for a Location": GET /telephony/config/locations/{locationId}/callRouting/translationPatterns/{translationId}.
@@ -3494,6 +3656,9 @@ var CallingPostTelephonyConfigLocations = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"id\": \"<string>\",\n  \"name\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"preferredLanguage\": \"<string>\",\n  \"announcementLanguage\": \"<string>\",\n  \"address\": {\n    \"address1\": \"<string>\",\n    \"city\": \"<string>\",\n    \"state\": \"<string>\",\n    \"postalCode\": \"<string>\",\n    \"country\": \"<string>\",\n    \"address2\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"id", "name", "timeZone", "preferredLanguage", "announcementLanguage", "address", "address/address1", "address/city", "address/state", "address/postalCode", "address/country"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationId is "Get Location Webex Calling Details": GET /telephony/config/locations/{locationId}.
@@ -3572,6 +3737,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdActionsModifyAnnouncementLang
 		{Name: "agentEnabled", Flag: "agent-enabled", Type: "bool"},
 		{Name: "serviceEnabled", Flag: "service-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"announcementLanguageCode"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdFeaturesEmergencyCallbackNumber is "Get a Location Emergency callback number": GET /telephony/config/locations/{locationId}/features/emergencyCallbackNumber.
@@ -3601,6 +3769,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdFeaturesEmergencyCallbackNumbe
 		{Name: "locationMemberId", Flag: "location-member-id", Type: "string"},
 		{Name: "elinExpiryTimeMinutes", Flag: "elin-expiry-time-minutes", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected", "locationMemberId"},
+	},
 }
 
 // CallingPostTelephonyConfigActionsValidateExtensionsInvoke is "Validate the List of Extensions": POST /telephony/config/actions/validateExtensions/invoke.
@@ -3630,6 +3801,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdActionsValidateExtensionsInvo
 	Body: &Body{Fields: []BodyField{
 		{Name: "extensions", Flag: "extensions", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"extensions"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdMusicOnHold is "Update Music On Hold": PUT /telephony/config/locations/{locationId}/musicOnHold.
@@ -3682,6 +3856,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdPrivateNetworkConnect = &Opera
 	Body: &Body{Fields: []BodyField{
 		{Name: "networkConnectionType", Flag: "network-connection-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"networkConnectionType"},
+	},
 }
 
 // CallingGetTelephonyConfigRouteChoices is "Read the List of Routing Choices": GET /telephony/config/routeChoices.
@@ -3803,6 +3980,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdReceptionistContactsDirectori
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Add a Receptionist Contact Directory to this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"contacts\": [\n    {\n      \"personId\": \"<string>\",\n      \"featureId\": \"<string>\",\n      \"type\": \"<string>\"\n    },\n    {\n      \"personId\": \"<string>\",\n      \"featureId\": \"<string>\",\n      \"type\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "contacts"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdReceptionistContactsDirectories is "Read list of Receptionist Contact Directories": GET /telephony/config/locations/{locationId}/receptionistContacts/directories.
@@ -3865,6 +4045,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdReceptionistContactsDirectorie
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "contacts", Flag: "contacts", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "contacts"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdChargeNumberAvailableNumbers is "Get Available Charge Numbers for a Location with Given Criteria": GET /telephony/config/locations/{locationId}/chargeNumber/availableNumbers.
@@ -3899,6 +4082,9 @@ var CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation = &Operation{
 		{Name: "locationName", Flag: "location-name", Type: "string"},
 		{Name: "forceDelete", Flag: "force-delete", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"locationId"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsLocationsDeleteCallingLocation is "Get a List of Disable Calling Location Jobs": GET /telephony/config/jobs/locations/deleteCallingLocation.
@@ -4027,6 +4213,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsPersonalAssistant = &Operation{
 		{Name: "alerting", Flag: "alerting", Type: "string"},
 		{Name: "alertMeFirstNumberOfRings", Flag: "alert-me-first-number-of-rings", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsAvailablePreferredAnswerEndpoints is "Get List Available Preferred Answer Endpoints": GET /telephony/config/people/me/settings/availablePreferredAnswerEndpoints.
@@ -4066,6 +4255,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsPreferredAnswerEndpoint = &Operatio
 	Body: &Body{Fields: []BodyField{
 		{Name: "preferredAnswerEndpointId", Flag: "preferred-answer-endpoint-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"preferredAnswerEndpointId"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSecondaryLinesByLineOwnerIdPreferredAnswerEndpoint is "Get My Secondary Line Owner's Preferred Answer Endpoint": GET /telephony/config/people/me/settings/secondaryLines/{lineOwnerId}/preferredAnswerEndpoint.
@@ -4091,6 +4283,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSecondaryLinesByLineOwnerIdPreferre
 	Body: &Body{Fields: []BodyField{
 		{Name: "preferredAnswerEndpointId", Flag: "preferred-answer-endpoint-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"preferredAnswerEndpointId"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsWebexGoOverride is "Get My WebexGoOverride Settings": GET /telephony/config/people/me/settings/webexGoOverride.
@@ -4173,6 +4368,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSelectedCallerId = &Operation{
 	Description: "Update selected caller ID settings associated with the authenticated user.\n\nCaller ID settings control how a person's information is displayed when making outgoing calls.\nSelected Caller ID settings allow users to choose which configuration among available caller IDs is selected currently.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/selectedCallerId",
 	Body: &Body{Example: "{\n  \"selected\": {\n    \"type\": \"CALL_QUEUE\",\n    \"id\": \"<string>\",\n    \"directNumber\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected", "selected/type"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdSelectedCallerId is "Get My Secondary Line Owner's Selected Caller ID Settings": GET /telephony/config/people/me/settings/secondaryLines/{lineownerId}/selectedCallerId.
@@ -4196,6 +4394,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdSelected
 		{Name: "lineownerId", In: InPath, Flag: "lineowner-id", Required: true, Usage: "Unique identifier for the secondary line owner (applicable only for Virtual Lines)."},
 	},
 	Body: &Body{Example: "{\n  \"selected\": {\n    \"type\": \"CALL_QUEUE\",\n    \"id\": \"<string>\",\n    \"directNumber\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected", "selected/type"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsAvailableCallerIds is "Get My Available Caller ID List": GET /telephony/config/people/me/settings/availableCallerIds.
@@ -4247,6 +4448,9 @@ var CallingPutTelephonyConfigPeopleMeEndpointsByEndpointId = &Operation{
 		{Name: "endpointId", In: InPath, Flag: "endpoint-id", Required: true, Usage: "Unique identifier of the endpoint."},
 	},
 	Body: &Body{Example: "{\n  \"mobilitySettings\": {\n    \"alertingEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mobilitySettings", "mobilitySettings/alertingEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsCallRecording is "Get My Call Recording Settings": GET /telephony/config/people/me/settings/callRecording.
@@ -4338,6 +4542,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsExecutiveAssistant = &Operation{
 	Description: "Update Settings for an executive assistant.\n\nExecutive assistants can make, answer, intercept, and route calls appropriately on behalf of their executive.\nAssistants can also set the call forwarding destination, and join or leave an executive’s pool.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/executive/assistant",
 	Body: &Body{Example: "{\n  \"forwardFilteredCallsEnabled\": \"<boolean>\",\n  \"forwardToPhoneNumber\": \"<string>\",\n  \"executives\": [\n    {\n      \"personId\": \"<string>\",\n      \"optInEnabled\": \"<boolean>\"\n    },\n    {\n      \"personId\": \"<string>\",\n      \"optInEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"executives[]/personId", "executives[]/optInEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsServices is "Get My Calling Services List": GET /telephony/config/people/me/settings/services.
@@ -4391,6 +4598,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsSingleNumberReachNumbers = &Operat
 		{Name: "doNotForwardCallsEnabled", Flag: "do-not-forward-calls-enabled", Type: "bool"},
 		{Name: "answerConfirmationEnabled", Flag: "answer-confirmation-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumber", "name", "enabled"},
+	},
 }
 
 // CallingPutTelephonyConfigPeopleMeSettingsSingleNumberReachNumbersByPhoneNumberId is "Modify User's Single Number Reach Contact Settings": PUT /telephony/config/people/me/settings/singleNumberReach/numbers/{phoneNumberId}.
@@ -4409,6 +4619,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSingleNumberReachNumbersByPhoneNumb
 		{Name: "doNotForwardCallsEnabled", Flag: "do-not-forward-calls-enabled", Type: "bool"},
 		{Name: "answerConfirmationEnabled", Flag: "answer-confirmation-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumber", "name", "enabled", "doNotForwardCallsEnabled", "answerConfirmationEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleMeSettingsSingleNumberReachNumbersByPhoneNumberId is "Delete User's Single Number Reach Contact Settings": DELETE /telephony/config/people/me/settings/singleNumberReach/numbers/{phoneNumberId}.
@@ -4437,6 +4650,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsCallForwarding = &Operation{
 	Description: "Update call forwarding settings associated with the authenticated user.\n\nThree types of call forwarding are supported:\n\n+ Always - forwards all incoming calls to the destination you choose.\n\n+ When busy - forwards all incoming calls to the destination you chose while the phone is in use or the person is busy.\n\n+ When no answer - forwarding only occurs when you are away or not answering your phone.\n\nIn addition, the Business Continuity feature will send calls to a destination of your choice if your phone is not connected to the network for any reason, such as a power outage, failed Internet connection, or wiring problem.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/callForwarding",
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"busy\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"noAnswer\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"numberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"businessContinuity\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding/always/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdCallForwarding is "Get My Secondary Line Owner's Call Forwarding Settings": GET /telephony/config/people/me/settings/secondaryLines/{lineownerId}/callForwarding.
@@ -4460,6 +4676,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdCallForw
 		{Name: "lineownerId", In: InPath, Flag: "lineowner-id", Required: true, Usage: "Unique identifier for the secondary line owner (applicable only for Virtual Lines)."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"busy\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"noAnswer\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"numberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"businessContinuity\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding/always/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsCallPickupGroup is "Get My Call Pickup Group Settings": GET /telephony/config/people/me/settings/callPickupGroup.
@@ -4507,6 +4726,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsVoicemail = &Operation{
 	Description: "Configure a person's voicemail settings.\n\nThe voicemail feature transfers callers to voicemail based on your settings. You can then retrieve voice messages via voicemail.\n\nOptionally, notifications can be sent to a mobile phone via text or email. These notifications will not include the voicemail files.\n\nThis API requires a user auth token with a scope of `spark-admin:people_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/voicemail",
 	Body: &Body{Example: "{\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"enabled\": \"<boolean>\",\n  \"sendAllCalls\": {\n    \"enabled\": \"<boolean>\"\n  },\n  \"sendBusyCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\"\n  },\n  \"sendUnansweredCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"CUSTOM\",\n    \"numberOfRings\": \"<number>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications", "transferToNumber"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsVoicemail is "Read Voicemail Settings for a Person": GET /telephony/config/people/me/settings/voicemail.
@@ -4527,6 +4749,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdVoicemai
 		{Name: "lineownerId", In: InPath, Flag: "lineowner-id", Required: true, Usage: "Unique identifier for the secondary line owner (applicable only for Virtual Lines)."},
 	},
 	Body: &Body{Example: "{\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"enabled\": \"<boolean>\",\n  \"sendAllCalls\": {\n    \"enabled\": \"<boolean>\"\n  },\n  \"sendBusyCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\"\n  },\n  \"sendUnansweredCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"CUSTOM\",\n    \"numberOfRings\": \"<number>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications", "transferToNumber"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdVoicemail is "Get My Secondary Line Owner's Voicemail Settings": GET /telephony/config/people/me/settings/secondaryLines/{lineownerId}/voicemail.
@@ -4557,6 +4782,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsCallBlockNumbers = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "phoneNumber", Flag: "phone-number", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumber"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsCallBlockNumbersByPhoneNumberId is "Get My Call Block State For Specific Number": GET /telephony/config/people/me/settings/callBlock/numbers/{phoneNumberId}.
@@ -4604,6 +4832,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsQueues = &Operation{
 	Description: "Modify the call center settings and availability for an agent in one or more call centers to which the logged in user belongs.\n\nCalls from the Call Centers are routed to agents based on configuration. An agent can be assigned to one or more call queues and can be managed by supervisors.\nContains a list specifying the desired availability status of one or more call centers.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/queues",
 	Body: &Body{Example: "{\n  \"agentACDState\": \"UNAVAILABLE\",\n  \"queues\": [\n    {\n      \"id\": \"<string>\",\n      \"available\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"available\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"queues[]/id"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdQueues is "Get My Secondary Line Owner's Call Center Settings": GET /telephony/config/people/me/settings/secondaryLines/{lineownerId}/queues.
@@ -4627,6 +4858,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSecondaryLinesByLineownerIdQueues =
 		{Name: "lineownerId", In: InPath, Flag: "lineowner-id", Required: true, Usage: "Unique identifier for the secondary line owner (applicable only for Virtual Lines)."},
 	},
 	Body: &Body{Example: "{\n  \"agentACDState\": \"UNAVAILABLE\",\n  \"queues\": [\n    {\n      \"id\": \"<string>\",\n      \"available\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"available\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"queues[]/id"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsCallCaptions is "Get my call captions settings": GET /telephony/config/people/me/settings/callCaptions.
@@ -4749,6 +4983,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsDoNotDisturb = &Operation{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 		{Name: "ringSplashEnabled", Flag: "ring-splash-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"webexGoOverrideEnabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsExecutiveCallFilteringCriteria is "Add User Executive Call Filtering Criteria": POST /telephony/config/people/me/settings/executive/callFiltering/criteria.
@@ -4845,6 +5082,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsPriorityAlert = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria is "Add a Priority Alert Criteria": POST /telephony/config/people/me/settings/priorityAlert/criteria.
@@ -4864,6 +5104,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsPriorityAlertCriteria = &Operation
 		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
 		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "notificationEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsPriorityAlertCriteriaById is "Get Priority Alert Criteria Settings": GET /telephony/config/people/me/settings/priorityAlert/criteria/{id}.
@@ -4925,6 +5168,9 @@ var CallingPostTelephonyConfigPeopleMeSchedules = &Operation{
 	Description: "Create a new Schedule for the authenticated user.\n\nSchedules are used to define specific time periods which can be applied to various Call Settings, such as Sequential Ring, or Priority Alert. These call settings perform the defined actions based on the time frame in the schedule, making it more convenient for users to manage their calls.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/people/me/schedules",
 	Body: &Body{Example: "{\n  \"type\": \"businessHours\",\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"FEBRUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"MONDAY\",\n          \"week\": \"THIRD\",\n          \"month\": \"DECEMBER\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"FEBRUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"FRIDAY\",\n          \"week\": \"FIRST\",\n          \"month\": \"JUNE\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"type", "name", "events[]/name", "events[]/startDate", "events[]/endDate"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId is "Get User Schedule": GET /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
@@ -4950,6 +5196,9 @@ var CallingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId = &Oper
 		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Update the schedule with the matching ID."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"newName\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<integer>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"newName\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<integer>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "events[]/name", "events[]/startDate", "events[]/endDate", "events[]/allDayEnabled", "events[]/recurrence/recurWeekly/sunday"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleId is "Delete a User Schedule": DELETE /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}.
@@ -4975,6 +5224,9 @@ var CallingPostTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEvents 
 		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "add an event for the specified schedule ID."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<integer>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "startDate", "endDate", "allDayEnabled", "recurrence/recurDaily/recurInterval", "recurrence/recurWeekly/sunday"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Get User Schedule Event": GET /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
@@ -5002,6 +5254,9 @@ var CallingPutTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsBy
 		{Name: "eventId", In: InPath, Flag: "event-id", Required: true, Usage: "Update the event with the matching ID."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"newName\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<integer>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "startDate", "endDate", "allDayEnabled", "recurrence/recurDaily/recurInterval", "recurrence/recurWeekly/sunday"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleMeSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Delete User a Schedule Event": DELETE /telephony/config/people/me/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
@@ -5047,6 +5302,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsCallNotify = &Operation{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 		{Name: "emailAddress", Flag: "email-address", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsCallNotifyCriteria is "Add a Call Notify Criteria": POST /telephony/config/people/me/settings/callNotify/criteria.
@@ -5127,6 +5385,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSelectiveAccept = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria is "Add User Selective Call Accept Criteria": POST /telephony/config/people/me/settings/selectiveAccept/criteria.
@@ -5145,6 +5406,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteria = &Operati
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "acceptEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById is "Get Selective Call Accept Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
@@ -5177,6 +5441,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById = &Oper
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "acceptEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleMeSettingsSelectiveAcceptCriteriaById is "Delete a Selective Call Accept Criteria": DELETE /telephony/config/people/me/settings/selectiveAccept/criteria/{id}.
@@ -5311,6 +5578,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSelectiveReject = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria is "Add User Selective Call Reject Criteria": POST /telephony/config/people/me/settings/selectiveReject/criteria.
@@ -5329,6 +5599,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsSelectiveRejectCriteria = &Operati
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "rejectEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsAnonymousCallReject is "Get Anonymous Call Rejection Settings for User": GET /telephony/config/people/me/settings/anonymousCallReject.
@@ -5348,6 +5621,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsAnonymousCallReject = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById is "Get Selective Call Reject Criteria Settings for User": GET /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
@@ -5380,6 +5656,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById = &Oper
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "rejectEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleMeSettingsSelectiveRejectCriteriaById is "Delete a Selective Call Reject Criteria": DELETE /telephony/config/people/me/settings/selectiveReject/criteria/{id}.
@@ -5410,6 +5689,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsCallWaiting = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSequentialRing is "Get Sequential Ring Settings for User": GET /telephony/config/people/me/settings/sequentialRing.
@@ -5427,6 +5709,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSequentialRing = &Operation{
 	Description: "Update Sequential Ring Settings for the authenticated user.\n\nSequential Ring allows calls to ring additional phone numbers in sequence if the initial call is not answered. This can be configured to ring up to five phone numbers with customizable ring patterns.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/sequentialRing",
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"ringBaseLocationFirstEnabled\": \"<boolean>\",\n  \"baseLocationNumberOfRings\": \"<integer>\",\n  \"continueIfBaseLocationIsBusyEnabled\": \"<boolean>\",\n  \"callsToVoicemailEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    {\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"phoneNumber\": \"<string>\"\n    },\n    {\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled", "phoneNumbers[]/answerConfirmationRequiredEnabled", "phoneNumbers[]/numberOfRings"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria is "Add User Sequential Ring Criteria": POST /telephony/config/people/me/settings/sequentialRing/criteria.
@@ -5445,6 +5730,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsSequentialRingCriteria = &Operatio
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "ringEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSequentialRingCriteriaById is "Get Sequential Ring Criteria Settings for User": GET /telephony/config/people/me/settings/sequentialRing/criteria/{id}.
@@ -5566,6 +5854,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsSimultaneousRingCriteria = &Operat
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"scheduleName", "scheduleType", "scheduleLevel", "callsFrom", "ringEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsGuestCallingNumbers is "Retrieve My Guest Calling Numbers": GET /telephony/config/people/me/settings/guestCalling/numbers.
@@ -5593,6 +5884,9 @@ var CallingPutTelephonyConfigPeopleMeVoicemailPin = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsHotelingGuest is "Get Hoteling Guest Settings": GET /telephony/config/people/me/settings/hoteling/guest.
@@ -5615,6 +5909,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsHotelingGuest = &Operation{
 		{Name: "associationLimitHours", Flag: "association-limit-hours", Type: "int64"},
 		{Name: "hostId", Flag: "host-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsHotelingAvailableHosts is "Get Available Hoteling Hosts": GET /telephony/config/people/me/settings/hoteling/availableHosts.
@@ -5659,6 +5956,9 @@ var CallingPutTelephonyConfigPeopleMeSettingsSpeedDials = &Operation{
 	Description: "Modify the Speed Dials settings for the authenticated user. This is a replacement list for speed dials.\n\nSpeed Dials allow Webex Calling users to quickly dial frequently contacted people, places, or virtual lines by assigning them to dedicated keys on their desk phones or soft clients.\n\nThis API requires a user auth token with a scope of `spark:telephony_config_write`.",
 	Method:      "PUT", Host: HostWebex, Path: "/telephony/config/people/me/settings/speedDials",
 	Body: &Body{Example: "{\n  \"speedDials\": [\n    {\n      \"id\": \"<string>\",\n      \"phoneNumber\": \"<string>\",\n      \"lineKeyLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"speedDials"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsSpeedDialsAvailableMembers is "Get Speed Dial Available Members": GET /telephony/config/people/me/settings/speedDials/availableMembers.
@@ -5748,6 +6048,9 @@ var CallingPutTelephonyConfigVoicemailSettings = &Operation{
 		{Name: "voiceMessageForwardingEnabled", Flag: "voice-message-forwarding-enabled", Type: "bool"},
 		{Name: "voicePortalAccessVMDepositEnabled", Flag: "voice-portal-access-vmdeposit-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"messageExpiryEnabled", "numberOfDaysForMessageExpiry"},
+	},
 }
 
 // CallingGetTelephonyConfigVoicemailRules is "Get Voicemail Rules": GET /telephony/config/voicemail/rules.
@@ -5859,6 +6162,9 @@ var CallingPutTelephonyConfigSettingsMsTeams = &Operation{
 		{Name: "settingName", Flag: "setting-name", Type: "string"},
 		{Name: "value", Flag: "value", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"settingName", "value"},
+	},
 }
 
 // CallingPostTelephonyConference is "Start Conference": POST /telephony/conference.
@@ -5871,6 +6177,9 @@ var CallingPostTelephonyConference = &Operation{
 		{Name: "callIds", Flag: "call-ids", Type: "[]string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callIds"},
+	},
 }
 
 // CallingDeleteTelephonyConference is "Release Conference": DELETE /telephony/conference.
@@ -5905,6 +6214,9 @@ var CallingPostTelephonyConferenceAddParticipant = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMute is "Mute": POST /telephony/conference/mute.
@@ -5938,6 +6250,9 @@ var CallingPostTelephonyConferenceDeafen = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceUndeafen is "Undeafen Participant": POST /telephony/conference/undeafen.
@@ -5949,6 +6264,9 @@ var CallingPostTelephonyConferenceUndeafen = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceHold is "Hold": POST /telephony/conference/hold.
@@ -6034,6 +6352,9 @@ var CallingPostTelephonyConferenceMembersByMemberIdConference = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callIds", Flag: "call-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callIds"},
+	},
 }
 
 // CallingDeleteTelephonyConferenceMembersByMemberIdConference is "Release Conference by Member ID": DELETE /telephony/conference/members/{memberId}/conference.
@@ -6061,6 +6382,9 @@ var CallingPostTelephonyConferenceMembersByMemberIdAddParticipant = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMembersByMemberIdMute is "Mute by Member ID": POST /telephony/conference/members/{memberId}/mute.
@@ -6106,6 +6430,9 @@ var CallingPostTelephonyConferenceMembersByMemberIdDeafen = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMembersByMemberIdUndeafen is "Undeafen Participant by Member ID": POST /telephony/conference/members/{memberId}/undeafen.
@@ -6121,6 +6448,9 @@ var CallingPostTelephonyConferenceMembersByMemberIdUndeafen = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMembersByMemberIdHold is "Hold by Member ID": POST /telephony/conference/members/{memberId}/hold.
@@ -6192,6 +6522,9 @@ var CallingPostTelephonyConferenceMembersMeConference = &Operation{
 		{Name: "callIds", Flag: "call-ids", Type: "[]string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callIds"},
+	},
 }
 
 // CallingDeleteTelephonyConferenceMembersMeConference is "Release Conference": DELETE /telephony/conference/members/me/conference.
@@ -6215,6 +6548,9 @@ var CallingPostTelephonyConferenceMembersMeAddParticipant = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMembersMeMute is "Mute": POST /telephony/conference/members/me/mute.
@@ -6248,6 +6584,9 @@ var CallingPostTelephonyConferenceMembersMeDeafen = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMembersMeUndeafen is "Undeafen Participant": POST /telephony/conference/members/me/undeafen.
@@ -6259,6 +6598,9 @@ var CallingPostTelephonyConferenceMembersMeUndeafen = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // CallingPostTelephonyConferenceMembersMeHold is "Hold": POST /telephony/conference/members/me/hold.
@@ -6382,6 +6724,9 @@ var CallingPostConvergedRecordingsReassign = &Operation{
 		{Name: "ownerID", Flag: "owner-id", Type: "string"},
 		{Name: "recordingIds", Flag: "recording-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"reassignOwnerEmail"},
+	},
 }
 
 // CallingPostConvergedRecordingsSoftDelete is "Move Recordings into the Recycle Bin": POST /convergedRecordings/softDelete.
@@ -6446,6 +6791,9 @@ var CallingPutTelephonyConfigDevicesByDeviceIdMembers = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify members on the device in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"port\": \"<number>\",\n      \"id\": \"<string>\",\n      \"primaryOwner\": \"<boolean>\",\n      \"lineType\": \"PRIMARY\",\n      \"lineWeight\": \"<number>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"t38FaxCompressionEnabled\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    },\n    {\n      \"port\": \"<number>\",\n      \"id\": \"<string>\",\n      \"primaryOwner\": \"<boolean>\",\n      \"lineType\": \"PRIMARY\",\n      \"lineWeight\": \"<number>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"t38FaxCompressionEnabled\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/port", "members[]/id", "members[]/primaryOwner", "members[]/lineType", "members[]/lineWeight", "members[]/hotlineEnabled", "members[]/hotlineDestination", "members[]/allowCallDeclineEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigDevicesByDeviceIdAvailableMembers is "Search Members": GET /telephony/config/devices/{deviceId}/availableMembers.
@@ -6506,6 +6854,9 @@ var CallingPutTelephonyConfigDevicesByDeviceIdSettings = &Operation{
 		{Name: "deviceModel", In: InQuery, Flag: "device-model", Usage: "The model type of the device. The corresponding device model display name sometimes called the product name, can also be used to specify the model."},
 	},
 	Body: &Body{Example: "{\n  \"customizations\": {\n    \"ata\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"REGIONAL\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ataDtmfMode\": \"NORMAL\",\n      \"ataDtmfMethod\": \"INBAND\",\n      \"cdpEnabled\": \"<boolean>\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"qosEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"webAccessEnabled\": \"<boolean>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"snmp\": {\n        \"enabled\": \"<boolean>\",\n        \"trustedIP\": \"<string>\",\n        \"getCommunity\": \"<string>\",\n        \"setCommunity\": \"<string>\",\n        \"snmpV3Enabled\": \"<boolean>\"\n      }\n    },\n    \"mpp\": {\n      \"pnacEnabled\": \"<boolean>\",\n      \"audioCodecPriority\": {\n        \"selection\": \"CUSTOM\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"backlightTimer\": \"THIRTY_MIN\",\n      \"background\": {\n        \"image\": \"CISCO_DARK_BLUE\",\n        \"customUrl\": \"<string>\"\n      },\n      \"cdpEnabled\": \"<boolean>\",\n      \"defaultLoggingLevel\": \"DEBUGGING\",\n      \"dndServicesEnabled\": \"<boolean>\",\n      \"acd\": {\n        \"enabled\": \"<boolean>\",\n        \"displayCallqueueAgentSoftkeys\": \"LAST_PAGE\"\n      },\n      \"shortInterdigitTimer\": \"<number>\",\n      \"longInterdigitTimer\": \"<number>\",\n      \"lineKeyLabelFormat\": \"PERSON_LAST_THEN_FIRST_NAME\",\n      \"lineKeyLEDPattern\": \"PRESET_1\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"mppUserWebAccessEnabled\": \"<boolean>\",\n      \"multicast\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"enhancedMulticast\": {\n        \"multicastList\": [\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          },\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          }\n        ],\n        \"xmlAppUrl\": \"<string>\"\n      },\n      \"offHookTimer\": \"<number>\",\n      \"phoneLanguage\": \"CROATIAN\",\n      \"poeMode\": \"NORMAL\",\n      \"qosEnabled\": \"<boolean>\",\n      \"screenTimeout\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"usbPortsEnabled\": \"<boolean>\",\n      \"usbPorts\": {\n        \"enabled\": \"<boolean>\",\n        \"sideUsbEnabled\": \"<boolean>\",\n        \"rearUsbEnabled\": \"<boolean>\"\n      },\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\",\n        \"pcPort\": \"<number>\"\n      },\n      \"wifiNetwork\": {\n        \"enabled\": \"<boolean>\",\n        \"authenticationMethod\": \"EAP_FAST\",\n        \"ssidName\": \"<string>\",\n        \"userId\": \"<string>\"\n      },\n      \"callHistory\": \"WEBEX_UNIFIED_CALL_HISTORY\",\n      \"contacts\": \"WEBEX_DIRECTORY\",\n      \"webexMeetingsEnabled\": \"<boolean>\",\n      \"volumeSettings\": {\n        \"ringerVolume\": \"<number>\",\n        \"speakerVolume\": \"<number>\",\n        \"handsetVolume\": \"<number>\",\n        \"headsetVolume\": \"<number>\",\n        \"eHookEnabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"cfExpandedSoftKey\": \"ALL_CALL_FORWARDS\",\n      \"httpProxy\": {\n        \"mode\": \"MANUAL\",\n        \"autoDiscoveryEnabled\": \"<boolean>\",\n        \"host\": \"<string>\",\n        \"port\": \"<string>\",\n        \"packUrl\": \"<string>\",\n        \"authSettingsEnabled\": \"<boolean>\",\n        \"username\": \"<string>\",\n        \"password\": \"<string>\"\n      },\n      \"bluetooth\": {\n        \"enabled\": \"<boolean>\",\n        \"mode\": \"BOTH\"\n      },\n      \"passThroughPortEnabled\": \"<boolean>\",\n      \"userPasswordOverrideEnabled\": \"<boolean>\",\n      \"activeCallFocusEnabled\": \"<boolean>\",\n      \"peerFirmwareEnabled\": \"<boolean>\",\n      \"noiseCancellation\": {\n        \"enabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"voiceFeedbackAccessibilityEnabled\": \"<boolean>\",\n      \"dialAssistEnabled\": \"<boolean>\",\n      \"callsPerLine\": \"<number>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"missedCallNotificationEnabled\": \"<boolean>\",\n      \"softKeyLayout\": {\n        \"softKeyMenu\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"psk\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        },\n        \"softKeyMenuDefaults\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"pskDefaults\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        }\n      },\n      \"backgroundImage8875\": \"BLUE_DARK\",\n      \"backlightTimer68XX78XX\": \"TWENTY_SEC\",\n      \"allowMonitorLinesEnabled\": \"<boolean>\",\n      \"displayNameFormat\": \"PERSON_FIRST_THEN_LAST_NAME\",\n      \"iceEnabled\": \"<boolean>\"\n    },\n    \"wifi\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"<string>\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ldap\": {\n        \"enabled\": \"<boolean>\",\n        \"serverAddress\": \"<string>\",\n        \"serverPort\": \"<number>\",\n        \"commSecurityType\": \"NONE\",\n        \"bindDn\": \"<string>\",\n        \"bindPw\": \"<string>\",\n        \"baseDn\": \"<string>\",\n        \"primaryEmailAttribute\": \"<string>\",\n        \"alternateEmailAttribute\": \"<string>\"\n      },\n      \"webAccess\": {\n        \"enabled\": \"<boolean>\",\n        \"password\": \"<string>\"\n      },\n      \"phoneSecurityPwd\": \"<string>\"\n    }\n  },\n  \"customEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"customizations", "customEnabled", "customizations/ata/audioCodecPriority", "customizations/ata/ataDtmfMode", "customizations/ata/ataDtmfMethod", "customizations/ata/cdpEnabled", "customizations/ata/lldpEnabled", "customizations/ata/qosEnabled", "customizations/ata/vlan", "customizations/ata/webAccessEnabled", "customizations/ata/nightlyResyncEnabled", "customizations/ata/snmp", "customizations/ata/audioCodecPriority/selection", "customizations/ata/audioCodecPriority/primary", "customizations/ata/audioCodecPriority/secondary", "customizations/ata/audioCodecPriority/tertiary", "customizations/ata/vlan/enabled", "customizations/ata/vlan/value", "customizations/ata/snmp/enabled", "customizations/ata/snmp/trustedIP", "customizations/ata/snmp/getCommunity", "customizations/ata/snmp/setCommunity", "customizations/ata/snmp/snmpV3Enabled", "customizations/mpp/pnacEnabled", "customizations/mpp/audioCodecPriority", "customizations/mpp/backlightTimer", "customizations/mpp/background", "customizations/mpp/cdpEnabled", "customizations/mpp/defaultLoggingLevel", "customizations/mpp/dndServicesEnabled", "customizations/mpp/acd", "customizations/mpp/shortInterdigitTimer", "customizations/mpp/longInterdigitTimer", "customizations/mpp/lineKeyLabelFormat", "customizations/mpp/lineKeyLEDPattern", "customizations/mpp/lldpEnabled", "customizations/mpp/mppUserWebAccessEnabled", "customizations/mpp/multicast", "customizations/mpp/enhancedMulticast", "customizations/mpp/offHookTimer", "customizations/mpp/phoneLanguage", "customizations/mpp/poeMode", "customizations/mpp/qosEnabled", "customizations/mpp/screenTimeout", "customizations/mpp/usbPortsEnabled", "customizations/mpp/usbPorts", "customizations/mpp/vlan", "customizations/mpp/wifiNetwork", "customizations/mpp/callHistory", "customizations/mpp/contacts", "customizations/mpp/webexMeetingsEnabled", "customizations/mpp/volumeSettings", "customizations/mpp/cfExpandedSoftKey", "customizations/mpp/httpProxy", "customizations/mpp/bluetooth", "customizations/mpp/passThroughPortEnabled", "customizations/mpp/userPasswordOverrideEnabled", "customizations/mpp/activeCallFocusEnabled", "customizations/mpp/peerFirmwareEnabled", "customizations/mpp/noiseCancellation", "customizations/mpp/voiceFeedbackAccessibilityEnabled", "customizations/mpp/dialAssistEnabled", "customizations/mpp/callsPerLine", "customizations/mpp/nightlyResyncEnabled", "customizations/mpp/missedCallNotificationEnabled", "customizations/mpp/softKeyLayout", "customizations/mpp/backgroundImage8875", "customizations/mpp/backlightTimer68XX78XX", "customizations/mpp/allowMonitorLinesEnabled", "customizations/mpp/audioCodecPriority/selection", "customizations/mpp/audioCodecPriority/primary", "customizations/mpp/audioCodecPriority/secondary", "customizations/mpp/audioCodecPriority/tertiary", "customizations/mpp/acd/enabled", "customizations/mpp/acd/displayCallqueueAgentSoftkeys", "customizations/mpp/enhancedMulticast/multicastList", "customizations/mpp/enhancedMulticast/multicastList[]/hostAndPort", "customizations/mpp/enhancedMulticast/multicastList[]/hasXmlAppUrl", "customizations/mpp/screenTimeout/enabled", "customizations/mpp/screenTimeout/value", "customizations/mpp/usbPorts/enabled", "customizations/mpp/usbPorts/sideUsbEnabled", "customizations/mpp/usbPorts/rearUsbEnabled", "customizations/mpp/vlan/enabled", "customizations/mpp/wifiNetwork/enabled", "customizations/mpp/wifiNetwork/authenticationMethod", "customizations/mpp/wifiNetwork/ssidName", "customizations/mpp/wifiNetwork/userId", "customizations/mpp/volumeSettings/ringerVolume", "customizations/mpp/volumeSettings/speakerVolume", "customizations/mpp/volumeSettings/handsetVolume", "customizations/mpp/volumeSettings/headsetVolume", "customizations/mpp/volumeSettings/eHookEnabled", "customizations/mpp/volumeSettings/allowEndUserOverrideEnabled", "customizations/mpp/httpProxy/mode", "customizations/mpp/httpProxy/autoDiscoveryEnabled", "customizations/mpp/bluetooth/enabled", "customizations/mpp/noiseCancellation/enabled", "customizations/mpp/noiseCancellation/allowEndUserOverrideEnabled", "customizations/mpp/softKeyLayout/softKeyMenu", "customizations/mpp/softKeyLayout/psk", "customizations/mpp/softKeyLayout/softKeyMenuDefaults", "customizations/mpp/softKeyLayout/pskDefaults", "customizations/mpp/softKeyLayout/softKeyMenu/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedHeldKeyList", "customizations/mpp/softKeyLayout/psk/psk1", "customizations/mpp/softKeyLayout/psk/psk4", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedHeldKeyList", "customizations/mpp/softKeyLayout/pskDefaults/psk1", "customizations/mpp/softKeyLayout/pskDefaults/psk4", "customizations/wifi/audioCodecPriority", "customizations/wifi/ldap", "customizations/wifi/webAccess", "customizations/wifi/phoneSecurityPwd", "customizations/wifi/audioCodecPriority/selection", "customizations/wifi/audioCodecPriority/primary", "customizations/wifi/audioCodecPriority/secondary", "customizations/wifi/audioCodecPriority/tertiary", "customizations/wifi/ldap/enabled", "customizations/wifi/webAccess/enabled", "customizations/wifi/webAccess/password"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdDevicesSettings is "Get Location Device Settings": GET /telephony/config/locations/{locationId}/devices/settings.
@@ -6545,6 +6896,9 @@ var CallingPutTelephonyConfigDevicesByDeviceId = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "sipPassword", Flag: "sip-password", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"sipPassword"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdDevices is "Get Person Devices": GET /telephony/config/people/{personId}/devices.
@@ -6570,6 +6924,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdDevicesSettingsHoteling = &Operatio
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the person belongs."},
 	},
 	Body: &Body{Example: "{\n  \"hoteling\": {\n    \"enabled\": \"<boolean>\",\n    \"limitGuestUse\": \"<boolean>\",\n    \"guestHoursLimit\": \"<number>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"hoteling", "hoteling/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdDevices is "Get Workspace Devices": GET /telephony/config/workspaces/{workspaceId}/devices.
@@ -6599,6 +6956,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdDevices = &Operation{
 		{Name: "limitGuestUse", Flag: "limit-guest-use", Type: "bool"},
 		{Name: "guestHoursLimit", Flag: "guest-hours-limit", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigSupportedDevices is "Read the List of Supported Devices": GET /telephony/config/supportedDevices.
@@ -6636,6 +6996,9 @@ var CallingPostTelephonyConfigDevicesLineKeyTemplates = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the line key template belongs."},
 	},
 	Body: &Body{Example: "{\n  \"templateName\": \"<string>\",\n  \"deviceModel\": \"<string>\",\n  \"lineKeys\": [\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"CALL_PARK_EXTENSION\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    },\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"OPEN\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    }\n  ],\n  \"userReorderEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"templateName", "deviceModel", "lineKeys", "lineKeys[]/lineKeyIndex", "lineKeys[]/lineKeyType", "lineKeys[]/sharedLineIndex"},
+	},
 }
 
 // CallingGetTelephonyConfigDevicesLineKeyTemplates is "Read the list of Line Key Templates": GET /telephony/config/devices/lineKeyTemplates.
@@ -6673,6 +7036,9 @@ var CallingPutTelephonyConfigDevicesLineKeyTemplatesByTemplateId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify a line key template for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"lineKeys\": [\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"MONITOR\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    },\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"PRIMARY_LINE\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    }\n  ],\n  \"userReorderEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"lineKeys", "lineKeys[]/lineKeyIndex", "lineKeys[]/lineKeyType", "lineKeys[]/sharedLineIndex"},
+	},
 }
 
 // CallingDeleteTelephonyConfigDevicesLineKeyTemplatesByTemplateId is "Delete a Line Key Template": DELETE /telephony/config/devices/lineKeyTemplates/{templateId}.
@@ -6697,6 +7063,9 @@ var CallingPostTelephonyConfigDevicesActionsPreviewApplyLineKeyTemplateInvoke = 
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Preview Line Key Template for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"action\": \"APPLY_TEMPLATE\",\n  \"templateId\": \"<string>\",\n  \"locationIds\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDevicesWithCustomLayout\": \"<boolean>\",\n  \"includeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"advisoryTypes\": {\n    \"moreSharedAppearancesEnabled\": \"<boolean>\",\n    \"fewSharedAppearancesEnabled\": \"<boolean>\",\n    \"moreMonitorAppearancesEnabled\": \"<boolean>\",\n    \"moreCPEAppearancesEnabled\": \"<boolean>\",\n    \"moreModeManagementAppearancesEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action", "templateId"},
+	},
 }
 
 // CallingPostTelephonyConfigJobsDevicesApplyLineKeyTemplate is "Apply a Line Key Template": POST /telephony/config/jobs/devices/applyLineKeyTemplate.
@@ -6709,6 +7078,9 @@ var CallingPostTelephonyConfigJobsDevicesApplyLineKeyTemplate = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply Line Key Template for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"action\": \"APPLY_TEMPLATE\",\n  \"templateId\": \"<string>\",\n  \"locationIds\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDevicesWithCustomLayout\": \"<boolean>\",\n  \"includeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"excludeDeviceTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"advisoryTypes\": {\n    \"moreSharedAppearancesEnabled\": \"<boolean>\",\n    \"fewSharedAppearancesEnabled\": \"<boolean>\",\n    \"moreMonitorAppearancesEnabled\": \"<boolean>\",\n    \"moreCPEAppearancesEnabled\": \"<boolean>\",\n    \"moreModeManagementAppearancesEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action", "templateId"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsDevicesApplyLineKeyTemplate is "Get List of Apply Line Key Template jobs": GET /telephony/config/jobs/devices/applyLineKeyTemplate.
@@ -6781,6 +7153,9 @@ var CallingPostTelephonyConfigDevicesActionsValidateMacsInvoke = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "macs", Flag: "macs", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"macs"},
+	},
 }
 
 // CallingPostTelephonyConfigJobsDevicesCallDeviceSettings is "Change Device Settings Across Organization Or Location Job": POST /telephony/config/jobs/devices/callDeviceSettings.
@@ -6793,6 +7168,9 @@ var CallingPostTelephonyConfigJobsDevicesCallDeviceSettings = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply change device settings for all the devices under this organization."},
 	},
 	Body: &Body{Example: "{\n  \"locationId\": \"<string>\",\n  \"locationCustomizationsEnabled\": \"<boolean>\",\n  \"customizations\": {\n    \"ata\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"CUSTOM\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ataDtmfMode\": \"NORMAL\",\n      \"ataDtmfMethod\": \"AVT\",\n      \"cdpEnabled\": \"<boolean>\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"qosEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"webAccessEnabled\": \"<boolean>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"snmp\": {\n        \"enabled\": \"<boolean>\",\n        \"trustedIP\": \"<string>\",\n        \"getCommunity\": \"<string>\",\n        \"setCommunity\": \"<string>\",\n        \"snmpV3Enabled\": \"<boolean>\"\n      }\n    },\n    \"dect\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"REGIONAL\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"cdpEnabled\": \"<boolean>\",\n      \"dect6825HandsetEmergencyNumber\": \"<string>\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"multicast\": \"<string>\",\n      \"qosEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"webAccessEnabled\": \"<boolean>\",\n      \"nightlyResyncEnabled\": \"<boolean>\"\n    },\n    \"mpp\": {\n      \"pnacEnabled\": \"<boolean>\",\n      \"audioCodecPriority\": {\n        \"selection\": \"<string>\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"backlightTimer\": \"THIRTY_MIN\",\n      \"background\": {\n        \"image\": \"NONE\",\n        \"customUrl\": \"<string>\"\n      },\n      \"cdpEnabled\": \"<boolean>\",\n      \"defaultLoggingLevel\": \"STANDARD\",\n      \"dndServicesEnabled\": \"<boolean>\",\n      \"acd\": {\n        \"enabled\": \"<boolean>\",\n        \"displayCallqueueAgentSoftkeys\": \"FRONT_PAGE\"\n      },\n      \"shortInterdigitTimer\": \"<number>\",\n      \"longInterdigitTimer\": \"<number>\",\n      \"lineKeyLabelFormat\": \"PERSON_LAST_THEN_FIRST_NAME\",\n      \"lineKeyLEDPattern\": \"DEFAULT\",\n      \"lldpEnabled\": \"<boolean>\",\n      \"mppUserWebAccessEnabled\": \"<boolean>\",\n      \"multicast\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"enhancedMulticast\": {\n        \"multicastList\": [\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          },\n          {\n            \"hostAndPort\": \"<string>\",\n            \"hasXmlAppUrl\": \"<boolean>\",\n            \"xmlAppTimeout\": \"<number>\"\n          }\n        ],\n        \"xmlAppUrl\": \"<string>\"\n      },\n      \"offHookTimer\": \"<number>\",\n      \"phoneLanguage\": \"HUNGARIAN\",\n      \"poeMode\": \"MAXIMUM\",\n      \"qosEnabled\": \"<boolean>\",\n      \"screenTimeout\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\"\n      },\n      \"usbPortsEnabled\": \"<boolean>\",\n      \"vlan\": {\n        \"enabled\": \"<boolean>\",\n        \"value\": \"<number>\",\n        \"pcPort\": \"<number>\"\n      },\n      \"wifiNetwork\": {\n        \"enabled\": \"<boolean>\",\n        \"authenticationMethod\": \"PSK\",\n        \"ssidName\": \"<string>\",\n        \"userId\": \"<string>\"\n      },\n      \"callHistory\": \"WEBEX_UNIFIED_CALL_HISTORY\",\n      \"contacts\": \"WEBEX_DIRECTORY\",\n      \"webexMeetingsEnabled\": \"<boolean>\",\n      \"volumeSettings\": {\n        \"ringerVolume\": \"<number>\",\n        \"speakerVolume\": \"<number>\",\n        \"handsetVolume\": \"<number>\",\n        \"headsetVolume\": \"<number>\",\n        \"eHookEnabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"cfExpandedSoftKey\": \"ALL_CALL_FORWARDS\",\n      \"httpProxy\": {\n        \"mode\": \"MANUAL\",\n        \"autoDiscoveryEnabled\": \"<boolean>\",\n        \"host\": \"<string>\",\n        \"port\": \"<string>\",\n        \"packUrl\": \"<string>\",\n        \"authSettingsEnabled\": \"<boolean>\",\n        \"username\": \"<string>\",\n        \"password\": \"<string>\"\n      },\n      \"bluetooth\": {\n        \"enabled\": \"<boolean>\",\n        \"mode\": \"PHONE\",\n        \"PHONE\": \"<string>\",\n        \"HANDS_FREE\": \"<string>\",\n        \"BOTH\": \"<string>\"\n      },\n      \"passThroughPortEnabled\": \"<boolean>\",\n      \"userPasswordOverrideEnabled\": \"<boolean>\",\n      \"activeCallFocusEnabled\": \"<boolean>\",\n      \"peerFirmwareEnabled\": \"<boolean>\",\n      \"noiseCancellation\": {\n        \"enabled\": \"<boolean>\",\n        \"allowEndUserOverrideEnabled\": \"<boolean>\"\n      },\n      \"voiceFeedbackAccessibilityEnabled\": \"<boolean>\",\n      \"dialAssistEnabled\": \"<boolean>\",\n      \"callsPerLine\": \"<number>\",\n      \"nightlyResyncEnabled\": \"<boolean>\",\n      \"missedCallNotificationEnabled\": \"<boolean>\",\n      \"softKeyLayout\": {\n        \"softKeyMenu\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"psk\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        },\n        \"softKeyMenuDefaults\": {\n          \"idleKeyList\": \"<string>\",\n          \"offHookKeyList\": \"<string>\",\n          \"dialingInputKeyList\": \"<string>\",\n          \"progressingKeyList\": \"<string>\",\n          \"connectedKeyList\": \"<string>\",\n          \"connectedVideoKeyList\": \"<string>\",\n          \"startTransferKeyList\": \"<string>\",\n          \"startConferenceKeyList\": \"<string>\",\n          \"conferencingKeyList\": \"<string>\",\n          \"releasingKeyList\": \"<string>\",\n          \"holdKeyList\": \"<string>\",\n          \"ringingKeyList\": \"<string>\",\n          \"sharedActiveKeyList\": \"<string>\",\n          \"sharedHeldKeyList\": \"<string>\"\n        },\n        \"pskDefaults\": {\n          \"psk1\": \"<string>\",\n          \"psk4\": \"<string>\",\n          \"psk2\": \"<string>\",\n          \"psk3\": \"<string>\",\n          \"psk5\": \"<string>\",\n          \"psk6\": \"<string>\",\n          \"psk7\": \"<string>\",\n          \"psk8\": \"<string>\",\n          \"psk9\": \"<string>\",\n          \"psk10\": \"<string>\",\n          \"psk11\": \"<string>\",\n          \"psk12\": \"<string>\",\n          \"psk13\": \"<string>\",\n          \"psk14\": \"<string>\",\n          \"psk15\": \"<string>\",\n          \"psk16\": \"<string>\"\n        }\n      },\n      \"backgroundImage8875\": \"CYAN_DARK\",\n      \"backlightTimer68XX78XX\": \"THIRTY_SEC\",\n      \"allowMonitorLinesEnabled\": \"<boolean>\",\n      \"displayNameFormat\": \"PERSON_LAST_THEN_FIRST_NAME\",\n      \"iceEnabled\": \"<boolean>\"\n    },\n    \"wifi\": {\n      \"audioCodecPriority\": {\n        \"selection\": \"REGIONAL\",\n        \"primary\": \"<string>\",\n        \"secondary\": \"<string>\",\n        \"tertiary\": \"<string>\"\n      },\n      \"ldap\": {\n        \"enabled\": \"<boolean>\",\n        \"serverAddress\": \"<string>\",\n        \"serverPort\": \"<number>\",\n        \"commSecurityType\": \"SSL\",\n        \"bindDn\": \"<string>\",\n        \"bindPw\": \"<string>\",\n        \"baseDn\": \"<string>\",\n        \"primaryEmailAttribute\": \"<string>\",\n        \"alternateEmailAttribute\": \"<string>\"\n      },\n      \"webAccess\": {\n        \"enabled\": \"<boolean>\",\n        \"password\": \"<string>\"\n      },\n      \"phoneSecurityPwd\": \"<string>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"customizations/ata/audioCodecPriority", "customizations/ata/ataDtmfMode", "customizations/ata/ataDtmfMethod", "customizations/ata/cdpEnabled", "customizations/ata/lldpEnabled", "customizations/ata/qosEnabled", "customizations/ata/vlan", "customizations/ata/webAccessEnabled", "customizations/ata/nightlyResyncEnabled", "customizations/ata/snmp", "customizations/ata/audioCodecPriority/selection", "customizations/ata/audioCodecPriority/primary", "customizations/ata/audioCodecPriority/secondary", "customizations/ata/audioCodecPriority/tertiary", "customizations/ata/vlan/enabled", "customizations/ata/vlan/value", "customizations/ata/snmp/enabled", "customizations/ata/snmp/trustedIP", "customizations/ata/snmp/getCommunity", "customizations/ata/snmp/setCommunity", "customizations/ata/snmp/snmpV3Enabled", "customizations/dect/audioCodecPriority", "customizations/dect/cdpEnabled", "customizations/dect/dect6825HandsetEmergencyNumber", "customizations/dect/lldpEnabled", "customizations/dect/multicast", "customizations/dect/qosEnabled", "customizations/dect/vlan", "customizations/dect/webAccessEnabled", "customizations/dect/nightlyResyncEnabled", "customizations/dect/audioCodecPriority/selection", "customizations/dect/audioCodecPriority/primary", "customizations/dect/audioCodecPriority/secondary", "customizations/dect/audioCodecPriority/tertiary", "customizations/dect/vlan/enabled", "customizations/dect/vlan/value", "customizations/mpp/pnacEnabled", "customizations/mpp/audioCodecPriority", "customizations/mpp/backlightTimer", "customizations/mpp/background", "customizations/mpp/cdpEnabled", "customizations/mpp/defaultLoggingLevel", "customizations/mpp/dndServicesEnabled", "customizations/mpp/acd", "customizations/mpp/shortInterdigitTimer", "customizations/mpp/longInterdigitTimer", "customizations/mpp/lineKeyLabelFormat", "customizations/mpp/lineKeyLEDPattern", "customizations/mpp/lldpEnabled", "customizations/mpp/mppUserWebAccessEnabled", "customizations/mpp/multicast", "customizations/mpp/enhancedMulticast", "customizations/mpp/offHookTimer", "customizations/mpp/phoneLanguage", "customizations/mpp/poeMode", "customizations/mpp/qosEnabled", "customizations/mpp/screenTimeout", "customizations/mpp/usbPortsEnabled", "customizations/mpp/vlan", "customizations/mpp/wifiNetwork", "customizations/mpp/callHistory", "customizations/mpp/contacts", "customizations/mpp/webexMeetingsEnabled", "customizations/mpp/volumeSettings", "customizations/mpp/cfExpandedSoftKey", "customizations/mpp/httpProxy", "customizations/mpp/bluetooth", "customizations/mpp/passThroughPortEnabled", "customizations/mpp/userPasswordOverrideEnabled", "customizations/mpp/activeCallFocusEnabled", "customizations/mpp/peerFirmwareEnabled", "customizations/mpp/noiseCancellation", "customizations/mpp/voiceFeedbackAccessibilityEnabled", "customizations/mpp/dialAssistEnabled", "customizations/mpp/callsPerLine", "customizations/mpp/nightlyResyncEnabled", "customizations/mpp/missedCallNotificationEnabled", "customizations/mpp/softKeyLayout", "customizations/mpp/backgroundImage8875", "customizations/mpp/backlightTimer68XX78XX", "customizations/mpp/allowMonitorLinesEnabled", "customizations/mpp/audioCodecPriority/selection", "customizations/mpp/audioCodecPriority/primary", "customizations/mpp/audioCodecPriority/secondary", "customizations/mpp/audioCodecPriority/tertiary", "customizations/mpp/acd/enabled", "customizations/mpp/acd/displayCallqueueAgentSoftkeys", "customizations/mpp/enhancedMulticast/multicastList", "customizations/mpp/enhancedMulticast/multicastList[]/hostAndPort", "customizations/mpp/enhancedMulticast/multicastList[]/hasXmlAppUrl", "customizations/mpp/screenTimeout/enabled", "customizations/mpp/screenTimeout/value", "customizations/mpp/vlan/enabled", "customizations/mpp/wifiNetwork/enabled", "customizations/mpp/wifiNetwork/authenticationMethod", "customizations/mpp/wifiNetwork/ssidName", "customizations/mpp/wifiNetwork/userId", "customizations/mpp/volumeSettings/ringerVolume", "customizations/mpp/volumeSettings/speakerVolume", "customizations/mpp/volumeSettings/handsetVolume", "customizations/mpp/volumeSettings/headsetVolume", "customizations/mpp/volumeSettings/eHookEnabled", "customizations/mpp/volumeSettings/allowEndUserOverrideEnabled", "customizations/mpp/httpProxy/mode", "customizations/mpp/httpProxy/autoDiscoveryEnabled", "customizations/mpp/httpProxy/host", "customizations/mpp/httpProxy/port", "customizations/mpp/httpProxy/packUrl", "customizations/mpp/httpProxy/authSettingsEnabled", "customizations/mpp/httpProxy/username", "customizations/mpp/httpProxy/password", "customizations/mpp/bluetooth/enabled", "customizations/mpp/bluetooth/mode", "customizations/mpp/noiseCancellation/enabled", "customizations/mpp/noiseCancellation/allowEndUserOverrideEnabled", "customizations/mpp/softKeyLayout/softKeyMenu", "customizations/mpp/softKeyLayout/psk", "customizations/mpp/softKeyLayout/softKeyMenuDefaults", "customizations/mpp/softKeyLayout/pskDefaults", "customizations/mpp/softKeyLayout/softKeyMenu/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenu/sharedHeldKeyList", "customizations/mpp/softKeyLayout/psk/psk1", "customizations/mpp/softKeyLayout/psk/psk4", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/idleKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/offHookKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/dialingInputKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/progressingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/connectedVideoKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startTransferKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/startConferenceKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/conferencingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/releasingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/holdKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/ringingKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedActiveKeyList", "customizations/mpp/softKeyLayout/softKeyMenuDefaults/sharedHeldKeyList", "customizations/mpp/softKeyLayout/pskDefaults/psk1", "customizations/mpp/softKeyLayout/pskDefaults/psk4", "customizations/wifi/audioCodecPriority", "customizations/wifi/ldap", "customizations/wifi/webAccess", "customizations/wifi/phoneSecurityPwd", "customizations/wifi/audioCodecPriority/selection", "customizations/wifi/audioCodecPriority/primary", "customizations/wifi/audioCodecPriority/secondary", "customizations/wifi/audioCodecPriority/tertiary", "customizations/wifi/ldap/enabled", "customizations/wifi/ldap/serverAddress", "customizations/wifi/ldap/serverPort", "customizations/wifi/ldap/commSecurityType", "customizations/wifi/ldap/bindDn", "customizations/wifi/ldap/bindPw", "customizations/wifi/ldap/baseDn", "customizations/wifi/ldap/primaryEmailAttribute", "customizations/wifi/ldap/alternateEmailAttribute", "customizations/wifi/webAccess/enabled", "customizations/wifi/webAccess/password"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsDevicesCallDeviceSettings is "List Change Device Settings Jobs": GET /telephony/config/jobs/devices/callDeviceSettings.
@@ -6858,6 +7236,9 @@ var CallingPutTelephonyConfigDevicesByDeviceIdLayout = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify a device layout for the device in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"layoutMode\": \"DEFAULT\",\n  \"lineKeys\": [\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"MODE_MANAGEMENT\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    },\n    {\n      \"lineKeyIndex\": \"<number>\",\n      \"lineKeyType\": \"SPEED_DIAL\",\n      \"sharedLineIndex\": \"<number>\",\n      \"lineKeyLabel\": \"<string>\",\n      \"lineKeyValue\": \"<string>\"\n    }\n  ],\n  \"userReorderEnabled\": \"<boolean>\",\n  \"kemModuleType\": \"KEM_18_KEYS\",\n  \"kemKeys\": [\n    {\n      \"kemModuleIndex\": \"<number>\",\n      \"kemKeyIndex\": \"<number>\",\n      \"kemKeyType\": \"MODE_MANAGEMENT\",\n      \"sharedLineIndex\": \"<number>\",\n      \"kemKeyLabel\": \"<string>\",\n      \"kemKeyValue\": \"<string>\"\n    },\n    {\n      \"kemModuleIndex\": \"<number>\",\n      \"kemKeyIndex\": \"<number>\",\n      \"kemKeyType\": \"OPEN\",\n      \"sharedLineIndex\": \"<number>\",\n      \"kemKeyLabel\": \"<string>\",\n      \"kemKeyValue\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"layoutMode", "lineKeys[]/lineKeyIndex", "lineKeys[]/lineKeyType", "lineKeys[]/sharedLineIndex", "kemKeys[]/kemModuleIndex", "kemKeys[]/kemKeyIndex", "kemKeys[]/kemKeyType", "kemKeys[]/sharedLineIndex"},
+	},
 }
 
 // CallingPostTelephonyConfigJobsDevicesRebuildPhones is "Rebuild Phones Configuration": POST /telephony/config/jobs/devices/rebuildPhones.
@@ -6872,6 +7253,9 @@ var CallingPostTelephonyConfigJobsDevicesRebuildPhones = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "locationId", Flag: "location-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"locationId"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsDevicesRebuildPhones is "List Rebuild Phones Jobs": GET /telephony/config/jobs/devices/rebuildPhones.
@@ -6935,6 +7319,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdDevicesSettings = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "compression", Flag: "compression", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"compression"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdDevicesSettings is "Get Device Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/devices/settings.
@@ -6962,6 +7349,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdDevicesSettings = &Operation
 	Body: &Body{Fields: []BodyField{
 		{Name: "compression", Flag: "compression", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"compression"},
+	},
 }
 
 // CallingGetTelephonyConfigDevicesBackgroundImages is "Read the List of Background Images": GET /telephony/config/devices/backgroundImages.
@@ -6986,6 +7376,9 @@ var CallingDeleteTelephonyConfigDevicesBackgroundImages = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Deletes the list of images in this organization."},
 	},
 	Body: &Body{Example: "{\n  \"backgroundImages\": [\n    {\n      \"fileName\": \"<string>\",\n      \"forceDelete\": \"<boolean>\"\n    },\n    {\n      \"fileName\": \"<string>\",\n      \"forceDelete\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"backgroundImages", "backgroundImages[]/fileName"},
+	},
 }
 
 // CallingPostTelephonyConfigDevicesByDeviceIdActionsBackgroundImageUploadInvoke is "Upload a Device Background Image": POST /telephony/config/devices/{deviceId}/actions/backgroundImageUpload/invoke.
@@ -7133,6 +7526,9 @@ var CallingPutTelephonyConfigDevicesByDeviceIdDynamicSettings = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the device belongs."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"tags[]/tag", "tags[]/action"},
+	},
 }
 
 // CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings is "Updates dynamic Device Settings Across Organization Or Location": POST /telephony/config/jobs/devices/dynamicDeviceSettings.
@@ -7145,6 +7541,9 @@ var CallingPostTelephonyConfigJobsDevicesDynamicDeviceSettings = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Apply update device dynamic settings for all the devices under this organization."},
 	},
 	Body: &Body{Example: "{\n  \"tags\": [\n    {\n      \"familyOrModelDisplayName\": \"<string>\",\n      \"tag\": \"<string>\",\n      \"action\": \"ADD\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"locationId\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"tags", "tags[]/familyOrModelDisplayName", "tags[]/tag", "tags[]/action"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsDevicesDynamicDeviceSettings is "List dynamic device Settings Jobs": GET /telephony/config/jobs/devices/dynamicDeviceSettings.
@@ -7235,6 +7634,9 @@ var CallingPostDevices = &Operation{
 		{Name: "personId", Flag: "person-id", Type: "string"},
 		{Name: "password", Flag: "password", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mac", "model"},
+	},
 }
 
 // CallingGetDevicesByDeviceId is "Get Device Details": GET /devices/{deviceId}.
@@ -7312,6 +7714,9 @@ var CallingPutTelephonyConfigRedSkyServiceSettings = &Operation{
 		{Name: "email", Flag: "email", Type: "string"},
 		{Name: "password", Flag: "password", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigRedSky is "Create an Account and Admin in RedSky": POST /telephony/config/redSky.
@@ -7328,6 +7733,9 @@ var CallingPostTelephonyConfigRedSky = &Operation{
 		{Name: "orgPrefix", Flag: "org-prefix", Type: "string"},
 		{Name: "partnerRedskyOrgId", Flag: "partner-redsky-org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"email"},
+	},
 }
 
 // CallingGetTelephonyConfigRedSky is "Retrieve RedSky Account Details for an Organization": GET /telephony/config/redSky.
@@ -7353,6 +7761,9 @@ var CallingPutTelephonyConfigRedSkyStatus = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "complianceStatus", Flag: "compliance-status", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"complianceStatus"},
+	},
 }
 
 // CallingGetTelephonyConfigRedSkyStatus is "Get the Organization Compliance Status for a RedSky Account": GET /telephony/config/redSky/status.
@@ -7394,6 +7805,9 @@ var CallingPostTelephonyConfigRedSkyActionsLoginInvoke = &Operation{
 		{Name: "password", Flag: "password", Type: "string"},
 		{Name: "redSkyOrgId", Flag: "red-sky-org-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"email", "password"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdRedSky is "Get a Location's RedSky Emergency Calling Parameters": GET /telephony/config/locations/{locationId}/redSky.
@@ -7433,6 +7847,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdRedSkyStatus = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "complianceStatus", Flag: "compliance-status", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"complianceStatus"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdRedSkyBuilding is "Create a RedSky Building Address and Alert Email for a Location": POST /telephony/config/locations/{locationId}/redSky/building.
@@ -7446,6 +7863,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdRedSkyBuilding = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "The organization in which the location exists."},
 	},
 	Body: &Body{Example: "{\n  \"alertingEmail\": \"<string>\",\n  \"address\": {\n    \"addressLine1\": \"<string>\",\n    \"addressLine2\": \"<string>\",\n    \"city\": \"<string>\",\n    \"stateOrProvince\": \"<string>\",\n    \"zipOrPostalCode\": \"<string>\",\n    \"country\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"alertingEmail"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdRedSkyBuilding is "Update a RedSky Building Address for a Location": PUT /telephony/config/locations/{locationId}/redSky/building.
@@ -7649,6 +8069,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdEmergencyCallbackNumber 
 		{Name: "selected", Flag: "selected", Type: "string"},
 		{Name: "locationMemberId", Flag: "location-member-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected"},
+	},
 }
 
 // CallingGetTelephonyConfigAnnouncementsPlaylists is "List Announcement Playlists": GET /telephony/config/announcements/playlists.
@@ -7676,6 +8099,9 @@ var CallingPostTelephonyConfigAnnouncementsPlaylists = &Operation{
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "announcementIds", Flag: "announcement-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "announcementIds"},
+	},
 }
 
 // CallingGetTelephonyConfigAnnouncementsPlaylistsByPlaylistId is "Get Announcement Playlist": GET /telephony/config/announcements/playlists/{playlistId}.
@@ -7744,6 +8170,9 @@ var CallingPutTelephonyConfigAnnouncementsPlaylistsByPlaylistIdLocations = &Oper
 	Body: &Body{Fields: []BodyField{
 		{Name: "locationIds", Flag: "location-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"locationIds"},
+	},
 }
 
 // CallingGetTelephonyConfigAnnouncements is "Fetch list of announcement greetings on location and organization level": GET /telephony/config/announcements.
@@ -7853,6 +8282,9 @@ var CallingPostTelephonyConfigTextToSpeechActionsGenerateInvoke = &Operation{
 		{Name: "text", Flag: "text", Type: "string"},
 		{Name: "languageCode", Flag: "language-code", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"voice", "text", "languageCode"},
+	},
 }
 
 // CallingGetTelephonyConfigTextToSpeechUsage is "Get Text-to-Speech Usage": GET /telephony/config/textToSpeech/usage.
@@ -7981,6 +8413,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update an auto attendant from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"alternateNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"SHORT_LONG_SHORT\",\n      \"tollFreeNumber\": \"<boolean>\"\n    },\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"SHORT_SHORT_LONG\",\n      \"tollFreeNumber\": \"<boolean>\"\n    }\n  ],\n  \"languageCode\": \"<string>\",\n  \"businessSchedule\": \"<string>\",\n  \"holidaySchedule\": \"<string>\",\n  \"extensionDialing\": \"ENTERPRISE\",\n  \"nameDialing\": \"ENTERPRISE\",\n  \"timeZone\": \"<string>\",\n  \"businessHoursMenu\": {\n    \"greeting\": \"CUSTOM\",\n    \"extensionEnabled\": \"<boolean>\",\n    \"keyConfigurations\": {\n      \"key\": \"1\",\n      \"action\": \"NAME_DIALING\",\n      \"description\": \"<string>\",\n      \"value\": \"<string>\",\n      \"audioAnnouncementFile\": {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"ORGANIZATION\"\n      }\n    },\n    \"audioAnnouncementFile\": {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WAV\",\n      \"level\": \"ORGANIZATION\"\n    },\n    \"callTreatment\": {\n      \"retryAttemptForNoInput\": \"NO_REPEAT\",\n      \"noInputTimer\": \"<string>\",\n      \"actionToBePerformed\": {\n        \"action\": \"TRANSFER_TO_MAILBOX\",\n        \"greeting\": \"DEFAULT\",\n        \"audioAnnouncementFile\": {\n          \"id\": \"<string>\",\n          \"fileName\": \"<string>\",\n          \"mediaFileType\": \"WAV\",\n          \"level\": \"LOCATION\"\n        },\n        \"transferCallTo\": \"<string>\"\n      }\n    }\n  },\n  \"afterHoursMenu\": {\n    \"greeting\": \"CUSTOM\",\n    \"extensionEnabled\": \"<boolean>\",\n    \"keyConfigurations\": {\n      \"key\": \"3\",\n      \"action\": \"TRANSFER_TO_OPERATOR\",\n      \"description\": \"<string>\",\n      \"value\": \"<string>\",\n      \"audioAnnouncementFile\": {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"LOCATION\"\n      }\n    },\n    \"audioAnnouncementFile\": {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WAV\",\n      \"level\": \"LOCATION\"\n    },\n    \"callTreatment\": {\n      \"retryAttemptForNoInput\": \"TWO_TIMES\",\n      \"noInputTimer\": \"<string>\",\n      \"actionToBePerformed\": {\n        \"action\": \"TRANSFER_WITHOUT_PROMPT\",\n        \"greeting\": \"CUSTOM\",\n        \"audioAnnouncementFile\": {\n          \"id\": \"<string>\",\n          \"fileName\": \"<string>\",\n          \"mediaFileType\": \"WAV\",\n          \"level\": \"ORGANIZATION\"\n        },\n        \"transferCallTo\": \"<string>\"\n      }\n    }\n  },\n  \"directLineCallerIdName\": {\n    \"selection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"alternateNumbers[]/phoneNumber", "alternateNumbers[]/ringPattern", "businessHoursMenu/greeting", "businessHoursMenu/extensionEnabled", "businessHoursMenu/keyConfigurations", "businessHoursMenu/keyConfigurations[]/key", "businessHoursMenu/keyConfigurations[]/action", "businessHoursMenu/callTreatment/actionToBePerformed/action", "businessHoursMenu/callTreatment/actionToBePerformed/greeting", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/id", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/fileName", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/mediaFileType", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/level", "afterHoursMenu/greeting", "afterHoursMenu/extensionEnabled", "afterHoursMenu/keyConfigurations", "afterHoursMenu/keyConfigurations[]/key", "afterHoursMenu/keyConfigurations[]/action", "afterHoursMenu/callTreatment/actionToBePerformed/action", "afterHoursMenu/callTreatment/actionToBePerformed/greeting", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/id", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/fileName", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/mediaFileType", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/level"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantId is "Delete an Auto Attendant": DELETE /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}.
@@ -8007,6 +8442,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAutoAttendants = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the auto attendant for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"businessSchedule\": \"<string>\",\n  \"businessHoursMenu\": {\n    \"greeting\": \"DEFAULT\",\n    \"extensionEnabled\": \"<boolean>\",\n    \"keyConfigurations\": {\n      \"key\": \"4\",\n      \"action\": \"EXIT\",\n      \"description\": \"<string>\",\n      \"value\": \"<string>\",\n      \"audioAnnouncementFile\": {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"LOCATION\"\n      }\n    },\n    \"audioAnnouncementFile\": {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WAV\",\n      \"level\": \"LOCATION\"\n    },\n    \"callTreatment\": {\n      \"retryAttemptForNoInput\": \"NO_REPEAT\",\n      \"noInputTimer\": \"<string>\",\n      \"actionToBePerformed\": {\n        \"action\": \"TRANSFER_TO_MAILBOX\",\n        \"greeting\": \"CUSTOM\",\n        \"audioAnnouncementFile\": {\n          \"id\": \"<string>\",\n          \"fileName\": \"<string>\",\n          \"mediaFileType\": \"WAV\",\n          \"level\": \"ORGANIZATION\"\n        },\n        \"transferCallTo\": \"<string>\"\n      }\n    }\n  },\n  \"afterHoursMenu\": {\n    \"greeting\": \"CUSTOM\",\n    \"extensionEnabled\": \"<boolean>\",\n    \"keyConfigurations\": {\n      \"key\": \"7\",\n      \"action\": \"EXIT\",\n      \"description\": \"<string>\",\n      \"value\": \"<string>\",\n      \"audioAnnouncementFile\": {\n        \"id\": \"<string>\",\n        \"fileName\": \"<string>\",\n        \"mediaFileType\": \"WAV\",\n        \"level\": \"ORGANIZATION\"\n      }\n    },\n    \"audioAnnouncementFile\": {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WAV\",\n      \"level\": \"LOCATION\"\n    },\n    \"callTreatment\": {\n      \"retryAttemptForNoInput\": \"THREE_TIMES\",\n      \"noInputTimer\": \"<string>\",\n      \"actionToBePerformed\": {\n        \"action\": \"DISCONNECT\",\n        \"greeting\": \"DEFAULT\",\n        \"audioAnnouncementFile\": {\n          \"id\": \"<string>\",\n          \"fileName\": \"<string>\",\n          \"mediaFileType\": \"WAV\",\n          \"level\": \"ORGANIZATION\"\n        },\n        \"transferCallTo\": \"<string>\"\n      }\n    }\n  },\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"alternateNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"SHORT_SHORT_LONG\",\n      \"tollFreeNumber\": \"<boolean>\"\n    },\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"SHORT_LONG_SHORT\",\n      \"tollFreeNumber\": \"<boolean>\"\n    }\n  ],\n  \"languageCode\": \"<string>\",\n  \"holidaySchedule\": \"<string>\",\n  \"extensionDialing\": \"GROUP\",\n  \"nameDialing\": \"GROUP\",\n  \"timeZone\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "businessHoursMenu", "afterHoursMenu", "alternateNumbers[]/phoneNumber", "alternateNumbers[]/ringPattern", "businessHoursMenu/greeting", "businessHoursMenu/extensionEnabled", "businessHoursMenu/keyConfigurations", "businessHoursMenu/keyConfigurations[]/key", "businessHoursMenu/keyConfigurations[]/action", "businessHoursMenu/callTreatment/actionToBePerformed/action", "businessHoursMenu/callTreatment/actionToBePerformed/greeting", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/id", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/fileName", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/mediaFileType", "businessHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/level", "afterHoursMenu/greeting", "afterHoursMenu/extensionEnabled", "afterHoursMenu/keyConfigurations", "afterHoursMenu/keyConfigurations[]/key", "afterHoursMenu/keyConfigurations[]/action", "afterHoursMenu/callTreatment/actionToBePerformed/action", "afterHoursMenu/callTreatment/actionToBePerformed/greeting", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/id", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/fileName", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/mediaFileType", "afterHoursMenu/callTreatment/actionToBePerformed/audioAnnouncementFile/level"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdCallForwarding is "Get Call Forwarding Settings for an Auto Attendant": GET /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/callForwarding.
@@ -8034,6 +8472,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update auto attendant forwarding settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"sendToVoicemailEnabled\": \"<boolean>\"\n    },\n    \"selective\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"sendToVoicemailEnabled\": \"<boolean>\"\n    },\n    \"rules\": [\n      {\n        \"id\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ],\n    \"operatingModes\": {\n      \"enabled\": \"<boolean>\",\n      \"modes\": [\n        {\n          \"normalOperationEnabled\": \"<boolean>\",\n          \"id\": \"<string>\",\n          \"forwardTo\": {\n            \"selection\": \"DO_NOT_FORWARD\",\n            \"destination\": \"<string>\",\n            \"destinationVoicemailEnabled\": \"<boolean>\"\n          }\n        },\n        {\n          \"normalOperationEnabled\": \"<boolean>\",\n          \"id\": \"<string>\",\n          \"forwardTo\": {\n            \"selection\": \"DO_NOT_FORWARD\",\n            \"destination\": \"<string>\",\n            \"destinationVoicemailEnabled\": \"<boolean>\"\n          }\n        }\n      ]\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding", "callForwarding/rules[]/id", "callForwarding/operatingModes/enabled", "callForwarding/operatingModes/modes", "callForwarding/operatingModes/modes[]/normalOperationEnabled", "callForwarding/operatingModes/modes[]/id", "callForwarding/operatingModes/modes[]/forwardTo"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdCallForwardingSelectiveRules is "Create a Selective Call Forwarding Rule for an Auto Attendant": POST /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/callForwarding/selectiveRules.
@@ -8048,6 +8489,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendant
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the auto attendant rule for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"forwardTo\": {\n    \"selection\": \"FORWARD_TO_SPECIFIED_NUMBER\",\n    \"phoneNumber\": \"<string>\"\n  },\n  \"callsFrom\": {\n    \"selection\": \"CUSTOM\",\n    \"customNumbers\": {\n      \"privateNumberEnabled\": \"<boolean>\",\n      \"unavailableNumberEnabled\": \"<boolean>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"enabled\": \"<boolean>\",\n  \"businessSchedule\": \"<string>\",\n  \"holidaySchedule\": \"<string>\",\n  \"callsTo\": {\n    \"numbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      },\n      {\n        \"type\": \"ALTERNATE\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "forwardTo", "callsFrom", "forwardTo/selection", "callsFrom/selection", "callsFrom/customNumbers/privateNumberEnabled", "callsFrom/customNumbers/unavailableNumberEnabled", "callsFrom/customNumbers/numbers", "callsTo/numbers[]/type"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdCallForwardingSelectiveRulesByRuleId is "Get Selective Call Forwarding Rule for an Auto Attendant": GET /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/callForwarding/selectiveRules/{ruleId}.
@@ -8077,6 +8521,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update auto attendant rule settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"businessSchedule\": \"<string>\",\n  \"holidaySchedule\": \"<string>\",\n  \"forwardTo\": {\n    \"selection\": \"FORWARD_TO_SPECIFIED_NUMBER\",\n    \"phoneNumber\": \"<string>\"\n  },\n  \"callsFrom\": {\n    \"selection\": \"CUSTOM\",\n    \"customNumbers\": {\n      \"privateNumberEnabled\": \"<boolean>\",\n      \"unavailableNumberEnabled\": \"<boolean>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"callsTo\": {\n    \"numbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      },\n      {\n        \"type\": \"ALTERNATE\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "forwardTo/selection", "callsFrom/selection", "callsFrom/customNumbers/privateNumberEnabled", "callsFrom/customNumbers/unavailableNumberEnabled", "callsFrom/customNumbers/numbers", "callsTo/numbers[]/type"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdCallForwardingSelectiveRulesByRuleId is "Delete a Selective Call Forwarding Rule for an Auto Attendant": DELETE /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/callForwarding/selectiveRules/{ruleId}.
@@ -8213,6 +8660,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"greeting\": {\n    \"type\": \"DEFAULT\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications/enabled", "notifications/destination", "transferToNumber/enabled", "transferToNumber/destination", "emailCopyOfMessage/enabled", "emailCopyOfMessage/emailId", "messageStorage/mwiEnabled", "messageStorage/storageType", "faxMessage/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigAutoAttendantsByAutoAttendantIdVoicemailAvailableMembers is "Read Available Members for an Auto Attendant Voicemail": GET /telephony/config/autoAttendants/{autoAttendantId}/voicemail/availableMembers.
@@ -8259,6 +8709,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail members for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/id"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailPasscode is "Reset Voicemail Passcode for an Auto Attendant": PUT /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/passcode.
@@ -8275,6 +8728,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantI
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdAutoAttendantsByAutoAttendantIdVoicemailActionsUploadNoAnswerGreetingInvoke is "Upload the Voicemail No Answer Greeting for an Auto Attendant": POST /telephony/config/locations/{locationId}/autoAttendants/{autoAttendantId}/voicemail/actions/uploadNoAnswerGreeting/invoke.
@@ -8337,6 +8793,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdCallParks = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the call park for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"recall\": {\n    \"option\": \"ALERT_HUNT_GROUP_ONLY\",\n    \"huntGroupId\": \"<string>\"\n  },\n  \"agents\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"parkOnAgentsEnabled\": \"<boolean>\",\n  \"callParkExtensions\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "recall", "recall/option"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdCallParksByCallParkId is "Delete a Call Park": DELETE /telephony/config/locations/{locationId}/callParks/{callParkId}.
@@ -8377,6 +8836,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdCallParksByCallParkId = &Opera
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call park settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"recall\": {\n    \"option\": \"ALERT_PARKING_USER_ONLY\",\n    \"huntGroupId\": \"<string>\"\n  },\n  \"agents\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"parkOnAgentsEnabled\": \"<boolean>\",\n  \"callParkExtensions\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"recall/option"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdCallParksAvailableUsers is "Get available agents from Call Parks": GET /telephony/config/locations/{locationId}/callParks/availableUsers.
@@ -8438,6 +8900,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdCallParksSettings = &Operation
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call park settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"callParkRecall\": {\n    \"option\": \"ALERT_HUNT_GROUP_ONLY\",\n    \"huntGroupId\": \"<string>\"\n  },\n  \"callParkSettings\": {\n    \"ringPattern\": \"LONG_LONG\",\n    \"recallTime\": \"<number>\",\n    \"huntWaitTime\": \"<number>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callParkRecall/option", "callParkSettings/ringPattern"},
+	},
 }
 
 // CallingGetTelephonyConfigCallParkExtensions is "Read the List of Call Park Extensions": GET /telephony/config/callParkExtensions.
@@ -8516,6 +8981,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdCallParkExtensions = &Operati
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "extension", Flag: "extension", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "extension"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdCallPickups is "Read the List of Call Pickups": GET /telephony/config/locations/{locationId}/callPickups.
@@ -8551,6 +9019,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdCallPickups = &Operation{
 		{Name: "notificationDelayTimerSeconds", Flag: "notification-delay-timer-seconds", Type: "int64"},
 		{Name: "agents", Flag: "agents", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdCallPickupsByCallPickupId is "Delete a Call Pickup": DELETE /telephony/config/locations/{locationId}/callPickups/{callPickupId}.
@@ -8650,6 +9121,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdQueues = &Operation{
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Creates a Customer Assist call queue, when `true`. This requires Customer Assist licensed agents."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"callPolicies\": {\n    \"routingType\": \"SKILL_BASED\",\n    \"policy\": \"WEIGHTED\",\n    \"callBounce\": {\n      \"callBounceEnabled\": \"<boolean>\",\n      \"callBounceMaxRings\": \"<number>\",\n      \"agentUnavailableEnabled\": \"<boolean>\",\n      \"alertAgentEnabled\": \"<boolean>\",\n      \"alertAgentMaxSeconds\": \"<number>\",\n      \"callBounceOnHoldEnabled\": \"<boolean>\",\n      \"callBounceOnHoldMaxSeconds\": \"<number>\"\n    },\n    \"distinctiveRing\": {\n      \"enabled\": \"<boolean>\",\n      \"ringPattern\": \"SHORT_LONG_SHORT\"\n    }\n  },\n  \"queueSettings\": {\n    \"queueSize\": \"<number>\",\n    \"overflow\": {\n      \"action\": \"PERFORM_BUSY_TREATMENT\",\n      \"greeting\": \"CUSTOM\",\n      \"sendToVoicemail\": \"<boolean>\",\n      \"transferNumber\": \"<string>\",\n      \"overflowAfterWaitEnabled\": \"<boolean>\",\n      \"overflowAfterWaitTime\": \"<number>\",\n      \"playOverflowGreetingEnabled\": \"<boolean>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ENTITY\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ]\n    },\n    \"callOfferToneEnabled\": \"<boolean>\",\n    \"resetCallStatisticsEnabled\": \"<boolean>\",\n    \"welcomeMessage\": {\n      \"greeting\": \"DEFAULT\",\n      \"enabled\": \"<boolean>\",\n      \"alwaysEnabled\": \"<boolean>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"LOCATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"LOCATION\"\n        }\n      ]\n    },\n    \"waitMessage\": {\n      \"waitMode\": \"POSITION\",\n      \"enabled\": \"<boolean>\",\n      \"handlingTime\": \"<number>\",\n      \"defaultHandlingTime\": \"<number>\",\n      \"queuePosition\": \"<number>\",\n      \"highVolumeMessageEnabled\": \"<boolean>\",\n      \"estimatedWaitingTime\": \"<number>\",\n      \"callbackOptionEnabled\": \"<boolean>\",\n      \"minimumEstimatedCallbackTime\": \"<number>\",\n      \"internationalCallbackEnabled\": \"<boolean>\",\n      \"playUpdatedEstimatedWaitMessage\": \"<boolean>\"\n    },\n    \"comfortMessage\": {\n      \"greeting\": \"CUSTOM\",\n      \"enabled\": \"<boolean>\",\n      \"timeBetweenMessages\": \"<number>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ENTITY\"\n        }\n      ]\n    },\n    \"comfortMessageBypass\": {\n      \"greeting\": \"DEFAULT\",\n      \"enabled\": \"<boolean>\",\n      \"callWaitingAgeThreshold\": \"<number>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ]\n    },\n    \"mohMessage\": {\n      \"normalSource\": {\n        \"greeting\": \"CUSTOM\",\n        \"enabled\": \"<boolean>\",\n        \"audioAnnouncementFiles\": [\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ENTITY\"\n          },\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ENTITY\"\n          }\n        ],\n        \"audioPlaylistId\": \"<string>\"\n      },\n      \"alternateSource\": {\n        \"greeting\": \"DEFAULT\",\n        \"enabled\": \"<boolean>\",\n        \"audioAnnouncementFiles\": [\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ORGANIZATION\"\n          },\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ORGANIZATION\"\n          }\n        ],\n        \"audioPlaylistId\": \"<string>\"\n      }\n    },\n    \"whisperMessage\": {\n      \"greeting\": \"DEFAULT\",\n      \"enabled\": \"<boolean>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"LOCATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"LOCATION\"\n        }\n      ]\n    }\n  },\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\",\n      \"skillLevel\": \"<number>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\",\n      \"skillLevel\": \"<number>\"\n    }\n  ],\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"languageCode\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"callingLineIdPolicy\": \"CUSTOM\",\n  \"callingLineIdPhoneNumber\": \"<string>\",\n  \"allowAgentJoinEnabled\": \"<boolean>\",\n  \"phoneNumberForOutgoingCallsEnabled\": \"<boolean>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "callPolicies", "queueSettings", "agents", "callPolicies/routingType", "callPolicies/policy", "callPolicies/callBounce", "callPolicies/distinctiveRing", "callPolicies/distinctiveRing/enabled", "queueSettings/queueSize", "queueSettings/overflow", "queueSettings/overflow/action", "queueSettings/overflow/greeting", "queueSettings/welcomeMessage/greeting", "queueSettings/waitMessage/waitMode", "queueSettings/comfortMessage/greeting", "queueSettings/comfortMessageBypass/greeting", "queueSettings/mohMessage/normalSource", "queueSettings/mohMessage/alternateSource", "queueSettings/mohMessage/normalSource/greeting", "queueSettings/mohMessage/alternateSource/greeting", "queueSettings/whisperMessage/greeting", "agents[]/id"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueId is "Delete a Call Queue": DELETE /telephony/config/locations/{locationId}/queues/{queueId}.
@@ -8691,6 +9165,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"queueSettings\": {\n    \"queueSize\": \"<number>\",\n    \"overflow\": {\n      \"action\": \"TRANSFER_TO_PHONE_NUMBER\",\n      \"greeting\": \"DEFAULT\",\n      \"sendToVoicemail\": \"<boolean>\",\n      \"transferNumber\": \"<string>\",\n      \"overflowAfterWaitEnabled\": \"<boolean>\",\n      \"overflowAfterWaitTime\": \"<number>\",\n      \"playOverflowGreetingEnabled\": \"<boolean>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ENTITY\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ]\n    },\n    \"callOfferToneEnabled\": \"<boolean>\",\n    \"resetCallStatisticsEnabled\": \"<boolean>\",\n    \"welcomeMessage\": {\n      \"greeting\": \"DEFAULT\",\n      \"enabled\": \"<boolean>\",\n      \"alwaysEnabled\": \"<boolean>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ]\n    },\n    \"waitMessage\": {\n      \"waitMode\": \"POSITION\",\n      \"enabled\": \"<boolean>\",\n      \"handlingTime\": \"<number>\",\n      \"defaultHandlingTime\": \"<number>\",\n      \"queuePosition\": \"<number>\",\n      \"highVolumeMessageEnabled\": \"<boolean>\",\n      \"estimatedWaitingTime\": \"<number>\",\n      \"callbackOptionEnabled\": \"<boolean>\",\n      \"minimumEstimatedCallbackTime\": \"<number>\",\n      \"internationalCallbackEnabled\": \"<boolean>\",\n      \"playUpdatedEstimatedWaitMessage\": \"<boolean>\"\n    },\n    \"comfortMessage\": {\n      \"greeting\": \"CUSTOM\",\n      \"enabled\": \"<boolean>\",\n      \"timeBetweenMessages\": \"<number>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"LOCATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ]\n    },\n    \"comfortMessageBypass\": {\n      \"greeting\": \"CUSTOM\",\n      \"enabled\": \"<boolean>\",\n      \"callWaitingAgeThreshold\": \"<number>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"LOCATION\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ORGANIZATION\"\n        }\n      ]\n    },\n    \"mohMessage\": {\n      \"normalSource\": {\n        \"greeting\": \"DEFAULT\",\n        \"enabled\": \"<boolean>\",\n        \"audioAnnouncementFiles\": [\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ENTITY\"\n          },\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"LOCATION\"\n          }\n        ],\n        \"audioPlaylistId\": \"<string>\"\n      },\n      \"alternateSource\": {\n        \"greeting\": \"CUSTOM\",\n        \"enabled\": \"<boolean>\",\n        \"audioAnnouncementFiles\": [\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ORGANIZATION\"\n          },\n          {\n            \"id\": \"<string>\",\n            \"name\": \"<string>\",\n            \"mediaFileType\": \"<string>\",\n            \"level\": \"ORGANIZATION\"\n          }\n        ],\n        \"audioPlaylistId\": \"<string>\"\n      }\n    },\n    \"whisperMessage\": {\n      \"greeting\": \"CUSTOM\",\n      \"enabled\": \"<boolean>\",\n      \"audioAnnouncementFiles\": [\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ENTITY\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"name\": \"<string>\",\n          \"mediaFileType\": \"<string>\",\n          \"level\": \"ENTITY\"\n        }\n      ]\n    }\n  },\n  \"enabled\": \"<boolean>\",\n  \"name\": \"<string>\",\n  \"languageCode\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"alternateNumberSettings\": {\n    \"distinctiveRingEnabled\": \"<boolean>\",\n    \"alternateNumbers\": [\n      {\n        \"phoneNumber\": \"<string>\",\n        \"ringPattern\": \"SHORT_SHORT_LONG\"\n      },\n      {\n        \"phoneNumber\": \"<string>\",\n        \"ringPattern\": \"SHORT_LONG_SHORT\"\n      }\n    ]\n  },\n  \"callPolicies\": {\n    \"routingType\": \"SKILL_BASED\",\n    \"policy\": \"WEIGHTED\",\n    \"callBounce\": {\n      \"callBounceEnabled\": \"<boolean>\",\n      \"callBounceMaxRings\": \"<number>\",\n      \"agentUnavailableEnabled\": \"<boolean>\",\n      \"alertAgentEnabled\": \"<boolean>\",\n      \"alertAgentMaxSeconds\": \"<number>\",\n      \"callBounceOnHoldEnabled\": \"<boolean>\",\n      \"callBounceOnHoldMaxSeconds\": \"<number>\"\n    },\n    \"distinctiveRing\": {\n      \"enabled\": \"<boolean>\",\n      \"ringPattern\": \"NORMAL\"\n    }\n  },\n  \"callingLineIdPolicy\": \"CUSTOM\",\n  \"callingLineIdPhoneNumber\": \"<string>\",\n  \"allowCallWaitingForAgentsEnabled\": \"<boolean>\",\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\",\n      \"skillLevel\": \"<number>\",\n      \"joinEnabled\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\",\n      \"skillLevel\": \"<number>\",\n      \"joinEnabled\": \"<boolean>\"\n    }\n  ],\n  \"allowAgentJoinEnabled\": \"<boolean>\",\n  \"phoneNumberForOutgoingCallsEnabled\": \"<boolean>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"queueSettings", "alternateNumberSettings/alternateNumbers[]/phoneNumber", "callPolicies/routingType", "queueSettings/queueSize", "queueSettings/overflow", "queueSettings/overflow/action", "queueSettings/overflow/greeting", "queueSettings/welcomeMessage/greeting", "queueSettings/waitMessage/waitMode", "queueSettings/comfortMessage/greeting", "queueSettings/comfortMessageBypass/greeting", "queueSettings/mohMessage/normalSource", "queueSettings/mohMessage/alternateSource", "queueSettings/mohMessage/normalSource/greeting", "queueSettings/mohMessage/alternateSource/greeting", "queueSettings/whisperMessage/greeting", "agents[]/id"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdAnnouncements is "Read the List of Call Queue Announcement Files": GET /telephony/config/locations/{locationId}/queues/{queueId}/announcements.
@@ -8746,6 +9223,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwarding 
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue forwarding settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"selective\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"rules\": [\n      {\n        \"id\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ],\n    \"operatingModes\": {\n      \"enabled\": \"<boolean>\",\n      \"modes\": [\n        {\n          \"normalOperationEnabled\": \"<boolean>\",\n          \"id\": \"<string>\",\n          \"forwardTo\": {\n            \"selection\": \"FORWARD_TO_DEFAULT_NUMBER\",\n            \"destination\": \"<string>\",\n            \"destinationVoicemailEnabled\": \"<boolean>\"\n          }\n        },\n        {\n          \"normalOperationEnabled\": \"<boolean>\",\n          \"id\": \"<string>\",\n          \"forwardTo\": {\n            \"selection\": \"FORWARD_TO_SPECIFIED_NUMBER\",\n            \"destination\": \"<string>\",\n            \"destinationVoicemailEnabled\": \"<boolean>\"\n          }\n        }\n      ]\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding/rules[]/id", "callForwarding/operatingModes/enabled", "callForwarding/operatingModes/modes", "callForwarding/operatingModes/modes[]/normalOperationEnabled", "callForwarding/operatingModes/modes[]/id", "callForwarding/operatingModes/modes[]/forwardTo"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwardingSelectiveRules is "Create a Selective Call Forwarding Rule for a Call Queue": POST /telephony/config/locations/{locationId}/queues/{queueId}/callForwarding/selectiveRules.
@@ -8760,6 +9240,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwarding
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the call queue rule for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"callsFrom\": {\n    \"selection\": \"CUSTOM\",\n    \"customNumbers\": {\n      \"privateNumberEnabled\": \"<boolean>\",\n      \"unavailableNumberEnabled\": \"<boolean>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"callsTo\": {\n    \"numbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      },\n      {\n        \"type\": \"ALTERNATE\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    ]\n  },\n  \"enabled\": \"<boolean>\",\n  \"holidaySchedule\": \"<string>\",\n  \"businessSchedule\": \"<string>\",\n  \"forwardTo\": {\n    \"selection\": \"FORWARD_TO_DEFAULT_NUMBER\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "callsFrom", "callsTo", "forwardTo/selection", "callsFrom/selection", "callsFrom/customNumbers", "callsFrom/customNumbers/privateNumberEnabled", "callsFrom/customNumbers/unavailableNumberEnabled", "callsTo/numbers[]/type"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwardingSelectiveRulesByRuleId is "Get Selective Call Forwarding Rule for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/callForwarding/selectiveRules/{ruleId}.
@@ -8789,6 +9272,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwardingS
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue rule settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"holidaySchedule\": \"<string>\",\n  \"businessSchedule\": \"<string>\",\n  \"forwardTo\": {\n    \"selection\": \"DO_NOT_FORWARD\",\n    \"phoneNumber\": \"<string>\"\n  },\n  \"callsFrom\": {\n    \"selection\": \"CUSTOM\",\n    \"customNumbers\": {\n      \"privateNumberEnabled\": \"<boolean>\",\n      \"unavailableNumberEnabled\": \"<boolean>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"callsTo\": {\n    \"numbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      },\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsTo/numbers[]/type"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwardingSelectiveRulesByRuleId is "Delete a Selective Call Forwarding Rule for a Call Queue": DELETE /telephony/config/locations/{locationId}/queues/{queueId}/callForwarding/selectiveRules/{ruleId}.
@@ -8830,6 +9316,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdHolidayService 
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"holidayServiceEnabled\": \"<boolean>\",\n  \"action\": \"BUSY\",\n  \"holidayScheduleLevel\": \"ORGANIZATION\",\n  \"playAnnouncementBeforeEnabled\": \"<boolean>\",\n  \"audioMessageSelection\": \"DEFAULT\",\n  \"holidayScheduleName\": \"<string>\",\n  \"transferPhoneNumber\": \"<string>\",\n  \"audioFiles\": [\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"3GP\",\n      \"level\": \"ENTITY\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WMA\",\n      \"level\": \"ENTITY\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"holidayServiceEnabled", "action", "holidayScheduleLevel", "playAnnouncementBeforeEnabled", "audioMessageSelection"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdNightService is "Get Details for a Call Queue Night Service": GET /telephony/config/locations/{locationId}/queues/{queueId}/nightService.
@@ -8857,6 +9346,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdNightService = 
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue night service settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"nightServiceEnabled\": \"<boolean>\",\n  \"playAnnouncementBeforeEnabled\": \"<boolean>\",\n  \"announcementMode\": \"MANUAL\",\n  \"audioMessageSelection\": \"DEFAULT\",\n  \"forceNightServiceEnabled\": \"<boolean>\",\n  \"manualAudioMessageSelection\": \"CUSTOM\",\n  \"action\": \"BUSY\",\n  \"transferPhoneNumber\": \"<string>\",\n  \"audioFiles\": [\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WAV\",\n      \"level\": \"ENTITY\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WMA\",\n      \"level\": \"ORGANIZATION\"\n    }\n  ],\n  \"businessHoursName\": \"<string>\",\n  \"businessHoursLevel\": \"LOCATION\",\n  \"manualAudioFiles\": [\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WAV\",\n      \"level\": \"ENTITY\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"3GP\",\n      \"level\": \"LOCATION\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"nightServiceEnabled", "playAnnouncementBeforeEnabled", "announcementMode", "audioMessageSelection", "forceNightServiceEnabled", "manualAudioMessageSelection"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdForcedForward is "Get Details for a Call Queue Forced Forward": GET /telephony/config/locations/{locationId}/queues/{queueId}/forcedForward.
@@ -8884,6 +9376,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdForcedForward =
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"forcedForwardEnabled\": \"<boolean>\",\n  \"playAnnouncementBeforeEnabled\": \"<boolean>\",\n  \"audioMessageSelection\": \"DEFAULT\",\n  \"transferPhoneNumber\": \"<string>\",\n  \"audioFiles\": [\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WMA\",\n      \"level\": \"ORGANIZATION\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WMA\",\n      \"level\": \"ORGANIZATION\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"forcedForwardEnabled", "playAnnouncementBeforeEnabled", "audioMessageSelection"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls is "Get Details for a Call Queue Stranded Calls": GET /telephony/config/locations/{locationId}/queues/{queueId}/strandedCalls.
@@ -8911,6 +9406,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdStrandedCalls =
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update call queue settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"action\": \"RINGING\",\n  \"audioMessageSelection\": \"CUSTOM\",\n  \"transferPhoneNumber\": \"<string>\",\n  \"audioFiles\": [\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WMA\",\n      \"level\": \"ORGANIZATION\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"fileName\": \"<string>\",\n      \"mediaFileType\": \"WMA\",\n      \"level\": \"LOCATION\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action", "audioMessageSelection"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesAvailableNumbers is "Get Call Queue Primary Available Phone Numbers": GET /telephony/config/locations/{locationId}/queues/availableNumbers.
@@ -9013,6 +9511,9 @@ var CallingPostTelephonyConfigSupervisors = &Operation{
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Creates a Customer Assist queue supervisor, when `true`. Customer Assist queue supervisors must have a Customer Assist license."},
 	},
 	Body: &Body{Example: "{\n  \"id\": \"<string>\",\n  \"agents\": [\n    {\n      \"id\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"id", "agents", "agents[]/id"},
+	},
 }
 
 // CallingDeleteTelephonyConfigSupervisors is "Delete Bulk Supervisors": DELETE /telephony/config/supervisors.
@@ -9029,6 +9530,9 @@ var CallingDeleteTelephonyConfigSupervisors = &Operation{
 		{Name: "deleteAll", Flag: "delete-all", Type: "bool"},
 		{Name: "hasCxEssentials", Flag: "has-cx-essentials", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"supervisorIds"},
+	},
 }
 
 // CallingDeleteTelephonyConfigSupervisorsBySupervisorId is "Delete a Supervisor": DELETE /telephony/config/supervisors/{supervisorId}.
@@ -9074,6 +9578,9 @@ var CallingPutTelephonyConfigSupervisorsBySupervisorId = &Operation{
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Must be set to `true` to modify a supervisor with Customer Assist license. This can otherwise be ommited or set to `false`."},
 	},
 	Body: &Body{Example: "{\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"action\": \"DELETE\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"action\": \"DELETE\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"agents", "agents[]/id", "agents[]/action"},
+	},
 }
 
 // CallingGetTelephonyConfigSupervisorsAvailableSupervisors is "List Available Supervisors with Customer Assist": GET /telephony/config/supervisors/availableSupervisors.
@@ -9161,6 +9668,9 @@ var CallingPutTelephonyConfigQueuesAgentsByIdSettings = &Operation{
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Must be set to `true` to modify an agent that has Customer Assist license. This can otherwise be ommited or set to `false`."},
 	},
 	Body: &Body{Example: "{\n  \"settings\": [\n    {\n      \"queueId\": \"<string>\",\n      \"joinEnabled\": \"<boolean>\"\n    },\n    {\n      \"queueId\": \"<string>\",\n      \"joinEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"settings"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdCallForwardingActionsSwitchModeInvoke is "Switch Mode for Call Forwarding Settings for a Call Queue": POST /telephony/config/locations/{locationId}/queues/{queueId}/callForwarding/actions/switchMode/invoke.
@@ -9249,6 +9759,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis = &Operat
 		{Name: "extension", Flag: "extension", Type: "string"},
 		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "ringPattern"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis is "Bulk Delete DNIS for a Call Queue": DELETE /telephony/config/locations/{locationId}/queues/{queueId}/dnis.
@@ -9265,6 +9778,9 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnis = &Oper
 	Body: &Body{Fields: []BodyField{
 		{Name: "items", Flag: "items", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueIdDnisByDnisId is "Get a DNIS for a Call Queue": GET /telephony/config/locations/{locationId}/queues/{queueId}/dnis/{dnisId}.
@@ -9416,6 +9932,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemail = &Op
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"greeting\": {\n    \"type\": \"DEFAULT\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications/enabled", "notifications/destination", "transferToNumber/enabled", "transferToNumber/destination", "emailCopyOfMessage/enabled", "emailCopyOfMessage/emailId", "messageStorage/mwiEnabled", "messageStorage/storageType", "faxMessage/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigQueuesByQueueIdVoicemailAvailableMembers is "Read Available Members for a Call Queue Voicemail": GET /telephony/config/queues/{queueId}/voicemail/availableMembers.
@@ -9463,6 +9982,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailMember
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail members for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/id"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailPasscode is "Reset Voicemail Passcode for a Call Queue": PUT /telephony/config/locations/{locationId}/queues/{queueId}/voicemail/passcode.
@@ -9479,6 +10001,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailPassco
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdQueuesByQueueIdVoicemailActionsUploadNoAnswerGreetingInvoke is "Upload the Voicemail No Answer Greeting for a Call Queue": POST /telephony/config/locations/{locationId}/queues/{queueId}/voicemail/actions/uploadNoAnswerGreeting/invoke.
@@ -9536,6 +10061,9 @@ var CallingPutTelephonyConfigCallRecording = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigCallRecordingVendorsByVendorIdTermsOfService is "Get Call Recording Terms Of Service Settings": GET /telephony/config/callRecording/vendors/{vendorId}/termsOfService.
@@ -9563,6 +10091,9 @@ var CallingPutTelephonyConfigCallRecordingVendorsByVendorIdTermsOfService = &Ope
 	Body: &Body{Fields: []BodyField{
 		{Name: "termsOfServiceEnabled", Flag: "terms-of-service-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"termsOfServiceEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigCallRecordingComplianceAnnouncement is "Get details for the organization Compliance Announcement Setting": GET /telephony/config/callRecording/complianceAnnouncement.
@@ -9766,6 +10297,9 @@ var CallingPutTelephonyConfigCallRecordingVendor = &Operation{
 		{Name: "storageRegion", Flag: "storage-region", Type: "string"},
 		{Name: "failureBehavior", Flag: "failure-behavior", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"vendorId"},
+	},
 }
 
 // CallingGetTelephonyConfigCallRecordingAnnouncements is "Get Organization Call Recording Announcement Settings": GET /telephony/config/callRecording/announcements.
@@ -9837,6 +10371,9 @@ var CallingPostTelephonyConfigCxEssentialsWrapupReasons = &Operation{
 		{Name: "queues", Flag: "queues", Type: "[]string"},
 		{Name: "assignAllQueuesEnabled", Flag: "assign-all-queues-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingGetTelephonyConfigCxEssentialsWrapupReasonsByWrapupReasonId is "Read Wrap Up Reason": GET /telephony/config/cxEssentials/wrapup/reasons/{wrapupReasonId}.
@@ -9889,6 +10426,9 @@ var CallingPostTelephonyConfigCxEssentialsWrapupReasonsActionsValidateNameInvoke
 	Body: &Body{Fields: []BodyField{
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingGetTelephonyConfigCxEssentialsWrapupReasonsByWrapupReasonIdAvailableQueues is "Read Available Queues": GET /telephony/config/cxEssentials/wrapup/reasons/{wrapupReasonId}/availableQueues.
@@ -10055,6 +10595,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdHuntGroups = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the hunt group for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"callPolicies\": {\n    \"policy\": \"CIRCULAR\",\n    \"noAnswer\": {\n      \"nextAgentEnabled\": \"<boolean>\",\n      \"nextAgentRings\": \"<number>\",\n      \"forwardEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\",\n      \"destination\": \"<string>\"\n    },\n    \"waitingEnabled\": \"<boolean>\",\n    \"groupBusyEnabled\": \"<boolean>\",\n    \"allowMembersToControlGroupBusyEnabled\": \"<boolean>\",\n    \"busyRedirect\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"businessContinuityRedirect\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\"\n    }\n  ],\n  \"enabled\": \"<boolean>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"languageCode\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"huntGroupCallerIdForOutgoingCallsEnabled\": \"<boolean>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "callPolicies", "agents", "enabled", "callPolicies/policy", "callPolicies/noAnswer", "callPolicies/noAnswer/nextAgentEnabled", "callPolicies/noAnswer/nextAgentRings", "callPolicies/noAnswer/forwardEnabled", "callPolicies/noAnswer/numberOfRings", "callPolicies/noAnswer/destinationVoicemailEnabled", "agents[]/id"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId is "Delete a Hunt Group": DELETE /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}.
@@ -10095,6 +10638,16 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId = &Ope
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update hunt group settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"name\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"distinctiveRing\": \"<boolean>\",\n  \"alternateNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"SHORT_SHORT_LONG\"\n    },\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"LONG_LONG\"\n    }\n  ],\n  \"languageCode\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"callPolicies\": {\n    \"policy\": \"SIMULTANEOUS\",\n    \"noAnswer\": {\n      \"nextAgentEnabled\": \"<boolean>\",\n      \"nextAgentRings\": \"<number>\",\n      \"forwardEnabled\": \"<boolean>\",\n      \"numberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\",\n      \"destination\": \"<string>\"\n    },\n    \"waitingEnabled\": \"<boolean>\",\n    \"groupBusyEnabled\": \"<boolean>\",\n    \"allowMembersToControlGroupBusyEnabled\": \"<boolean>\",\n    \"busyRedirect\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"businessContinuityRedirect\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"weight\": \"<string>\"\n    }\n  ],\n  \"huntGroupCallerIdForOutgoingCallsEnabled\": \"<boolean>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	Put:  PutKeepOmitted,
+	BodyFacts: &BodyFacts{
+		Required: []string{"alternateNumbers[]/phoneNumber", "callPolicies/policy", "callPolicies/noAnswer", "callPolicies/noAnswer/nextAgentEnabled", "callPolicies/noAnswer/nextAgentRings", "callPolicies/noAnswer/forwardEnabled", "callPolicies/noAnswer/numberOfRings", "callPolicies/noAnswer/destinationVoicemailEnabled", "agents[]/id"},
+		Fields: []FieldFacts{
+			{Path: "name", Clear: ClearNever},
+			{Path: "firstName", Clear: ClearNever},
+			{Path: "lastName", Clear: ClearNever},
+			{Path: "dialByName", Clear: ClearEither},
+		},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallForwarding is "Get Call Forwarding Settings for a Hunt Group": GET /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/callForwarding.
@@ -10122,6 +10675,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallFor
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update hunt group forwarding settings from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"selective\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"rules\": [\n      {\n        \"id\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ],\n    \"operatingModes\": {\n      \"enabled\": \"<boolean>\",\n      \"modes\": [\n        {\n          \"normalOperationEnabled\": \"<boolean>\",\n          \"id\": \"<string>\",\n          \"forwardTo\": {\n            \"selection\": \"FORWARD_TO_DEFAULT_NUMBER\",\n            \"destination\": \"<string>\",\n            \"destinationVoicemailEnabled\": \"<boolean>\"\n          }\n        },\n        {\n          \"normalOperationEnabled\": \"<boolean>\",\n          \"id\": \"<string>\",\n          \"forwardTo\": {\n            \"selection\": \"FORWARD_TO_SPECIFIED_NUMBER\",\n            \"destination\": \"<string>\",\n            \"destinationVoicemailEnabled\": \"<boolean>\"\n          }\n        }\n      ]\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding/rules[]/id", "callForwarding/operatingModes/enabled", "callForwarding/operatingModes/modes", "callForwarding/operatingModes/modes[]/normalOperationEnabled", "callForwarding/operatingModes/modes[]/id", "callForwarding/operatingModes/modes[]/forwardTo"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallForwardingSelectiveRules is "Create a Selective Call Forwarding Rule for a Hunt Group": POST /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/callForwarding/selectiveRules.
@@ -10136,6 +10692,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallFo
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the hunt group rule for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"callsFrom\": {\n    \"selection\": \"CUSTOM\",\n    \"customNumbers\": {\n      \"privateNumberEnabled\": \"<boolean>\",\n      \"unavailableNumberEnabled\": \"<boolean>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"callsTo\": {\n    \"numbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      },\n      {\n        \"type\": \"ALTERNATE\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    ]\n  },\n  \"enabled\": \"<boolean>\",\n  \"holidaySchedule\": \"<string>\",\n  \"businessSchedule\": \"<string>\",\n  \"forwardTo\": {\n    \"selection\": \"FORWARD_TO_DEFAULT_NUMBER\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "callsFrom", "callsTo", "forwardTo/selection", "callsFrom/selection", "callsFrom/customNumbers", "callsFrom/customNumbers/privateNumberEnabled", "callsFrom/customNumbers/unavailableNumberEnabled", "callsTo/numbers[]/type"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallForwardingSelectiveRulesByRuleId is "Get Selective Call Forwarding Rule for a Hunt Group": GET /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/callForwarding/selectiveRules/{ruleId}.
@@ -10165,6 +10724,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallFor
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update hunt group rule settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"holidaySchedule\": \"<string>\",\n  \"businessSchedule\": \"<string>\",\n  \"forwardTo\": {\n    \"selection\": \"DO_NOT_FORWARD\",\n    \"phoneNumber\": \"<string>\"\n  },\n  \"callsFrom\": {\n    \"selection\": \"CUSTOM\",\n    \"customNumbers\": {\n      \"privateNumberEnabled\": \"<boolean>\",\n      \"unavailableNumberEnabled\": \"<boolean>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"callsTo\": {\n    \"numbers\": [\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      },\n      {\n        \"type\": \"PRIMARY\",\n        \"phoneNumber\": \"<string>\",\n        \"extension\": \"<string>\"\n      }\n    ]\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsTo/numbers[]/type"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdCallForwardingSelectiveRulesByRuleId is "Delete a Selective Call Forwarding Rule for a Hunt Group": DELETE /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/callForwarding/selectiveRules/{ruleId}.
@@ -10273,6 +10835,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicema
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"greeting\": {\n    \"type\": \"DEFAULT\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications/enabled", "notifications/destination", "transferToNumber/enabled", "transferToNumber/destination", "emailCopyOfMessage/enabled", "emailCopyOfMessage/emailId", "messageStorage/mwiEnabled", "messageStorage/storageType", "faxMessage/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigHuntGroupsByHuntGroupIdVoicemailAvailableMembers is "Read Available Members for a Hunt Group Voicemail": GET /telephony/config/huntGroups/{huntGroupId}/voicemail/availableMembers.
@@ -10320,6 +10885,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicema
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Configure voicemail members for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/id"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailPasscode is "Reset Voicemail Passcode for a Hunt Group": PUT /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/passcode.
@@ -10336,6 +10904,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicema
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupIdVoicemailActionsUploadNoAnswerGreetingInvoke is "Upload the Voicemail No Answer Greeting for a Hunt Group": POST /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}/voicemail/actions/uploadNoAnswerGreeting/invoke.
@@ -10411,6 +10982,9 @@ var CallingPutTelephonyConfigOperatingModesByModeId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify the `operating mode` from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"sameHoursDaily\": {\n    \"mondayToFriday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"saturdayToSunday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    }\n  },\n  \"differentHoursDaily\": {\n    \"sunday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"monday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"tuesday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"wednesday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"thursday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"friday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"saturday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    }\n  },\n  \"holidays\": [\n    {\n      \"name\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"SEPTEMBER\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"FRIDAY\",\n          \"week\": \"LAST\",\n          \"month\": \"OCTOBER\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"FEBRUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"MONDAY\",\n          \"week\": \"THIRD\",\n          \"month\": \"FEBRUARY\"\n        }\n      }\n    }\n  ],\n  \"callForwarding\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"sameHoursDaily/mondayToFriday", "sameHoursDaily/saturdayToSunday", "sameHoursDaily/mondayToFriday/enabled", "sameHoursDaily/mondayToFriday/allDayEnabled", "sameHoursDaily/mondayToFriday/startTime", "sameHoursDaily/mondayToFriday/endTime", "sameHoursDaily/saturdayToSunday/enabled", "sameHoursDaily/saturdayToSunday/allDayEnabled", "sameHoursDaily/saturdayToSunday/startTime", "sameHoursDaily/saturdayToSunday/endTime", "differentHoursDaily/sunday", "differentHoursDaily/monday", "differentHoursDaily/tuesday", "differentHoursDaily/wednesday", "differentHoursDaily/thursday", "differentHoursDaily/friday", "differentHoursDaily/saturday", "differentHoursDaily/sunday/enabled", "differentHoursDaily/sunday/allDayEnabled", "differentHoursDaily/sunday/startTime", "differentHoursDaily/sunday/endTime", "differentHoursDaily/monday/enabled", "differentHoursDaily/monday/allDayEnabled", "differentHoursDaily/monday/startTime", "differentHoursDaily/monday/endTime", "differentHoursDaily/tuesday/enabled", "differentHoursDaily/tuesday/allDayEnabled", "differentHoursDaily/tuesday/startTime", "differentHoursDaily/tuesday/endTime", "differentHoursDaily/wednesday/enabled", "differentHoursDaily/wednesday/allDayEnabled", "differentHoursDaily/wednesday/startTime", "differentHoursDaily/wednesday/endTime", "differentHoursDaily/thursday/enabled", "differentHoursDaily/thursday/allDayEnabled", "differentHoursDaily/thursday/startTime", "differentHoursDaily/thursday/endTime", "differentHoursDaily/friday/enabled", "differentHoursDaily/friday/allDayEnabled", "differentHoursDaily/friday/startTime", "differentHoursDaily/friday/endTime", "differentHoursDaily/saturday/enabled", "differentHoursDaily/saturday/allDayEnabled", "differentHoursDaily/saturday/startTime", "differentHoursDaily/saturday/endTime", "holidays[]/name", "holidays[]/allDayEnabled", "holidays[]/startDate", "holidays[]/endDate", "callForwarding/enabled", "callForwarding/destination", "callForwarding/destinationVoicemailEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigOperatingModesByModeId is "Delete an Operating Mode": DELETE /telephony/config/operatingModes/{modeId}.
@@ -10435,6 +11009,9 @@ var CallingPostTelephonyConfigOperatingModes = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the `operating mode` for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"type\": \"HOLIDAY\",\n  \"level\": \"ORGANIZATION\",\n  \"callForwarding\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\"\n  },\n  \"locationId\": \"<string>\",\n  \"sameHoursDaily\": {\n    \"mondayToFriday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"saturdayToSunday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    }\n  },\n  \"differentHoursDaily\": {\n    \"sunday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"monday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"tuesday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"wednesday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"thursday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"friday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    },\n    \"saturday\": {\n      \"enabled\": \"<boolean>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\"\n    }\n  },\n  \"holidays\": [\n    {\n      \"name\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"JULY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"SATURDAY\",\n          \"week\": \"FIRST\",\n          \"month\": \"SEPTEMBER\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"recurrence\": {\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"FEBRUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"SATURDAY\",\n          \"week\": \"LAST\",\n          \"month\": \"NOVEMBER\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "type", "level", "callForwarding", "sameHoursDaily/mondayToFriday", "sameHoursDaily/saturdayToSunday", "sameHoursDaily/mondayToFriday/enabled", "sameHoursDaily/mondayToFriday/allDayEnabled", "sameHoursDaily/mondayToFriday/startTime", "sameHoursDaily/mondayToFriday/endTime", "sameHoursDaily/saturdayToSunday/enabled", "sameHoursDaily/saturdayToSunday/allDayEnabled", "sameHoursDaily/saturdayToSunday/startTime", "sameHoursDaily/saturdayToSunday/endTime", "differentHoursDaily/sunday", "differentHoursDaily/monday", "differentHoursDaily/tuesday", "differentHoursDaily/wednesday", "differentHoursDaily/thursday", "differentHoursDaily/friday", "differentHoursDaily/saturday", "differentHoursDaily/sunday/enabled", "differentHoursDaily/sunday/allDayEnabled", "differentHoursDaily/sunday/startTime", "differentHoursDaily/sunday/endTime", "differentHoursDaily/monday/enabled", "differentHoursDaily/monday/allDayEnabled", "differentHoursDaily/monday/startTime", "differentHoursDaily/monday/endTime", "differentHoursDaily/tuesday/enabled", "differentHoursDaily/tuesday/allDayEnabled", "differentHoursDaily/tuesday/startTime", "differentHoursDaily/tuesday/endTime", "differentHoursDaily/wednesday/enabled", "differentHoursDaily/wednesday/allDayEnabled", "differentHoursDaily/wednesday/startTime", "differentHoursDaily/wednesday/endTime", "differentHoursDaily/thursday/enabled", "differentHoursDaily/thursday/allDayEnabled", "differentHoursDaily/thursday/startTime", "differentHoursDaily/thursday/endTime", "differentHoursDaily/friday/enabled", "differentHoursDaily/friday/allDayEnabled", "differentHoursDaily/friday/startTime", "differentHoursDaily/friday/endTime", "differentHoursDaily/saturday/enabled", "differentHoursDaily/saturday/allDayEnabled", "differentHoursDaily/saturday/startTime", "differentHoursDaily/saturday/endTime", "holidays[]/name", "holidays[]/allDayEnabled", "holidays[]/startDate", "holidays[]/endDate", "callForwarding/enabled", "callForwarding/destination", "callForwarding/destinationVoicemailEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigOperatingModesByModeIdHolidaysByHolidayId is "Get details for an Operating Mode Holiday": GET /telephony/config/operatingModes/{modeId}/holidays/{holidayId}.
@@ -10462,6 +11039,9 @@ var CallingPutTelephonyConfigOperatingModesByModeIdHolidaysByHolidayId = &Operat
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modify the `operating mode` from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<number>\",\n      \"month\": \"MARCH\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"TUESDAY\",\n      \"week\": \"FIRST\",\n      \"month\": \"DECEMBER\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"recurrence/recurYearlyByDate/dayOfMonth", "recurrence/recurYearlyByDate/month", "recurrence/recurYearlyByDay/day", "recurrence/recurYearlyByDay/week", "recurrence/recurYearlyByDay/month"},
+	},
 }
 
 // CallingDeleteTelephonyConfigOperatingModesByModeIdHolidaysByHolidayId is "Delete an Operating Mode Holiday": DELETE /telephony/config/operatingModes/{modeId}/holidays/{holidayId}.
@@ -10488,6 +11068,9 @@ var CallingPostTelephonyConfigOperatingModesByModeIdHolidays = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the `operating mode holiday` for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"recurrence\": {\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<number>\",\n      \"month\": \"MAY\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"FRIDAY\",\n      \"week\": \"SECOND\",\n      \"month\": \"JANUARY\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "allDayEnabled", "startDate", "endDate", "recurrence/recurYearlyByDate/dayOfMonth", "recurrence/recurYearlyByDate/month", "recurrence/recurYearlyByDay/day", "recurrence/recurYearlyByDay/week", "recurrence/recurYearlyByDay/month"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdOperatingModesAvailableOperatingModes is "Retrieve the List of Available Operating Modes in a Location": GET /telephony/config/locations/{locationId}/operatingModes/availableOperatingModes.
@@ -10550,6 +11133,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdPaging = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the paging group for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"languageCode\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"originatorCallerIdEnabled\": \"<boolean>\",\n  \"originators\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"targets\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"directLineCallerIdName\": {\n    \"selection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdPagingByPagingId is "Delete a Paging Group": DELETE /telephony/config/locations/{locationId}/paging/{pagingId}.
@@ -10642,6 +11228,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdSingleNumberReachNumbers = &Operat
 		{Name: "doNotForwardCallsEnabled", Flag: "do-not-forward-calls-enabled", Type: "bool"},
 		{Name: "answerConfirmationEnabled", Flag: "answer-confirmation-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumber", "enabled", "name"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdSingleNumberReach is "Get Single Number Reach Settings For A Person": GET /telephony/config/people/{personId}/singleNumberReach.
@@ -10686,6 +11275,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSingleNumberReachNumbersById = &Ope
 		{Name: "doNotForwardCallsEnabled", Flag: "do-not-forward-calls-enabled", Type: "bool"},
 		{Name: "answerConfirmationEnabled", Flag: "answer-confirmation-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumber", "enabled", "name"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleByPersonIdSingleNumberReachNumbersById is "Delete A Single Number Reach Number": DELETE /telephony/config/people/{personId}/singleNumberReach/numbers/{id}.
@@ -10718,6 +11310,9 @@ var CallingPostTelephonyConfigVirtualExtensions = &Operation{
 		{Name: "lastName", Flag: "last-name", Type: "string"},
 		{Name: "locationId", Flag: "location-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "phoneNumber", "extension"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualExtensions is "Read the List of Virtual Extensions": GET /telephony/config/virtualExtensions.
@@ -10807,6 +11402,9 @@ var CallingPutTelephonyConfigVirtualExtensionsSettings = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "mode", Flag: "mode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"mode"},
+	},
 }
 
 // CallingPostTelephonyConfigVirtualExtensionsActionsValidateNumbersInvoke is "Validate an external phone number": POST /telephony/config/virtualExtensions/actions/validateNumbers/invoke.
@@ -10821,6 +11419,9 @@ var CallingPostTelephonyConfigVirtualExtensionsActionsValidateNumbersInvoke = &O
 	Body: &Body{Fields: []BodyField{
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers"},
+	},
 }
 
 // CallingPostTelephonyConfigVirtualExtensionRanges is "Create a Virtual Extension Range": POST /telephony/config/virtualExtensionRanges.
@@ -10838,6 +11439,9 @@ var CallingPostTelephonyConfigVirtualExtensionRanges = &Operation{
 		{Name: "patterns", Flag: "patterns", Type: "[]string"},
 		{Name: "locationId", Flag: "location-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "prefix"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualExtensionRanges is "Get a list of a Virtual Extension Range": GET /telephony/config/virtualExtensionRanges.
@@ -10955,6 +11559,9 @@ var CallingPostHotdeskSessions = &Operation{
 		{Name: "personId", Flag: "person-id", Type: "string"},
 		{Name: "sessionEndTime", Flag: "session-end-time", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"workspaceId", "personId"},
+	},
 }
 
 // CallingGetHotdeskSessionsBySessionId is "Get Session": GET /hotdesk/sessions/{sessionId}.
@@ -11006,6 +11613,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdInternalDialing = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "List route identities for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"enableUnknownExtensionRoutePolicy\": \"<boolean>\",\n  \"unknownExtensionRouteIdentity\": {\n    \"id\": \"<string>\",\n    \"type\": \"ROUTE_GROUP\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"unknownExtensionRouteIdentity/id", "unknownExtensionRouteIdentity/type"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdIntercept is "Get Location Intercept": GET /telephony/config/locations/{locationId}/intercept.
@@ -11031,6 +11641,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdIntercept = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Modifies the intercept location details for a customer location."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"incoming\": {\n    \"type\": \"INTERCEPT_ALL\",\n    \"voicemailEnabled\": \"<boolean>\",\n    \"announcements\": {\n      \"greeting\": \"DEFAULT\",\n      \"fileName\": \"<string>\",\n      \"newNumber\": {\n        \"enabled\": \"<boolean>\",\n        \"destination\": \"<string>\"\n      },\n      \"zeroTransfer\": {\n        \"enabled\": \"<boolean>\",\n        \"destination\": \"<string>\"\n      }\n    }\n  },\n  \"outgoing\": {\n    \"type\": \"ALLOW_LOCAL_ONLY\",\n    \"transferEnabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermission is "Get Location Outgoing Permission": GET /telephony/config/locations/{locationId}/outgoingPermission.
@@ -11056,6 +11669,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdOutgoingPermission = &Operatio
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update outgoing call settings for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"callingPermissions\": [\n    {\n      \"callType\": \"INTERNAL_CALL\",\n      \"action\": \"TRANSFER_NUMBER_3\",\n      \"transferEnabled\": \"<boolean>\",\n      \"isCallTypeRestrictionEnabled\": \"<boolean>\"\n    },\n    {\n      \"callType\": \"NATIONAL\",\n      \"action\": \"TRANSFER_NUMBER_1\",\n      \"transferEnabled\": \"<boolean>\",\n      \"isCallTypeRestrictionEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callingPermissions[]/callType", "callingPermissions[]/action", "callingPermissions[]/transferEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdOutgoingPermissionAutoTransferNumbers is "Get Outgoing Permission Auto Transfer Number": GET /telephony/config/locations/{locationId}/outgoingPermission/autoTransferNumbers.
@@ -11110,6 +11726,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdOutgoingPermissionAccessCodes
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Add new access code for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"accessCodes\": {\n    \"code\": \"<string>\",\n    \"description\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"accessCodes/code", "accessCodes/description"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdOutgoingPermissionAccessCodes is "Delete Outgoing Permission Access Code Location": PUT /telephony/config/locations/{locationId}/outgoingPermission/accessCodes.
@@ -11125,6 +11744,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdOutgoingPermissionAccessCodes 
 	Body: &Body{Fields: []BodyField{
 		{Name: "deleteCodes", Flag: "delete-codes", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"deleteCodes"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdOutgoingPermissionAccessCodes is "Delete all Outgoing Permission Access Code for a Location": DELETE /telephony/config/locations/{locationId}/outgoingPermission/accessCodes.
@@ -11167,6 +11789,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatter
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "transferEnabled", Flag: "transfer-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "pattern", "action", "transferEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdOutgoingPermissionDigitPatterns is "Delete all Outgoing Permission Digit Patterns for a Location": DELETE /telephony/config/locations/{locationId}/outgoingPermission/digitPatterns.
@@ -11254,6 +11879,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdSchedules = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the schedule for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"type\": \"businessHours\",\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"FEBRUARY\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"MONDAY\",\n          \"week\": \"LAST\",\n          \"month\": \"DECEMBER\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"NOVEMBER\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"SUNDAY\",\n          \"week\": \"THIRD\",\n          \"month\": \"OCTOBER\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"type", "name", "events[]/name", "events[]/startDate", "events[]/endDate"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleId is "Get Details for a Schedule": GET /telephony/config/locations/{locationId}/schedules/{type}/{scheduleId}.
@@ -11283,6 +11911,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleId = 
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update schedule from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"newName\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"APRIL\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"THURSDAY\",\n          \"week\": \"SECOND\",\n          \"month\": \"JUNE\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"newName\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurWeekly\": {\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        },\n        \"recurYearlyByDate\": {\n          \"dayOfMonth\": \"<number>\",\n          \"month\": \"DECEMBER\"\n        },\n        \"recurYearlyByDay\": {\n          \"day\": \"TUESDAY\",\n          \"week\": \"SECOND\",\n          \"month\": \"JUNE\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "events[]/name", "events[]/newName", "events[]/startDate", "events[]/endDate"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleId is "Delete a Schedule": DELETE /telephony/config/locations/{locationId}/schedules/{type}/{scheduleId}.
@@ -11328,6 +11959,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEve
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update schedule from this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    },\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<number>\",\n      \"month\": \"MAY\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"SATURDAY\",\n      \"week\": \"THIRD\",\n      \"month\": \"JANUARY\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "startDate", "endDate", "recurrence/recurWeekly/sunday", "recurrence/recurYearlyByDate/dayOfMonth", "recurrence/recurYearlyByDate/month", "recurrence/recurYearlyByDay/day", "recurrence/recurYearlyByDay/week", "recurrence/recurYearlyByDay/month"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEventsByEventId is "Delete a Schedule Event": DELETE /telephony/config/locations/{locationId}/schedules/{type}/{scheduleId}/events/{eventId}.
@@ -11358,6 +11992,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdSchedulesByTypeByScheduleIdEv
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create the schedule for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    },\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<number>\",\n      \"month\": \"OCTOBER\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"TUESDAY\",\n      \"week\": \"FIRST\",\n      \"month\": \"OCTOBER\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "startDate", "endDate", "recurrence/recurWeekly/sunday", "recurrence/recurYearlyByDate/dayOfMonth", "recurrence/recurYearlyByDate/month", "recurrence/recurYearlyByDay/day", "recurrence/recurYearlyByDay/week", "recurrence/recurYearlyByDay/month"},
+	},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke is "Validate a Location Schedule Event Name": POST /telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/events/actions/validate/invoke.
@@ -11375,6 +12012,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeBySche
 	Body: &Body{Fields: []BodyField{
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdSchedulesByScheduleTypeByScheduleIdUsage is "List People and Features Using a Location Schedule": GET /telephony/config/locations/{locationId}/schedules/{scheduleType}/{scheduleId}/usage.
@@ -11422,6 +12062,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdSchedulesActionsValidateInvok
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "type", Flag: "type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "type"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdVoicemail is "Get Location Voicemail": GET /telephony/config/locations/{locationId}/voicemail.
@@ -11449,6 +12092,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdVoicemail = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "voicemailTranscriptionEnabled", Flag: "voicemail-transcription-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"voicemailTranscriptionEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdVoicePortal is "Get VoicePortal": GET /telephony/config/locations/{locationId}/voicePortal.
@@ -11556,6 +12202,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdVoicemailGroups = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create a new voice mail group for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"extension\": \"<number>\",\n  \"passcode\": \"<number>\",\n  \"languageCode\": \"<string>\",\n  \"messageStorage\": {\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<number>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"phoneNumber\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "extension", "passcode", "languageCode", "messageStorage", "notifications", "faxMessage", "transferToNumber", "emailCopyOfMessage", "messageStorage/storageType", "notifications/enabled", "faxMessage/enabled", "transferToNumber/enabled", "emailCopyOfMessage/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdVoicemailGroupsFaxMessageAvailableNumbers is "Get Voicemail Group Fax Message Available Phone Numbers": GET /telephony/config/locations/{locationId}/voicemailGroups/faxMessage/availableNumbers.
@@ -11634,6 +12283,9 @@ var CallingPostLocations = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create a location common attribute for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"preferredLanguage\": \"<string>\",\n  \"announcementLanguage\": \"<string>\",\n  \"address\": {\n    \"address1\": \"<string>\",\n    \"city\": \"<string>\",\n    \"state\": \"<string>\",\n    \"postalCode\": \"<string>\",\n    \"country\": \"<string>\",\n    \"address2\": \"<string>\"\n  },\n  \"latitude\": \"<string>\",\n  \"longitude\": \"<string>\",\n  \"notes\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "timeZone", "preferredLanguage", "announcementLanguage", "address", "address/address1", "address/city", "address/state", "address/postalCode", "address/country"},
+	},
 }
 
 // CallingGetLocationsByLocationId is "Get Location Details": GET /locations/{locationId}.
@@ -11686,6 +12338,9 @@ var CallingPostLocationsByLocationIdFloors = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // CallingGetLocationsByLocationIdFloorsByFloorId is "Get Location Floor Details": GET /locations/{locationId}/floors/{floorId}.
@@ -11714,6 +12369,9 @@ var CallingPutLocationsByLocationIdFloorsByFloorId = &Operation{
 		{Name: "floorNumber", Flag: "floor-number", Type: "int64"},
 		{Name: "displayName", Flag: "display-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"floorNumber"},
+	},
 }
 
 // CallingDeleteLocationsByLocationIdFloorsByFloorId is "Delete a Location Floor": DELETE /locations/{locationId}/floors/{floorId}.
@@ -11758,6 +12416,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdNumbers = &Operation{
 		{Name: "subscriptionId", Flag: "subscription-id", Type: "string"},
 		{Name: "carrierId", Flag: "carrier-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers"},
+	},
 }
 
 // CallingPutTelephonyConfigLocationsByLocationIdNumbers is "Manage Number State in a location": PUT /telephony/config/locations/{locationId}/numbers.
@@ -11774,6 +12435,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdNumbers = &Operation{
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "action", Flag: "action", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdNumbers is "Remove phone numbers from a location": DELETE /telephony/config/locations/{locationId}/numbers.
@@ -11789,6 +12453,9 @@ var CallingDeleteTelephonyConfigLocationsByLocationIdNumbers = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers"},
+	},
 }
 
 // CallingPostTelephonyConfigActionsValidateNumbersInvoke is "Validate phone numbers": POST /telephony/config/actions/validateNumbers/invoke.
@@ -11803,6 +12470,9 @@ var CallingPostTelephonyConfigActionsValidateNumbersInvoke = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers"},
+	},
 }
 
 // CallingGetTelephonyConfigNumbers is "Get Phone Numbers for an Organization with Given Criteria": GET /telephony/config/numbers.
@@ -11862,6 +12532,9 @@ var CallingPostTelephonyConfigJobsNumbersManageNumbers = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Initiate a Manage Numbers job for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"operation\": \"<string>\",\n  \"numberList\": [\n    {\n      \"locationId\": \"<string>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"locationId\": \"<string>\",\n      \"numbers\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"targetLocationId\": \"<string>\",\n  \"numberUsageType\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"operation", "numberList", "numberList[]/locationId", "numberList[]/numbers"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsNumbersManageNumbersByJobId is "Get Manage Numbers Job Status": GET /telephony/config/jobs/numbers/manageNumbers/{jobId}.
@@ -11949,6 +12622,9 @@ var CallingPostPartnerReports = &Operation{
 		{Name: "endDate", Flag: "end-date", Type: "string"},
 		{Name: "regionId", Flag: "region-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"templateId", "startDate", "endDate"},
+	},
 }
 
 // CallingGetPartnerReportsByReportId is "Get Report Details": GET /partner/reports/{reportId}.
@@ -12021,6 +12697,9 @@ var CallingPostPeople = &Operation{
 	},
 	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
 	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"emails"},
+	},
 }
 
 // CallingGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -12048,6 +12727,9 @@ var CallingPutPeopleByPersonId = &Operation{
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details in the response. If unsuccessful the response will have optional error details."},
 	},
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"nickName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"loginEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName"},
+	},
 }
 
 // CallingDeletePeopleByPersonId is "Delete a Person": DELETE /people/{personId}.
@@ -12216,6 +12898,9 @@ var CallingPostTelephonyPstnLocationsByLocationIdNumbers = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "numbers", Flag: "numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"numbers"},
+	},
 }
 
 // CallingGetRecordingReportAccessSummary is "List of Recording Audit Report Summaries": GET /recordingReport/accessSummary.
@@ -12310,6 +12995,9 @@ var CallingPostReports = &Operation{
 		{Name: "siteList", Flag: "site-list", Type: "string"},
 		{Name: "timeZone", Flag: "time-zone", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"templateId"},
+	},
 }
 
 // CallingGetReportsByReportId is "Get Report Details": GET /reports/{reportId}.
@@ -12485,6 +13173,9 @@ var CallingPutPeopleByPersonIdFeaturesCallForwarding = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"busy\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"noAnswer\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"numberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"businessContinuity\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding/always/enabled"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesIntercept is "Read Call Intercept Settings for a Person": GET /people/{personId}/features/intercept.
@@ -12562,6 +13253,9 @@ var CallingPutPeopleByPersonIdFeaturesCallWaiting = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesCallerId is "Read Caller ID Settings for a Person": GET /people/{personId}/features/callerId.
@@ -12587,6 +13281,9 @@ var CallingPutPeopleByPersonIdFeaturesCallerId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"selected\": \"CUSTOM\",\n  \"customNumber\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"blockInForwardCallsEnabled\": \"<boolean>\",\n  \"externalCallerIdNamePolicy\": \"LOCATION\",\n  \"customExternalCallerIdName\": \"<string>\",\n  \"additionalExternalCallerIdDirectLineEnabled\": \"<boolean>\",\n  \"additionalExternalCallerIdLocationNumberEnabled\": \"<boolean>\",\n  \"additionalExternalCallerIdCustomNumber\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByFirstName\": \"<string>\",\n  \"dialByLastName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesCallingBehavior is "Read Person's Calling Behavior": GET /people/{personId}/features/callingBehavior.
@@ -12644,6 +13341,9 @@ var CallingPutPeopleByPersonIdFeaturesDoNotDisturb = &Operation{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 		{Name: "ringSplashEnabled", Flag: "ring-splash-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"webexGoOverrideEnabled"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesExecutiveAssistant is "Retrieve Executive Assistant Settings for a Person": GET /people/{personId}/features/executiveAssistant.
@@ -12698,6 +13398,9 @@ var CallingPutPeopleByPersonIdFeaturesHoteling = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesMonitoring is "Retrieve a person's Monitoring Settings": GET /people/{personId}/features/monitoring.
@@ -12756,6 +13459,9 @@ var CallingPutPeopleByPersonIdFeaturesIncomingPermission = &Operation{
 		{Name: "internalCallsEnabled", Flag: "internal-calls-enabled", Type: "bool"},
 		{Name: "collectCallsEnabled", Flag: "collect-calls-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"useCustomEnabled", "externalTransfer", "internalCallsEnabled", "collectCallsEnabled"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesOutgoingPermission is "Retrieve a person's Outgoing Calling Permissions Settings": GET /people/{personId}/features/outgoingPermission.
@@ -12781,6 +13487,9 @@ var CallingPutPeopleByPersonIdFeaturesOutgoingPermission = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"callingPermissions\": [\n    {\n      \"transferEnabled\": \"<boolean>\",\n      \"callType\": \"INTERNATIONAL\",\n      \"action\": \"TRANSFER_NUMBER_1\"\n    },\n    {\n      \"transferEnabled\": \"<boolean>\",\n      \"callType\": \"TOLL_FREE\",\n      \"action\": \"ALLOW\"\n    }\n  ],\n  \"useCustomEnabled\": \"<boolean>\",\n  \"useCustomPermissions\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callingPermissions"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesNumbers is "Get a List of Phone Numbers for a Person": GET /people/{personId}/features/numbers.
@@ -12884,6 +13593,9 @@ var CallingPutPeopleByPersonIdFeaturesReception = &Operation{
 		{Name: "receptionEnabled", Flag: "reception-enabled", Type: "bool"},
 		{Name: "monitoredMembers", Flag: "monitored-members", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"receptionEnabled"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesSchedules is "List of Schedules for a Person": GET /people/{personId}/features/schedules.
@@ -12914,6 +13626,9 @@ var CallingPostPeopleByPersonIdFeaturesSchedules = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"type\": \"holidays\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<number>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"recurInterval\": \"<number>\",\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<number>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"recurInterval\": \"<number>\",\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "type", "events[]/name", "events[]/startDate", "events[]/endDate", "events[]/startTime", "events[]/endTime"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesSchedulesByScheduleTypeByScheduleId is "Get a Schedule Details": GET /people/{personId}/features/schedules/{scheduleType}/{scheduleId}.
@@ -12943,6 +13658,9 @@ var CallingPutPeopleByPersonIdFeaturesSchedulesByScheduleTypeByScheduleId = &Ope
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"newName\": \"<string>\",\n  \"name\": \"<string>\",\n  \"type\": \"businessHours\",\n  \"events\": [\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<number>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"recurInterval\": \"<number>\",\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    },\n    {\n      \"name\": \"<string>\",\n      \"startDate\": \"<string>\",\n      \"endDate\": \"<string>\",\n      \"startTime\": \"<string>\",\n      \"endTime\": \"<string>\",\n      \"allDayEnabled\": \"<boolean>\",\n      \"recurrence\": {\n        \"recurForEver\": \"<boolean>\",\n        \"recurEndDate\": \"<string>\",\n        \"recurEndOccurrence\": \"<number>\",\n        \"recurDaily\": {\n          \"recurInterval\": \"<number>\"\n        },\n        \"recurWeekly\": {\n          \"recurInterval\": \"<number>\",\n          \"sunday\": \"<boolean>\",\n          \"monday\": \"<boolean>\",\n          \"tuesday\": \"<boolean>\",\n          \"wednesday\": \"<boolean>\",\n          \"thursday\": \"<boolean>\",\n          \"friday\": \"<boolean>\",\n          \"saturday\": \"<boolean>\"\n        }\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"newName", "name", "type", "events[]/name", "events[]/startDate", "events[]/endDate", "events[]/startTime", "events[]/endTime"},
+	},
 }
 
 // CallingDeletePeopleByPersonIdFeaturesSchedulesByScheduleTypeByScheduleId is "Delete a Schedule": DELETE /people/{personId}/features/schedules/{scheduleType}/{scheduleId}.
@@ -12988,6 +13706,9 @@ var CallingPutPeopleByPersonIdFeaturesSchedulesByScheduleTypeByScheduleIdEventsB
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"newName\": \"<string>\",\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<number>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"recurInterval\": \"<number>\",\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"newName", "name", "startDate", "endDate", "startTime", "endTime", "recurrence/recurDaily/recurInterval", "recurrence/recurWeekly/recurInterval"},
+	},
 }
 
 // CallingDeletePeopleByPersonIdFeaturesSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Delete an Event for a person's Schedule": DELETE /people/{personId}/features/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
@@ -13018,6 +13739,9 @@ var CallingPostPeopleByPersonIdFeaturesSchedulesByScheduleTypeByScheduleIdEvents
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurEndOccurrence\": \"<number>\",\n    \"recurDaily\": {\n      \"recurInterval\": \"<number>\"\n    },\n    \"recurWeekly\": {\n      \"recurInterval\": \"<number>\",\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "startDate", "endDate", "startTime", "endTime", "recurrence/recurDaily/recurInterval", "recurrence/recurWeekly/recurInterval"},
+	},
 }
 
 // CallingGetPeopleByPersonIdFeaturesVoicemail is "Read Voicemail Settings for a Person": GET /people/{personId}/features/voicemail.
@@ -13043,6 +13767,9 @@ var CallingPutPeopleByPersonIdFeaturesVoicemail = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"enabled\": \"<boolean>\",\n  \"sendAllCalls\": {\n    \"enabled\": \"<boolean>\"\n  },\n  \"sendBusyCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\"\n  },\n  \"sendUnansweredCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"CUSTOM\",\n    \"numberOfRings\": \"<number>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications", "transferToNumber"},
+	},
 }
 
 // CallingPostPeopleByPersonIdFeaturesVoicemailActionsResetPinInvoke is "Reset Voicemail PIN": POST /people/{personId}/features/voicemail/actions/resetPin/invoke.
@@ -13068,6 +13795,9 @@ var CallingPostTelephonyConfigJobsPersonMoveLocation = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Create Move Users job for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"usersList\": [\n    {\n      \"locationId\": \"<string>\",\n      \"validate\": \"<boolean>\",\n      \"users\": [\n        {\n          \"userId\": \"<string>\",\n          \"extension\": \"<string>\",\n          \"phoneNumber\": \"<string>\"\n        },\n        {\n          \"userId\": \"<string>\",\n          \"extension\": \"<string>\",\n          \"phoneNumber\": \"<string>\"\n        }\n      ]\n    },\n    {\n      \"locationId\": \"<string>\",\n      \"validate\": \"<boolean>\",\n      \"users\": [\n        {\n          \"userId\": \"<string>\",\n          \"extension\": \"<string>\",\n          \"phoneNumber\": \"<string>\"\n        },\n        {\n          \"userId\": \"<string>\",\n          \"extension\": \"<string>\",\n          \"phoneNumber\": \"<string>\"\n        }\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"usersList", "usersList[]/locationId", "usersList[]/validate", "usersList[]/users", "usersList[]/users[]/userId"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsPersonMoveLocation is "List Move Users Jobs": GET /telephony/config/jobs/person/moveLocation.
@@ -13201,6 +13931,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdOutgoingPermissionAccessCodes = &O
 		{Name: "code", Flag: "code", Type: "string"},
 		{Name: "description", Flag: "description", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"code", "description"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleByPersonIdOutgoingPermissionAccessCodes is "Delete Access Codes for a Person": DELETE /telephony/config/people/{personId}/outgoingPermission/accessCodes.
@@ -13243,6 +13976,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdOutgoingPermissionAutoTransferNumbe
 		{Name: "autoTransferNumber2", Flag: "auto-transfer-number2", Type: "string"},
 		{Name: "autoTransferNumber3", Flag: "auto-transfer-number3", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"useCustomTransferNumbers"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdOutgoingPermissionDigitPatterns is "Retrieve Digit Patterns for a Person": GET /telephony/config/people/{personId}/outgoingPermission/digitPatterns.
@@ -13273,6 +14009,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdOutgoingPermissionDigitPatterns = 
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "transferEnabled", Flag: "transfer-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "pattern", "action", "transferEnabled"},
+	},
 }
 
 // CallingPutTelephonyConfigPeopleByPersonIdOutgoingPermissionDigitPatterns is "Modify the Digit Pattern Category Control Settings for a Person": PUT /telephony/config/people/{personId}/outgoingPermission/digitPatterns.
@@ -13358,6 +14097,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdNumbers = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization of the Route Group."},
 	},
 	Body: &Body{Example: "{\n  \"phoneNumbers\": [\n    {\n      \"primary\": \"<boolean>\",\n      \"action\": \"DELETE\",\n      \"directNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"ringPattern\": \"LONG_LONG\"\n    },\n    {\n      \"primary\": \"<boolean>\",\n      \"action\": \"DELETE\",\n      \"directNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"ringPattern\": \"NORMAL\"\n    }\n  ],\n  \"distinctiveRingEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers", "phoneNumbers[]/primary", "phoneNumbers[]/action", "phoneNumbers[]/directNumber"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdPreferredAnswerEndpoint is "Get Preferred Answer Endpoint": GET /telephony/config/people/{personId}/preferredAnswerEndpoint.
@@ -13385,6 +14127,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdPreferredAnswerEndpoint = &Operatio
 	Body: &Body{Fields: []BodyField{
 		{Name: "preferredAnswerEndpointId", Flag: "preferred-answer-endpoint-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"preferredAnswerEndpointId"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdAvailableMembers is "Search Shared-Line Appearance Members": GET /telephony/config/people/{personId}/applications/{applicationId}/availableMembers.
@@ -13430,6 +14175,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdApplicationsByApplicationIdMembers 
 		{Name: "applicationId", In: InPath, Flag: "application-id", Required: true, Usage: "A unique identifier for the application."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\",\n      \"port\": \"<number>\",\n      \"primaryOwner\": \"<string>\",\n      \"lineType\": \"SHARED_CALL_APPEARANCE\",\n      \"lineWeight\": \"<number>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"t38FaxCompressionEnabled `true`\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"port\": \"<number>\",\n      \"primaryOwner\": \"<string>\",\n      \"lineType\": \"PRIMARY\",\n      \"lineWeight\": \"<number>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"t38FaxCompressionEnabled `true`\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/id", "members[]/port", "members[]/primaryOwner", "members[]/lineType", "members[]/lineWeight", "members[]/hotlineEnabled", "members[]/hotlineDestination", "members[]/allowCallDeclineEnabled"},
+	},
 }
 
 // CallingPutTelephonyConfigPeopleByPersonIdVoicemailPasscode is "Modify a person's voicemail passcode": PUT /telephony/config/people/{personId}/voicemail/passcode.
@@ -13445,6 +14193,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdVoicemailPasscode = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingGetTelephonyVoiceMessagesSummary is "Get Message Summary": GET /telephony/voiceMessages/summary.
@@ -13541,6 +14292,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdAgentCallerId = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "selectedCallerId", Flag: "selected-caller-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selectedCallerId"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdFeaturesCallBridge is "Read Call Bridge Settings for a Person": GET /telephony/config/people/{personId}/features/callBridge.
@@ -13704,6 +14458,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSettingsMsTeams = &Operation{
 		{Name: "settingName", Flag: "setting-name", Type: "string"},
 		{Name: "value", Flag: "value", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"settingName", "value"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdFeaturesPersonalAssistant is "Get Personal Assistant": GET /telephony/config/people/{personId}/features/personalAssistant.
@@ -13784,6 +14541,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdModeManagementFeatures = &Operation
 	Body: &Body{Fields: []BodyField{
 		{Name: "featureIds", Flag: "feature-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"featureIds"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdSelectiveAccept is "Get the User’s Selective Call Accept Criteria List": GET /telephony/config/people/{personId}/selectiveAccept.
@@ -13811,6 +14571,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSelectiveAccept = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleByPersonIdSelectiveAcceptCriteria is "Create a Criteria to the User’s Selective Call Accept Service": POST /telephony/config/people/{personId}/selectiveAccept/criteria.
@@ -13833,6 +14596,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdSelectiveAcceptCriteria = &Operati
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "acceptEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdSelectiveAcceptCriteriaById is "Get a Criteria for the User’s Selective Call Accept Service": GET /telephony/config/people/{personId}/selectiveAccept/criteria/{id}.
@@ -13869,6 +14635,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSelectiveAcceptCriteriaById = &Oper
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "acceptEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveAcceptCriteriaById is "Delete a Criteria From the User’s Selective Call Accept service": DELETE /telephony/config/people/{personId}/selectiveAccept/criteria/{id}.
@@ -13909,6 +14678,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSelectiveReject = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleByPersonIdSelectiveRejectCriteria is "Create a Criteria to the User’s Selective Call Rejection Service": POST /telephony/config/people/{personId}/selectiveReject/criteria.
@@ -13931,6 +14703,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdSelectiveRejectCriteria = &Operati
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "rejectEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdSelectiveRejectCriteriaById is "Get a Criteria for the User’s Selective Call Rejection Service": GET /telephony/config/people/{personId}/selectiveReject/criteria/{id}.
@@ -13967,6 +14742,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSelectiveRejectCriteriaById = &Oper
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "rejectEnabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveRejectCriteriaById is "Delete a Criteria From the User’s Selective Call Rejection Service": DELETE /telephony/config/people/{personId}/selectiveReject/criteria/{id}.
@@ -14034,6 +14812,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdSelectiveForwardCriteria = &Operat
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"forwardToPhoneNumber", "sendToVoicemailEnabled", "callsFrom"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById is "Get a Criteria for the User’s Selective Call Forwarding Service": GET /telephony/config/people/{personId}/selectiveForward/criteria/{id}.
@@ -14072,6 +14853,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById = &Ope
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"forwardToPhoneNumber", "sendToVoicemailEnabled", "callsFrom"},
+	},
 }
 
 // CallingDeleteTelephonyConfigPeopleByPersonIdSelectiveForwardCriteriaById is "Delete a Criteria From the User’s Selective Call Forwarding Service": DELETE /telephony/config/people/{personId}/selectiveForward/criteria/{id}.
@@ -14127,6 +14911,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdApplicationsMembers = &Operation{
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "A unique identifier for the person."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\",\n      \"port\": \"<number>\",\n      \"primaryOwner\": \"<string>\",\n      \"lineType\": \"SHARED_CALL_APPEARANCE\",\n      \"lineWeight\": \"<number>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"port\": \"<number>\",\n      \"primaryOwner\": \"<string>\",\n      \"lineType\": \"PRIMARY\",\n      \"lineWeight\": \"<number>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members[]/id", "members[]/port", "members[]/primaryOwner", "members[]/lineType", "members[]/lineWeight"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdCallCaptions is "Get the user call captions settings": GET /telephony/config/people/{personId}/callCaptions.
@@ -14234,6 +15021,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdExecutiveCallFilteringCriteria = &
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID for the user."},
 	},
 	Body: &Body{Example: "{\n  \"filterName\": \"<string>\",\n  \"callsFrom\": \"ANY_INTERNAL\",\n  \"filterEnabled\": \"<boolean>\",\n  \"scheduleName\": \"<string>\",\n  \"scheduleType\": \"businessHours\",\n  \"scheduleLevel\": \"GROUP\",\n  \"anonymousCallersEnabled\": \"<boolean>\",\n  \"unavailableCallersEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"callsToNumbers\": [\n    {\n      \"type\": \"ALTERNATE\",\n      \"phoneNumber\": \"<string>\"\n    },\n    {\n      \"type\": \"ALTERNATE\",\n      \"phoneNumber\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"filterName", "callsFrom", "filterEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdExecutiveAlert is "Get Person Executive Alert Settings": GET /telephony/config/people/{personId}/executive/alert.
@@ -14340,6 +15130,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdExecutiveAssistant = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID for the person."},
 	},
 	Body: &Body{Example: "{\n  \"forwardFilteredCallsEnabled\": \"<boolean>\",\n  \"forwardToPhoneNumber\": \"<string>\",\n  \"executives\": [\n    {\n      \"personId\": \"<string>\",\n      \"optInEnabled\": \"<boolean>\"\n    },\n    {\n      \"personId\": \"<string>\",\n      \"optInEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"executives[]/personId", "executives[]/optInEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdExecutiveScreening is "Get Person Executive Screening Settings": GET /telephony/config/people/{personId}/executive/screening.
@@ -14519,6 +15312,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdAnonymousCallReject = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdServices is "List Enabled Calling Services for a Person": GET /telephony/config/people/{personId}/services.
@@ -14557,6 +15353,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdSimultaneousRing = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID. If not specified, uses the organization from the OAuth token."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"doNotRingIfOnCallEnabled\": \"<boolean>\",\n  \"criteriasEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"answerConfirmationEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers[]/phoneNumber", "phoneNumbers[]/answerConfirmationEnabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleByPersonIdSimultaneousRingCriteria is "Create Simultaneous Ring Criteria for a Person": POST /telephony/config/people/{personId}/simultaneousRing/criteria.
@@ -14579,6 +15378,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdSimultaneousRingCriteria = &Operat
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "ringEnabled", Flag: "ring-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "ringEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdSimultaneousRingCriteriaById is "Retrieve Simultaneous Ring Criteria for a Person": GET /telephony/config/people/{personId}/simultaneousRing/criteria/{id}.
@@ -14655,6 +15457,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdOutboundBillingPlan = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyVoiceMessagesMemberships is "List Voice Message Memberships": GET /telephony/voiceMessages/memberships.
@@ -14732,6 +15537,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdPriorityAlert = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleByPersonIdPriorityAlertCriteria is "Add a Priority Alert Criterion for a Person": POST /telephony/config/people/{personId}/priorityAlert/criteria.
@@ -14755,6 +15563,9 @@ var CallingPostTelephonyConfigPeopleByPersonIdPriorityAlertCriteria = &Operation
 		{Name: "notificationEnabled", Flag: "notification-enabled", Type: "bool"},
 		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "notificationEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdPriorityAlertCriteriaById is "Get Priority Alert Criterion Settings for a Person": GET /telephony/config/people/{personId}/priorityAlert/criteria/{id}.
@@ -14843,6 +15654,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdVoicemailAccessLines = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"features\": [\n    {\n      \"id\": \"<string>\",\n      \"lineIndex\": \"<integer>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"features", "features[]/id", "features[]/lineIndex"},
+	},
 }
 
 // CallingGetTelephonyVoiceMessagesMembersByMemberIdSummary is "Get Message Summary by Member ID": GET /telephony/voiceMessages/members/{memberId}/summary.
@@ -15043,6 +15857,9 @@ var CallingPostTelephonyConfigVirtualLines = &Operation{
 		{Name: "callerIdFirstName", Flag: "caller-id-first-name", Type: "string"},
 		{Name: "callerIdNumber", Flag: "caller-id-number", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"firstName", "lastName", "locationId"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallRecording is "Read Call Recording Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/callRecording.
@@ -15143,6 +15960,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdDirectorySearch = &Opera
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdDevices is "Get List of Devices assigned for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/devices.
@@ -15194,6 +16014,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallerId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the virtual line resides. Only admin users of another organization (such as partners) may use this parameter, as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"selected\": \"CUSTOM\",\n  \"customNumber\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"blockInForwardCallsEnabled\": \"<boolean>\",\n  \"externalCallerIdNamePolicy\": \"LOCATION\",\n  \"customExternalCallerIdName\": \"<string>\",\n  \"additionalExternalCallerIdDirectLineEnabled\": \"<boolean>\",\n  \"additionalExternalCallerIdLocationNumberEnabled\": \"<boolean>\",\n  \"additionalExternalCallerIdCustomNumber\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByFirstName\": \"<string>\",\n  \"dialByLastName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting is "Read Call Waiting Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/callWaiting.
@@ -15221,6 +16044,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallWaiting = &Operation
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding is "Read Call Forwarding Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/callForwarding.
@@ -15246,6 +16072,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdCallForwarding = &Operat
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the virtual line resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"busy\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    },\n    \"noAnswer\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"numberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"businessContinuity\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding/always/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission is "Read Incoming Permission Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/incomingPermission.
@@ -15276,6 +16105,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdIncomingPermission = &Op
 		{Name: "internalCallsEnabled", Flag: "internal-calls-enabled", Type: "bool"},
 		{Name: "collectCallsEnabled", Flag: "collect-calls-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"useCustomEnabled", "externalTransfer", "internalCallsEnabled", "collectCallsEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission is "Retrieve a virtual line's Outgoing Calling Permissions Settings": GET /telephony/config/virtualLines/{virtualLineId}/outgoingPermission.
@@ -15301,6 +16133,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermission = &Op
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"callingPermissions\": [\n    {\n      \"transferEnabled\": \"<boolean>\",\n      \"callType\": \"INTERNATIONAL\",\n      \"action\": \"TRANSFER_NUMBER_1\"\n    },\n    {\n      \"transferEnabled\": \"<boolean>\",\n      \"callType\": \"TOLL_FREE\",\n      \"action\": \"ALLOW\"\n    }\n  ],\n  \"useCustomEnabled\": \"<boolean>\",\n  \"useCustomPermissions\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callingPermissions"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes is "Retrieve Access Codes for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/outgoingPermission/accessCodes.
@@ -15344,6 +16179,9 @@ var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAcces
 		{Name: "code", Flag: "code", Type: "string"},
 		{Name: "description", Flag: "description", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"code", "description"},
+	},
 }
 
 // CallingDeleteTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAccessCodes is "Delete Access Codes for a Virtual Line": DELETE /telephony/config/virtualLines/{virtualLineId}/outgoingPermission/accessCodes.
@@ -15386,6 +16224,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionAutoTr
 		{Name: "autoTransferNumber2", Flag: "auto-transfer-number2", Type: "string"},
 		{Name: "autoTransferNumber3", Flag: "auto-transfer-number3", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"useCustomTransferNumbers"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns is "Retrieve Digit Patterns for a Virtual Profile": GET /telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns.
@@ -15416,6 +16257,9 @@ var CallingPostTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigit
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "transferEnabled", Flag: "transfer-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "pattern", "action", "transferEnabled"},
+	},
 }
 
 // CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutgoingPermissionDigitPatterns is "Modify the Digit Pattern Category Control Settings for a Virtual Profile": PUT /telephony/config/virtualLines/{virtualLineId}/outgoingPermission/digitPatterns.
@@ -15552,6 +16396,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdAgentCallerId = &Operati
 	Body: &Body{Fields: []BodyField{
 		{Name: "selectedCallerId", Flag: "selected-caller-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selectedCallerId"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdVoicemail is "Read Voicemail Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/voicemail.
@@ -15577,6 +16424,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemail = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the virtual line resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access API."},
 	},
 	Body: &Body{Example: "{\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"enabled\": \"<boolean>\",\n  \"sendAllCalls\": {\n    \"enabled\": \"<boolean>\"\n  },\n  \"sendBusyCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\"\n  },\n  \"sendUnansweredCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"CUSTOM\",\n    \"numberOfRings\": \"<number>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications", "transferToNumber"},
+	},
 }
 
 // CallingPostTelephonyConfigVirtualLinesByVirtualLineIdVoicemailActionsResetPinInvoke is "Reset Voicemail PIN for a Virtual Line": POST /telephony/config/virtualLines/{virtualLineId}/voicemail/actions/resetPin/invoke.
@@ -15605,6 +16455,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdVoicemailPasscode = &Ope
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdMusicOnHold is "Retrieve Music On Hold Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/musicOnHold.
@@ -15891,6 +16744,9 @@ var CallingPutTelephonyConfigVirtualLinesByVirtualLineIdOutboundBillingPlan = &O
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigVirtualLinesByVirtualLineIdAnswerSettings is "Get Answer Settings for a Virtual Line": GET /telephony/config/virtualLines/{virtualLineId}/answerSettings.
@@ -15957,6 +16813,9 @@ var CallingPutWorkspacesByWorkspaceIdFeaturesCallForwarding = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"callForwarding\": {\n    \"always\": {\n      \"enabled\": \"<boolean>\",\n      \"ringReminderEnabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\",\n      \"destination\": \"<string>\"\n    },\n    \"busy\": {\n      \"enabled\": \"<boolean>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\",\n      \"destination\": \"<string>\"\n    },\n    \"noAnswer\": {\n      \"enabled\": \"<boolean>\",\n      \"destination\": \"<string>\",\n      \"numberOfRings\": \"<number>\",\n      \"systemMaxNumberOfRings\": \"<number>\",\n      \"destinationVoicemailEnabled\": \"<boolean>\"\n    }\n  },\n  \"businessContinuity\": {\n    \"enabled\": \"<boolean>\",\n    \"destinationVoicemailEnabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callForwarding", "businessContinuity", "callForwarding/always", "callForwarding/always/enabled", "callForwarding/always/ringReminderEnabled", "callForwarding/always/destinationVoicemailEnabled", "callForwarding/busy/enabled", "callForwarding/busy/destinationVoicemailEnabled", "businessContinuity/enabled", "businessContinuity/destinationVoicemailEnabled"},
+	},
 }
 
 // CallingGetWorkspacesByWorkspaceIdFeaturesCallWaiting is "Retrieve Call Waiting Settings for a Workspace": GET /workspaces/{workspaceId}/features/callWaiting.
@@ -16009,6 +16868,9 @@ var CallingPutWorkspacesByWorkspaceIdFeaturesCallerId = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"selected\": \"DIRECT_LINE\",\n  \"customNumber\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"displayDetail\": \"<string>\",\n  \"blockInForwardCallsEnabled\": \"<boolean>\",\n  \"externalCallerIdNamePolicy\": \"OTHER\",\n  \"customExternalCallerIdName\": \"<string>\",\n  \"locationExternalCallerIdName\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"selected"},
+	},
 }
 
 // CallingGetWorkspacesByWorkspaceIdFeaturesMonitoring is "Retrieve Monitoring Settings for a Workspace": GET /workspaces/{workspaceId}/features/monitoring.
@@ -16148,6 +17010,9 @@ var CallingPostWorkspacesByWorkspaceIdFeaturesOutgoingPermissionAccessCodes = &O
 		{Name: "code", Flag: "code", Type: "string"},
 		{Name: "description", Flag: "description", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"code", "description"},
+	},
 }
 
 // CallingDeleteWorkspacesByWorkspaceIdFeaturesOutgoingPermissionAccessCodes is "Delete all Access Codes for a Workspace": DELETE /workspaces/{workspaceId}/features/outgoingPermission/accessCodes.
@@ -16215,6 +17080,9 @@ var CallingPutWorkspacesByWorkspaceIdFeaturesOutgoingPermissionAutoTransferNumbe
 		{Name: "autoTransferNumber2", Flag: "auto-transfer-number2", Type: "string"},
 		{Name: "autoTransferNumber3", Flag: "auto-transfer-number3", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"useCustomTransferNumbers"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdMusicOnHold is "Retrieve Music On Hold Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/musicOnHold.
@@ -16283,6 +17151,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdOutgoingPermissionDigitPatt
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "transferEnabled", Flag: "transfer-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "pattern", "action", "transferEnabled"},
+	},
 }
 
 // CallingPutTelephonyConfigWorkspacesByWorkspaceIdOutgoingPermissionDigitPatterns is "Modify the Digit Pattern Category Control Settings for the Workspace": PUT /telephony/config/workspaces/{workspaceId}/outgoingPermission/digitPatterns.
@@ -16480,6 +17351,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdAnonymousCallReject = &Opera
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdBargeIn is "Retrieve Barge In Call Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/bargeIn.
@@ -16508,6 +17382,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdBargeIn = &Operation{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 		{Name: "toneEnabled", Flag: "tone-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdDoNotDisturb is "Retrieve DoNotDisturb Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/doNotDisturb.
@@ -16563,6 +17440,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdCallBridge = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "warningToneEnabled", Flag: "warning-tone-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"warningToneEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdPushToTalk is "Read Push-to-Talk Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/pushToTalk.
@@ -16649,6 +17529,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdVoicemail = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"enabled\": \"<boolean>\",\n  \"sendAllCalls\": {\n    \"enabled\": \"<boolean>\"\n  },\n  \"sendBusyCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"DEFAULT\"\n  },\n  \"sendUnansweredCalls\": {\n    \"enabled\": \"<boolean>\",\n    \"greeting\": \"CUSTOM\",\n    \"numberOfRings\": \"<number>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"messageStorage\": {\n    \"mwiEnabled\": \"<boolean>\",\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"notifications", "transferToNumber"},
+	},
 }
 
 // CallingPutTelephonyConfigWorkspacesByPlaceIdVoicemailPasscode is "Modify Voicemail Passcode for a Workspace": PUT /telephony/config/workspaces/{placeId}/voicemail/passcode.
@@ -16664,6 +17547,9 @@ var CallingPutTelephonyConfigWorkspacesByPlaceIdVoicemailPasscode = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "passcode", Flag: "passcode", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"passcode"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSequentialRingCriteriaById is "Retrieve Sequential Ring Criteria for a Workspace": GET /telephony/config/workspaces/{workspaceId}/sequentialRing/criteria/{id}.
@@ -16740,6 +17626,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdCallPolicies = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "connectedLineIdPrivacyOnRedirectedCalls", Flag: "connected-line-id-privacy-on-redirected-calls", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"connectedLineIdPrivacyOnRedirectedCalls"},
+	},
 }
 
 // CallingPostTelephonyConfigWorkspacesByWorkspaceIdSequentialRingCriteria is "Create Sequential Ring Criteria for a Workspace": POST /telephony/config/workspaces/{workspaceId}/sequentialRing/criteria.
@@ -16762,6 +17651,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdSequentialRingCriteria = &O
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "ringEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSequentialRing is "Retrieve Sequential Ring Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/sequentialRing.
@@ -16812,6 +17704,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdSimultaneousRing = &Operatio
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"criteriasEnabled\": \"<boolean>\",\n  \"enabled\": \"<boolean>\",\n  \"doNotRingIfOnCallEnabled\": \"<boolean>\",\n  \"phoneNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\"\n    },\n    {\n      \"phoneNumber\": \"<string>\",\n      \"answerConfirmationRequiredEnabled\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"criteriasEnabled", "phoneNumbers[]/phoneNumber", "phoneNumbers[]/answerConfirmationRequiredEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSimultaneousRingCriteriaById is "Retrieve Simultaneous Ring Criteria for a Workspace": GET /telephony/config/workspaces/{workspaceId}/simultaneousRing/criteria/{id}.
@@ -16883,6 +17778,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdSimultaneousRingCriteria = 
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"scheduleName", "scheduleType", "scheduleLevel", "callsFrom", "ringEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSelectiveReject is "Retrieve Selective Reject Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/selectiveReject.
@@ -16910,6 +17808,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdSelectiveReject = &Operation
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSelectiveRejectCriteriaById is "Retrieve Selective Reject Criteria for a Workspace": GET /telephony/config/workspaces/{workspaceId}/selectiveReject/criteria/{id}.
@@ -16981,6 +17882,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdSelectiveRejectCriteria = &
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"scheduleName", "scheduleType", "scheduleLevel", "callsFrom", "rejectEnabled"},
+	},
 }
 
 // CallingPutTelephonyConfigWorkspacesByWorkspaceIdNumbers is "Assign or Unassign numbers associated with a specific workspace": PUT /telephony/config/workspaces/{workspaceId}/numbers.
@@ -16994,6 +17898,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdNumbers = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization (such as partners) may use this parameter as the default is the same organization as the token used to access the API."},
 	},
 	Body: &Body{Example: "{\n  \"phoneNumbers\": [\n    {\n      \"primary\": \"<boolean>\",\n      \"action\": \"DELETE\",\n      \"directNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"ringPattern\": \"LONG_LONG\"\n    },\n    {\n      \"primary\": \"<boolean>\",\n      \"action\": \"DELETE\",\n      \"directNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"ringPattern\": \"NORMAL\"\n    }\n  ],\n  \"distinctiveRingEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"phoneNumbers", "phoneNumbers[]/primary", "phoneNumbers[]/action", "phoneNumbers[]/directNumber"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSelectiveAccept is "Retrieve Selective Accept Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/selectiveAccept.
@@ -17021,6 +17928,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdSelectiveAccept = &Operation
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSelectiveAcceptCriteriaById is "Retrieve Selective Accept Criteria for a Workspace": GET /telephony/config/workspaces/{workspaceId}/selectiveAccept/criteria/{id}.
@@ -17092,6 +18002,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdSelectiveAcceptCriteria = &
 		{Name: "unavailableCallersEnabled", Flag: "unavailable-callers-enabled", Type: "bool"},
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"scheduleName", "scheduleType", "scheduleLevel", "callsFrom", "acceptEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdPriorityAlert is "Retrieve Priority Alert Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/priorityAlert.
@@ -17119,6 +18032,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdPriorityAlert = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdPriorityAlertCriteriaById is "Retrieve Priority Alert Criteria for a Workspace": GET /telephony/config/workspaces/{workspaceId}/priorityAlert/criteria/{id}.
@@ -17192,6 +18108,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdPriorityAlertCriteria = &Op
 		{Name: "phoneNumbers", Flag: "phone-numbers", Type: "[]string"},
 		{Name: "ringPattern", Flag: "ring-pattern", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom", "notificationEnabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdSelectiveForward is "Retrieve Selective Forward Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/selectiveForward.
@@ -17260,6 +18179,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdSelectiveForwardCriteriaById
 		{Name: "numbers", Flag: "numbers", Type: "[]string"},
 		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom"},
+	},
 }
 
 // CallingDeleteTelephonyConfigWorkspacesByWorkspaceIdSelectiveForwardCriteriaById is "Delete Selective Forward Criteria for a Workspace": DELETE /telephony/config/workspaces/{workspaceId}/selectiveForward/criteria/{id}.
@@ -17297,6 +18219,9 @@ var CallingPostTelephonyConfigWorkspacesByWorkspaceIdSelectiveForwardCriteria = 
 		{Name: "numbers", Flag: "numbers", Type: "[]string"},
 		{Name: "forwardEnabled", Flag: "forward-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callsFrom"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdFaxMessageAvailableNumbers is "Get Workspace Fax Message Available Phone Numbers": GET /telephony/config/workspaces/{workspaceId}/faxMessage/availableNumbers.
@@ -17396,6 +18321,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdOutboundBillingPlan = &Opera
 	Body: &Body{Fields: []BodyField{
 		{Name: "enabled", Flag: "enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigWorkspacesByWorkspaceIdAnswerSettings is "Get Answer Settings for a Workspace": GET /telephony/config/workspaces/{workspaceId}/answerSettings.
@@ -17461,6 +18389,9 @@ var CallingPutTelephonyConfigWorkspacesByWorkspaceIdVoicemailAccessLines = &Oper
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"features\": [\n    {\n      \"id\": \"<string>\",\n      \"lineIndex\": \"<integer>\",\n      \"lineLabel\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"features", "features[]/id", "features[]/lineIndex"},
+	},
 }
 
 // CallingGetWorkspaces is "List Workspaces": GET /workspaces.
@@ -17501,6 +18432,9 @@ var CallingPostWorkspaces = &Operation{
 	Method:      "POST", Host: HostWebex, Path: "/workspaces",
 	Body:      &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"notSet\",\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"hybridCalling\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"off\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"supportedDevices\": \"collaborationDevices\",\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
 	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName", "enhancedAI/enabled"},
+	},
 }
 
 // CallingGetWorkspacesByWorkspaceId is "Get Workspace Details": GET /workspaces/{workspaceId}.
@@ -17526,6 +18460,9 @@ var CallingPutWorkspacesByWorkspaceId = &Operation{
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "A unique identifier for the workspace."},
 	},
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"workspaceLocationId\": \"<string>\",\n  \"floorId\": \"<string>\",\n  \"capacity\": \"<number>\",\n  \"type\": \"notSet\",\n  \"calendar\": {\n    \"type\": \"<string>\",\n    \"emailAddress\": \"<string>\",\n    \"resourceGroupId\": \"<string>\"\n  },\n  \"sipAddress\": \"<string>\",\n  \"calling\": {\n    \"type\": \"webexEdgeForDevices\",\n    \"webexCalling\": {\n      \"phoneNumber\": \"<string>\",\n      \"extension\": \"<string>\",\n      \"locationId\": \"<string>\",\n      \"licenses\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  },\n  \"notes\": \"<string>\",\n  \"hotdeskingStatus\": \"on\",\n  \"deviceHostedMeetings\": {\n    \"enabled\": \"<boolean>\",\n    \"siteUrl\": \"<string>\"\n  },\n  \"indoorNavigation\": {\n    \"url\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enhancedAI/enabled"},
+	},
 }
 
 // CallingDeleteWorkspacesByWorkspaceId is "Delete a Workspace": DELETE /workspaces/{workspaceId}.
@@ -17562,6 +18499,9 @@ var callingPostTelephonyCallsDial_2 = &Operation{
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destination"},
+	},
 }
 
 // callingPostTelephonyCallsAnswer_2 is "Answer": POST /telephony/calls/answer.
@@ -17575,6 +18515,9 @@ var callingPostTelephonyCallsAnswer_2 = &Operation{
 		{Name: "endpointId", Flag: "endpoint-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsReject_2 is "Reject": POST /telephony/calls/reject.
@@ -17588,6 +18531,9 @@ var callingPostTelephonyCallsReject_2 = &Operation{
 		{Name: "action", Flag: "action", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsHangup_2 is "Hangup": POST /telephony/calls/hangup.
@@ -17600,6 +18546,9 @@ var callingPostTelephonyCallsHangup_2 = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsHold_2 is "Hold": POST /telephony/calls/hold.
@@ -17612,6 +18561,9 @@ var callingPostTelephonyCallsHold_2 = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsResume_2 is "Resume": POST /telephony/calls/resume.
@@ -17624,6 +18576,9 @@ var callingPostTelephonyCallsResume_2 = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsMute_2 is "Mute": POST /telephony/calls/mute.
@@ -17636,6 +18591,9 @@ var callingPostTelephonyCallsMute_2 = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsUnmute_2 is "Unmute": POST /telephony/calls/unmute.
@@ -17648,6 +18606,9 @@ var callingPostTelephonyCallsUnmute_2 = &Operation{
 		{Name: "callId", Flag: "call-id", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsDivert_2 is "Divert": POST /telephony/calls/divert.
@@ -17662,6 +18623,9 @@ var callingPostTelephonyCallsDivert_2 = &Operation{
 		{Name: "toVoicemail", Flag: "to-voicemail", Type: "bool"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsTransfer_2 is "Transfer": POST /telephony/calls/transfer.
@@ -17690,6 +18654,9 @@ var callingPostTelephonyCallsPark_2 = &Operation{
 		{Name: "isGroupPark", Flag: "is-group-park", Type: "bool"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"callId"},
+	},
 }
 
 // callingPostTelephonyCallsRetrieve_2 is "Retrieve": POST /telephony/calls/retrieve.
@@ -17805,6 +18772,9 @@ var callingPostTelephonyCallsBargeIn_2 = &Operation{
 		{Name: "singleNumberReachPhoneNumber", Flag: "single-number-reach-phone-number", Type: "string"},
 		{Name: "lineOwnerId", Flag: "line-owner-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"target"},
+	},
 }
 
 // callingGetTelephonyCalls_2 is "List Calls": GET /telephony/calls.
@@ -17856,6 +18826,9 @@ var CallingPostTelephonyExternalVoicemailMwi = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "action", Flag: "action", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action"},
+	},
 }
 
 // callingPostTelephonyCallsPull_2 is "Pull": POST /telephony/calls/pull.
@@ -17883,6 +18856,9 @@ var CallingPostTelephonyExternalVoicemailMembersByMemberIdMwi = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "action", Flag: "action", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action"},
+	},
 }
 
 // CallingGetTelephonyConfigServiceSettingsCallerReputationProvider is "Get Caller Reputation Provider Service Settings": GET /telephony/config/serviceSettings/callerReputationProvider.
@@ -17939,6 +18915,9 @@ var CallingPostTelephonyConfigServiceSettingsCallerReputationProviderActionsUnlo
 	Body: &Body{Fields: []BodyField{
 		{Name: "id", Flag: "id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"id"},
+	},
 }
 
 // CallingGetTelephonyConfigServiceSettingsCallerReputationProviderProviders is "Get Caller Reputation Provider Providers": GET /telephony/config/serviceSettings/callerReputationProvider/providers.
@@ -17981,6 +18960,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsModeManagementFeaturesActionsSwitc
 		{Name: "featureIds", Flag: "feature-ids", Type: "[]string"},
 		{Name: "operatingModeName", Flag: "operating-mode-name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"featureIds", "operatingModeName"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleMeSettingsModeManagementFeaturesByFeatureId is "Get Mode Management Feature": GET /telephony/config/people/me/settings/modeManagement/features/{featureId}.
@@ -18041,6 +19023,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsModeManagementFeaturesByFeatureIdA
 		{Name: "operatingModeId", Flag: "operating-mode-id", Type: "string"},
 		{Name: "isManualSwitchbackEnabled", Flag: "is-manual-switchback-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"operatingModeId"},
+	},
 }
 
 // CallingPostTelephonyConfigPeopleMeSettingsModeManagementFeaturesByFeatureIdActionsExtendModeInvoke is "Extend Current Operating Mode Duration": POST /telephony/config/people/me/settings/modeManagement/features/{featureId}/actions/extendMode/invoke.
@@ -18056,6 +19041,9 @@ var CallingPostTelephonyConfigPeopleMeSettingsModeManagementFeaturesByFeatureIdA
 		{Name: "operatingModeId", Flag: "operating-mode-id", Type: "string"},
 		{Name: "extensionTime", Flag: "extension-time", Type: "int64"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"operatingModeId"},
+	},
 }
 
 // callingGetTelephonyConfigCxEssentialsWrapupReasons_2 is "List Wrap Up Reasons": GET /telephony/config/cxEssentials/wrapup/reasons.
@@ -18079,6 +19067,9 @@ var callingPostTelephonyConfigCxEssentialsWrapupReasons_2 = &Operation{
 		{Name: "queues", Flag: "queues", Type: "[]string"},
 		{Name: "assignAllQueuesEnabled", Flag: "assign-all-queues-enabled", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // callingGetTelephonyConfigCxEssentialsWrapupReasonsByWrapupReasonId_2 is "Read Wrap Up Reason": GET /telephony/config/cxEssentials/wrapup/reasons/{wrapupReasonId}.
@@ -18131,6 +19122,9 @@ var callingPostTelephonyConfigCxEssentialsWrapupReasonsActionsValidateNameInvoke
 	Body: &Body{Fields: []BodyField{
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // callingGetTelephonyConfigCxEssentialsWrapupReasonsByWrapupReasonIdAvailableQueues_2 is "Read Available Queues": GET /telephony/config/cxEssentials/wrapup/reasons/{wrapupReasonId}/availableQueues.
@@ -18279,6 +19273,9 @@ var CallingPostTelephonyConfigAiReceptionistsActionsValidateCountryInvoke = &Ope
 		{Name: "countryCode", Flag: "country-code", Type: "string"},
 		{Name: "locationId", Flag: "location-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"countryCode"},
+	},
 }
 
 // CallingGetTelephonyConfigAiReceptionistsTemplates is "List AI Receptionist Templates": GET /telephony/config/aiReceptionists/templates.
@@ -18318,6 +19315,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsActionsValidat
 	Body: &Body{Fields: []BodyField{
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsAvailableNumbers is "List Available Numbers for AI Receptionist": GET /telephony/config/locations/{locationId}/aiReceptionists/availableNumbers.
@@ -18347,6 +19347,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionists = &Operation{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"directLineCallerIdNameSelection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\",\n  \"defaultAction\": {\n    \"actionType\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"audioMessageSelection\": \"DEFAULT\",\n    \"audioFileId\": \"<string>\",\n    \"transferToNumber\": \"<string>\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  },\n  \"aiAgent\": {\n    \"voice\": {\n      \"aiEngine\": \"PRO\",\n      \"displayName\": \"<string>\",\n      \"language\": \"<string>\",\n      \"languageCode\": \"<string>\"\n    },\n    \"knowledgeBaseId\": \"<string>\",\n    \"guidelines\": {\n      \"goal\": \"<string>\",\n      \"welcomeMessage\": \"<string>\",\n      \"guideline\": \"<string>\"\n    },\n    \"transparencySettings\": {\n      \"enabled\": \"<boolean>\",\n      \"message\": \"<string>\",\n      \"disableReason\": \"<string>\"\n    }\n  },\n  \"sessionLimit\": {\n    \"enabled\": \"<boolean>\",\n    \"sessionDuration\": \"<integer>\",\n    \"fallbackAction\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "enabled", "defaultAction", "aiAgent", "directLineCallerIdName/directLineCallerIdNameSelection", "defaultAction/actionType", "aiAgent/voice", "aiAgent/knowledgeBaseId", "aiAgent/guidelines", "aiAgent/voice/aiEngine", "aiAgent/voice/displayName", "aiAgent/voice/language", "aiAgent/voice/languageCode", "aiAgent/guidelines/welcomeMessage", "aiAgent/transparencySettings/enabled", "sessionLimit/enabled"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId is "Get AI Receptionist Details": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}.
@@ -18374,6 +19377,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionis
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"enabled\": \"<boolean>\",\n  \"phoneNumber\": \"<string>\",\n  \"extension\": \"<string>\",\n  \"alternateNumbers\": [\n    {\n      \"phoneNumber\": \"<string>\",\n      \"ringPattern\": \"NORMAL\"\n    }\n  ],\n  \"directLineCallerIdName\": {\n    \"directLineCallerIdNameSelection\": \"DISPLAY_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\",\n  \"defaultAction\": {\n    \"actionType\": \"PLAY_MESSAGE_AND_DISCONNECT\",\n    \"audioMessageSelection\": \"DEFAULT\",\n    \"audioFileId\": \"<string>\",\n    \"transferToNumber\": \"<string>\",\n    \"transferTo\": {\n      \"contactType\": \"PEOPLE\",\n      \"contactId\": \"<string>\",\n      \"phoneNumber\": \"<string>\"\n    }\n  },\n  \"aiAgent\": {\n    \"voice\": {\n      \"aiEngine\": \"PRO\",\n      \"displayName\": \"<string>\",\n      \"language\": \"<string>\",\n      \"languageCode\": \"<string>\"\n    },\n    \"knowledgeBaseId\": \"<string>\",\n    \"guidelines\": {\n      \"goal\": \"<string>\",\n      \"welcomeMessage\": \"<string>\",\n      \"guideline\": \"<string>\"\n    },\n    \"transparencySettings\": {\n      \"enabled\": \"<boolean>\",\n      \"message\": \"<string>\",\n      \"disableReason\": \"<string>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"directLineCallerIdName/directLineCallerIdNameSelection", "aiAgent/transparencySettings/enabled"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistId is "Delete an AI Receptionist": DELETE /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}.
@@ -18427,6 +19433,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptioni
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"transferTo\": {\n    \"contactType\": \"PEOPLE\",\n    \"contactId\": \"<string>\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "description", "transferTo", "transferTo/contactType"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId is "Get AI Receptionist Intent": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}.
@@ -18456,6 +19465,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionis
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"transferTo\": {\n    \"contactType\": \"PEOPLE\",\n    \"contactId\": \"<string>\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"transferTo/contactType"},
+	},
 }
 
 // CallingDeleteTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdIntentsByIntentId is "Delete AI Receptionist Intent": DELETE /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/intents/{intentId}.
@@ -18500,6 +19512,9 @@ var CallingPostTelephonyConfigKnowledgeBases = &Operation{
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "description", Flag: "description", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseId is "Get Knowledge Base Details": GET /telephony/config/knowledgeBases/{knowledgeBaseId}.
@@ -18652,6 +19667,9 @@ var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsVal
 	Body: &Body{Fields: []BodyField{
 		{Name: "websiteUrl", Flag: "website-url", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"websiteUrl"},
+	},
 }
 
 // CallingGetTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsByDocumentIdSyncHistories is "Get URL Document Sync Histories": GET /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/{documentId}/syncHistories.
@@ -18703,6 +19721,9 @@ var CallingPostTelephonyConfigKnowledgeBaseDisclaimers = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "acknowledgementType", Flag: "acknowledgement-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"acknowledgementType"},
+	},
 }
 
 // CallingGetTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionistIdCallRecordings is "Get Call Recording Settings for an AI Receptionist": GET /telephony/config/locations/{locationId}/aiReceptionists/{aiReceptionistId}/callRecordings.
@@ -18936,6 +19957,9 @@ var CallingPostTelephonyConfigSchedules = &Operation{
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "type", Flag: "type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "type"},
+	},
 }
 
 // CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleId is "Get an Organization Schedule": GET /telephony/config/schedules/{scheduleType}/{scheduleId}.
@@ -18965,6 +19989,9 @@ var CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleId = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleId is "Delete an Organization Schedule": DELETE /telephony/config/schedules/{scheduleType}/{scheduleId}.
@@ -19010,6 +20037,9 @@ var CallingPostTelephonyConfigSchedulesActionsValidateInvoke = &Operation{
 		{Name: "name", Flag: "name", Type: "string"},
 		{Name: "type", Flag: "type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "type"},
+	},
 }
 
 // CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsActionsValidateInvoke is "Validate an Organization Schedule Event Name": POST /telephony/config/schedules/{scheduleType}/{scheduleId}/events/actions/validate/invoke.
@@ -19026,6 +20056,9 @@ var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsActionsVa
 	Body: &Body{Fields: []BodyField{
 		{Name: "name", Flag: "name", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingGetTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Get an Organization Schedule Event": GET /telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
@@ -19083,6 +20116,9 @@ var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents = &Opera
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the schedule belongs."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "startDate", "endDate"},
+	},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers is "Search Available Hot Desking Members": GET /telephony/config/people/{personId}/features/hotDesking/availableMembers.
@@ -19128,6 +20164,9 @@ var CallingPutTelephonyConfigPeopleByPersonIdFeaturesHotDeskingMembers = &Operat
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization in which the person resides. Only admin users of another organization, such as partners, may use this parameter. If not specified, the organization from the OAuth token is used."},
 	},
 	Body: &Body{Example: "{\n  \"members\": [\n    {\n      \"id\": \"<string>\",\n      \"port\": \"<integer>\",\n      \"primaryOwner\": \"<boolean>\",\n      \"lineType\": \"HOTDESKING_GUEST\",\n      \"lineWeight\": \"<integer>\",\n      \"t38FaxCompressionEnabled\": \"<boolean>\",\n      \"hotlineEnabled\": \"<boolean>\",\n      \"hotlineDestination\": \"<string>\",\n      \"allowCallDeclineEnabled\": \"<boolean>\",\n      \"memberType\": \"USER\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"members", "members[]/id", "members[]/port", "members[]/primaryOwner", "members[]/lineType", "members[]/lineWeight"},
+	},
 }
 
 // CallingGetTelephonyWebhookInterestRegistrations is "Get Webhook Interest Registration": GET /telephony/webhookInterestRegistrations.
@@ -19145,6 +20184,9 @@ var CallingPostTelephonyWebhookInterestRegistrations = &Operation{
 	Description: "Adds or updates a webhook interest registration associated with the authenticated user and the client derived from the access token. At least one item in `interests` is required and `duration` is optional. The client identifier is not supplied in the request. If a registration does not already exist for the authenticated user and client, it is created; otherwise, it is updated with the incoming registration information.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization. The API accepts `Workspaces` and `Virtual Lines` as actor interests, but these values do not currently control webhook event delivery.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/webhookInterestRegistrations",
 	Body: &Body{Example: "{\n  \"interests\": [\n    {\n      \"resource\": \"Hook Status\",\n      \"actor\": \"Workspaces\"\n    }\n  ],\n  \"duration\": \"<integer>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"interests"},
+	},
 }
 
 // CallingDeleteTelephonyWebhookInterestRegistrations is "Delete Webhook Interest Registration": DELETE /telephony/webhookInterestRegistrations.

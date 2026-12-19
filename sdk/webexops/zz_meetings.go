@@ -305,6 +305,9 @@ var MeetingsPostMeetingInvitees = &Operation{
 		{Name: "sendEmail", Flag: "send-email", Type: "bool"},
 		{Name: "panelist", Flag: "panelist", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"meetingId", "email"},
+	},
 }
 
 // MeetingsPostMeetingInviteesBulkInsert is "Create Meeting Invitees": POST /meetingInvitees/bulkInsert.
@@ -314,6 +317,9 @@ var MeetingsPostMeetingInviteesBulkInsert = &Operation{
 	Description: "* Invite people to attend a meeting in bulk.\n\n* Identify each invitee by the email address of each item in the `items` of the request body.\n\n* Each invitee should have a unique `email`.\n\n* This API limits the maximum size of `items` in the request body to 100.\n\n* The `sendEmail` parameter for each invitee is `true` by default and the meeting emails will be sent to the invitee's `email`. Please set `sendEmail` to `false` to prevent an invitee from receiving emails.",
 	Method:      "POST", Host: HostWebex, Path: "/meetingInvitees/bulkInsert",
 	Body: &Body{Example: "{\n  \"meetingId\": \"<string>\",\n  \"hostEmail\": \"<string>\",\n  \"items\": [\n    {\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"coHost\": \"<boolean>\",\n      \"sendEmail\": \"<boolean>\",\n      \"panelist\": \"<boolean>\"\n    },\n    {\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"coHost\": \"<boolean>\",\n      \"sendEmail\": \"<boolean>\",\n      \"panelist\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"meetingId", "items[]/email"},
+	},
 }
 
 // MeetingsGetMeetingInviteesByMeetingInviteeId is "Get a Meeting Invitee": GET /meetingInvitees/{meetingInviteeId}.
@@ -345,6 +351,9 @@ var MeetingsPutMeetingInviteesByMeetingInviteeId = &Operation{
 		{Name: "sendEmail", Flag: "send-email", Type: "bool"},
 		{Name: "panelist", Flag: "panelist", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"email"},
+	},
 }
 
 // MeetingsDeleteMeetingInviteesByMeetingInviteeId is "Delete a Meeting Invitee": DELETE /meetingInvitees/{meetingInviteeId}.
@@ -464,6 +473,9 @@ var MeetingsPostMeetingParticipantsCallout = &Operation{
 		{Name: "addressType", Flag: "address-type", Type: "string"},
 		{Name: "invitationCorrelationId", Flag: "invitation-correlation-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"address", "displayName"},
+	},
 }
 
 // MeetingsPostMeetingParticipantsCancelCallout is "Cancel Calling Out a SIP Participant": POST /meetingParticipants/cancelCallout.
@@ -475,6 +487,9 @@ var MeetingsPostMeetingParticipantsCancelCallout = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "participantId", Flag: "participant-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"participantId"},
+	},
 }
 
 // MeetingsPostMeetingParticipantsCloseCaptionControls is "Control Participant Closed Captions": POST /meetingParticipants/closeCaptionControls.
@@ -491,6 +506,9 @@ var MeetingsPostMeetingParticipantsCloseCaptionControls = &Operation{
 		{Name: "deviceUrl", Flag: "device-url", Type: "string"},
 		{Name: "participantId", Flag: "participant-id", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"action", "deviceUrl", "participantId"},
+	},
 }
 
 // MeetingsGetMeetingsPolls is "List Meeting Polls": GET /meetings/polls.
@@ -568,6 +586,9 @@ var MeetingsPutMeetingPreferencesPersonalMeetingRoom = &Operation{
 		{Name: "siteUrl", In: InQuery, Flag: "site-url", Usage: "URL of the Webex site to query. For individual use, if `siteUrl` is not specified, the query will use the default site of the user. For admin use, if `siteUrl` is not specified, the query will use the default site for the admin's authorization token used to make the call. In the case where the user belongs to a site different than the admin’s default site, the admin can set the site to query using the `siteUrl` parameter. All available Webex sites and default site of a user can be retrieved from [/meetingPreferences/sites](/docs/api/v1/meeting-preferences/get-site-list)."},
 	},
 	Body: &Body{Example: "{\n  \"topic\": \"<string>\",\n  \"hostPin\": \"<string>\",\n  \"enabledAutoLock\": \"<boolean>\",\n  \"autoLockMinutes\": \"<number>\",\n  \"enabledNotifyHost\": \"<boolean>\",\n  \"supportCoHost\": \"<boolean>\",\n  \"coHosts\": [\n    {\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\"\n    },\n    {\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\"\n    }\n  ],\n  \"supportAnyoneAsCoHost\": \"<boolean>\",\n  \"allowFirstUserToBeCoHost\": \"<boolean>\",\n  \"allowAuthenticatedDevices\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"topic", "hostPin", "enabledAutoLock", "autoLockMinutes", "enabledNotifyHost", "supportCoHost", "coHosts"},
+	},
 }
 
 // MeetingsGetMeetingPreferencesAudio is "Get Audio Options": GET /meetingPreferences/audio.
@@ -593,6 +614,9 @@ var MeetingsPutMeetingPreferencesAudio = &Operation{
 		{Name: "siteUrl", In: InQuery, Flag: "site-url", Usage: "URL of the Webex site to query. For individual use, if `siteUrl` is not specified, the query will use the default site of the user. For admin use, if `siteUrl` is not specified, the query will use the default site for the admin's authorization token used to make the call. In the case where the user belongs to a site different than the admin’s default site, the admin can set the site to query using the `siteUrl` parameter. All available Webex sites and default site of a user can be retrieved from [/meetingPreferences/sites](/docs/api/v1/meeting-preferences/get-site-list)."},
 	},
 	Body: &Body{Example: "{\n  \"defaultAudioType\": \"none\",\n  \"otherTeleconferenceDescription\": \"<string>\",\n  \"enabledGlobalCallIn\": \"<boolean>\",\n  \"enabledTollFree\": \"<boolean>\",\n  \"enabledAutoConnection\": \"<boolean>\",\n  \"officeNumber\": {\n    \"countryCode\": \"<string>\",\n    \"number\": \"<string>\",\n    \"enabledCallInAuthentication\": \"<boolean>\",\n    \"enabledCallMe\": \"<boolean>\"\n  },\n  \"mobileNumber\": {\n    \"countryCode\": \"<string>\",\n    \"number\": \"<string>\",\n    \"enabledCallInAuthentication\": \"<boolean>\",\n    \"enabledCallMe\": \"<boolean>\"\n  },\n  \"audioPin\": \"<string>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"defaultAudioType", "otherTeleconferenceDescription", "enabledGlobalCallIn", "enabledTollFree", "enabledAutoConnection", "officeNumber", "mobileNumber", "officeNumber/countryCode", "officeNumber/number", "officeNumber/enabledCallInAuthentication", "officeNumber/enabledCallMe", "mobileNumber/countryCode", "mobileNumber/number", "mobileNumber/enabledCallInAuthentication", "mobileNumber/enabledCallMe"},
+	},
 }
 
 // MeetingsGetMeetingPreferencesVideo is "Get Video Options": GET /meetingPreferences/video.
@@ -618,6 +642,9 @@ var MeetingsPutMeetingPreferencesVideo = &Operation{
 		{Name: "siteUrl", In: InQuery, Flag: "site-url", Usage: "URL of the Webex site to query. For individual use, if `siteUrl` is not specified, the query will use the default site of the user. For admin use, if `siteUrl` is not specified, the query will use the default site for the admin's authorization token used to make the call. In the case where the user belongs to a site different than the admin’s default site, the admin can set the site to query using the `siteUrl` parameter. All available Webex sites and default site of a user can be retrieved from [/meetingPreferences/sites](/docs/api/v1/meeting-preferences/get-site-list)."},
 	},
 	Body: &Body{Example: "{\n  \"videoDevices\": [\n    {\n      \"deviceName\": \"<string>\",\n      \"deviceAddress\": \"<string>\",\n      \"isDefault\": \"<boolean>\"\n    },\n    {\n      \"deviceName\": \"<string>\",\n      \"deviceAddress\": \"<string>\",\n      \"isDefault\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"videoDevices"},
+	},
 }
 
 // MeetingsGetMeetingPreferencesSchedulingOptions is "Get Scheduling Options": GET /meetingPreferences/schedulingOptions.
@@ -649,6 +676,9 @@ var MeetingsPutMeetingPreferencesSchedulingOptions = &Operation{
 		{Name: "enabledWebexAssistantByDefault", Flag: "enabled-webex-assistant-by-default", Type: "bool"},
 		{Name: "delegateEmails", Flag: "delegate-emails", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabledJoinBeforeHost", "joinBeforeHostMinutes", "enabledAutoShareRecording"},
+	},
 }
 
 // MeetingsPostMeetingPreferencesSchedulingOptionsDelegateEmailsInsert is "Insert Delegate Emails": POST /meetingPreferences/schedulingOptions/delegateEmails/insert.
@@ -706,6 +736,9 @@ var MeetingsPutMeetingPreferencesSites = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "siteUrl", Flag: "site-url", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"siteUrl"},
+	},
 }
 
 // MeetingsPostAdminMeetingPreferencesPersonalMeetingRoomRefreshId is "Batch Refresh Personal Meeting Room ID": POST /admin/meetingPreferences/personalMeetingRoom/refreshId.
@@ -715,6 +748,9 @@ var MeetingsPostAdminMeetingPreferencesPersonalMeetingRoomRefreshId = &Operation
 	Description: "Refreshes personal room IDs automatically according to the current personal room ID rule of the target site or by the values specified by the admin user.\n\nThe new personal room IDs are generated by the site's settings automatically if `systemGenerated` is true; otherwise, replace the existing personal room IDs with the specified values if `systemGenerated` is false or not specified.\n\nIt may take up to 30 minutes to see the updated personal room ID on the Webex meeting page after refreshing the personal room ID due to cache.\n\nEither all items in `personalMeetingRoomIds` have `personalMeetingRoomId`, or they all have `systemGenerated` which equals true. `personalMeetingRoomId` and `systemGenerated: true` cannot be specified at the same time.\n\nThe items in `personalMeetingRoomIds` either all have `personId` or all have `email` in a single request. Partial `personId` and partial `email` is not allowed in the same request.",
 	Method:      "POST", Host: HostWebex, Path: "/admin/meetingPreferences/personalMeetingRoom/refreshId",
 	Body: &Body{Example: "{\n  \"siteUrl\": \"<string>\",\n  \"personalMeetingRoomIds\": [\n    {\n      \"email\": \"<string>\",\n      \"personId\": \"<string>\",\n      \"systemGenerated\": \"<boolean>\",\n      \"personalMeetingRoomId\": \"<string>\"\n    },\n    {\n      \"email\": \"<string>\",\n      \"personId\": \"<string>\",\n      \"systemGenerated\": \"<boolean>\",\n      \"personalMeetingRoomId\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"siteUrl"},
+	},
 }
 
 // MeetingsGetMeetingsQAndA is "List Meeting Q and A": GET /meetings/q_and_a.
@@ -796,6 +832,9 @@ var MeetingsPutAdminMeetingUserconfigSessionTypes = &Operation{
 		{Name: "personId", Flag: "person-id", Type: "string"},
 		{Name: "email", Flag: "email", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"siteUrl", "sessionTypeIds"},
+	},
 }
 
 // MeetingsGetMeetingTranscripts is "List Meeting Transcripts": GET /meetingTranscripts.
@@ -884,6 +923,9 @@ var MeetingsPutMeetingTranscriptsByTranscriptIdSnippetsBySnippetId = &Operation{
 		{Name: "text", Flag: "text", Type: "string"},
 		{Name: "reason", Flag: "reason", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"text"},
+	},
 }
 
 // MeetingsDeleteMeetingTranscriptsByTranscriptId is "Delete a Transcript": DELETE /meetingTranscripts/{transcriptId}.
@@ -974,6 +1016,9 @@ var MeetingsPostMeetings = &Operation{
 	Description: "Creates a new meeting. Regular users can schedule up to 100 meetings in 24 hours and admin users up to 3000 overall or 800 for a single user. Please note that the failed requests are also counted toward the limits.\n\n* The `spark:all` scope is required when `roomId` is specified.\n\n* If the parameter `adhoc` is `true` and `roomId` is specified, an ad-hoc meeting is created for the target room. An ad-hoc meeting is a non-recurring instant meeting for the target room which is supposed to be started immediately after being created for a quick collaboration. There's only one ad-hoc meeting for a room at the same time. So, if there's already an ongoing ad-hoc meeting for the room, the API returns this ongoing meeting instead of creating a new one. If it's a [direct](/docs/api/v1/rooms/get-room-details) room, both members of the room can create an ad-hoc meeting for the room. If it's a [group](/docs/api/v1/rooms/get-room-details) room, only room members that are in the same [organization](/docs/api/v1/organizations/get-organization-details) as the room can create an ad-hoc meeting for the room. Please note that an ad-hoc meeting is for the purpose of an instant collaboration with people in a room, user should not persist the `id` and `meetingNumber` of the ad-hoc meeting when it's been created since this meeting may become an inactive ad-hoc meeting for the room if it's not been started after being created for a while or it has been started and ended. Each time a user needs an ad-hoc meeting for a room, they should create one instead of reusing the previous persisted one. Moreover, for the same reason, no email will be sent when an ad-hoc meeting is created. Ad-hoc meetings cannot be updated by [Update a Meeting](/docs/api/v1/meetings/update-a-meeting) or deleted by [Delete a Meeting](/docs/api/v1/meetings/delete-a-meeting). Ad-hoc meetings cannot be listed by [List Meetings](/docs/api/v1/meetings/list-meetings) and the scheduled meetings of an ad-hoc meeting cannot be listed by [List Meetings of a Meeting Series](/docs/api/v1/meetings/list-meetings-of-a-meeting-series), but the ended and ongoing instances of ad-hoc meetings can be listed by [List Meetings](/docs/api/v1/meetings/list-meetings) and [List Meetings of a Meeting Series](/docs/api/v1/meetings/list-meetings-of-a-meeting-series).\n\n* If the parameter `adhoc` is `true`, `roomId` is required and the others are optional or ignored.\n\n* The default value of `title` for an ad-hoc meeting is the user's name if not specified. The following parameters for an ad-hoc meeting have default values and the user's input values will be ignored: `scheduledType` is always `meeting`; `start` and `end` are 5 minutes after the current time and 20 minutes after the current time respectively; `timezone` is `UTC`; `allowAnyUserToBeCoHost`, `allowAuthenticatedDevices`, `enabledJoinBeforeHost`, `enableConnectAudioBeforeHost` are always `true`; `allowFirstUserToBeCoHost`, `enableAutomaticLock`, `publicMeeting`, `sendEmail` are always `false`; `invitees` is the room members except \"me\"; `joinBeforeHostMinutes` is 5; `automaticLockMinutes` is null; `unlockedMeetingJoinSecurity` is `allowJoinWithLobby`. An ad-hoc meeting can be started immediately even if the `start` is 5 minutes after the current time.\n\n* The following parameters are not supported and will be ignored for an ad-hoc meeting: `templateId`, `recurrence`, `excludePassword`, `reminderTime`, `registration`, `integrationTags`, `enabledWebcastView`, and `panelistPassword`.\n\n* If the value of the parameter `recurrence` is null, a non-recurring meeting is created.\n\n* If the parameter `recurrence` has a value, a recurring meeting is created based on the rule defined by the value of `recurrence`. For a non-recurring meeting which has no `recurrence` value set, its `meetingType` is also `meetingSeries` which is a meeting series with only one occurrence in Webex meeting modeling. If you specify a `recurrence` like `FREQ=DAILY;INTERVAL=1` which never ends, the furthest date of the series is unlimited. You can also specify a `recurrence` with a very distant ending date in the future, e.g. `FREQ=DAILY;INTERVAL=1;UNTIL=21241001T000000Z`, but the actual furthest date accepted for the recurring meeting is five years from now. Specifically, if it has an ending date, there can be up to 5 occurrences for a yearly meeting, 60 occurrences for a monthly meeting, 261 occurrences for a weekly meeting, or 1826 occurrences for a daily meeting.\n\n* If the parameter `templateId` has a value, the meeting is created based on the meeting template specified by `templateId`. The list of meeting templates that is available for the authenticated user can be retrieved from [List Meeting Templates](/docs/api/v1/meetings/list-meeting-templates).\n\n* If the parameter `siteUrl` has a value, the meeting is created on the specified site. Otherwise, the meeting is created on the user's preferred site. All available Webex sites and preferred site of the user can be retrieved by `Get Site List` API.\n\n* If the parameter `scheduledType` equals \"personalRoomMeeting\", the meeting is created in the user's [personal room](https://help.webex.com/en-us/article/nul0wut/Webex-Personal-Rooms-in-Webex-Meetings).\n\n* If the parameter `roomId` has a value, the meeting is created for the Webex space specified by `roomId`. If `roomId` is specified but the user calling the API is not a member of the Webex space specified by `roomId`, the API will fail even if the user has the admin-level scopes or he is calling the API on behalf of another user which is specified by `hostEmail` and is a member of the Webex space.\n\n* If the parameter `enabledAudioWatermark` is `true`, `scheduledType` equals or defaults to `meeting`, and `audioConnectionOptions.audioConnectionType` equals `VoIP`, the audio for this meeting will have a watermark. In this case, a unique identifier is embedded into the audio that plays out of each Webex app and device. An administrator can use this watermark when analyzing an unauthorized recording to identify which Webex app or device was the source of the recording.\n\n* If the parameter `enabledVisualWatermark` is `true`, the video for this meeting will have a watermark. In this case, Webex superimposes a watermark image pattern on top of the meeting video and shared content to deter participants from leaking meeting information. Each participant viewing the meeting sees a watermark image pattern with their email address. If the participant is not signed in, the watermark image pattern includes their display name and email address.\n\n* The default value of `visualWatermarkOpacity` is 10 if not specified. The value must be between 5 and 80, inclusive. A smaller value means less distraction for meeting participants, while a larger value shows a clearer watermark. It's supported when `enabledVisualWatermark` is `true`.\n\n* When `enabledLiveStream` is `true`, `liveStream` must be specified. With these setting, the RTMP streaming specified by `liveStream.rtmpUrl` can be started and viewed during the meeting without any ad-hoc settings.\n\n* The `registration` can be specified when creating a meeting, but it can't be updated by [Update a Meeting](/docs/api/v1/meetings/update-a-meeting) or [Patch a Meeting](/docs/api/v1/meetings/patch-a-meeting). Create a registration form for a meeting that doesn't have one or update the registration form for a meeting that already has one by using [Update Meeting Registration Form](/docs/api/v1/meetings/update-meeting-registration-form). Delete the registration form for a meeting by using [Delete Meeting Registration Form](/docs/api/v1/meetings/delete-meeting-registration-form).\n\n* You can't create a meeting that starts 10 years or more in the future.\n\n* If all meeting invitees of a meeting should not receive emails, the host can create a meeting with invitees, and the parameter `sendEmail` is set to `false`. If only some meeting invitees should not receive emails and others can, the host should not invite these invitees along with creating a meeting request. Instead, the host should add the invitees by [Create a Meeting Invitee](/docs/api/v1/meeting-invitees/create-a-meeting-invitee) or [Create Meeting Invitees](/docs/api/v1/meeting-invitees/create-meeting-invitees) with the parameter `sendEmail` is set to `false` after the meeting has been created.",
 	Method:      "POST", Host: HostWebex, Path: "/meetings",
 	Body: &Body{Example: "{\n  \"title\": \"<string>\",\n  \"start\": \"<string>\",\n  \"end\": \"<string>\",\n  \"adhoc\": \"<boolean>\",\n  \"roomId\": \"<string>\",\n  \"templateId\": \"<string>\",\n  \"agenda\": \"<string>\",\n  \"password\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"recurrence\": \"<string>\",\n  \"enabledAutoRecordMeeting\": \"<boolean>\",\n  \"allowAnyUserToBeCoHost\": \"<boolean>\",\n  \"enabledJoinBeforeHost\": \"<boolean>\",\n  \"enableConnectAudioBeforeHost\": \"<boolean>\",\n  \"joinBeforeHostMinutes\": \"<number>\",\n  \"excludePassword\": \"<boolean>\",\n  \"publicMeeting\": \"<boolean>\",\n  \"reminderTime\": \"<number>\",\n  \"unlockedMeetingJoinSecurity\": \"allowJoin\",\n  \"sessionTypeId\": \"<number>\",\n  \"scheduledType\": \"meeting\",\n  \"enabledWebcastView\": \"<boolean>\",\n  \"panelistPassword\": \"<string>\",\n  \"enableAutomaticLock\": \"<boolean>\",\n  \"automaticLockMinutes\": \"<number>\",\n  \"allowFirstUserToBeCoHost\": \"<boolean>\",\n  \"allowAuthenticatedDevices\": \"<boolean>\",\n  \"invitees\": [\n    {\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"coHost\": \"<boolean>\",\n      \"panelist\": \"<boolean>\"\n    },\n    {\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\",\n      \"coHost\": \"<boolean>\",\n      \"panelist\": \"<boolean>\"\n    }\n  ],\n  \"sendEmail\": \"<boolean>\",\n  \"hostEmail\": \"<string>\",\n  \"siteUrl\": \"<string>\",\n  \"meetingOptions\": {\n    \"enabledChat\": \"<boolean>\",\n    \"enabledVideo\": \"<boolean>\",\n    \"enabledPolling\": \"<boolean>\",\n    \"enabledNote\": \"<boolean>\",\n    \"noteType\": \"allowOne\",\n    \"enabledFileTransfer\": \"<boolean>\",\n    \"enabledUCFRichMedia\": \"<boolean>\"\n  },\n  \"attendeePrivileges\": {\n    \"enabledShareContent\": \"<boolean>\",\n    \"enabledSaveDocument\": \"<boolean>\",\n    \"enabledPrintDocument\": \"<boolean>\",\n    \"enabledAnnotate\": \"<boolean>\",\n    \"enabledViewParticipantList\": \"<boolean>\",\n    \"enabledViewThumbnails\": \"<boolean>\",\n    \"enabledRemoteControl\": \"<boolean>\",\n    \"enabledViewAnyDocument\": \"<boolean>\",\n    \"enabledViewAnyPage\": \"<boolean>\",\n    \"enabledContactOperatorPrivately\": \"<boolean>\",\n    \"enabledChatHost\": \"<boolean>\",\n    \"enabledChatPresenter\": \"<boolean>\",\n    \"enabledChatOtherParticipants\": \"<boolean>\"\n  },\n  \"registration\": {\n    \"autoAcceptRequest\": \"<boolean>\",\n    \"requireFirstName\": \"<boolean>\",\n    \"requireLastName\": \"<boolean>\",\n    \"requireEmail\": \"<boolean>\",\n    \"requireJobTitle\": \"<boolean>\",\n    \"requireCompanyName\": \"<boolean>\",\n    \"requireAddress1\": \"<boolean>\",\n    \"requireAddress2\": \"<boolean>\",\n    \"requireCity\": \"<boolean>\",\n    \"requireState\": \"<boolean>\",\n    \"requireZipCode\": \"<boolean>\",\n    \"requireCountryRegion\": \"<boolean>\",\n    \"requireWorkPhone\": \"<boolean>\",\n    \"requireFax\": \"<boolean>\",\n    \"maxRegisterNum\": \"<number>\",\n    \"customizedQuestions\": [\n      {\n        \"question\": \"<string>\",\n        \"type\": \"singleLineTextBox\",\n        \"required\": \"<boolean>\",\n        \"maxLength\": \"<number>\",\n        \"options\": [\n          {\n            \"value\": \"<string>\"\n          },\n          {\n            \"value\": \"<string>\"\n          }\n        ],\n        \"rules\": [\n          {\n            \"condition\": \"notEquals\",\n            \"value\": \"<string>\",\n            \"result\": \"reject\",\n            \"matchCase\": \"<boolean>\"\n          },\n          {\n            \"condition\": \"notEquals\",\n            \"value\": \"<string>\",\n            \"result\": \"reject\",\n            \"matchCase\": \"<boolean>\"\n          }\n        ]\n      },\n      {\n        \"question\": \"<string>\",\n        \"type\": \"singleLineTextBox\",\n        \"required\": \"<boolean>\",\n        \"maxLength\": \"<number>\",\n        \"options\": [\n          {\n            \"value\": \"<string>\"\n          },\n          {\n            \"value\": \"<string>\"\n          }\n        ],\n        \"rules\": [\n          {\n            \"condition\": \"beginsWith\",\n            \"value\": \"<string>\",\n            \"result\": \"reject\",\n            \"matchCase\": \"<boolean>\"\n          },\n          {\n            \"condition\": \"beginsWith\",\n            \"value\": \"<string>\",\n            \"result\": \"approve\",\n            \"matchCase\": \"<boolean>\"\n          }\n        ]\n      }\n    ],\n    \"rules\": [\n      {\n        \"question\": \"email\",\n        \"condition\": \"contains\",\n        \"value\": \"<string>\",\n        \"result\": \"reject\",\n        \"order\": \"<number>\",\n        \"matchCase\": \"<boolean>\"\n      },\n      {\n        \"question\": \"state\",\n        \"condition\": \"contains\",\n        \"value\": \"<string>\",\n        \"result\": \"approve\",\n        \"order\": \"<number>\",\n        \"matchCase\": \"<boolean>\"\n      }\n    ]\n  },\n  \"integrationTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"simultaneousInterpretation\": {\n    \"enabled\": \"<boolean>\",\n    \"interpreters\": [\n      {\n        \"languageCode1\": \"<string>\",\n        \"languageCode2\": \"<string>\",\n        \"email\": \"<string>\",\n        \"displayName\": \"<string>\"\n      },\n      {\n        \"languageCode1\": \"<string>\",\n        \"languageCode2\": \"<string>\",\n        \"email\": \"<string>\",\n        \"displayName\": \"<string>\"\n      }\n    ]\n  },\n  \"enabledBreakoutSessions\": \"<boolean>\",\n  \"breakoutSessions\": [\n    {\n      \"name\": \"<string>\",\n      \"invitees\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"name\": \"<string>\",\n      \"invitees\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ],\n  \"trackingCodes\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"enabledAudioWatermark\": \"<boolean>\",\n  \"enabledVisualWatermark\": \"<boolean>\",\n  \"visualWatermarkOpacity\": \"<number>\",\n  \"audioConnectionOptions\": {\n    \"audioConnectionType\": \"other\",\n    \"enabledTollFreeCallIn\": \"<boolean>\",\n    \"enabledGlobalCallIn\": \"<boolean>\",\n    \"enabledAudienceCallBack\": \"<boolean>\",\n    \"entryAndExitTone\": \"noTone\",\n    \"allowHostToUnmuteParticipants\": \"<boolean>\",\n    \"allowAttendeeToUnmuteSelf\": \"<boolean>\",\n    \"muteAttendeeUponEntry\": \"<boolean>\"\n  },\n  \"requireAttendeeLogin\": \"<boolean>\",\n  \"restrictToInvitees\": \"<boolean>\",\n  \"enabledLiveStream\": \"<boolean>\",\n  \"liveStream\": {\n    \"destination\": \"<string>\",\n    \"rtmpUrl\": \"<string>\",\n    \"streamUrl\": \"<string>\",\n    \"layoutWithoutSharedContent\": \"focus\",\n    \"layoutWithSharedContent\": \"stack\",\n    \"allowChangeLayoutInMeeting\": \"<boolean>\",\n    \"followStageLayoutWhenSynced\": \"<boolean>\",\n    \"resolution\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"title", "start", "end", "invitees[]/email", "registration/customizedQuestions[]/question", "registration/customizedQuestions[]/type", "registration/rules[]/question", "registration/rules[]/condition", "registration/rules[]/value", "registration/rules[]/result", "registration/rules[]/order", "simultaneousInterpretation/enabled", "simultaneousInterpretation/interpreters[]/languageCode1", "simultaneousInterpretation/interpreters[]/languageCode2", "breakoutSessions[]/name", "trackingCodes[]/name", "trackingCodes[]/value", "liveStream/destination", "liveStream/rtmpUrl", "liveStream/streamUrl"},
+	},
 }
 
 // MeetingsGetMeetings is "List Meetings": GET /meetings.
@@ -1038,6 +1083,9 @@ var MeetingsPatchMeetingsByMeetingId = &Operation{
 		{Name: "meetingId", In: InPath, Flag: "meeting-id", Required: true, Usage: "Unique identifier for the meeting to be updated. This parameter applies to meeting series and scheduled meetings. It doesn't apply to ended or in-progress meeting instances. Please note that currently meeting ID of a scheduled [personal room](https://help.webex.com/en-us/article/nul0wut/Webex-Personal-Rooms-in-Webex-Meetings) meeting is not supported for this API."},
 	},
 	Body: &Body{Example: "{\n  \"title\": \"<string>\",\n  \"agenda\": \"<string>\",\n  \"password\": \"<string>\",\n  \"start\": \"<string>\",\n  \"end\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"recurrence\": \"<string>\",\n  \"enabledAutoRecordMeeting\": \"<boolean>\",\n  \"allowAnyUserToBeCoHost\": \"<boolean>\",\n  \"enabledJoinBeforeHost\": \"<boolean>\",\n  \"enableConnectAudioBeforeHost\": \"<boolean>\",\n  \"joinBeforeHostMinutes\": \"<number>\",\n  \"excludePassword\": \"<boolean>\",\n  \"publicMeeting\": \"<boolean>\",\n  \"reminderTime\": \"<number>\",\n  \"unlockedMeetingJoinSecurity\": \"allowJoin\",\n  \"sessionTypeId\": \"<number>\",\n  \"enabledWebcastView\": \"<boolean>\",\n  \"panelistPassword\": \"<string>\",\n  \"enableAutomaticLock\": \"<boolean>\",\n  \"automaticLockMinutes\": \"<number>\",\n  \"allowFirstUserToBeCoHost\": \"<boolean>\",\n  \"allowAuthenticatedDevices\": \"<boolean>\",\n  \"sendEmail\": \"<boolean>\",\n  \"hostEmail\": \"<string>\",\n  \"meetingOptions\": {\n    \"enabledChat\": \"<boolean>\",\n    \"enabledVideo\": \"<boolean>\",\n    \"enabledPolling\": \"<boolean>\",\n    \"enabledNote\": \"<boolean>\",\n    \"noteType\": \"allowAll\",\n    \"enabledFileTransfer\": \"<boolean>\",\n    \"enabledUCFRichMedia\": \"<boolean>\"\n  },\n  \"attendeePrivileges\": {\n    \"enabledShareContent\": \"<boolean>\",\n    \"enabledSaveDocument\": \"<boolean>\",\n    \"enabledPrintDocument\": \"<boolean>\",\n    \"enabledAnnotate\": \"<boolean>\",\n    \"enabledViewParticipantList\": \"<boolean>\",\n    \"enabledViewThumbnails\": \"<boolean>\",\n    \"enabledRemoteControl\": \"<boolean>\",\n    \"enabledViewAnyDocument\": \"<boolean>\",\n    \"enabledViewAnyPage\": \"<boolean>\",\n    \"enabledContactOperatorPrivately\": \"<boolean>\",\n    \"enabledChatHost\": \"<boolean>\",\n    \"enabledChatPresenter\": \"<boolean>\",\n    \"enabledChatOtherParticipants\": \"<boolean>\"\n  },\n  \"integrationTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"enabledBreakoutSessions\": \"<boolean>\",\n  \"trackingCodes\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"enabledAudioWatermark\": \"<boolean>\",\n  \"enabledVisualWatermark\": \"<boolean>\",\n  \"visualWatermarkOpacity\": \"<number>\",\n  \"audioConnectionOptions\": {\n    \"audioConnectionType\": \"other\",\n    \"enabledTollFreeCallIn\": \"<boolean>\",\n    \"enabledGlobalCallIn\": \"<boolean>\",\n    \"enabledAudienceCallBack\": \"<boolean>\",\n    \"entryAndExitTone\": \"beep\",\n    \"allowHostToUnmuteParticipants\": \"<boolean>\",\n    \"allowAttendeeToUnmuteSelf\": \"<boolean>\",\n    \"muteAttendeeUponEntry\": \"<boolean>\"\n  },\n  \"requireAttendeeLogin\": \"<boolean>\",\n  \"restrictToInvitees\": \"<boolean>\",\n  \"enabledLiveStream\": \"<boolean>\",\n  \"liveStream\": {\n    \"destination\": \"<string>\",\n    \"rtmpUrl\": \"<string>\",\n    \"streamUrl\": \"<string>\",\n    \"layoutWithoutSharedContent\": \"grid\",\n    \"layoutWithSharedContent\": \"focusedContent\",\n    \"allowChangeLayoutInMeeting\": \"<boolean>\",\n    \"followStageLayoutWhenSynced\": \"<boolean>\",\n    \"resolution\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"trackingCodes[]/name", "trackingCodes[]/value", "liveStream/destination", "liveStream/rtmpUrl", "liveStream/streamUrl"},
+	},
 }
 
 // MeetingsPutMeetingsByMeetingId is "Update a Meeting": PUT /meetings/{meetingId}.
@@ -1050,6 +1098,9 @@ var MeetingsPutMeetingsByMeetingId = &Operation{
 		{Name: "meetingId", In: InPath, Flag: "meeting-id", Required: true, Usage: "Unique identifier for the meeting to be updated. This parameter applies to meeting series and scheduled meetings. It doesn't apply to ended or in-progress meeting instances. Please note that currently meeting ID of a scheduled [personal room](https://help.webex.com/en-us/article/nul0wut/Webex-Personal-Rooms-in-Webex-Meetings) meeting is not supported for this API."},
 	},
 	Body: &Body{Example: "{\n  \"title\": \"<string>\",\n  \"agenda\": \"<string>\",\n  \"password\": \"<string>\",\n  \"start\": \"<string>\",\n  \"end\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"recurrence\": \"<string>\",\n  \"enabledAutoRecordMeeting\": \"<boolean>\",\n  \"allowAnyUserToBeCoHost\": \"<boolean>\",\n  \"enabledJoinBeforeHost\": \"<boolean>\",\n  \"enableConnectAudioBeforeHost\": \"<boolean>\",\n  \"joinBeforeHostMinutes\": \"<number>\",\n  \"excludePassword\": \"<boolean>\",\n  \"publicMeeting\": \"<boolean>\",\n  \"reminderTime\": \"<number>\",\n  \"unlockedMeetingJoinSecurity\": \"blockFromJoin\",\n  \"sessionTypeId\": \"<number>\",\n  \"enabledWebcastView\": \"<boolean>\",\n  \"panelistPassword\": \"<string>\",\n  \"enableAutomaticLock\": \"<boolean>\",\n  \"automaticLockMinutes\": \"<number>\",\n  \"allowFirstUserToBeCoHost\": \"<boolean>\",\n  \"allowAuthenticatedDevices\": \"<boolean>\",\n  \"sendEmail\": \"<boolean>\",\n  \"hostEmail\": \"<string>\",\n  \"meetingOptions\": {\n    \"enabledChat\": \"<boolean>\",\n    \"enabledVideo\": \"<boolean>\",\n    \"enabledPolling\": \"<boolean>\",\n    \"enabledNote\": \"<boolean>\",\n    \"noteType\": \"allowOne\",\n    \"enabledFileTransfer\": \"<boolean>\",\n    \"enabledUCFRichMedia\": \"<boolean>\"\n  },\n  \"attendeePrivileges\": {\n    \"enabledShareContent\": \"<boolean>\",\n    \"enabledSaveDocument\": \"<boolean>\",\n    \"enabledPrintDocument\": \"<boolean>\",\n    \"enabledAnnotate\": \"<boolean>\",\n    \"enabledViewParticipantList\": \"<boolean>\",\n    \"enabledViewThumbnails\": \"<boolean>\",\n    \"enabledRemoteControl\": \"<boolean>\",\n    \"enabledViewAnyDocument\": \"<boolean>\",\n    \"enabledViewAnyPage\": \"<boolean>\",\n    \"enabledContactOperatorPrivately\": \"<boolean>\",\n    \"enabledChatHost\": \"<boolean>\",\n    \"enabledChatPresenter\": \"<boolean>\",\n    \"enabledChatOtherParticipants\": \"<boolean>\"\n  },\n  \"integrationTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"enabledBreakoutSessions\": \"<boolean>\",\n  \"trackingCodes\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"enabledAudioWatermark\": \"<boolean>\",\n  \"enabledVisualWatermark\": \"<boolean>\",\n  \"visualWatermarkOpacity\": \"<number>\",\n  \"audioConnectionOptions\": {\n    \"audioConnectionType\": \"other\",\n    \"enabledTollFreeCallIn\": \"<boolean>\",\n    \"enabledGlobalCallIn\": \"<boolean>\",\n    \"enabledAudienceCallBack\": \"<boolean>\",\n    \"entryAndExitTone\": \"announceName\",\n    \"allowHostToUnmuteParticipants\": \"<boolean>\",\n    \"allowAttendeeToUnmuteSelf\": \"<boolean>\",\n    \"muteAttendeeUponEntry\": \"<boolean>\"\n  },\n  \"requireAttendeeLogin\": \"<boolean>\",\n  \"restrictToInvitees\": \"<boolean>\",\n  \"enabledLiveStream\": \"<boolean>\",\n  \"liveStream\": {\n    \"destination\": \"<string>\",\n    \"rtmpUrl\": \"<string>\",\n    \"streamUrl\": \"<string>\",\n    \"layoutWithoutSharedContent\": \"stack\",\n    \"layoutWithSharedContent\": \"stack\",\n    \"allowChangeLayoutInMeeting\": \"<boolean>\",\n    \"followStageLayoutWhenSynced\": \"<boolean>\",\n    \"resolution\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"trackingCodes[]/name", "trackingCodes[]/value", "liveStream/destination", "liveStream/rtmpUrl", "liveStream/streamUrl"},
+	},
 }
 
 // MeetingsDeleteMeetingsByMeetingId is "Delete a Meeting": DELETE /meetings/{meetingId}.
@@ -1193,6 +1244,9 @@ var MeetingsPutMeetingsByMeetingIdRegistration = &Operation{
 		{Name: "meetingId", In: InPath, Flag: "meeting-id", Required: true, Usage: "Unique identifier for the meeting. Only the ID of the meeting series is supported for meetingId. IDs of scheduled meetings, meeting instances, or scheduled personal room meetings are not supported. See the [Meetings Overview](/docs/meetings#meeting-series-scheduled-meetings-and-meeting-instances) for more information about meeting types."},
 	},
 	Body: &Body{Example: "{\n  \"hostEmail\": \"<string>\",\n  \"autoAcceptRequest\": \"<boolean>\",\n  \"requireFirstName\": \"<boolean>\",\n  \"requireLastName\": \"<boolean>\",\n  \"requireEmail\": \"<boolean>\",\n  \"requireJobTitle\": \"<boolean>\",\n  \"requireCompanyName\": \"<boolean>\",\n  \"requireAddress1\": \"<boolean>\",\n  \"requireAddress2\": \"<boolean>\",\n  \"requireCity\": \"<boolean>\",\n  \"requireState\": \"<boolean>\",\n  \"requireZipCode\": \"<boolean>\",\n  \"requireCountryRegion\": \"<boolean>\",\n  \"requireWorkPhone\": \"<boolean>\",\n  \"requireFax\": \"<boolean>\",\n  \"maxRegisterNum\": \"<number>\",\n  \"customizedQuestions\": [\n    {\n      \"question\": \"<string>\",\n      \"type\": \"dropdownList\",\n      \"required\": \"<boolean>\",\n      \"maxLength\": \"<number>\",\n      \"options\": [\n        {\n          \"value\": \"<string>\"\n        },\n        {\n          \"value\": \"<string>\"\n        }\n      ],\n      \"rules\": [\n        {\n          \"condition\": \"endsWith\",\n          \"value\": \"<string>\",\n          \"result\": \"reject\",\n          \"matchCase\": \"<boolean>\"\n        },\n        {\n          \"condition\": \"beginsWith\",\n          \"value\": \"<string>\",\n          \"result\": \"approve\",\n          \"matchCase\": \"<boolean>\"\n        }\n      ]\n    },\n    {\n      \"question\": \"<string>\",\n      \"type\": \"dropdownList\",\n      \"required\": \"<boolean>\",\n      \"maxLength\": \"<number>\",\n      \"options\": [\n        {\n          \"value\": \"<string>\"\n        },\n        {\n          \"value\": \"<string>\"\n        }\n      ],\n      \"rules\": [\n        {\n          \"condition\": \"endsWith\",\n          \"value\": \"<string>\",\n          \"result\": \"reject\",\n          \"matchCase\": \"<boolean>\"\n        },\n        {\n          \"condition\": \"endsWith\",\n          \"value\": \"<string>\",\n          \"result\": \"reject\",\n          \"matchCase\": \"<boolean>\"\n        }\n      ]\n    }\n  ],\n  \"rules\": [\n    {\n      \"question\": \"zipCode\",\n      \"condition\": \"notContains\",\n      \"value\": \"<string>\",\n      \"result\": \"reject\",\n      \"order\": \"<number>\",\n      \"matchCase\": \"<boolean>\"\n    },\n    {\n      \"question\": \"city\",\n      \"condition\": \"notEquals\",\n      \"value\": \"<string>\",\n      \"result\": \"approve\",\n      \"order\": \"<number>\",\n      \"matchCase\": \"<boolean>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"customizedQuestions[]/question", "customizedQuestions[]/type", "rules[]/question", "rules[]/condition", "rules[]/value", "rules[]/result", "rules[]/order"},
+	},
 }
 
 // MeetingsDeleteMeetingsByMeetingIdRegistration is "Delete Meeting Registration Form": DELETE /meetings/{meetingId}/registration.
@@ -1219,6 +1273,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrants = &Operation{
 		{Name: "hostEmail", In: InQuery, Flag: "host-email", Usage: "Email address for the meeting host. This parameter is only used if the user or application calling the API has the admin-level scopes. If set, the admin may specify the email of a user in a site they manage and the API will return details for a meeting that is hosted by that user."},
 	},
 	Body: &Body{Example: "{\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"email\": \"<string>\",\n  \"sendEmail\": \"<boolean>\",\n  \"jobTitle\": \"<string>\",\n  \"companyName\": \"<string>\",\n  \"address1\": \"<string>\",\n  \"address2\": \"<string>\",\n  \"city\": \"<string>\",\n  \"state\": \"<string>\",\n  \"zipCode\": \"<number>\",\n  \"countryRegion\": \"<string>\",\n  \"workPhone\": \"<string>\",\n  \"fax\": \"<string>\",\n  \"customizedQuestions\": [\n    {\n      \"questionId\": \"<number>\",\n      \"answers\": [\n        {\n          \"answer\": \"<string>\",\n          \"optionId\": \"<number>\"\n        },\n        {\n          \"answer\": \"<string>\",\n          \"optionId\": \"<number>\"\n        }\n      ]\n    },\n    {\n      \"questionId\": \"<number>\",\n      \"answers\": [\n        {\n          \"answer\": \"<string>\",\n          \"optionId\": \"<number>\"\n        },\n        {\n          \"answer\": \"<string>\",\n          \"optionId\": \"<number>\"\n        }\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"firstName", "lastName", "email", "customizedQuestions[]/questionId", "customizedQuestions[]/answers", "customizedQuestions[]/answers[]/answer"},
+	},
 }
 
 // MeetingsGetMeetingsByMeetingIdRegistrants is "List Meeting Registrants": GET /meetings/{meetingId}/registrants.
@@ -1251,6 +1308,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrantsBulkInsert = &Operation{
 		{Name: "hostEmail", In: InQuery, Flag: "host-email", Usage: "Email address for the meeting host. This parameter is only used if the user or application calling the API has the admin-level scopes. If set, the admin may specify the email of a user in a site they manage and the API will return details for a meeting that is hosted by that user."},
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"firstName\": \"<string>\",\n      \"lastName\": \"<string>\",\n      \"email\": \"<string>\",\n      \"sendEmail\": \"<boolean>\",\n      \"jobTitle\": \"<string>\",\n      \"companyName\": \"<string>\",\n      \"address1\": \"<string>\",\n      \"address2\": \"<string>\",\n      \"city\": \"<string>\",\n      \"state\": \"<string>\",\n      \"zipCode\": \"<number>\",\n      \"countryRegion\": \"<string>\",\n      \"workPhone\": \"<string>\",\n      \"fax\": \"<string>\",\n      \"customizedQuestions\": [\n        {\n          \"questionId\": \"<number>\",\n          \"answers\": [\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            },\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            }\n          ]\n        },\n        {\n          \"questionId\": \"<number>\",\n          \"answers\": [\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            },\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"firstName\": \"<string>\",\n      \"lastName\": \"<string>\",\n      \"email\": \"<string>\",\n      \"sendEmail\": \"<boolean>\",\n      \"jobTitle\": \"<string>\",\n      \"companyName\": \"<string>\",\n      \"address1\": \"<string>\",\n      \"address2\": \"<string>\",\n      \"city\": \"<string>\",\n      \"state\": \"<string>\",\n      \"zipCode\": \"<number>\",\n      \"countryRegion\": \"<string>\",\n      \"workPhone\": \"<string>\",\n      \"fax\": \"<string>\",\n      \"customizedQuestions\": [\n        {\n          \"questionId\": \"<number>\",\n          \"answers\": [\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            },\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            }\n          ]\n        },\n        {\n          \"questionId\": \"<number>\",\n          \"answers\": [\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            },\n            {\n              \"answer\": \"<string>\",\n              \"optionId\": \"<number>\"\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/firstName", "items[]/lastName", "items[]/email", "items[]/customizedQuestions[]/questionId", "items[]/customizedQuestions[]/answers", "items[]/customizedQuestions[]/answers[]/answer"},
+	},
 }
 
 // MeetingsGetMeetingsByMeetingIdRegistrantsByRegistrantId is "Get Detailed Information for a Meeting Registrant": GET /meetings/{meetingId}/registrants/{registrantId}.
@@ -1299,6 +1359,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrantsQuery = &Operation{
 		{Name: "orderType", Flag: "order-type", Type: "string"},
 		{Name: "orderBy", Flag: "order-by", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"emails"},
+	},
 }
 
 // MeetingsPostMeetingsByMeetingIdRegistrantsByStatusOpType is "Batch Update Meeting Registrants status": POST /meetings/{meetingId}/registrants/{statusOpType}.
@@ -1326,6 +1389,9 @@ var MeetingsPutMeetingsByMeetingIdSimultaneousInterpretation = &Operation{
 		{Name: "meetingId", In: InPath, Flag: "meeting-id", Required: true, Usage: "Unique identifier for the meeting. Does not support meeting IDs for a scheduled [personal room](https://help.webex.com/en-us/article/nul0wut/Webex-Personal-Rooms-in-Webex-Meetings) meeting."},
 	},
 	Body: &Body{Example: "{\n  \"enabled\": \"<boolean>\",\n  \"interpreters\": [\n    {\n      \"languageCode1\": \"<string>\",\n      \"languageCode2\": \"<string>\",\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\"\n    },\n    {\n      \"languageCode1\": \"<string>\",\n      \"languageCode2\": \"<string>\",\n      \"email\": \"<string>\",\n      \"displayName\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"enabled", "interpreters[]/languageCode1", "interpreters[]/languageCode2"},
+	},
 }
 
 // MeetingsPostMeetingsByMeetingIdInterpreters is "Create a Meeting Interpreter": POST /meetings/{meetingId}/interpreters.
@@ -1345,6 +1411,9 @@ var MeetingsPostMeetingsByMeetingIdInterpreters = &Operation{
 		{Name: "hostEmail", Flag: "host-email", Type: "string"},
 		{Name: "sendEmail", Flag: "send-email", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"languageCode1", "languageCode2"},
+	},
 }
 
 // MeetingsGetMeetingsByMeetingIdInterpreters is "List Meeting Interpreters": GET /meetings/{meetingId}/interpreters.
@@ -1391,6 +1460,9 @@ var MeetingsPutMeetingsByMeetingIdInterpretersByInterpreterId = &Operation{
 		{Name: "hostEmail", Flag: "host-email", Type: "string"},
 		{Name: "sendEmail", Flag: "send-email", Type: "bool"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"languageCode1", "languageCode2"},
+	},
 }
 
 // MeetingsDeleteMeetingsByMeetingIdInterpretersByInterpreterId is "Delete a Meeting Interpreter": DELETE /meetings/{meetingId}/interpreters/{interpreterId}.
@@ -1430,6 +1502,9 @@ var MeetingsPutMeetingsByMeetingIdBreakoutSessions = &Operation{
 		{Name: "meetingId", In: InPath, Flag: "meeting-id", Required: true, Usage: "Unique identifier for the meeting. Does not support meeting IDs for a scheduled [personal room](https://help.webex.com/en-us/article/nul0wut/Webex-Personal-Rooms-in-Webex-Meetings) meeting."},
 	},
 	Body: &Body{Example: "{\n  \"hostEmail\": \"<string>\",\n  \"sendEmail\": \"<boolean>\",\n  \"items\": [\n    {\n      \"name\": \"<string>\",\n      \"invitees\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    },\n    {\n      \"name\": \"<string>\",\n      \"invitees\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/name"},
+	},
 }
 
 // MeetingsDeleteMeetingsByMeetingIdBreakoutSessions is "Delete Meeting Breakout Sessions": DELETE /meetings/{meetingId}/breakoutSessions.
@@ -1502,6 +1577,9 @@ var MeetingsPostMeetingsByMeetingIdInvitationSources = &Operation{
 		{Name: "meetingId", In: InPath, Flag: "meeting-id", Required: true, Usage: "Unique identifier for the meeting. Only the meeting ID of a scheduled webinar is supported for this API."},
 	},
 	Body: &Body{Example: "{\n  \"hostEmail\": \"<string>\",\n  \"personId\": \"<string>\",\n  \"items\": [\n    {\n      \"sourceId\": \"<string>\",\n      \"sourceEmail\": \"<string>\"\n    },\n    {\n      \"sourceId\": \"<string>\",\n      \"sourceEmail\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"items[]/sourceId", "items[]/sourceEmail"},
+	},
 }
 
 // MeetingsGetMeetingsByMeetingIdInvitationSources is "List Invitation Sources": GET /meetings/{meetingId}/invitationSources.
@@ -1545,6 +1623,9 @@ var MeetingsPostMeetingsReassignHost = &Operation{
 		{Name: "hostEmail", Flag: "host-email", Type: "string"},
 		{Name: "meetingIds", Flag: "meeting-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"hostEmail", "meetingIds"},
+	},
 }
 
 // MeetingsPostMeetingsByMeetingIdEnd is "End a Meeting": POST /meetings/{meetingId}/end.
@@ -1573,6 +1654,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrantsApprove = &Operation{
 		{Name: "hostEmail", In: InQuery, Flag: "host-email", Usage: "Email address for the meeting host. This parameter is only used if the user or application calling the API has the admin-level scopes. If set, the admin may specify the email of a user in a site they manage and the API will return details for a meeting that is hosted by that user."},
 	},
 	Body: &Body{Example: "{\n  \"sendEmail\": \"<boolean>\",\n  \"registrants\": [\n    {\n      \"id\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"registrants[]/id"},
+	},
 }
 
 // MeetingsPostMeetingsByMeetingIdRegistrantsReject is "Batch Reject Meeting Registrants": POST /meetings/{meetingId}/registrants/reject.
@@ -1587,6 +1671,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrantsReject = &Operation{
 		{Name: "hostEmail", In: InQuery, Flag: "host-email", Usage: "Email address for the meeting host. This parameter is only used if the user or application calling the API has the admin-level scopes. If set, the admin may specify the email of a user in a site they manage and the API will return details for a meeting that is hosted by that user."},
 	},
 	Body: &Body{Example: "{\n  \"sendEmail\": \"<boolean>\",\n  \"registrants\": [\n    {\n      \"id\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"registrants[]/id"},
+	},
 }
 
 // MeetingsPostMeetingsByMeetingIdRegistrantsCancel is "Batch Cancel Meeting Registrants": POST /meetings/{meetingId}/registrants/cancel.
@@ -1601,6 +1688,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrantsCancel = &Operation{
 		{Name: "hostEmail", In: InQuery, Flag: "host-email", Usage: "Email address for the meeting host. This parameter is only used if the user or application calling the API has the admin-level scopes. If set, the admin may specify the email of a user in a site they manage and the API will return details for a meeting that is hosted by that user."},
 	},
 	Body: &Body{Example: "{\n  \"sendEmail\": \"<boolean>\",\n  \"registrants\": [\n    {\n      \"id\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"registrants[]/id"},
+	},
 }
 
 // MeetingsPostMeetingsByMeetingIdRegistrantsBulkDelete is "Batch Delete Meeting Registrants": POST /meetings/{meetingId}/registrants/bulkDelete.
@@ -1615,6 +1705,9 @@ var MeetingsPostMeetingsByMeetingIdRegistrantsBulkDelete = &Operation{
 		{Name: "hostEmail", In: InQuery, Flag: "host-email", Usage: "Email address for the meeting host. This parameter is only used if the user or application calling the API has the admin-level scopes. If set, the admin may specify the email of a user in a site they manage and the API will return details for a meeting that is hosted by that user."},
 	},
 	Body: &Body{Example: "{\n  \"sendEmail\": \"<boolean>\",\n  \"registrants\": [\n    {\n      \"id\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"registrants[]/id"},
+	},
 }
 
 // MeetingsGetGroupMeetings is "List Group Meetings": GET /group/meetings.
@@ -1647,6 +1740,9 @@ var MeetingsPatchGroupMeetingsByMeetingId = &Operation{
 	},
 	Body:        &Body{Example: "{\n  \"title\": \"<string>\",\n  \"agenda\": \"<string>\",\n  \"password\": \"<string>\",\n  \"start\": \"<string>\",\n  \"end\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"recurrence\": \"<string>\",\n  \"enabledAutoRecordMeeting\": \"<boolean>\",\n  \"allowAnyUserToBeCoHost\": \"<boolean>\",\n  \"enabledJoinBeforeHost\": \"<boolean>\",\n  \"enableConnectAudioBeforeHost\": \"<boolean>\",\n  \"joinBeforeHostMinutes\": \"<number>\",\n  \"excludePassword\": \"<boolean>\",\n  \"publicMeeting\": \"<boolean>\",\n  \"reminderTime\": \"<number>\",\n  \"unlockedMeetingJoinSecurity\": \"allowJoinWithLobby\",\n  \"sessionTypeId\": \"<number>\",\n  \"enabledWebcastView\": \"<boolean>\",\n  \"panelistPassword\": \"<string>\",\n  \"enableAutomaticLock\": \"<boolean>\",\n  \"automaticLockMinutes\": \"<number>\",\n  \"allowFirstUserToBeCoHost\": \"<boolean>\",\n  \"allowAuthenticatedDevices\": \"<boolean>\",\n  \"sendEmail\": \"<boolean>\",\n  \"meetingOptions\": {\n    \"enabledChat\": \"<boolean>\",\n    \"enabledVideo\": \"<boolean>\",\n    \"enabledPolling\": \"<boolean>\",\n    \"enabledNote\": \"<boolean>\",\n    \"noteType\": \"allowOne\",\n    \"enabledFileTransfer\": \"<boolean>\",\n    \"enabledUCFRichMedia\": \"<boolean>\"\n  },\n  \"attendeePrivileges\": {\n    \"enabledShareContent\": \"<boolean>\",\n    \"enabledSaveDocument\": \"<boolean>\",\n    \"enabledPrintDocument\": \"<boolean>\",\n    \"enabledAnnotate\": \"<boolean>\",\n    \"enabledViewParticipantList\": \"<boolean>\",\n    \"enabledViewThumbnails\": \"<boolean>\",\n    \"enabledRemoteControl\": \"<boolean>\",\n    \"enabledViewAnyDocument\": \"<boolean>\",\n    \"enabledViewAnyPage\": \"<boolean>\",\n    \"enabledContactOperatorPrivately\": \"<boolean>\",\n    \"enabledChatHost\": \"<boolean>\",\n    \"enabledChatPresenter\": \"<boolean>\",\n    \"enabledChatOtherParticipants\": \"<boolean>\"\n  },\n  \"integrationTags\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"enabledBreakoutSessions\": \"<boolean>\",\n  \"trackingCodes\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"enabledAudioWatermark\": \"<boolean>\",\n  \"enabledVisualWatermark\": \"<boolean>\",\n  \"visualWatermarkOpacity\": \"<number>\",\n  \"audioConnectionOptions\": {\n    \"audioConnectionType\": \"other\",\n    \"enabledTollFreeCallIn\": \"<boolean>\",\n    \"enabledGlobalCallIn\": \"<boolean>\",\n    \"enabledAudienceCallBack\": \"<boolean>\",\n    \"entryAndExitTone\": \"announceName\",\n    \"allowHostToUnmuteParticipants\": \"<boolean>\",\n    \"allowAttendeeToUnmuteSelf\": \"<boolean>\",\n    \"muteAttendeeUponEntry\": \"<boolean>\"\n  },\n  \"requireAttendeeLogin\": \"<boolean>\",\n  \"restrictToInvitees\": \"<boolean>\",\n  \"enabledLiveStream\": \"<boolean>\",\n  \"liveStream\": {\n    \"destination\": \"<string>\",\n    \"rtmpUrl\": \"<string>\",\n    \"streamUrl\": \"<string>\",\n    \"layoutWithoutSharedContent\": \"grid\",\n    \"layoutWithSharedContent\": \"stack\",\n    \"allowChangeLayoutInMeeting\": \"<boolean>\",\n    \"followStageLayoutWhenSynced\": \"<boolean>\",\n    \"resolution\": \"<string>\"\n  }\n}"},
 	ContentType: "application/json-patch+json",
+	BodyFacts: &BodyFacts{
+		Required: []string{"trackingCodes[]/name", "trackingCodes[]/value", "liveStream/destination", "liveStream/rtmpUrl", "liveStream/streamUrl"},
+	},
 }
 
 // MeetingsPostGroupMeetingsControls is "Update Group Meeting Control Status": POST /group/meetings/controls.
@@ -1663,6 +1759,9 @@ var MeetingsPostGroupMeetingsControls = &Operation{
 		{Name: "meetingId", Flag: "meeting-id", Type: "string"},
 		{Name: "action", Flag: "action", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"meetingId", "action"},
+	},
 }
 
 // MeetingsGetAdminMeetingConfigTrackingCodes is "List Tracking Codes": GET /admin/meeting/config/trackingCodes.
@@ -1684,6 +1783,9 @@ var MeetingsPostAdminMeetingConfigTrackingCodes = &Operation{
 	Description: "Create a new tracking code by an admin user.\n\n* The `siteUrl` is required. The operation creates a tracking code for the specified site. All or a user's available Webex sites can be retrieved by the [Get Site List](/docs/api/v1/meeting-preferences/get-site-list) API.\n\n* The `inputMode` of `hostProfileSelect` is only available for a host profile and sign-up pages and does not apply to the meeting scheduler page or the meeting start page. The value for `scheduleStartCodes` must be `null` or the value for all services must be `notUsed` when the `inputMode` is `hostProfileSelect`.\n\n* The `hostProfileCode` of `required` is only allowed for a Site Admin managed site, and not for a Control Hub managed site.\n\n* When the `hostProfileCode` is `adminSet`, only `adminSet`, `notUsed`, and `notApplicable` are available for the types of `scheduleStartCodes`. When the `hostProfileCode` is not `adminSet`, only `optional`, `required`, `notUsed`, and `notApplicable` are available for `scheduleStartCodes`.\n\n* If the type of the `All` service has a value other than `notApplicable`, and another service, e.g. `EventCenter`, is missing from the `scheduleStartCodes`, then the type of this missing `EventCenter` service shares the same type as the `All` service. If the type of `All` service has a value other than `notApplicable`, and another service, e.g. `EventCenter`, has a type, then the type specified should be the same as the `All` service.\n\n* If the `All` service is missing from the `scheduleStartCodes`, any of the other four services, e.g. `EventCenter`, have a default type of `notUsed` if it is also missing from the `scheduleStartCodes`.\n\n* Admins can switch any Control Hub managed site from using classic tracking codes to mapped tracking codes in Control Hub, this is a one-time irreversible operation. Once the tracking codes are mapped to custom or user profile attributes, they cannot create tracking codes when the mapping process is in progress or the mapping process is completed.",
 	Method:      "POST", Host: HostWebex, Path: "/admin/meeting/config/trackingCodes",
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"siteUrl\": \"<string>\",\n  \"options\": [\n    {\n      \"value\": \"<string>\",\n      \"defaultValue\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"defaultValue\": \"<boolean>\"\n    }\n  ],\n  \"inputMode\": \"editableSelect\",\n  \"hostProfileCode\": \"notUsed\",\n  \"scheduleStartCodes\": [\n    {\n      \"service\": \"TrainingCenter\",\n      \"type\": \"notUsed\"\n    },\n    {\n      \"service\": \"MeetingCenter\",\n      \"type\": \"notUsed\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "siteUrl", "options", "inputMode", "hostProfileCode", "scheduleStartCodes", "options[]/value", "options[]/defaultValue", "scheduleStartCodes[]/service", "scheduleStartCodes[]/type"},
+	},
 }
 
 // MeetingsGetAdminMeetingConfigTrackingCodesByTrackingCodeId is "Get a Tracking Code": GET /admin/meeting/config/trackingCodes/{trackingCodeId}.
@@ -1708,6 +1810,9 @@ var MeetingsPutAdminMeetingConfigTrackingCodesByTrackingCodeId = &Operation{
 		{Name: "trackingCodeId", In: InPath, Flag: "tracking-code-id", Required: true},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"siteUrl\": \"<string>\",\n  \"options\": [\n    {\n      \"value\": \"<string>\",\n      \"defaultValue\": \"<boolean>\"\n    },\n    {\n      \"value\": \"<string>\",\n      \"defaultValue\": \"<boolean>\"\n    }\n  ],\n  \"inputMode\": \"editableSelect\",\n  \"hostProfileCode\": \"notUsed\",\n  \"scheduleStartCodes\": [\n    {\n      \"service\": \"TrainingCenter\",\n      \"type\": \"notUsed\"\n    },\n    {\n      \"service\": \"MeetingCenter\",\n      \"type\": \"notUsed\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "siteUrl", "options", "inputMode", "hostProfileCode", "scheduleStartCodes", "options[]/value", "options[]/defaultValue", "scheduleStartCodes[]/service", "scheduleStartCodes[]/type"},
+	},
 }
 
 // MeetingsDeleteAdminMeetingConfigTrackingCodesByTrackingCodeId is "Delete a Tracking Code": DELETE /admin/meeting/config/trackingCodes/{trackingCodeId}.
@@ -1742,6 +1847,9 @@ var MeetingsPutAdminMeetingUserconfigTrackingCodes = &Operation{
 	Description: "Updates tracking codes for a specified user by an admin user.\n\n* The `siteUrl` is required. The operation updates a user's tracking code on the specified site. All a user's available Webex sites can be retrieved by the [Get Site List](/docs/api/v1/meeting-preferences/get-site-list) API. Please note that the user here is the admin user who invokes the API, not the user specified by `personId` or `email`.\n\n* A name that is not found in the site-level tracking codes cannot be set for a user's tracking codes. All available site-level tracking codes for a site can be retrieved by the [List Tracking Codes](/docs/api/v1/tracking-codes/list-tracking-codes) API.\n\n* If the `inputMode` of a user's tracking code is `select` or `hostProfileSelect`, its value must be one of the site-level options of that tracking code. All available site-level tracking codes for a site can be retrieved by the [List Tracking Codes](/docs/api/v1/tracking-codes/list-tracking-codes) API.\n\n* Admins can switch any Control Hub managed site from using classic tracking codes to mapped tracking codes in Control Hub, this is a one-time irreversible operation. Once the tracking codes are mapped to custom or user profile attributes, they cannot update user's tracking codes when the mapping process is in progress or the mapping process is completed.",
 	Method:      "PUT", Host: HostWebex, Path: "/admin/meeting/userconfig/trackingCodes",
 	Body: &Body{Example: "{\n  \"siteUrl\": \"<string>\",\n  \"personId\": \"<string>\",\n  \"email\": \"<string>\",\n  \"trackingCodes\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"siteUrl", "trackingCodes[]/name", "trackingCodes[]/value"},
+	},
 }
 
 // MeetingsGetPeople is "List People": GET /people.
@@ -1776,6 +1884,9 @@ var MeetingsPostPeople = &Operation{
 	},
 	Body:      &Body{Example: "{\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"displayName\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}"},
 	OrgInBody: true,
+	BodyFacts: &BodyFacts{
+		Required: []string{"emails"},
+	},
 }
 
 // MeetingsGetPeopleByPersonId is "Get Person Details": GET /people/{personId}.
@@ -1803,6 +1914,9 @@ var MeetingsPutPeopleByPersonId = &Operation{
 		{Name: "minResponse", In: InQuery, Flag: "min-response", Usage: "Set to `true` to improve performance by omitting person details in the response. If unsuccessful the response will have optional error details."},
 	},
 	Body: &Body{Example: "{\n  \"displayName\": \"<string>\",\n  \"emails\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"phoneNumbers\": [\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"type\": \"work\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"extension\": \"<string>\",\n  \"locationId\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"nickName\": \"<string>\",\n  \"avatar\": \"<string>\",\n  \"orgId\": \"<string>\",\n  \"roles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"licenses\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"department\": \"<string>\",\n  \"manager\": \"<string>\",\n  \"managerId\": \"<string>\",\n  \"title\": \"<string>\",\n  \"addresses\": [\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    },\n    {\n      \"type\": \"<string>\",\n      \"country\": \"<string>\",\n      \"locality\": \"<string>\",\n      \"region\": \"<string>\",\n      \"streetAddress\": \"<string>\",\n      \"postalCode\": \"<string>\"\n    }\n  ],\n  \"siteUrls\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"loginEnabled\": \"<boolean>\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"displayName"},
+	},
 }
 
 // MeetingsDeletePeopleByPersonId is "Delete a Person": DELETE /people/{personId}.
@@ -1990,6 +2104,9 @@ var MeetingsPostRecordingsSoftDelete = &Operation{
 		{Name: "recordingIds", Flag: "recording-ids", Type: "[]string"},
 		{Name: "siteUrl", Flag: "site-url", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"recordingIds"},
+	},
 }
 
 // MeetingsPostRecordingsRestore is "Restore Recordings from Recycle Bin": POST /recordings/restore.
@@ -2158,6 +2275,9 @@ var MeetingsPatchAdminMeetingConfigCommonSettings = &Operation{
 	Description: "Site administrators can use this API to update the option of features, options and privileges that are configured for their WebEx service sites.",
 	Method:      "PATCH", Host: HostWebex, Path: "/admin/meeting/config/commonSettings",
 	Body: &Body{Example: "{\n  \"siteOptions\": {\n    \"allowCustomPersonalRoomURL\": \"<boolean>\"\n  },\n  \"defaultSchedulerOptions\": {\n    \"entryAndExitTone\": \"Beep\",\n    \"telephonySupport\": \"None\",\n    \"joinTeleconfNotPress1\": \"<boolean>\",\n    \"tollFree\": \"<boolean>\",\n    \"VoIP\": \"<boolean>\"\n  },\n  \"scheduleMeetingOptions\": {\n    \"emailReminders\": \"<boolean>\"\n  },\n  \"securityOptions\": {\n    \"joinBeforeHost\": \"<boolean>\",\n    \"audioBeforeHost\": \"<boolean>\",\n    \"firstAttendeeAsPresenter\": \"<boolean>\",\n    \"unlistAllMeetings\": \"<boolean>\",\n    \"requireLoginBeforeAccess\": \"<boolean>\",\n    \"allowMobileScreenCapture\": \"<boolean>\",\n    \"requireStrongPassword\": \"<boolean>\",\n    \"passwordCriteria\": {\n      \"mixedCase\": \"<boolean>\",\n      \"minLength\": \"<number>\",\n      \"minNumeric\": \"<number>\",\n      \"minAlpha\": \"<number>\",\n      \"minSpecial\": \"<number>\",\n      \"disallowDynamicWebText\": \"<boolean>\",\n      \"disallowList\": \"<boolean>\",\n      \"disallowValues\": [\n        \"<string>\",\n        \"<string>\"\n      ]\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"defaultSchedulerOptions/entryAndExitTone", "defaultSchedulerOptions/telephonySupport"},
+	},
 }
 
 // MeetingsGetSlidoComplianceEvents is "List Compliance Events": GET /slido/compliance/events.
@@ -2569,6 +2689,9 @@ var MeetingsPatchVideoMeshEventThresholds = &Operation{
 	Description: "Updates an existing event threshold configuration for given Event Threshold IDs.",
 	Method:      "PATCH", Host: HostWebex, Path: "/videoMesh/eventThresholds",
 	Body: &Body{Example: "{\n  \"eventThresholds\": [\n    {\n      \"eventThresholdId\": \"<string>\",\n      \"thresholdConfig\": {\n        \"minThreshold\": \"<number>\"\n      }\n    },\n    {\n      \"eventThresholdId\": \"<string>\",\n      \"thresholdConfig\": {\n        \"minThreshold\": \"<number>\"\n      }\n    }\n  ]\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"eventThresholds"},
+	},
 }
 
 // MeetingsGetVideoMeshEventThresholdsByEventThresholdId is "Get Event Threshold Configuration": GET /videoMesh/eventThresholds/{eventThresholdId}.
@@ -2591,6 +2714,9 @@ var MeetingsPostVideoMeshEventThresholdsReset = &Operation{
 	Body: &Body{Fields: []BodyField{
 		{Name: "eventThresholdIds", Flag: "event-threshold-ids", Type: "[]string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"eventThresholdIds"},
+	},
 }
 
 // MeetingsGetWebhooks is "List Webhooks": GET /webhooks.
@@ -2621,6 +2747,9 @@ var MeetingsPostWebhooks = &Operation{
 		{Name: "secret", Flag: "secret", Type: "string"},
 		{Name: "ownedBy", Flag: "owned-by", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "targetUrl", "resource", "event"},
+	},
 }
 
 // MeetingsGetWebhooksByWebhookId is "Get Webhook Details": GET /webhooks/{webhookId}.
@@ -2650,6 +2779,9 @@ var MeetingsPutWebhooksByWebhookId = &Operation{
 		{Name: "ownedBy", Flag: "owned-by", Type: "string"},
 		{Name: "status", Flag: "status", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name", "targetUrl"},
+	},
 }
 
 // MeetingsDeleteWebhooksByWebhookId is "Delete a Webhook": DELETE /webhooks/{webhookId}.

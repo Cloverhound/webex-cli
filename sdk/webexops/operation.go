@@ -167,6 +167,65 @@ type Part struct {
 	Example string
 }
 
+// PutMode is what a PUT does to the fields its body leaves out.
+type PutMode string
+
+// PutKeepOmitted means a field the body leaves out keeps its value.
+const PutKeepOmitted PutMode = "keep-omitted"
+
+// Clear says how a field's value is removed.
+type Clear string
+
+const (
+	// ClearEither means sending null or "" removes the value.
+	ClearEither Clear = "either"
+
+	// ClearNever means the value cannot be removed: Webex refuses null and "",
+	// or answers success and keeps the value.
+	ClearNever Clear = "never"
+)
+
+// BodyFacts are facts about the fields of an operation's JSON body. A field is
+// given by its path: names separated by /, with [] for each item of a list, as
+// in overrides[]/type.
+type BodyFacts struct {
+	// Required are the fields a write needs. A field inside an object or a
+	// list item is needed when that object or item is sent.
+	Required []string
+
+	// RequiredWhen are fields a write needs when another field has one of some
+	// values.
+	RequiredWhen []RequiredWhen
+
+	Fields []FieldFacts
+}
+
+// RequiredWhen says the Required fields are needed when Field is one of In.
+type RequiredWhen struct {
+	Field    string
+	In       []string
+	Required []string
+}
+
+// FieldFacts are facts about one body field.
+type FieldFacts struct {
+	Path string
+
+	// ReadOnly means reads return the field and a write must not send it.
+	ReadOnly bool
+
+	// NotNull means a write must not send null: send the empty value, or leave
+	// the field out.
+	NotNull bool
+
+	// Clear is how the value is removed, when that has been tested.
+	Clear Clear
+
+	// WriteEnum are the values a write accepts, when they are fewer than the
+	// values reads return.
+	WriteEnum []string
+}
+
 // Group is a set of operations published under one CLI command.
 type Group struct {
 	Area, Name string
@@ -240,6 +299,15 @@ type Operation struct {
 	// fnMetadata/orgId, with [] for each item of a list, as in
 	// Resources[]/meta/organizationId.
 	OrgFields []string
+
+	// Put is what the PUT does to fields its body leaves out, when it has been
+	// tested: PutKeepOmitted.
+	Put PutMode
+
+	// BodyFacts are what Cisco's spec and codegen/overlays say about the body's
+	// fields; nil when they say nothing. Nothing here acts on them: they tell a
+	// caller how to build a body Webex accepts.
+	BodyFacts *BodyFacts
 
 	// Redact means responses carry AI agent credentials; see
 	// aiagent.RedactSecrets. Call redacts them from errors, and the caller from
