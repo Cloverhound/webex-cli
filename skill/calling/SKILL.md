@@ -1772,7 +1772,7 @@ webex calling metrics get-call-quality-stats --help
 | `list` | `--org-id`, `--start`, `--max` |
 | `get-status` | `--job-id` *(required)*, `--org-id` |
 | `list-errors` | `--job-id` *(required)*, `--org-id`, `--max` |
-| `create` | `--org-id`, `--body`, `--body-file` |
+| `create` | `--org-id`, `--level`, `--location-id`, `--schedule-id`, `--type`, `--body`, `--body-file` |
 | `pause` | `--job-id` *(required)*, `--org-id` |
 | `resume` | `--job-id` *(required)*, `--org-id` |
 

@@ -29596,10 +29596,26 @@
     "usage": "help for create"
    },
    {
+    "name": "level",
+    "type": "string"
+   },
+   {
+    "name": "location-id",
+    "type": "string"
+   },
+   {
     "name": "org-id",
     "type": "string",
     "usage": "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API.",
     "hidden": true
+   },
+   {
+    "name": "schedule-id",
+    "type": "string"
+   },
+   {
+    "name": "type",
+    "type": "string"
    }
   ]
  },
@@ -36863,7 +36879,7 @@
   "path": "webex calling org-schedules create-event",
   "use": "create-event",
   "short": "Create an Event in an Organization Schedule",
-  "long": "Creates an event in an organization-level schedule and returns its identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nCreating an organization schedule event requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"startDate\": \"<string>\",\n    \"endDate\": \"<string>\",\n    \"startTime\": \"<string>\",\n    \"endTime\": \"<string>\",\n    \"allDayEnabled\": \"<boolean>\",\n    \"recurrence\": {\n      \"recurForEver\": \"<boolean>\",\n      \"recurEndDate\": \"<string>\"\n    }\n  }",
+  "long": "Creates an event in an organization-level schedule and returns its identifier.\n\nA time schedule establishes a set of times during the day or holidays in the year in which a Webex Calling feature, such as an auto attendant, can perform a specific action.\n\nCreating an organization schedule event requires full administrator access or delegated organization schedule access with `spark-admin:telephony_config_write` scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"startDate\": \"<string>\",\n    \"endDate\": \"<string>\",\n    \"startTime\": \"<string>\",\n    \"endTime\": \"<string>\",\n    \"allDayEnabled\": \"<boolean>\",\n    \"recurrence\": {\n      \"recurForEver\": \"<boolean>\",\n      \"recurEndDate\": \"<string>\",\n      \"recurWeekly\": {\n        \"sunday\": \"<boolean>\",\n        \"monday\": \"<boolean>\",\n        \"tuesday\": \"<boolean>\",\n        \"wednesday\": \"<boolean>\",\n        \"thursday\": \"<boolean>\",\n        \"friday\": \"<boolean>\",\n        \"saturday\": \"<boolean>\"\n      }\n    }\n  }",
   "flags": [
    {
     "name": "body",

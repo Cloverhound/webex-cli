@@ -35283,15 +35283,22 @@
  {
   "command": "calling export-schedule-usage-jobs create",
   "variant": "all-flags",
-  "args": null,
+  "args": [
+   "--level=s-level",
+   "--location-id=s-location-id",
+   "--schedule-id=s-schedule-id",
+   "--type=s-type"
+  ],
   "requests": [
    {
     "method": "POST",
     "url": "https://webexapis.com/v1/telephony/config/jobs/schedules/exportUsage?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
     "headers": {
      "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
+     "Authorization": "Bearer golden-token",
+     "Content-Type": "application/json"
+    },
+    "body": "{\"level\":\"s-level\",\"locationId\":\"s-location-id\",\"scheduleId\":\"s-schedule-id\",\"type\":\"s-type\"}"
    }
   ]
  },

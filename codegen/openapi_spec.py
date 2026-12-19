@@ -111,16 +111,34 @@ def field_type(doc, schema):
     return SCALAR_TYPES.get(kind, 'string')
 
 
+def body_properties(doc, schema):
+    """A JSON body's top-level properties, and whether it can have others.
+
+    A body that is only a choice of objects (oneOf or anyOf) gives the
+    properties every choice has with the same flag type. Returns (None, True)
+    when the body is not an object."""
+    own = object_properties(doc, schema)
+    choices = resolve(doc, schema).get('oneOf') or resolve(doc, schema).get('anyOf') or []
+    if own or not choices:
+        return (own, False) if is_object_schema(doc, schema) else (None, True)
+    if not all(is_object_schema(doc, c) for c in choices):
+        return None, True
+    each = [object_properties(doc, c) for c in choices]
+    shared = {name: prop for name, prop in each[0].items()
+              if all(name in other and field_type(doc, other[name]) == field_type(doc, prop) for other in each[1:])}
+    return shared, any(set(props) - set(shared) for props in each)
+
+
 def body_fields(doc, schema):
     """A JSON body schema's top-level scalar properties as flag fields.
 
     Returns (fields, complex_body): complex_body is True when part of the body
     needs --body; a body with no scalar field at all has no fields."""
-    if not is_object_schema(doc, schema):
+    props, has_complex = body_properties(doc, schema)
+    if props is None:
         return [], True
     fields = []
-    has_complex = False
-    for name, prop in object_properties(doc, schema).items():
+    for name, prop in props.items():
         if resolve(doc, prop).get('readOnly'):
             continue
         go_type = field_type(doc, prop)
@@ -133,19 +151,38 @@ def body_fields(doc, schema):
     return fields, has_complex
 
 
+def object_choices(doc, schema):
+    """An object schema's oneOf or anyOf choices, else those of its allOf members."""
+    schema = resolve(doc, schema)
+    choices = schema.get('oneOf') or schema.get('anyOf')
+    if choices:
+        return choices
+    for member in schema.get('allOf', []):
+        choices = object_choices(doc, member)
+        if choices:
+            return choices
+    return []
+
+
 def placeholder(doc, schema, depth=0):
     """An example value for a schema, in the collections' style: "<string>" for a
     type, or an enum's first value."""
     schema = resolve(doc, schema)
     if depth > 6:
         return {}
-    # Beside an object's own properties, oneOf and anyOf only constrain them.
-    for key in ('oneOf', 'anyOf'):
-        if schema.get(key) and not object_properties(doc, schema):
-            return placeholder(doc, schema[key][0], depth + 1)
+    choices = schema.get('oneOf') or schema.get('anyOf') or []
+    if choices and not object_properties(doc, schema):
+        return placeholder(doc, choices[0], depth + 1)
     if is_object_schema(doc, schema):
+        # Beside an object's own properties, a choice constrains them and can
+        # require more; the first choice's other properties are shown so the
+        # example is valid.
+        props = dict(object_properties(doc, schema))
+        choices = object_choices(doc, schema)
+        for name, prop in (object_properties(doc, choices[0]) if choices else {}).items():
+            props.setdefault(name, prop)
         return {name: placeholder(doc, prop, depth + 1)
-                for name, prop in object_properties(doc, schema).items()
+                for name, prop in props.items()
                 if not resolve(doc, prop).get('readOnly')}
     members = schema.get('allOf', [])
     if len(members) == 1:

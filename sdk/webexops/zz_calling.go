@@ -18777,7 +18777,12 @@ var CallingPostTelephonyConfigJobsSchedulesExportUsage = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "ID of the organization within which the workspace resides. Only admin users of another organization, such as partners, may use this parameter because the default is the same organization as the token used to access the API."},
 	},
-	Body: &Body{},
+	Body: &Body{Fields: []BodyField{
+		{Name: "level", Flag: "level", Type: "string"},
+		{Name: "locationId", Flag: "location-id", Type: "string"},
+		{Name: "scheduleId", Flag: "schedule-id", Type: "string"},
+		{Name: "type", Flag: "type", Type: "string"},
+	}},
 }
 
 // CallingGetTelephonyConfigJobsSchedulesExportUsageByJobId is "Get Export Schedule Usage Job Status": GET /telephony/config/jobs/schedules/exportUsage/{jobId}.
@@ -19072,7 +19077,7 @@ var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents = &Opera
 		{Name: "scheduleId", In: InPath, Flag: "schedule-id", Required: true, Usage: "Identifier of the organization schedule receiving the event."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which the schedule belongs."},
 	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\"\n  }\n}"},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
 }
 
 // CallingGetTelephonyConfigPeopleByPersonIdFeaturesHotDeskingAvailableMembers is "Search Available Hot Desking Members": GET /telephony/config/people/{personId}/features/hotDesking/availableMembers.

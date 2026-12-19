@@ -193,13 +193,37 @@ class OpenAPIEndpointTest(unittest.TestCase):
     def endpoint(self, op):
         return next(ep for _, ep in openapi_spec.operations(spec({'/things': {'post': op}})))
 
-    def test_a_composed_body_example_keeps_the_objects_own_fields(self):
+    def test_a_composed_body_example_keeps_the_objects_own_fields_and_the_first_choices(self):
         props = {'name': {'type': 'string'}, 'tags': {'type': 'array', 'items': {'type': 'object', 'properties': {}}}}
-        for key, first in (('oneOf', {'properties': {'allDay': {'type': 'boolean'}}}), ('anyOf', {'type': 'string'})):
+        # The first choice's tags only constrain the object's own.
+        for key, first, extra in (('oneOf', {'properties': {'tags': {'maxItems': 0}, 'weekly': {'type': 'object', 'properties': {
+                                      'monday': {'type': 'boolean'}}}}}, {'weekly': {'monday': '<boolean>'}}),
+                                  ('anyOf', {'type': 'string'}, {})):
             with self.subTest(key=key):
                 ep = self.endpoint({'requestBody': {'content': {'application/json': {'schema': {
                     'type': 'object', 'properties': props, key: [first, {'required': ['name']}]}}}}})
-                self.assertEqual(json.loads(ep['body_example']), {'name': '<string>', 'tags': [{}]})
+                self.assertEqual(json.loads(ep['body_example']), {'name': '<string>', 'tags': [{}], **extra})
+
+    def test_a_choice_inside_an_all_of_member_is_shown_too(self):
+        doc = spec({'/things': {'post': {'requestBody': {'content': {'application/json': {'schema': {
+            'type': 'object', 'properties': {'recurrence': {'type': 'object', 'allOf': [{'$ref': '#/components/schemas/R'}]}}}}}}}}},
+            {'R': {'type': 'object', 'properties': {'forever': {'type': 'boolean'}},
+                   'oneOf': [{'properties': {'weekly': {'type': 'string'}}}, {'properties': {'yearly': {'type': 'string'}}}]}})
+        ep = next(ep for _, ep in openapi_spec.operations(doc))
+        self.assertEqual(json.loads(ep['body_example']), {'recurrence': {'forever': '<boolean>', 'weekly': '<string>'}})
+
+    def test_a_body_that_is_a_choice_of_objects_has_the_fields_every_choice_shares(self):
+        def body(*choices):
+            return self.endpoint({'requestBody': {'content': {'application/json': {'schema': {
+                'type': 'object', 'oneOf': [{'type': 'object', 'properties': c} for c in choices]}}}}})
+        text, word = {'type': 'string'}, {'type': 'string', 'enum': ['A']}
+        same = body({'level': word, 'id': text}, {'level': {'type': 'string', 'enum': ['B']}, 'id': text})
+        self.assertEqual((same['body_fields'], same['complex_body']),
+                         ([{'name': 'level', 'type': 'string'}, {'name': 'id', 'type': 'string'}], False))
+        self.assertNotIn('body_example', same)
+        more = body({'name': text, 'count': {'type': 'integer'}, 'content': text}, {'name': text, 'count': text, 'url': text})
+        self.assertEqual((more['body_fields'], more['complex_body']), ([{'name': 'name', 'type': 'string'}], True))
+        self.assertEqual(json.loads(more['body_example']), {'name': '<string>', 'count': '<integer>', 'content': '<string>'})
 
     def test_a_composition_of_other_schemas_shows_the_first(self):
         ep = self.endpoint({'requestBody': {'content': {'application/json': {'schema': {'oneOf': [
