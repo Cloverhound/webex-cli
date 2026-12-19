@@ -66,11 +66,19 @@
                            "observed": "create and update without it: 400 \"Manually Assignable missing for the multimedia Profile type\"; pauseAndResume is not needed"}
     },
     {
-      "target": "$.components.schemas.ContactServiceQueueDTO.properties.queueSkillRequirements",
-      "description": "A queue update with queueSkillRequirements null fails with 500; [] or leaving it out works.",
-      "update": {"nullable": false},
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue/{id}'].put.requestBody.content['application/json'].schema['$ref']",
+      "description": "The update's body is the shared queue schema with the restriction below, which create does not have.",
+      "remove": true,
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-queue-skill-requirements.sh",
-                           "observed": "PUT with null: 500 \"Processing failed. If the issues persists please contact Cisco Support Team\"; [] and omitted: 200"}
+                           "observed": "create with queueSkillRequirements null: 200"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue/{id}'].put.requestBody.content['application/json'].schema",
+      "description": "A queue update with queueSkillRequirements null fails with 500; [] or leaving it out works. Create accepts null.",
+      "update": {"allOf": [{"$ref": "#/components/schemas/ContactServiceQueueDTO"},
+                           {"properties": {"queueSkillRequirements": {"nullable": false}}}]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/cc-queue-skill-requirements.sh",
+                           "observed": "PUT with null: 500 \"Processing failed. If the issues persists please contact Cisco Support Team\"; [] and omitted: 200; create with null: 200"}
     },
     {
       "target": "$.paths['/organization/{orgid}/team'].post",

@@ -205,6 +205,23 @@ class BodyFactsTest(unittest.TestCase):
         self.assertEqual(facts['required'], ['[]/name', '[]/type'])
         self.assertIn({'path': '[]/type', 'writeEnum': ['A', 'B']}, facts['fields'])
 
+    def test_fields_every_choice_requires_are_required(self):
+        schema = {'oneOf': [
+            {'type': 'object', 'required': ['orgId', 'searchType', 'agentId'], 'properties': {'agentId': {'type': 'string'}}},
+            {'type': 'object', 'required': ['orgId', 'searchType', 'queueId']},
+            {'allOf': [{'$ref': '#/components/schemas/Base'}, {'required': ['orgId']}]}]}
+        self.assertEqual(openapi_spec.body_facts(self.DOC, schema)['required'], ['orgId'])
+        self.assertEqual(openapi_spec.body_facts(self.DOC, {'anyOf': schema['oneOf'][:2]})['required'],
+                         ['orgId', 'searchType'])
+
+    def test_a_placeholder_name_gives_no_facts(self):
+        schema = {'type': 'object', 'required': ['userName'], 'properties': {
+            'userName': {'type': 'string'},
+            'externalAttribute*': {'type': 'array', 'items': {'type': 'object', 'required': ['source'],
+                                                              'properties': {'source': {'type': 'string', 'readOnly': True}}}}}}
+        facts = openapi_spec.body_facts(self.DOC, schema)
+        self.assertEqual(facts, {'required': ['userName'], 'fields': []})
+
     def test_a_body_that_is_a_list_of_plain_values_has_no_facts(self):
         self.assertEqual(openapi_spec.body_facts(self.DOC, {'type': 'array', 'items': {'type': 'string'}}),
                          {'required': [], 'fields': []})

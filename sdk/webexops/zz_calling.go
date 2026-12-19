@@ -19589,6 +19589,9 @@ var CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocuments = &Operat
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Optional target organization identifier. Defaults to token's organization if not provided."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"content\": \"<string>\",\n  \"knowledgeType\": \"article\"\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"name"},
+	},
 }
 
 // CallingPostTelephonyConfigKnowledgeBasesByKnowledgeBaseIdDocumentsActionsUploadInvoke is "Upload Knowledge Base Document": POST /telephony/config/knowledgeBases/{knowledgeBaseId}/documents/actions/upload/invoke.
@@ -19815,6 +19818,9 @@ var CallingPostTelephonyConfigJobsSchedulesExportUsage = &Operation{
 		{Name: "scheduleId", Flag: "schedule-id", Type: "string"},
 		{Name: "type", Flag: "type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"level", "scheduleId", "type"},
+	},
 }
 
 // CallingGetTelephonyConfigJobsSchedulesExportUsageByJobId is "Get Export Schedule Usage Job Status": GET /telephony/config/jobs/schedules/exportUsage/{jobId}.

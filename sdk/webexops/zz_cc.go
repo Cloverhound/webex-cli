@@ -2012,7 +2012,6 @@ var CcPostOrganizationByOrgidV2ContactServiceQueue = &Operation{
 		Required: []string{"active", "callDistributionGroups", "channelType", "checkAgentAvailability", "maxActiveContacts", "maxTimeInQueue", "name", "queueRoutingType", "queueType", "routingType", "serviceLevelThreshold", "queueSkillRequirements[]/condition", "queueSkillRequirements[]/skillId", "queueSkillRequirements[]/skillValue", "agents[]/id"},
 		Fields: []FieldFacts{
 			{Path: "businessHoursName", ReadOnly: true},
-			{Path: "queueSkillRequirements", NotNull: true},
 			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 		},
@@ -2153,9 +2152,9 @@ var CcPutOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 		Required: []string{"active", "callDistributionGroups", "channelType", "checkAgentAvailability", "maxActiveContacts", "maxTimeInQueue", "name", "queueRoutingType", "queueType", "routingType", "serviceLevelThreshold", "queueSkillRequirements[]/condition", "queueSkillRequirements[]/skillId", "queueSkillRequirements[]/skillValue", "agents[]/id"},
 		Fields: []FieldFacts{
 			{Path: "businessHoursName", ReadOnly: true},
-			{Path: "queueSkillRequirements", NotNull: true},
 			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
+			{Path: "queueSkillRequirements", NotNull: true},
 		},
 	},
 }
@@ -5623,6 +5622,9 @@ var CcPostV2Tasks = &Operation{
 	Description: "Creates a new contact center task using the v2 task contract. The request body must include a `channelProperties.channelType` discriminator to select the task variant — `workItem` for structured form tasks, `customMessaging` for conversational messaging tasks, or `telephony` for voice tasks.\n\nOn success, returns a `202` response containing the task ID, which can be used to track the task lifecycle.\n\nFor partner-initiated inbound tasks (`workItem`, `customMessaging`), use an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope. When an authenticated agent initiates an outdial (`telephony`) task, ensure the `cjp:task_write` scope is included in the agent's access token.",
 	Method:      "POST", Host: HostCC, Path: "/v2/tasks",
 	Body: &Body{Example: "{\n  \"origin\": {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\"\n  },\n  \"destination\": {\n    \"id\": \"<string>\",\n    \"type\": \"<string>\"\n  },\n  \"channelType\": \"workItem\",\n  \"channel\": \"<string>\",\n  \"channelParams\": {\n    \"type\": \"work-item-form\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"text\": \"<string>\",\n      \"timestamp\": \"<long>\"\n    }\n  },\n  \"flowSettings\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\",\n    \"key_2\": \"<string>\",\n    \"key_3\": \"<string>\"\n  },\n  \"globalVariables\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"destination", "channelProperties"},
+	},
 }
 
 // CcGetV1Tasks is "Get Tasks": GET /v1/tasks.
@@ -5945,6 +5947,9 @@ var CcPostV2TasksByTaskIdMessages = &Operation{
 		{Name: "taskId", In: InPath, Flag: "task-id", Required: true, Usage: "UUID of the existing task to which the message will be appended."},
 	},
 	Body: &Body{Example: "{\n  \"mediaType\": \"customMessaging\",\n  \"channelParams\": {\n    \"type\": \"text\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"workItemData\": {\n        \"key_0\": \"<string>\",\n        \"key_1\": \"<string>\",\n        \"key_2\": \"<string>\",\n        \"key_3\": \"<string>\",\n        \"key_4\": \"<string>\",\n        \"key_5\": \"<string>\",\n        \"key_6\": \"<string>\",\n        \"key_7\": \"<string>\",\n        \"key_8\": \"<string>\",\n        \"key_9\": \"<string>\",\n        \"key_10\": \"<string>\",\n        \"key_11\": \"<string>\",\n        \"key_12\": \"<string>\",\n        \"key_13\": \"<string>\",\n        \"key_14\": \"<string>\",\n        \"key_15\": \"<string>\",\n        \"key_16\": \"<string>\",\n        \"key_17\": \"<string>\",\n        \"key_18\": \"<string>\",\n        \"key_19\": \"<string>\",\n        \"key_20\": \"<string>\",\n        \"key_21\": \"<string>\",\n        \"key_22\": \"<string>\",\n        \"key_23\": \"<string>\",\n        \"key_24\": \"<string>\",\n        \"key_25\": \"<string>\",\n        \"key_26\": \"<string>\",\n        \"key_27\": \"<string>\",\n        \"key_28\": \"<string>\",\n        \"key_29\": \"<string>\"\n      },\n      \"timestamp\": \"<long>\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required: []string{"channelProperties"},
+	},
 }
 
 // CcPostV1TasksByTaskIdConferenceParticipantsByParticipantIdDrop is "Drop Participant From Conference": POST /v1/tasks/{taskId}/conference/participants/{participantId}/drop.
@@ -8038,6 +8043,9 @@ var CcPostGeneratedSummariesSearch = &Operation{
 		{Name: "orgId", Flag: "org-id", Type: "string"},
 		{Name: "searchType", Flag: "search-type", Type: "string"},
 	}},
+	BodyFacts: &BodyFacts{
+		Required: []string{"orgId", "searchType"},
+	},
 }
 
 // CcPostEvent is "Get suggestions": POST /event.

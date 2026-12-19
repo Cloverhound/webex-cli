@@ -205,6 +205,10 @@ def body_facts(doc, schema):
     for each item of a list, as webexops writes it."""
     required, fields = [], []
 
+    def names_required(schema):
+        """The names a schema and its allOf members require."""
+        return [n for m in [schema] + [resolve(doc, m) for m in schema.get('allOf', [])] for n in m.get('required', [])]
+
     def walk(node, prefix, depth, seen):
         ref = node.get('$ref') if isinstance(node, dict) else None
         if depth > 8 or (ref is not None and ref in seen):
@@ -212,10 +216,17 @@ def body_facts(doc, schema):
         seen = seen | {ref} if ref is not None else seen
         node = resolve(doc, node)
         members = [node] + [resolve(doc, m) for m in node.get('allOf', [])]
-        names = [n for m in members for n in m.get('required', [])]
-        required.extend(prefix + n for n in dict.fromkeys(names))
+        names = names_required(node)
+        choices = [names_required(resolve(doc, c)) for c in node.get('oneOf') or node.get('anyOf') or []]
+        if choices:
+            names += [n for n in choices[0] if all(n in c for c in choices[1:])]
+        # A name with * stands for several, such as externalAttribute1 to 15,
+        # which a path cannot name.
+        required.extend(prefix + n for n in dict.fromkeys(names) if '*' not in n)
         for m in members:
             for name, prop in m.get('properties', {}).items():
+                if '*' in name:
+                    continue
                 target = resolve(doc, prop)
                 facts = {}
                 if prop.get('readOnly') or target.get('readOnly'):

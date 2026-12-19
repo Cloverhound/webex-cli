@@ -27,10 +27,13 @@ expect() { # label, actual, expected
 }
 
 put '{"dialByName":"zzprobe Dial"}' >/dev/null
+expect "dialByName is set" "$(field dialByName)" 'zzprobe Dial'
 expect "a PUT keeps the fields it leaves out" "$(field firstName)" zzprobe
 put '{"dialByName":""}' >/dev/null
 expect 'dialByName "" clears it' "$(field dialByName)" '(none)'
-put '{"dialByName":"zzprobe Dial"}' >/dev/null; put '{"dialByName":null}' >/dev/null
+put '{"dialByName":"zzprobe Dial"}' >/dev/null
+expect "dialByName is set again" "$(field dialByName)" 'zzprobe Dial'
+put '{"dialByName":null}' >/dev/null
 expect 'dialByName null clears it' "$(field dialByName)" '(none)'
 put '{"lastName":""}' >/dev/null
 expect 'lastName "" is ignored' "$(field lastName)" Hunt
