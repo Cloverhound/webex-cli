@@ -1651,7 +1651,8 @@ var AdminGetIdentityScimByOrgIdV2Groups = &Operation{
 		{Name: "includeMembers", In: InQuery, Flag: "include-members", Usage: "Default \"false\". If false, no members returned."},
 		{Name: "memberType", In: InQuery, Flag: "member-type", Usage: "Filter the members by member type. Sample data: `user`, `machine`, `group`."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	Paging:    &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	OrgFields: []string{"Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"},
 }
 
 // AdminGetIdentityScimByOrgIdV2GroupsByGroupId is "Get a group": GET /identity/scim/{orgId}/v2/Groups/{groupId}.
@@ -1665,6 +1666,7 @@ var AdminGetIdentityScimByOrgIdV2GroupsByGroupId = &Operation{
 		{Name: "groupId", In: InPath, Flag: "group-id", Required: true, Usage: "A unique identifier for the group."},
 		{Name: "excludedAttributes", In: InQuery, Flag: "excluded-attributes", Usage: "Attributes to be excluded from the return."},
 	},
+	OrgFields: []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"},
 }
 
 // AdminPutIdentityScimByOrgIdV2GroupsByGroupId is "Update a group with PUT": PUT /identity/scim/{orgId}/v2/Groups/{groupId}.
@@ -1752,7 +1754,8 @@ var AdminGetIdentityScimByOrgIdV2Users = &Operation{
 		{Name: "includeGroupDetails", In: InQuery, Flag: "include-group-details", Usage: "Define whether the group information with details needs to be returned. The default is false."},
 		{Name: "groupUsageTypes", In: InQuery, Flag: "group-usage-types", Usage: "Returns groups with details of the specified group type."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	Paging:    &webexapi.Paging{Mode: webexapi.Offset, Start: "startIndex", First: 1, Size: "count", Items: "Resources", TotalItems: "totalResults"},
+	OrgFields: []string{"Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"},
 }
 
 // AdminGetIdentityScimByOrgIdV2UsersByUserId is "Get a user": GET /identity/scim/{orgId}/v2/Users/{userId}.
@@ -1765,6 +1768,7 @@ var AdminGetIdentityScimByOrgIdV2UsersByUserId = &Operation{
 		{Name: "orgId", In: InPath, Flag: "org-id", Required: true, OrgUUID: true, Usage: "Webex Identity assigned organization identifier for user's organization."},
 		{Name: "userId", In: InPath, Flag: "user-id", Required: true, Usage: "Webex Identity assigned user identifier."},
 	},
+	OrgFields: []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"},
 }
 
 // AdminPutIdentityScimByOrgIdV2UsersByUserId is "Update a user with PUT": PUT /identity/scim/{orgId}/v2/Users/{userId}.

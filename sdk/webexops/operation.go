@@ -236,8 +236,9 @@ type Operation struct {
 	OtherOrgs bool
 
 	// OrgFields are where the answer names its organization, besides the orgId
-	// fields Send always reads: paths such as meta.organizationID, with []
-	// for each item of a list, as in Resources[].meta.organizationID.
+	// fields Send always reads: field names separated by /, such as
+	// fnMetadata/orgId, with [] for each item of a list, as in
+	// Resources[]/meta/organizationId.
 	OrgFields []string
 
 	// Redact means responses carry AI agent credentials; see

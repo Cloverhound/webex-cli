@@ -40,7 +40,8 @@ type route struct {
 }
 
 // orgFieldRoute is a read whose answer names its organization in fields, given as
-// paths such as meta.organizationID, with [] for each item of a list.
+// paths of field names separated by /, such as fnMetadata/orgId, with [] for each
+// item of a list. Names are separated by / because SCIM's contain dots.
 type orgFieldRoute struct {
 	route
 	fields []string
@@ -112,7 +113,7 @@ func sameOrg(a, b string) bool {
 }
 
 // fieldValues are the strings at a field path in a JSON value, such as
-// meta.organizationID or Resources[].meta.organizationID.
+// fnMetadata/orgId or Resources[]/meta/organizationId.
 func fieldValues(v any, path string) []string {
 	if path == "" {
 		if s, ok := v.(string); ok && s != "" {
@@ -120,7 +121,7 @@ func fieldValues(v any, path string) []string {
 		}
 		return nil
 	}
-	name, rest, _ := strings.Cut(path, ".")
+	name, rest, _ := strings.Cut(path, "/")
 	fields, _ := v.(map[string]any)
 	if list, ok := strings.CutSuffix(name, "[]"); ok {
 		items, _ := fields[list].([]any)

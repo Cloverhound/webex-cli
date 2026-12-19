@@ -7633,6 +7633,7 @@ var CcGetV1ByOrgIdFunctionsById = &Operation{
 		{Name: "versionOrTag", In: InQuery, Flag: "version-or-tag", Usage: "Version number or publish tag of the source code to return (for example, `Dev`, `Live`, or `2`). If omitted, the draft version is returned."},
 		{Name: "metaDataOnly", In: InQuery, Flag: "meta-data-only", Usage: "If `true`, returns only metadata and excludes source code. If `false` or omitted, returns both metadata and source code."},
 	},
+	OrgFields: []string{"fnMetadata/orgId"},
 }
 
 // CcPutV1ByOrgIdFunctionsById is "Update a Custom Function": PUT /v1/{orgId}/functions/{id}.

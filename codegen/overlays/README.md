@@ -51,7 +51,7 @@ A probe runs the `webex` CLI with `--user "$WEBEX_PROBE_USER"`, writes only to o
 | `x-webex-content-type: "<type>"` | operation | The type the body is sent as, tested live. Without one, the JSON type the spec documents is used, else `application/json`. | `ContentType` |
 | `x-webex-accept: "<types>"` | operation | The `Accept` header, where the response types the spec gives lead to the wrong one. | `Accept` |
 | `x-webex-org-in-answer: "other-orgs"` | GET operation | The answer rightly names other organizations, so it is not checked against the one the request names. | `OtherOrgs` |
-| `x-webex-org-in-answer: ["<path>", ...]` | GET operation | Where the answer names its organization, besides the `orgId` fields always read: `meta.organizationID`, with `[]` for each item of a list. | `OrgFields` |
+| `x-webex-org-in-answer: ["<path>", ...]` | GET operation | Where the answer names its organization, besides the `orgId` fields always read: field names separated by `/` (SCIM's contain dots), with `[]` for each item of a list, such as `Resources[]/meta/organizationId`. | `OrgFields` |
 | `x-webex-errors: {"<name>": {...}}` | `$` | An answer Webex gives for an object that is gone (`"means": "gone"`) or for a route that does not exist (`"means": "no-route"`), by `status` and the text its body `contains` or `startsWith`, case ignored. `APIError.MaybeGone` reads them. | — |
 | `x-webex-body-in-query: "<parameter>"` | operation | The spec gives the JSON body as this object-typed query parameter. Codegen stops on an object-typed query parameter no fact names. | — |
 | `x-webex-notes: "<text>"` | operation | What a caller needs to know that the sources leave out, in one paragraph, for `--help` and the skill's Command Reference. | `Notes` |

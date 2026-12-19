@@ -10,6 +10,34 @@
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-10-09", "source": "PR #10"}
     },
     {
+      "target": "$.paths['/admin/v1/api/person/add-identities/workspace-id/{workspaceId}/person-id/{personId}'].patch",
+      "description": "Adding identities to a journey person takes the documented JSON Patch type, though the body is a plain object.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "partner", "probe": "probes/journey-person-patch.sh",
+                           "observed": "application/json-patch+json: 200. application/json: 400 \"application/json media type is not supported. Supported media types are application/json-patch+json\""}
+    },
+    {
+      "target": "$.paths['/admin/v1/api/person/workspace-id/{workspaceId}/person-id/{personId}'].patch",
+      "description": "Changing a journey person takes a JSON Patch document.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "partner", "probe": "probes/journey-person-patch.sh",
+                           "observed": "application/json-patch+json: 200. application/json: 400 \"application/json media type is not supported\""}
+    },
+    {
+      "target": "$.paths['/admin/v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}'].patch",
+      "description": "Removing identities from a journey person takes the documented JSON Patch type; the body is a list of the identities.",
+      "update": {"x-webex-content-type": "application/json-patch+json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "partner", "probe": "probes/journey-person-patch.sh",
+                           "observed": "application/json-patch+json with [\"<identity>\"]: 200. application/json: 400 \"application/json media type is not supported\""}
+    },
+    {
+      "target": "$.paths['/v1/{orgId}/functions/{id}'].get",
+      "description": "A function's detail names its organization in fnMetadata.",
+      "update": {"x-webex-org-in-answer": ["fnMetadata/orgId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/org-in-answer.sh",
+                           "observed": "fnMetadata.orgId is the org UUID; the answer has no top-level orgId"}
+    },
+    {
       "target": "$.paths['/organization/{orgid}/team'].post",
       "description": "The spec gives the team as the object query parameter teamDTO; Webex takes it as the JSON body.",
       "update": {"x-webex-body-in-query": "teamDTO"},

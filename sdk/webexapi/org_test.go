@@ -112,16 +112,18 @@ func TestEveryPageOfAListIsChecked(t *testing.T) {
 func TestTheOrgFieldsOfARouteAreChecked(t *testing.T) {
 	saved := orgFieldRoutes
 	t.Cleanup(func() { orgFieldRoutes = saved })
+	const ext = "urn:scim:schemas:extension:cisco:webexidentity:2.0:User"
 	orgFieldRoutes = []orgFieldRoute{{route{"GET", []string{"identity", "scim", "*", "v2", "Users"}},
-		[]string{"meta.organizationID", "Resources[].meta.organizationID"}}}
+		[]string{ext + "/meta/organizationId", "Resources[]/" + ext + "/meta/organizationId"}}}
+	user := func(org string) string { return `{"` + ext + `":{"meta":{"organizationId":"` + org + `"}}}` }
 	cases := map[string]struct {
 		path, body string
 		wrong      bool
 	}{
-		"an object's field":       {"/identity/scim/" + orgA + "/v2/Users", `{"meta":{"organizationID":"` + orgB + `"}}`, true},
-		"a list item's field":     {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"meta":{"organizationID":"` + orgA + `"}},{"meta":{"organizationID":"` + orgB + `"}}]}`, true},
-		"the same org":            {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"meta":{"organizationID":"` + orgA + `"}}]}`, false},
-		"another route's answer":  {"/identity/scim/" + orgA + "/v2/Groups", `{"meta":{"organizationID":"` + orgB + `"}}`, false},
+		"an object's field":       {"/identity/scim/" + orgA + "/v2/Users", user(orgB), true},
+		"a list item's field":     {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[` + user(orgA) + `,` + user(orgB) + `]}`, true},
+		"the same org":            {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[` + user(orgA) + `]}`, false},
+		"another route's answer":  {"/identity/scim/" + orgA + "/v2/Groups", user(orgB), false},
 		"a field that is missing": {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"id":"u"}]}`, false},
 	}
 	for name, tc := range cases {

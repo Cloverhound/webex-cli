@@ -153,11 +153,11 @@ class GeneratedFactsTest(unittest.TestCase):
             endpoint('POST', '/people', command='create', facts={'x-webex-org-in-body': True}),
             endpoint('GET', '/partner/tags', command='list', facts={'x-webex-org-in-answer': 'other-orgs'}),
             endpoint('GET', '/identity/scim/{orgId}/v2/Users', command='search',
-                     facts={'x-webex-org-in-answer': ['meta.organizationID']}),
+                     facts={'x-webex-org-in-answer': ['Resources[]/meta/organizationId']}),
         ]}], paging_overrides={})
         self.assertIn('OrgInBody: true', source)
         self.assertIn('OtherOrgs: true', source)
-        self.assertIn('OrgFields: []string{"meta.organizationID"}', source)
+        self.assertIn('OrgFields: []string{"Resources[]/meta/organizationId"}', source)
 
 
 class FactsFileTest(unittest.TestCase):

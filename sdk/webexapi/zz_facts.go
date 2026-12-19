@@ -31,7 +31,13 @@ var otherOrgRoutes = []route{
 }
 
 // orgFieldRoutes are reads whose answers name their organization in these fields.
-var orgFieldRoutes = []orgFieldRoute{}
+var orgFieldRoutes = []orgFieldRoute{
+	{route{"GET", []string{"*", "functions", "*"}}, []string{"fnMetadata/orgId"}},
+	{route{"GET", []string{"identity", "scim", "*", "v2", "Groups"}}, []string{"Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"}},
+	{route{"GET", []string{"identity", "scim", "*", "v2", "Groups", "*"}}, []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:Group/meta/organizationId"}},
+	{route{"GET", []string{"identity", "scim", "*", "v2", "Users"}}, []string{"Resources[]/urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"}},
+	{route{"GET", []string{"identity", "scim", "*", "v2", "Users", "*"}}, []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"}},
+}
 
 // knownErrors are the answers Webex is known to give for an object that is gone, and for
 // a route that does not exist.
