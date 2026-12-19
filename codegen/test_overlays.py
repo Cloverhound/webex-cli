@@ -217,6 +217,16 @@ class BodyFactsTest(unittest.TestCase):
                 operation(ep, 'Webex Cloud Calling', 'webex', True, {})
 
 
+class UntestedContentTypeTest(unittest.TestCase):
+    def test_a_documented_type_without_a_tested_fact_is_reported(self):
+        from compare_sources import untested_content_types
+        patch = {'requestBody': {'content': {'application/json-patch+json': {}}}}
+        doc = spec({'/a': {'patch': patch}, '/b': {'patch': patch}, '/c': {'post': {'requestBody': {'content': {
+            'application/json': {}}}}}})
+        overlay = {'actions': [action("$.paths['/b'].patch", {'x-webex-content-type': 'application/json'})]}
+        self.assertEqual(untested_content_types(doc, overlay), ['PATCH /a: application/json-patch+json'])
+
+
 class FactsFileTest(unittest.TestCase):
     def test_a_served_route_drops_v1_and_names_no_parameter(self):
         self.assertEqual(served_route('GET', '/v1/{orgId}/functions'), ('GET', ('*', 'functions')))
