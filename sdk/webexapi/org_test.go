@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 const (
@@ -36,6 +37,9 @@ func TestAReadAnsweredForAnotherOrgFails(t *testing.T) {
 		"a Contact Center item":        {"/organization/" + orgA + "/team/t", `{"id":"t","organizationId":"` + orgB + `"}`},
 		"a bare array's item":          {"/organization/" + orgA + "/v1/team", `[{"id":"t","organizationId":"` + orgB + `"}]`},
 		"an item named by SCIM's path": {"/identity/scim/" + orgA + "/v2/Users", `{"Resources":[{"orgId":"` + orgB + `"}]}`},
+		"a flow under the org's path":  {"/" + orgA + "/project/p/flows", `{"data":[{"orgId":"` + orgB + `"}]}`},
+		"a flow in the flow store":     {"/flow-store/" + orgA + "/project/p/flows/f:export", `{"orgId":"` + orgB + `"}`},
+		"a function under /v1":         {"/v1/" + orgA + "/functions", `[{"orgId":"` + orgB + `"}]`},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -74,6 +78,15 @@ func TestAReadIsNotFailedWhenNothingNamesAnotherOrg(t *testing.T) {
 				t.Fatal(err)
 			}
 		})
+	}
+}
+
+func TestARequestWithNoMethodIsCheckedAsTheGETItIs(t *testing.T) {
+	srv, _ := answerServer(t, `{"orgId":"`+orgB+`"}`)
+	_, err := (&Client{}).Send(context.Background(), Request{URL: srv.URL + "/v1/people/p?orgId=" + orgA})
+	var wrongOrg *WrongOrgError
+	if !errors.As(err, &wrongOrg) {
+		t.Fatalf("err %v, want a *WrongOrgError", err)
 	}
 }
 
@@ -167,11 +180,15 @@ func TestWrongRegionErrorNamesTheRegionOfItsEndpoint(t *testing.T) {
 }
 
 // dataCenters answers Contact Center reads by host: the status each data center
-// gives, 404 for any other.
+// gives, 404 for any other. A status of 0 never answers.
 type dataCenters map[string]int
 
 func (d dataCenters) RoundTrip(r *http.Request) (*http.Response, error) {
 	status, ok := d[r.URL.Host]
+	if ok && status == 0 {
+		<-r.Context().Done()
+		return nil, r.Context().Err()
+	}
 	if !ok {
 		status = 404
 	}
@@ -202,5 +219,16 @@ func TestFindCCRegion(t *testing.T) {
 	}
 	if _, err := FindCCRegion(context.Background(), &Client{}, "person"); err == nil {
 		t.Error("an ID that is not an org's was accepted")
+	}
+}
+
+func TestADataCenterThatNeverAnswersDoesNotStopTheSearch(t *testing.T) {
+	timeout := ccProbeTimeout
+	ccProbeTimeout = 50 * time.Millisecond
+	t.Cleanup(func() { ccProbeTimeout = timeout })
+	c := &Client{HTTP: &http.Client{Transport: dataCenters{"api.wxcc-us1.cisco.com": 0, "api.wxcc-eu1.cisco.com": 200}}}
+	got, err := FindCCRegion(context.Background(), c, orgA)
+	if got != "eu1" || err != nil {
+		t.Fatalf("got %q, %v; want eu1", got, err)
 	}
 }

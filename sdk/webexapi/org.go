@@ -56,7 +56,9 @@ var orgInBodyRoutes = map[string]bool{
 }
 
 // requestedOrg is the organization a URL names: its orgId or organizationId query
-// parameter, or the path segment after organization, organizations or scim.
+// parameter, the path segment after organization, organizations, scim or
+// flow-store, or a first path segment that is a UUID, as in Contact Center's flow
+// and function routes.
 func requestedOrg(u *url.URL) string {
 	q := u.Query()
 	for _, name := range []string{"orgId", "organizationId"} {
@@ -65,9 +67,12 @@ func requestedOrg(u *url.URL) string {
 		}
 	}
 	segments := pathSegments(u)
+	if len(segments) > 0 && isUUID(segments[0]) {
+		return segments[0]
+	}
 	for i := 0; i+1 < len(segments); i++ {
 		switch segments[i] {
-		case "organization", "organizations", "scim":
+		case "organization", "organizations", "scim", "flow-store":
 			return segments[i+1]
 		}
 	}
@@ -112,6 +117,10 @@ func matchesRoute(segments, pattern []string) bool {
 // fields, those of its meta object, and those of each object in its top-level
 // arrays, or in the answer itself when it is an array.
 func checkOrg(method string, u *url.URL, body []byte) error {
+	if method == "" {
+		// net/http sends a request with no method as a GET.
+		method = http.MethodGet
+	}
 	if method != http.MethodGet {
 		return nil
 	}

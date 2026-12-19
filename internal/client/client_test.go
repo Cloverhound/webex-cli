@@ -81,6 +81,18 @@ func TestDryRunShowsTheBodyAsSent(t *testing.T) {
 	}
 }
 
+func TestTheBodyIsReadOnlyToShowIt(t *testing.T) {
+	reads := 0
+	req, _ := http.NewRequest("POST", "https://example.com/x", strings.NewReader("{}"))
+	req.GetBody = func() (io.ReadCloser, error) { reads++; return io.NopCloser(strings.NewReader("{}")), nil }
+	if err := API("/x", "").BeforeSend(req); err != nil {
+		t.Fatal(err)
+	}
+	if reads != 0 {
+		t.Errorf("the body was read %d times with neither --debug nor --dry-run", reads)
+	}
+}
+
 func TestAWrongRegionErrorNamesTheRegionToUse(t *testing.T) {
 	cases := map[string]string{
 		`{"message":"use https://analytics-calling-eu.webexapis.com"}`: "rerun with --region eu (or save it: webex config set region eu)",

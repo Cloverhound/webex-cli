@@ -199,6 +199,26 @@ func TestACCCommandFindsTheDataCenterOfAnOrgWithNoneSavedAndSavesIt(t *testing.T
 	}
 }
 
+func TestAFoundDataCenterIsSavedIntoTheLatestConfig(t *testing.T) {
+	isolate(t)
+	// Another run saves its own changes while this one searches.
+	findCCRegion = func(string) (string, error) {
+		latest, _ := appconfig.Load()
+		latest.Region = "eu"
+		latest.CCRegions = map[string]string{usOrg: "anz1"}
+		if err := latest.Save(); err != nil {
+			t.Fatal(err)
+		}
+		return "eu2", nil
+	}
+
+	regionFor(t, "orgid", euOrg)
+	saved, _ := appconfig.Load()
+	if saved.Region != "eu" || saved.CCRegions[usOrg] != "anz1" || saved.CCRegions[euOrg] != "eu2" {
+		t.Errorf("saved region %q, CC regions %v; want eu, and anz1 and eu2", saved.Region, saved.CCRegions)
+	}
+}
+
 func TestAnUnfoundDataCenterUsesTheDefaultAndSavesNothing(t *testing.T) {
 	isolate(t)
 	if got := regionFor(t, "orgid", euOrg); got != "https://api.wxcc-us1.cisco.com" {

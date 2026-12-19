@@ -132,7 +132,7 @@ var rootCmd = &cobra.Command{
 			return err
 		}
 		if ccOrg != "" && namedCCRegion(ccRegionFlag, ccOrg, cfg) == "" && topLevel(cmd).Name() == "cc" {
-			detectCCRegion(ccOrg, cfg)
+			detectCCRegion(ccOrg)
 		}
 
 		// Auto-populate --org-id on non-CC commands from base64 org ID.
@@ -209,7 +209,9 @@ var findCCRegion = func(orgID string) (string, error) {
 // detectCCRegion finds the Contact Center data center of an org with none saved,
 // points this run at it and saves it for the org. When it cannot be found, the
 // run uses DefaultCCRegion, as it would without detection, and saves nothing.
-func detectCCRegion(orgID string, cfg *appconfig.Config) {
+// The region is saved into the config file as it is now, not as this run loaded
+// it, since another run may have saved changes during the search.
+func detectCCRegion(orgID string) {
 	region, err := findCCRegion(orgID)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Could not find the Contact Center data center of organization %s, so using %s: %v\n",
@@ -217,11 +219,15 @@ func detectCCRegion(orgID string, cfg *appconfig.Config) {
 		return
 	}
 	config.SetCCRegion(region)
-	if cfg.CCRegions == nil {
-		cfg.CCRegions = map[string]string{}
+	latest, err := appconfig.Load()
+	if err == nil {
+		if latest.CCRegions == nil {
+			latest.CCRegions = map[string]string{}
+		}
+		latest.CCRegions[orgID] = region
+		err = latest.Save()
 	}
-	cfg.CCRegions[orgID] = region
-	if err := cfg.Save(); err != nil {
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "Found the Contact Center data center of organization %s: %s; could not save it: %v\n", orgID, region, err)
 		return
 	}

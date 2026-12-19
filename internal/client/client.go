@@ -50,7 +50,8 @@ func API(template, bodySummary string) *webexapi.Client {
 		BeforeSend: func(httpReq *http.Request) error {
 			url := httpReq.URL.String()
 			logBody := bodySummary
-			if logBody == "" {
+			shown := config.Debug() || (config.DryRun() && isWriteMethod(httpReq.Method))
+			if logBody == "" && shown {
 				logBody = sentBody(httpReq)
 			}
 			if config.Debug() {

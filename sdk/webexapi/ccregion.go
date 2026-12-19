@@ -7,13 +7,18 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
+
+// ccProbeTimeout bounds each data center's answer, so one that never answers does
+// not keep the others from being asked.
+var ccProbeTimeout = 10 * time.Second
 
 // FindCCRegion finds the Contact Center data center from CCRegions that holds an
 // organization, given as a UUID or base64 Webex ID. It reads the organization
 // from each data center in turn, DefaultCCRegion first: the one that holds it
-// answers, and the others answer 404. An error says what each data center
-// answered when none holds it.
+// answers, and the others answer 404. A data center gets 10 seconds to answer. An
+// error says what each data center answered when none holds it.
 func FindCCRegion(ctx context.Context, c *Client, orgID string) (string, error) {
 	org := DecodeOrgID(strings.TrimSpace(orgID))
 	if !isUUID(org) {
@@ -23,7 +28,9 @@ func FindCCRegion(ctx context.Context, c *Client, orgID string) (string, error) 
 	notFound := 0
 	for _, region := range ccRegions {
 		hosts, _ := HostsFor("", region)
-		_, err := c.Send(ctx, Request{Method: http.MethodGet, URL: hosts.CC + "/organization/" + url.PathEscape(org)})
+		probe, cancel := context.WithTimeout(ctx, ccProbeTimeout)
+		_, err := c.Send(probe, Request{Method: http.MethodGet, URL: hosts.CC + "/organization/" + url.PathEscape(org)})
+		cancel()
 		if err == nil {
 			return region, nil
 		}
