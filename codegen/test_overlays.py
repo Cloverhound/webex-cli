@@ -184,6 +184,14 @@ class BodyFactsTest(unittest.TestCase):
         facts = openapi_spec.body_facts(self.DOC, {'$ref': '#/components/schemas/Set'})
         self.assertLess(max(p.count('/') for p in facts['required']), 10)
 
+    def test_a_body_given_as_a_query_parameter_has_its_facts(self):
+        op = {'x-webex-body-in-query': 'teamDTO', 'responses': {}, 'parameters': [
+            {'name': 'teamDTO', 'in': 'query', 'schema': {'type': 'object', 'required': ['name'],
+                                                          'properties': {'name': {'type': 'string'}}}}]}
+        ep = openapi_spec.endpoint({}, '/team', 'post', op, {})
+        self.assertEqual(ep['query_params'], [])
+        self.assertEqual(ep['body_facts'], {'required': ['name'], 'fields': []})
+
     def test_a_list_body_has_no_facts(self):
         self.assertEqual(openapi_spec.body_facts(self.DOC, {'type': 'array', 'items': {'type': 'string'}}),
                          {'required': [], 'fields': []})

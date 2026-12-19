@@ -349,6 +349,8 @@ def endpoint(doc, path, method, op, path_item):
     extra_headers = [{'name': p['name'], 'description': p.get('description', '')}
                      for p in params if p['in'] == 'header' and p['name'].lower() not in STANDARD_HEADERS]
     schema = json_body_schema(doc, op)
+    if schema is None and op.get('x-webex-body-in-query') in object_query:
+        schema = next(p.get('schema', {}) for p in params if p['name'] == op['x-webex-body-in-query'])
     fields, complex_body = body_fields(doc, schema) if schema is not None else ([], False)
     description = op.get('description') or ''
     codes = sorted(int(c) for c in op.get('responses', {}) if c.isdigit() and c.startswith('2'))
