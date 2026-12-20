@@ -1187,6 +1187,8 @@ webex calling metrics get-call-quality-stats --help
 | `delete-floor` | `--location-id` *(required)*, `--floor-id` *(required)* |
 | `delete` | `--location-id` *(required)*, `--org-id` |
 
+- `update`: Send the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: "" and null answer 400.
+
 ### numbers
 
 | Command | Flags |
@@ -1716,6 +1718,8 @@ webex calling metrics get-call-quality-stats --help
 | `update-wrap-up-reason-settings` | `--location-id` *(required)*, `--queue-id` *(required)*, `--wrapup-reasons`, `--default-wrapup-reason-id`, `--wrapup-timer-enabled`, `--wrapup-timer`, `--body`, `--body-file` |
 | `update-screen-pop-configuration` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-wrap-up-reason` | `--wrapup-reason-id` *(required)* |
+
+- `get-available-agents`: The `name` query parameter matches one name: given `A,B`, Webex matches only A, though the spec says it takes several.
 
 ### metrics
 

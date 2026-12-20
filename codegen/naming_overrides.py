@@ -438,7 +438,7 @@ OPENAPI_ROUTE_GROUPS = {
     "Webex Cloud Calling": {"/telephony/calls/members/me/": "call-controls-for-me"},
 }
 
-# Drop these duplicate source requests in favor of the listed unprefixed request.
+# Drop these duplicate source requests in favor of the listed request.
 # Preserve the replacement request's body and query contract (not just its URL).
 # Fail extraction if a replacement disappears in a future collection refresh.
 SUPERSEDED_ROUTES = {
@@ -481,5 +481,9 @@ SUPERSEDED_ROUTES = {
             ('GET', '/templates'),
         ('templates', 'GET', '/flow-store/{orgId}/project/{projectId}/v2/templates/{id}'):
             ('GET', '/templates/{id}'),
+        # The /v1 route answers 404; the journey group's other person routes are
+        # all under /admin/v1.
+        ('journey', 'PATCH', '/v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}'):
+            ('PATCH', '/admin/v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}'),
     },
 }

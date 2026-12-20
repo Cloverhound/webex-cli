@@ -182,6 +182,9 @@ const (
 	// ClearNever means the value cannot be removed: Webex refuses null and "",
 	// or answers success and keeps the value.
 	ClearNever Clear = "never"
+
+	// ClearNull means null removes the value and Webex refuses "".
+	ClearNull Clear = "null"
 )
 
 // BodyFacts are facts about the fields of an operation's JSON body. A field is

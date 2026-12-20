@@ -487,7 +487,7 @@ def operation(ep, collection_name, host, is_calling, paging_overrides=None):
 
 # Go constants for the values of x-webex-put and x-webex-clear.
 PUT_MODES = {'keep-omitted': 'PutKeepOmitted'}
-CLEARS = {'either': 'ClearEither', 'never': 'ClearNever'}
+CLEARS = {'either': 'ClearEither', 'never': 'ClearNever', 'null': 'ClearNull'}
 
 
 def put_mode(ep, facts):
@@ -538,7 +538,7 @@ def go_string_map(values):
 # the clear it confirmed.
 FIELD_FACT_RULES = {'readOnly': 'RuleReadOnly', 'notNull': 'RuleNotNull',
                     'writeEnum': 'RuleWriteEnum', 'pattern': 'RulePattern', 'immutable': 'RuleImmutable'}
-CLEAR_RULES = {'never': 'RuleClearNever', 'either': 'RuleClearEither'}
+CLEAR_RULES = {'never': 'RuleClearNever', 'either': 'RuleClearEither', 'null': 'RuleClearNull'}
 
 
 def body_facts_literal(facts):

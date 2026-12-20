@@ -4,6 +4,34 @@
   "extends": "webex-device.json",
   "actions": [
     {
+      "target": "$.components.schemas.PutCommonLocationObject",
+      "description": "A location PUT needs name.",
+      "update": {"required": ["name"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT without name: 400 \"location name cannot be null or empty\""}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.address",
+      "description": "A location PUT's address needs country.",
+      "update": {"required": ["country"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "address without country: 400 \"Country code should not be Null and Should be in ISO 3166-1 format\""}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.address.properties.address2",
+      "description": "Either null or \"\" clears a location's address2.",
+      "update": {"x-webex-clear": "either"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "\"\": read back as \"\"; null: removed; the same with Webex Calling enabled"}
+    },
+    {
+      "target": "$.paths['/locations/{locationId}'].put",
+      "description": "What a location PUT does with the fields it leaves out, and the address fields Webex Calling needs.",
+      "update": {"x-webex-notes": "Send the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: \"\" and null answer 400."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "name-only PUT: preferredLanguage null, timeZone and the whole address kept; an address without address2 or without postalCode: the address read back is the one sent; with calling, city, state or postalCode \"\" or null: 400"}
+    },
+    {
       "target": "$.paths['/workspaces'].post",
       "description": "Creating a workspace takes the organization only as orgId in the body.",
       "update": {"x-webex-org-in-body": true},

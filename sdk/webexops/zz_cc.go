@@ -429,7 +429,6 @@ var ccOperations = []*Operation{
 	CcPutAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId,
 	CcDeleteAdminV1ApiJourneyActionsWorkspaceIdByWorkspaceIdTemplateIdByTemplateIdActionIdByActionId,
 	CcGetAdminV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPersonIdTemplateNameByTemplateName,
-	CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId,
 	CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPersonIdTemplateIdByTemplateId,
 	CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateNameByTemplateName,
 	CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdIdentityByIdentityTemplateIdByTemplateId,
@@ -6782,19 +6781,6 @@ var CcGetAdminV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPerso
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Person ID"},
 		{Name: "templateName", In: InPath, Flag: "template-name", Required: true, Usage: "(Required) Template Name"},
 	},
-}
-
-// CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId is "Remove one/more Identities from a person": PATCH /v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}.
-var CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId = &Operation{
-	ID: "CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId", Area: "cc", Group: "journey", Command: "delete-one-more-identities-person",
-	Summary:     "Remove one/more Identities from a person",
-	Description: "This Patch Api can be used to remove identities(email, phone, customerId) from a person. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope.",
-	Method:      "PATCH", Host: HostCC, Path: "/v1/api/person/remove-identities/workspace-id/{workspaceId}/person-id/{personId}",
-	Params: []Param{
-		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "(Required) Workspace ID"},
-		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "(Required) Person ID"},
-	},
-	Body: &Body{Example: "[\n  \"<string>\",\n  \"<string>\"\n]"},
 }
 
 // CcGetV1ApiProgressiveProfileViewWorkspaceIdByWorkspaceIdPersonIdByPersonIdTemplateIdByTemplateId is "Historic Progressive Profile View.": GET /v1/api/progressive-profile-view/workspace-id/{workspaceId}/person-id/{personId}/template-id/{templateId}.

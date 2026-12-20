@@ -1687,7 +1687,6 @@ var (
 	CcPatchOrganizationByOrgidUserById                                                                                         = webexops.CcPatchOrganizationByOrgidUserById
 	CcPatchOrganizationByOrgidUserByIdReskill                                                                                  = webexops.CcPatchOrganizationByOrgidUserByIdReskill
 	CcPatchOrganizationByOrgidV2AgentPersonalGreetingById                                                                      = webexops.CcPatchOrganizationByOrgidV2AgentPersonalGreetingById
-	CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId                                               = webexops.CcPatchV1ApiPersonRemoveIdentitiesWorkspaceIdByWorkspaceIdPersonIdByPersonId
 	CcPatchV1SubscriptionsById                                                                                                 = webexops.CcPatchV1SubscriptionsById
 	CcPatchV1TasksByTaskId                                                                                                     = webexops.CcPatchV1TasksByTaskId
 	CcPatchV2SubscriptionsById                                                                                                 = webexops.CcPatchV2SubscriptionsById
