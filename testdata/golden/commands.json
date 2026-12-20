@@ -67492,43 +67492,6 @@
   ]
  },
  {
-  "path": "webex cc journey delete-one-more-identities-person",
-  "use": "delete-one-more-identities-person",
-  "short": "Remove one/more Identities from a person",
-  "long": "This Patch Api can be used to remove identities(email, phone, customerId) from a person. Use the cjp scope if you have a contact center license; otherwise, use the cjds scope. It requires the appropriate cjp:config_write scope.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  [\n    \"<string>\",\n    \"<string>\"\n  ]",
-  "flags": [
-   {
-    "name": "body",
-    "type": "string",
-    "usage": "Raw JSON body"
-   },
-   {
-    "name": "body-file",
-    "type": "string",
-    "usage": "Path to JSON body file"
-   },
-   {
-    "name": "help",
-    "shorthand": "h",
-    "type": "bool",
-    "default": "false",
-    "usage": "help for delete-one-more-identities-person"
-   },
-   {
-    "name": "person-id",
-    "type": "string",
-    "usage": "(Required) Person ID",
-    "required": true
-   },
-   {
-    "name": "workspace-id",
-    "type": "string",
-    "usage": "(Required) Workspace ID",
-    "required": true
-   }
-  ]
- },
- {
   "path": "webex cc journey delete-person-id",
   "use": "delete-person-id",
   "short": "Delete specific Person by id",

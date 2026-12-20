@@ -949,7 +949,6 @@ Group aliases: `call-monitoring`.
 | `update-action` | `--workspace-id` *(required)*, `--template-id` *(required)*, `--action-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-remove-replace-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `create-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--phone`, `--email`, `--temporary-id`, `--customer-id`, `--body`, `--body-file` |
-| `delete-one-more-identities-person` | `--workspace-id` *(required)*, `--person-id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-workspace` | `--workspace-id` *(required)* |
 | `delete-template-template-id` | `--workspace-id` *(required)*, `--template-id` *(required)* |
 | `delete-person-id` | `--workspace-id` *(required)*, `--person-id` *(required)* |
