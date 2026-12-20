@@ -294,11 +294,13 @@ class BodyFactsTest(unittest.TestCase):
         ep = endpoint('PUT', '/things/{id}', command='update', has_body=True, body_fields=[], complex_body=True,
                       body_facts={'required': [], 'fields': [
                           {'path': 'a', 'clear': 'either', 'evidence': {'clear': 'p'}},
-                          {'path': 'b', 'clear': 'never', 'evidence': {'clear': 'p'}}]})
+                          {'path': 'b', 'clear': 'never', 'evidence': {'clear': 'p'}},
+                          {'path': 'c', 'clear': 'null', 'evidence': {'clear': 'p'}}]})
         source, _, _ = generate_area_file('calling', 'Webex Cloud Calling', 'webex', True,
                                           [{'group': 'things', 'endpoints': [ep]}], paging_overrides={})
         self.assertIn('{Path: "a", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "p"}}', source)
         self.assertIn('{Path: "b", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "p"}}', source)
+        self.assertIn('{Path: "c", Clear: ClearNull, Evidence: map[Rule]string{RuleClearNull: "p"}}', source)
 
     def test_an_unknown_put_mode_or_clear_stops_codegen(self):
         for extra in ({'facts': {'x-webex-put': 'merge-ish'}},

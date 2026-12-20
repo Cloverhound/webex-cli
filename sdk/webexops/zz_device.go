@@ -1537,12 +1537,20 @@ var DevicePutLocationsByLocationId = &Operation{
 	ID: "DevicePutLocationsByLocationId", Area: "device", Group: "locations", Command: "update",
 	Summary:     "Update a Location",
 	Description: "Update details for a location, by ID.\n\n* Updating a location in your organization requires a full administrator or location administrator auth token with a scope of `spark-admin:locations_write`.\n\n* Specify the location ID in the `locationId` parameter in the URI.\n\n* Partners may specify `orgId` query parameter to update location in managed organization.\n\n* **Important:** While the `name` field supports up to 256 characters, locations that are enabled for Webex Calling must have names with a maximum of 80 characters. If the location is enabled for calling, ensure the name does not exceed 80 characters to maintain compatibility with Control Hub and calling features.",
+	Notes:       "Send the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: \"\" and null answer 400.",
 	Method:      "PUT", Host: HostWebex, Path: "/locations/{locationId}",
 	Params: []Param{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "Update location common attributes for this location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Update location common attributes for this organization."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"timeZone\": \"<string>\",\n  \"preferredLanguage\": \"<string>\",\n  \"address\": {\n    \"address1\": \"<string>\",\n    \"address2\": \"<string>\",\n    \"city\": \"<string>\",\n    \"state\": \"<string>\",\n    \"postalCode\": \"<string>\",\n    \"country\": \"<string>\"\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Required:         []string{"name", "address/country"},
+		RequiredEvidence: map[string]string{"address/country": "codegen/overlays/probes/calling-location-put.sh", "name": "codegen/overlays/probes/calling-location-put.sh"},
+		Fields: []FieldFacts{
+			{Path: "address/address2", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "codegen/overlays/probes/calling-location-put.sh"}},
+		},
+	},
 }
 
 // DeviceDeleteLocationsByLocationId is "Delete Location": DELETE /locations/{locationId}.

@@ -16,6 +16,7 @@ var checked = &Operation{ID: "Thing", Method: "POST", BodyFacts: &BodyFacts{
 		{Path: "skills", NotNull: true, Evidence: map[Rule]string{RuleNotNull: probe}},
 		{Path: "firstName", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: probe}},
 		{Path: "dialByName", Clear: ClearEither},
+		{Path: "dialDigit", Clear: ClearNull, Evidence: map[Rule]string{RuleClearNull: probe}},
 		{Path: "overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: probe}},
 		{Path: "number", Pattern: `^\S+$`, Evidence: map[Rule]string{RulePattern: probe}},
 		{Path: "skillName", Immutable: true, Evidence: map[Rule]string{RuleImmutable: probe}},
@@ -46,7 +47,7 @@ func find(problems []Problem, path string, rule Rule) *Problem {
 
 func TestABodyThatKeepsEveryFactHasNoProblems(t *testing.T) {
 	body := `{"name":"n","overrides":[{"type":"WORKING_HOURS"}],"settings":{"level":1},"channelType":"CHAT","assetId":"a",
-		"skills":[],"firstName":"F","dialByName":"","number":"123","skillName":"s"}`
+		"skills":[],"firstName":"F","dialByName":"","dialDigit":null,"number":"123","skillName":"s"}`
 	if problems := check(t, checked, body, `{"skillName":"s"}`); len(problems) != 0 {
 		t.Fatalf("problems: %v", problems)
 	}
@@ -54,7 +55,7 @@ func TestABodyThatKeepsEveryFactHasNoProblems(t *testing.T) {
 
 func TestEachRuleIsReportedWithItsPathEvidenceAndAdvice(t *testing.T) {
 	body := `{"id":"x","overrides":[{"type":"WORKING_HOURS"},{"type":"UNSELECTED"},{}],"settings":{},"channelType":"CHAT",
-		"skills":null,"firstName":"","number":"1 2","skillName":"new"}`
+		"skills":null,"firstName":"","dialDigit":"","number":"1 2","skillName":"new"}`
 	problems := check(t, checked, body, `{"skillName":"old"}`)
 	cases := []struct {
 		path     string
@@ -69,6 +70,7 @@ func TestEachRuleIsReportedWithItsPathEvidenceAndAdvice(t *testing.T) {
 		{"id", RuleReadOnly, false, "leave it out"},
 		{"skills", RuleNotNull, true, "must not be null"},
 		{"firstName", RuleClearNever, true, "can't be cleared"},
+		{"dialDigit", RuleClearNull, true, `Webex refuses "" for it; send null to clear it.`},
 		{"overrides[1]/type", RuleWriteEnum, true, `"UNSELECTED"; a write takes only WORKING_HOURS or NON_WORKING_HOURS.`},
 		{"number", RulePattern, true, `"1 2"`},
 		{"skillName", RuleImmutable, true, `it is "old"`},
@@ -179,6 +181,10 @@ func TestGeneratedFactsCatchTheProbedMistakes(t *testing.T) {
 		{CcPostOrganizationByOrgidEntryPoint, `{"name":"e","channelType":"EMAIL","entryPointType":"INBOUND","active":true,"maximumActiveContacts":1,"serviceLevelThreshold":1}`, "",
 			"assetId", RuleRequiredWhen},
 		{CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId, `{"lastName":""}`, "", "lastName", RuleClearNever},
+		{CallingPutLocationsByLocationId, `{"address":{"country":"US"}}`, "", "name", RuleRequired},
+		{DevicePutLocationsByLocationId, `{"name":"l","address":{"city":"x"}}`, "", "address/country", RuleRequired},
+		{CallingPutTelephonyConfigLocationsByLocationId, `{"outsideDialDigit":""}`, "", "outsideDialDigit", RuleClearNull},
+		{CallingPutTelephonyConfigLocationsByLocationId, `{"externalCallerIdName":null}`, "", "externalCallerIdName", RuleClearNever},
 	}
 	for _, tc := range cases {
 		p := find(check(t, tc.op, tc.body, tc.prior), tc.path, tc.rule)

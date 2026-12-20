@@ -33445,6 +33445,12 @@
     "type": "string",
     "usage": "Updating Webex Calling location attributes for this organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -35568,7 +35574,7 @@
   "path": "webex calling locations update",
   "use": "update",
   "short": "Update a Location",
-  "long": "Update details for a location, by ID.\n\n* Updating a location in your organization requires a full administrator or location administrator auth token with a scope of `spark-admin:locations_write`.\n\n* Specify the location ID in the `locationId` parameter in the URI.\n\n* Partners may specify `orgId` query parameter to update location in managed organization.\n\n* **Important:** While the `name` field supports up to 256 characters, locations that are enabled for Webex Calling must have names with a maximum of 80 characters. If the location is enabled for calling, ensure the name does not exceed 80 characters to maintain compatibility with Control Hub and calling features.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"timeZone\": \"<string>\",\n    \"preferredLanguage\": \"<string>\",\n    \"address\": {\n      \"address1\": \"<string>\",\n      \"address2\": \"<string>\",\n      \"city\": \"<string>\",\n      \"state\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    }\n  }",
+  "long": "Update details for a location, by ID.\n\n* Updating a location in your organization requires a full administrator or location administrator auth token with a scope of `spark-admin:locations_write`.\n\n* Specify the location ID in the `locationId` parameter in the URI.\n\n* Partners may specify `orgId` query parameter to update location in managed organization.\n\n* **Important:** While the `name` field supports up to 256 characters, locations that are enabled for Webex Calling must have names with a maximum of 80 characters. If the location is enabled for calling, ensure the name does not exceed 80 characters to maintain compatibility with Control Hub and calling features.\n\nSend the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: \"\" and null answer 400.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"timeZone\": \"<string>\",\n    \"preferredLanguage\": \"<string>\",\n    \"address\": {\n      \"address1\": \"<string>\",\n      \"address2\": \"<string>\",\n      \"city\": \"<string>\",\n      \"state\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    }\n  }",
   "flags": [
    {
     "name": "body",
@@ -35598,6 +35604,12 @@
     "type": "string",
     "usage": "Update location common attributes for this organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -80507,7 +80519,7 @@
   "path": "webex device locations update",
   "use": "update",
   "short": "Update a Location",
-  "long": "Update details for a location, by ID.\n\n* Updating a location in your organization requires a full administrator or location administrator auth token with a scope of `spark-admin:locations_write`.\n\n* Specify the location ID in the `locationId` parameter in the URI.\n\n* Partners may specify `orgId` query parameter to update location in managed organization.\n\n* **Important:** While the `name` field supports up to 256 characters, locations that are enabled for Webex Calling must have names with a maximum of 80 characters. If the location is enabled for calling, ensure the name does not exceed 80 characters to maintain compatibility with Control Hub and calling features.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"timeZone\": \"<string>\",\n    \"preferredLanguage\": \"<string>\",\n    \"address\": {\n      \"address1\": \"<string>\",\n      \"address2\": \"<string>\",\n      \"city\": \"<string>\",\n      \"state\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    }\n  }",
+  "long": "Update details for a location, by ID.\n\n* Updating a location in your organization requires a full administrator or location administrator auth token with a scope of `spark-admin:locations_write`.\n\n* Specify the location ID in the `locationId` parameter in the URI.\n\n* Partners may specify `orgId` query parameter to update location in managed organization.\n\n* **Important:** While the `name` field supports up to 256 characters, locations that are enabled for Webex Calling must have names with a maximum of 80 characters. If the location is enabled for calling, ensure the name does not exceed 80 characters to maintain compatibility with Control Hub and calling features.\n\nSend the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: \"\" and null answer 400.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"<string>\",\n    \"timeZone\": \"<string>\",\n    \"preferredLanguage\": \"<string>\",\n    \"address\": {\n      \"address1\": \"<string>\",\n      \"address2\": \"<string>\",\n      \"city\": \"<string>\",\n      \"state\": \"<string>\",\n      \"postalCode\": \"<string>\",\n      \"country\": \"<string>\"\n    }\n  }",
   "flags": [
    {
     "name": "body",
@@ -80537,6 +80549,12 @@
     "type": "string",
     "usage": "Update location common attributes for this organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },

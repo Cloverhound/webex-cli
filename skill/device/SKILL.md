@@ -349,4 +349,6 @@ webex device hot-desk delete-session --session-id <id>
 | `delete` | `--location-id` *(required)*, `--org-id` |
 | `delete-floor` | `--location-id` *(required)*, `--floor-id` *(required)* |
 
+- `update`: Send the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: "" and null answer 400.
+
 <!-- codegen:end -->

@@ -1187,6 +1187,8 @@ webex calling metrics get-call-quality-stats --help
 | `delete-floor` | `--location-id` *(required)*, `--floor-id` *(required)* |
 | `delete` | `--location-id` *(required)*, `--org-id` |
 
+- `update`: Send the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: "" and null answer 400.
+
 ### numbers
 
 | Command | Flags |

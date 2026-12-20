@@ -40797,7 +40797,8 @@
   "command": "calling location-call update-webex-calling",
   "variant": "all-flags",
   "args": [
-   "--location-id=s-location-id"
+   "--location-id=s-location-id",
+   "--skip-checks=true"
   ],
   "requests": [
    {
@@ -43783,7 +43784,8 @@
   "command": "calling locations update",
   "variant": "all-flags",
   "args": [
-   "--location-id=s-location-id"
+   "--location-id=s-location-id",
+   "--skip-checks=true"
   ],
   "requests": [
    {
@@ -43802,16 +43804,8 @@
   "args": [
    "--location-id=s-location-id"
   ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://webexapis.com/v1/locations/s-location-id?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - name is required. (tested: codegen/overlays/probes/calling-location-put.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "calling locations update",
@@ -43820,18 +43814,8 @@
    "--location-id=s-location-id",
    "--body={\"golden\":true}"
   ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://webexapis.com/v1/locations/s-location-id?orgId=Y2lzY29zcGFyazovL3VzL09SR0FOSVpBVElPTi82YWIxZDJjNC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMGMxZDA",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - name is required. (tested: codegen/overlays/probes/calling-location-put.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "calling locations update-floor",

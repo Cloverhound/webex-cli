@@ -18,6 +18,7 @@ const (
 	RuleReadOnly     Rule = "read-only"
 	RuleNotNull      Rule = "not-null"
 	RuleClearNever   Rule = "clear-never"
+	RuleClearNull    Rule = "clear-null"
 
 	// RuleClearEither keys the evidence that null or "" clears a field; no body
 	// breaks it.
@@ -133,6 +134,8 @@ func (op *Operation) Check(body, prior []byte) ([]Problem, error) {
 			case f.Clear == ClearNever && (v == nil || (isString && s == "")):
 				add(shown, RuleClearNever, f.Evidence[RuleClearNever],
 					`%s can't be cleared: Webex refuses "" and null for it, or keeps its value. Leave it out, or give a value.`, shown)
+			case f.Clear == ClearNull && isString && s == "":
+				add(shown, RuleClearNull, f.Evidence[RuleClearNull], `%s is "": Webex refuses "" for it; send null to clear it.`, shown)
 			}
 			// A null is a missing value, which Required reports.
 			if v != nil && len(f.WriteEnum) > 0 && !(isString && contains(f.WriteEnum, s)) {
