@@ -19237,7 +19237,7 @@ var CallingGetTelephonyConfigCxEssentialsAgentsAvailableAgents = &Operation{
 	ID: "CallingGetTelephonyConfigCxEssentialsAgentsAvailableAgents", Area: "calling", Group: "customer-assist", Command: "get-available-agents",
 	Summary:     "Get Available Agents",
 	Description: "List eligible people who can be assigned as Customer Assist agents.\n\nReturns people with a Webex Calling Professional license across all locations visible to the caller's authorization. Workspaces and virtual lines are not included.\n\nCalls from call queues are routed to assigned agents based on configuration. An agent can be assigned to one or more call queues and can be managed by supervisors.\n\nRetrieving this list requires a full, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.",
-	Notes:       "`--name` matches one name: given `A,B`, Webex matches only A, though the flag's description says it takes several.",
+	Notes:       "The `name` query parameter matches one name: given `A,B`, Webex matches only A, though the spec says it takes several.",
 	Method:      "GET", Host: HostWebex, Path: "/telephony/config/cxEssentials/agents/availableAgents",
 	Params: []Param{
 		{Name: "locationId", In: InQuery, Flag: "location-id", Usage: "The location ID of the call queue. Temporary mandatory query parameter, used for performance reasons only and not a filter."},

@@ -89,14 +89,14 @@
       "description": "What a location PUT does with the fields it leaves out, and the address fields Webex Calling needs.",
       "update": {"x-webex-notes": "Send the whole location: a PUT that leaves out `preferredLanguage` clears it, and `address` is replaced whole, so an address without `address2` clears it; `timeZone`, or an `address` left out, are kept. Once the location has Webex Calling, `city`, `state` and `postalCode` can't be cleared: \"\" and null answer 400."},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
-                           "observed": "name-only PUT: preferredLanguage null, timeZone and address kept; address without address2: address2 removed; with calling, city, state or postalCode \"\" or null: 400"}
+                           "observed": "name-only PUT: preferredLanguage null, timeZone and the whole address kept; an address without address2 or without postalCode: the address read back is the one sent; with calling, city, state or postalCode \"\" or null: 400"}
     },
     {
       "target": "$.paths['/telephony/config/locations/{locationId}'].put",
       "description": "A Webex Calling location PUT keeps the fields its body leaves out.",
       "update": {"x-webex-put": "keep-omitted"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
-                           "observed": "PUT {\"announcementLanguage\": ...}: externalCallerIdName, outsideDialDigit and callingLineId unchanged"}
+                           "observed": "PUT {\"externalCallerIdName\": ...}: it changed; outsideDialDigit and callingLineId.name unchanged"}
     },
     {
       "target": "$.components.schemas.PutTelephonyLocationObject.properties.externalCallerIdName",
@@ -122,7 +122,7 @@
     {
       "target": "$.paths['/telephony/config/cxEssentials/agents/availableAgents'].get",
       "description": "The name filter matches only the first of several names.",
-      "update": {"x-webex-notes": "`--name` matches one name: given `A,B`, Webex matches only A, though the flag's description says it takes several."},
+      "update": {"x-webex-notes": "The `name` query parameter matches one name: given `A,B`, Webex matches only A, though the spec says it takes several."},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-available-agents-name.sh",
                            "observed": "name=A%2CB: only A's agents, and with B first only B's; in dev, name=A,B and name=A&name=B also gave only A's"}
     },

@@ -1719,7 +1719,7 @@ webex calling metrics get-call-quality-stats --help
 | `update-screen-pop-configuration` | `--location-id` *(required)*, `--queue-id` *(required)*, `--org-id`, `--body` *(example in `--help`)*, `--body-file` |
 | `delete-wrap-up-reason` | `--wrapup-reason-id` *(required)* |
 
-- `get-available-agents`: `--name` matches one name: given `A,B`, Webex matches only A, though the flag's description says it takes several.
+- `get-available-agents`: The `name` query parameter matches one name: given `A,B`, Webex matches only A, though the spec says it takes several.
 
 ### metrics
 

@@ -59,12 +59,19 @@ refused() { # label, body, text the answer must contain
 refused "a PUT without name" "$(edit 'del(.name)')" "location name cannot be null or empty"
 refused "an address without country" "$(edit 'del(.address.country)')" "Country code should not be Null"
 
+address() { wx calling locations get --location-id "$loc" | jq -cS .address; }
+sent() { edit "$1 | .address" | jq -cS .; } # the address a body built by edit sends
+
+expect "the create set preferredLanguage" "$(field preferredLanguage)" '"fr_fr"'
+expect "the create set the whole address" "$(address)" "$(sent .)"
 put '{"name":"zz-probe-loc"}' >/dev/null
 expect "leaving out preferredLanguage clears it" "$(field preferredLanguage)" null
 expect "leaving out timeZone keeps it" "$(field timeZone)" '"America/Los_Angeles"'
-expect "leaving out address keeps it" "$(field address.address2)" '"Suite 1"'
+expect "leaving out address keeps all of it" "$(address)" "$(sent .)"
 put "$(edit 'del(.address.address2)')" >/dev/null
-expect "an address without address2 clears it" "$(field address.address2)" null
+expect "an address without address2 replaces the address" "$(address)" "$(sent 'del(.address.address2)')"
+reset; put "$(edit 'del(.address.postalCode)')" >/dev/null
+expect "an address without postalCode replaces the address" "$(address)" "$(sent 'del(.address.postalCode)')"
 for f in address2 city state postalCode; do
   reset; put "$(edit ".address.$f = \"\"")" >/dev/null
   expect "$f \"\" reads back as \"\"" "$(field "address.$f")" '""'
@@ -97,12 +104,14 @@ trefused() { # label, body
 }
 set_all='{"externalCallerIdName":"zzprobe Ext","outsideDialDigit":"9","callingLineId":{"name":"zzprobe CLID"}}'
 tput "$set_all" >/dev/null
-tput '{"announcementLanguage":"en_us"}' >/dev/null
-expect "a telephony PUT keeps the fields it leaves out" "$(tfield externalCallerIdName)" '"zzprobe Ext"'
-expect "outsideDialDigit is kept too" "$(tfield outsideDialDigit)" '"9"'
+expect "the telephony PUT set outsideDialDigit" "$(tfield outsideDialDigit)" '"9"'
+tput '{"externalCallerIdName":"zzprobe Ext2"}' >/dev/null
+expect "a telephony PUT of one field changes it" "$(tfield externalCallerIdName)" '"zzprobe Ext2"'
+expect "and keeps outsideDialDigit, which it leaves out" "$(tfield outsideDialDigit)" '"9"'
+expect "and keeps callingLineId.name, which it leaves out" "$(tfield callingLineId.name)" '"zzprobe CLID"'
 trefused 'externalCallerIdName ""' '{"externalCallerIdName":""}'
 tput '{"externalCallerIdName":null}' >/dev/null
-expect "externalCallerIdName null keeps it" "$(tfield externalCallerIdName)" '"zzprobe Ext"'
+expect "externalCallerIdName null keeps it" "$(tfield externalCallerIdName)" '"zzprobe Ext2"'
 trefused 'outsideDialDigit ""' '{"outsideDialDigit":""}'
 expect 'outsideDialDigit "" left it' "$(tfield outsideDialDigit)" '"9"'
 tput '{"outsideDialDigit":null}' >/dev/null
