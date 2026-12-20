@@ -24,6 +24,11 @@ SPEC_FILES = {
 
 HTTP_METHODS = ('get', 'post', 'put', 'patch', 'delete')
 
+# Keys codegen/overlays.py adds: the marker of a route only Postman has, and the
+# evidence of each key an overlay set in an object.
+SOURCE = 'x-webex-source'
+EVIDENCE_OF = 'x-webex-evidence-of'
+
 # Headers the HTTP client sets itself; never flags.
 STANDARD_HEADERS = {'content-type', 'accept', 'authorization'}
 
@@ -201,13 +206,20 @@ def body_facts(doc, schema):
     """What a JSON body schema says about its fields, with codegen/overlays'
     facts applied: the paths of the fields a write needs, and the fields that are
     read-only, must not be null, have a way to clear them, or take fewer values
-    on a write than reads return. A path is field names separated by /, with []
-    for each item of a list, as webexops writes it."""
-    required, fields = [], []
+    on a write than reads return, match a pattern, or cannot change. A path is
+    field names separated by /, with [] for each item of a list, as webexops
+    writes it. A fact an overlay set carries its evidence: requiredEvidence by
+    path, and each field's evidence by fact."""
+    required, required_evidence, fields = [], {}, []
 
     def names_required(schema):
-        """The names a schema and its allOf members require."""
-        return [n for m in [schema] + [resolve(doc, m) for m in schema.get('allOf', [])] for n in m.get('required', [])]
+        """The names a schema and its allOf members require, each with the
+        evidence of the overlay that added it, or None."""
+        return [(n, m.get(EVIDENCE_OF, {}).get(f'required:{n}'))
+                for m in [schema] + [resolve(doc, m) for m in schema.get('allOf', [])] for n in m.get('required', [])]
+
+    def evidence(prop, target, key):
+        return prop.get(EVIDENCE_OF, {}).get(key) or target.get(EVIDENCE_OF, {}).get(key)
 
     def walk(node, prefix, depth, seen):
         ref = node.get('$ref') if isinstance(node, dict) else None
@@ -217,27 +229,41 @@ def body_facts(doc, schema):
         node = resolve(doc, node)
         members = [node] + [resolve(doc, m) for m in node.get('allOf', [])]
         names = names_required(node)
-        choices = [names_required(resolve(doc, c)) for c in node.get('oneOf') or node.get('anyOf') or []]
+        choices = [[n for n, _ in names_required(resolve(doc, c))] for c in node.get('oneOf') or node.get('anyOf') or []]
         if choices:
-            names += [n for n in choices[0] if all(n in c for c in choices[1:])]
-        # A name with * stands for several, such as externalAttribute1 to 15,
-        # which a path cannot name.
-        required.extend(prefix + n for n in dict.fromkeys(names) if '*' not in n)
+            names += [(n, None) for n in choices[0] if all(n in c for c in choices[1:])]
+        for name, ref in names:
+            # A name with * stands for several, such as externalAttribute1 to 15,
+            # which a path cannot name.
+            if '*' in name:
+                continue
+            if prefix + name not in required:
+                required.append(prefix + name)
+            if ref:
+                required_evidence[prefix + name] = ref
         for m in members:
             for name, prop in m.get('properties', {}).items():
-                if '*' in name:
+                if '*' in name or name == EVIDENCE_OF:
                     continue
                 target = resolve(doc, prop)
-                facts = {}
-                if prop.get('readOnly') or target.get('readOnly'):
-                    facts['readOnly'] = True
-                if prop.get('nullable', target.get('nullable')) is False:
-                    facts['notNull'] = True
-                for key, out in (('x-webex-clear', 'clear'), ('x-webex-write-enum', 'writeEnum')):
-                    if key in prop or key in target:
-                        facts[out] = prop.get(key, target.get(key))
+                facts, found = {}, {}
+                for key, out, value in (
+                        ('readOnly', 'readOnly', bool(prop.get('readOnly') or target.get('readOnly')) or None),
+                        ('nullable', 'notNull', prop.get('nullable', target.get('nullable')) is False or None),
+                        ('x-webex-clear', 'clear', prop.get('x-webex-clear', target.get('x-webex-clear'))),
+                        ('x-webex-write-enum', 'writeEnum', prop.get('x-webex-write-enum', target.get('x-webex-write-enum'))),
+                        ('pattern', 'pattern', prop.get('pattern', target.get('pattern'))),
+                        ('x-webex-immutable', 'immutable', prop.get('x-webex-immutable', target.get('x-webex-immutable')) or None)):
+                    if value is None:
+                        continue
+                    facts[out] = value
+                    if (ref := evidence(prop, target, key)):
+                        found[out] = ref
                 if facts:
-                    fields.append(dict(path=prefix + name, **facts))
+                    entry = dict(path=prefix + name, **facts)
+                    if found:
+                        entry['evidence'] = found
+                    fields.append(entry)
                 if target.get('type') == 'array':
                     walk(target.get('items', {}), f'{prefix}{name}[]/', depth + 1, seen)
                 elif object_properties(doc, target) or target.get('allOf'):
@@ -248,7 +274,10 @@ def body_facts(doc, schema):
             walk(resolve(doc, schema).get('items', {}), '[]/', 0, frozenset())
         else:
             walk(schema, '', 0, frozenset())
-    return {'required': required, 'fields': fields}
+    facts = {'required': required, 'fields': fields}
+    if required_evidence:
+        facts['requiredEvidence'] = required_evidence
+    return facts
 
 
 # ── Operations ───────────────────────────────────────────────────────
@@ -413,11 +442,12 @@ def operations(doc):
             op = path_item.get(method)
             if op is None:
                 continue
-            facts = {k: v for k, v in op.items() if k.startswith('x-webex-') and k != 'x-webex-source'}
-            if op.get('x-webex-source') == 'postman':
+            facts = {k: v for k, v in op.items() if k.startswith('x-webex-') and k not in (SOURCE, EVIDENCE_OF)}
+            if op.get(SOURCE) == 'postman':
                 ep = {'method': method.upper(), 'path': path, 'stub': True}
             else:
                 ep = endpoint(doc, path, method, op, path_item)
             if facts:
                 ep['facts'] = facts
+                ep['facts_evidence'] = {k: v for k, v in op.get(EVIDENCE_OF, {}).items() if k in facts}
             yield (op.get('tags') or [''])[0], ep

@@ -194,6 +194,10 @@ type BodyFacts struct {
 	// list item is needed when that object or item is sent.
 	Required []string
 
+	// RequiredEvidence is how each Required field that a live test confirmed
+	// was found, by path; the others only Cisco's spec states.
+	RequiredEvidence map[string]string
+
 	// RequiredWhen are fields a write needs when another field has one of some
 	// values.
 	RequiredWhen []RequiredWhen
@@ -206,6 +210,10 @@ type RequiredWhen struct {
 	Field    string
 	In       []string
 	Required []string
+
+	// Evidence is how the rule was found: its probe script, or the change that
+	// measured it.
+	Evidence string
 }
 
 // FieldFacts are facts about one body field.
@@ -225,6 +233,16 @@ type FieldFacts struct {
 	// WriteEnum are the values a write accepts, when they are fewer than the
 	// values reads return.
 	WriteEnum []string
+
+	// Pattern is a regular expression a string value must match.
+	Pattern string
+
+	// Immutable means an update must not change the value a create gave.
+	Immutable bool
+
+	// Evidence is how each fact that a live test confirmed was found, by its
+	// rule; the facts without an entry only Cisco's spec states.
+	Evidence map[Rule]string
 }
 
 // Group is a set of operations published under one CLI command.

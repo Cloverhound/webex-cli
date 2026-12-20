@@ -38558,7 +38558,8 @@
   "variant": "all-flags",
   "args": [
    "--hunt-group-id=s-hunt-group-id",
-   "--location-id=s-location-id"
+   "--location-id=s-location-id",
+   "--skip-checks=true"
   ],
   "requests": [
    {

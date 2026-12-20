@@ -44,8 +44,24 @@ class ApplyTest(unittest.TestCase):
         doc = spec({'/a': {'get': {'summary': 'old', 'tags': ['x'], 'x-webex-errors': {'one': {}}}}})
         overlays.apply(doc, {'actions': [
             action("$.paths['/a'].get", {'summary': 'new', 'tags': ['y'], 'x-webex-errors': {'two': {}}})]})
-        self.assertEqual(doc['paths']['/a']['get'],
+        got = doc['paths']['/a']['get']
+        self.assertEqual({k: v for k, v in got.items() if k != overlays.EVIDENCE_OF},
                          {'summary': 'new', 'tags': ['y'], 'x-webex-errors': {'one': {}, 'two': {}}})
+
+    def test_each_key_an_action_sets_records_its_evidence(self):
+        doc = {'components': {'schemas': {'Thing': {'required': ['a'], 'properties': {'a': {'type': 'string'}}}}}}
+        overlays.apply(doc, {'actions': [
+            action('$.components.schemas.Thing', {'required': ['a', 'b'], 'properties': {
+                'a': {'x-webex-clear': 'never'}, 'b': {'nullable': False}}})]})
+        thing = doc['components']['schemas']['Thing']
+        self.assertEqual(thing[overlays.EVIDENCE_OF], {'required:b': 'PR #1'})
+        self.assertNotIn(overlays.EVIDENCE_OF, thing['properties'])
+        self.assertEqual(thing['properties']['a'][overlays.EVIDENCE_OF], {'x-webex-clear': 'PR #1'})
+        self.assertEqual(thing['properties']['b'][overlays.EVIDENCE_OF], {'nullable': 'PR #1'})
+
+    def test_a_probes_evidence_is_cited_by_its_path(self):
+        self.assertEqual(overlays.evidence_ref({'x-webex-evidence': {'probe': 'probes/x.sh'}}),
+                         'codegen/overlays/probes/x.sh')
 
     def test_a_target_that_matches_nothing_fails(self):
         with self.assertRaisesRegex(ValueError, 'matches no object'):
@@ -185,6 +201,17 @@ class BodyFactsTest(unittest.TestCase):
     def test_a_schema_that_holds_itself_is_walked_to_a_limit(self):
         facts = openapi_spec.body_facts(self.DOC, {'$ref': '#/components/schemas/Set'})
         self.assertLess(max(p.count('/') for p in facts['required']), 10)
+
+    def test_facts_an_overlay_set_carry_its_evidence_and_spec_facts_none(self):
+        doc = copy.deepcopy(self.DOC)
+        overlays.apply(doc, {'actions': [
+            action('$.components.schemas.Override', {'required': ['name', 'type', 'kind']}),
+            action('$.components.schemas.Override.properties.type', {'pattern': '^[A-Z]+$', 'x-webex-immutable': True})]})
+        facts = openapi_spec.body_facts(doc, {'$ref': '#/components/schemas/Override'})
+        self.assertEqual(facts['requiredEvidence'], {'kind': 'PR #1'})
+        self.assertIn({'path': 'type', 'writeEnum': ['A', 'B'], 'pattern': '^[A-Z]+$', 'immutable': True,
+                       'evidence': {'pattern': 'PR #1', 'immutable': 'PR #1'}}, facts['fields'])
+        self.assertIn({'path': 'name', 'clear': 'never'}, facts['fields'])
 
     def test_a_body_given_as_a_query_parameter_has_its_facts(self):
         op = {'x-webex-body-in-query': 'teamDTO', 'responses': {}, 'parameters': [

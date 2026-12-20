@@ -511,11 +511,22 @@ def body_facts_of(ep, facts):
                              f"is not one of {', '.join(CLEARS)}")
     if not (found.get('required') or found.get('fields') or when):
         return None
-    return {'required': found.get('required', []), 'fields': found.get('fields', []), 'requiredWhen': when}
+    when_evidence = ep.get('facts_evidence', {}).get('x-webex-required-when', '')
+    return {'required': found.get('required', []), 'requiredEvidence': found.get('requiredEvidence', {}),
+            'fields': found.get('fields', []), 'requiredWhen': [dict(w, evidence=when_evidence) for w in when]}
 
 
 def go_strings(values):
     return '[]string{' + ', '.join(go_string(v) for v in values) + '}'
+
+
+def go_string_map(values):
+    return 'map[string]string{' + ', '.join(f'{go_string(k)}: {go_string(v)}' for k, v in sorted(values.items())) + '}'
+
+
+# The Go names of the facts a field's evidence is keyed by.
+FIELD_FACT_RULES = {'readOnly': 'RuleReadOnly', 'notNull': 'RuleNotNull', 'clear': 'RuleClearNever',
+                    'writeEnum': 'RuleWriteEnum', 'pattern': 'RulePattern', 'immutable': 'RuleImmutable'}
 
 
 def body_facts_literal(facts):
@@ -523,11 +534,14 @@ def body_facts_literal(facts):
     lines = ['\tBodyFacts: &BodyFacts{']
     if facts['required']:
         lines.append(f'\t\tRequired: {go_strings(facts["required"])},')
+    if facts['requiredEvidence']:
+        lines.append(f'\t\tRequiredEvidence: {go_string_map(facts["requiredEvidence"])},')
     if facts['requiredWhen']:
         lines.append('\t\tRequiredWhen: []RequiredWhen{')
         for w in facts['requiredWhen']:
+            evidence = f', Evidence: {go_string(w["evidence"])}' if w.get('evidence') else ''
             lines.append(f'\t\t\t{{Field: {go_string(w["field"])}, In: {go_strings(w["in"])}, '
-                         f'Required: {go_strings(w["required"])}}},')
+                         f'Required: {go_strings(w["required"])}{evidence}}},')
         lines.append('\t\t},')
     if facts['fields']:
         lines.append('\t\tFields: []FieldFacts{')
@@ -541,6 +555,13 @@ def body_facts_literal(facts):
                 parts.append(f'Clear: {CLEARS[f["clear"]]}')
             if f.get('writeEnum'):
                 parts.append(f'WriteEnum: {go_strings(f["writeEnum"])}')
+            if f.get('pattern'):
+                parts.append(f'Pattern: {go_string(f["pattern"])}')
+            if f.get('immutable'):
+                parts.append('Immutable: true')
+            if f.get('evidence'):
+                parts.append('Evidence: map[Rule]string{' + ', '.join(
+                    f'{FIELD_FACT_RULES[k]}: {go_string(v)}' for k, v in sorted(f['evidence'].items())) + '}')
             lines.append('\t\t\t{' + ', '.join(parts) + '},')
         lines.append('\t\t},')
     return lines + ['\t},']

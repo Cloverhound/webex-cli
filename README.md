@@ -204,6 +204,15 @@ For CI and unattended agents where nobody can approve a code:
 
 Leaving read-only mode requires `webex login` from an interactive terminal, with a confirmation prompt. `WEBEX_READ_ONLY=1` turns the same checks on for one process and never turns them off. Release builds log in through a separate read-only OAuth integration that has no write scopes. If you set your own integration with `webex config set client-id` and it lacks some of the default read scopes, set your own list with `webex config set read-only-scopes "<scopes>"`.
 
+### Checks Before a Write
+
+Some API behaviour is known from live tests, such as a field a write needs or a value Webex refuses on a write. A write whose body breaks one of these is not sent; the error names each field, what is wrong, what to do, and the test that showed it. Add `--skip-checks` to send the body anyway. Rules that only Cisco's API documentation states are not checked, since some are wrong.
+
+```bash
+webex cc overrides create --body '{"name":"Holidays","timezone":"UTC","overrides":[{"name":"Day","workingHours":true,"type":"UNSELECTED"}]}'
+# Error: not sent: ... overrides[0]/type is "UNSELECTED"; a write takes only WORKING_HOURS or NON_WORKING_HOURS.
+```
+
 ### Organization Override
 
 Partner admins managing customer orgs can set a persistent default org so they don't need `--organization` on every command:

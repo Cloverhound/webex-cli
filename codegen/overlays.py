@@ -14,7 +14,7 @@ import json
 import os
 import re
 
-from openapi_spec import HTTP_METHODS, route_key
+from openapi_spec import EVIDENCE_OF, HTTP_METHODS, SOURCE, route_key
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OVERLAY_DIR = os.path.join(SCRIPT_DIR, 'overlays')
@@ -25,7 +25,7 @@ EVIDENCE_KINDS = {'live-probe', 'docs', 'production'}
 # label is stays out of the repository.
 ORG_LABELS = {'dev', 'partner'}
 
-STUB = 'x-webex-source'
+STUB = SOURCE
 
 _SEGMENT = re.compile(r"""\.([A-Za-z_$][\w$-]*)|\['((?:[^'\\]|\\.)*)'\]|\[(\d+)\]""")
 
@@ -65,14 +65,59 @@ def select(doc, keys):
     return node
 
 
-def merge(node, update):
+# Objects whose keys are names, such as a schema's properties: evidence is never
+# recorded in one, where it would read as one of the names.
+NAME_MAPS = {'paths', 'properties', 'schemas', 'content', 'responses', 'requestBodies', 'parameters', 'x-webex-errors'}
+
+
+def merge(node, update, ref=None, holder=None):
     """Merge update into the object node: objects are merged key by key, and any
-    other value replaces the one it names."""
+    other value replaces the one it names. With ref, each key the update sets is
+    recorded under EVIDENCE_OF in the object that holds it, so a fact can say
+    how it was found; a required list records only the names it adds. holder is
+    the key node is held under."""
     for key, value in update.items():
         if isinstance(value, dict) and isinstance(node.get(key), dict):
-            merge(node[key], value)
-        else:
-            node[key] = copy.deepcopy(value)
+            merge(node[key], value, ref, key)
+            continue
+        old = node.get(key)
+        node[key] = copy.deepcopy(value)
+        if ref is None:
+            continue
+        if holder not in NAME_MAPS:
+            record(node, key, value, old, ref)
+        mark(node[key], ref, key)
+
+
+def record(node, key, value, old, ref):
+    if key == 'required' and isinstance(value, list):
+        for name in value:
+            if name not in (old or []):
+                node.setdefault(EVIDENCE_OF, {})[f'required:{name}'] = ref
+    else:
+        node.setdefault(EVIDENCE_OF, {})[key] = ref
+
+
+def mark(value, ref, holder=None):
+    """Record ref as the evidence of every key in the objects within value,
+    which is held under the key holder."""
+    if isinstance(value, list):
+        for item in value:
+            mark(item, ref, holder)
+    elif isinstance(value, dict):
+        for key, inner in list(value.items()):
+            if key == EVIDENCE_OF:
+                continue
+            if holder not in NAME_MAPS:
+                record(value, key, inner, None, ref)
+            mark(inner, ref, key)
+
+
+def evidence_ref(action):
+    """How an action's fact was found, as a fact cites it: its probe script's
+    path in the repository, else its source."""
+    evidence = action['x-webex-evidence']
+    return f"codegen/overlays/{evidence['probe']}" if evidence.get('probe') else evidence['source']
 
 
 def evidence_error(action):
@@ -124,7 +169,7 @@ def apply(doc, overlay):
         if not isinstance(node, dict):
             errors.append(f'{label} matches no object')
             continue
-        merge(node, action.get('update', {}))
+        merge(node, action.get('update', {}), evidence_ref(action))
     if errors:
         raise ValueError('\n'.join(errors))
 

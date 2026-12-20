@@ -10645,11 +10645,11 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId = &Ope
 	BodyFacts: &BodyFacts{
 		Required: []string{"alternateNumbers[]/phoneNumber", "callPolicies/policy", "callPolicies/noAnswer", "callPolicies/noAnswer/nextAgentEnabled", "callPolicies/noAnswer/nextAgentRings", "callPolicies/noAnswer/forwardEnabled", "callPolicies/noAnswer/numberOfRings", "callPolicies/noAnswer/destinationVoicemailEnabled", "agents[]/id"},
 		Fields: []FieldFacts{
-			{Path: "name", Clear: ClearNever},
-			{Path: "extension", Clear: ClearEither},
-			{Path: "firstName", Clear: ClearNever},
-			{Path: "lastName", Clear: ClearNever},
-			{Path: "dialByName", Clear: ClearEither},
+			{Path: "name", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
+			{Path: "extension", Clear: ClearEither, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
+			{Path: "firstName", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
+			{Path: "lastName", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
+			{Path: "dialByName", Clear: ClearEither, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
 		},
 	},
 }
@@ -19442,6 +19442,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptioni
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"transferTo\": {\n    \"contactType\": \"PEOPLE\",\n    \"contactId\": \"<string>\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "description", "transferTo", "transferTo/contactType"},
+		Fields: []FieldFacts{
+			{Path: "name", Pattern: "^[A-Za-z0-9_-]+$"},
+		},
 	},
 }
 
@@ -19474,6 +19477,9 @@ var CallingPutTelephonyConfigLocationsByLocationIdAiReceptionistsByAiReceptionis
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"transferTo\": {\n    \"contactType\": \"PEOPLE\",\n    \"contactId\": \"<string>\",\n    \"phoneNumber\": \"<string>\"\n  }\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"transferTo/contactType"},
+		Fields: []FieldFacts{
+			{Path: "name", Pattern: "^[A-Za-z0-9_-]+$"},
+		},
 	},
 }
 
@@ -20101,6 +20107,12 @@ var CallingPutTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId 
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization from which to retrieve, update, or delete the schedule event."},
 	},
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    },\n    \"recurYearlyByDate\": {\n      \"dayOfMonth\": \"<integer>\",\n      \"month\": \"JANUARY\"\n    },\n    \"recurYearlyByDay\": {\n      \"day\": \"SUNDAY\",\n      \"week\": \"FIRST\",\n      \"month\": \"JANUARY\"\n    }\n  }\n}"},
+	BodyFacts: &BodyFacts{
+		Fields: []FieldFacts{
+			{Path: "startDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
+			{Path: "endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
+		},
+	},
 }
 
 // CallingDeleteTelephonyConfigSchedulesByScheduleTypeByScheduleIdEventsByEventId is "Delete an Organization Schedule Event": DELETE /telephony/config/schedules/{scheduleType}/{scheduleId}/events/{eventId}.
@@ -20131,6 +20143,11 @@ var CallingPostTelephonyConfigSchedulesByScheduleTypeByScheduleIdEvents = &Opera
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"startDate\": \"<string>\",\n  \"endDate\": \"<string>\",\n  \"startTime\": \"<string>\",\n  \"endTime\": \"<string>\",\n  \"allDayEnabled\": \"<boolean>\",\n  \"recurrence\": {\n    \"recurForEver\": \"<boolean>\",\n    \"recurEndDate\": \"<string>\",\n    \"recurWeekly\": {\n      \"sunday\": \"<boolean>\",\n      \"monday\": \"<boolean>\",\n      \"tuesday\": \"<boolean>\",\n      \"wednesday\": \"<boolean>\",\n      \"thursday\": \"<boolean>\",\n      \"friday\": \"<boolean>\",\n      \"saturday\": \"<boolean>\"\n    }\n  }\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "startDate", "endDate"},
+		Fields: []FieldFacts{
+			{Path: "startDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
+			{Path: "endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
+			{Path: "recurrence/recurEndDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
+		},
 	},
 }
 

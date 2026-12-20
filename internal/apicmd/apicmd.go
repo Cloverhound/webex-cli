@@ -107,6 +107,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		bools: map[string]*bool{}, slices: map[string]*[]string{},
 	}
 	var last, bodyRaw, bodyFile string
+	var skipChecks bool
 
 	c := &cobra.Command{
 		Use:     op.Command,
@@ -174,6 +175,11 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					}
 					call.Body = body
 				}
+				if !skipChecks {
+					if err := refuseUntrue(op, call.Body); err != nil {
+						return err
+					}
+				}
 			}
 
 			api := client.API(op.Path, bodySummary)
@@ -233,6 +239,10 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		}
 		flags.StringVar(&bodyRaw, "body", "", "Raw JSON body")
 		flags.StringVar(&bodyFile, "body-file", "", "Path to JSON body file")
+		if hasTestedFacts(op.BodyFacts) {
+			flags.BoolVar(&skipChecks, "skip-checks", false,
+				"Send the body even when it breaks a fact about this API that a live test confirmed")
+		}
 	}
 	if op.Upload != nil {
 		for _, part := range op.Upload.Parts {
