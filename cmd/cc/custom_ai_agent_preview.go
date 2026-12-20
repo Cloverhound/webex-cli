@@ -85,7 +85,7 @@ func previewTurn(p *studio.Preview, c *studio.Conversation, kind, message string
 	} else {
 		turn, err = p.Send(context.Background(), c, message)
 	}
-	return turn, client.CLIError(err)
+	return turn, client.CLIError(aiagent.RedactError(err))
 }
 
 // sendMessage is send's message, from its argument or --message. MCP clients

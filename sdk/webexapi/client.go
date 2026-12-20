@@ -137,7 +137,7 @@ func (c *Client) send(ctx context.Context, r Request) (*Response, error) {
 		if retries >= c.MaxRetries {
 			limit = fmt.Sprintf("retry limit reached after %d attempts — try again after %s", retries, wait.Round(time.Second))
 		} else if c.MaxRetryWait > 0 && waited+wait > c.MaxRetryWait {
-			limit = fmt.Sprintf("retry wait of %s would exceed max-retry-timer of %s — try again after %s",
+			limit = fmt.Sprintf("retry wait of %s would exceed the %s allowed for retries — try again after %s",
 				(waited + wait).Round(time.Second), c.MaxRetryWait.Round(time.Second), wait.Round(time.Second))
 		}
 		if limit != "" {

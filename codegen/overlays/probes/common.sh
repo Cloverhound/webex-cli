@@ -12,4 +12,8 @@ fi
 
 wx() { "$webex" "$@" --user "$user" --organization "$org"; }
 
+# wxs sends a write the CLI would refuse, since a probe tests what Webex does
+# with it; only commands whose operation has tested facts take --skip-checks.
+wxs() { wx "$@" --skip-checks; }
+
 fail() { echo "FAIL: $*"; exit 1; }

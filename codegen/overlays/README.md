@@ -58,16 +58,20 @@ A probe sources `probes/common.sh` and runs the CLI through its `wx`, which name
 
 ## Facts about bodies
 
-These are recorded on `Operation` for callers that build bodies, such as Studio; nothing in the SDK acts on them. Codegen reads them from the JSON body schema of each write, with the spec's own `required` and `readOnly`, into `Operation.BodyFacts`. A field's path is its names separated by `/`, with `[]` for each item of a list, such as `overrides[]/type`; the paths of a body that is itself a list start with `[]/`.
+Codegen reads these from the JSON body schema of each write, with the spec's own `required`, `readOnly` and `pattern`, into `Operation.BodyFacts`. A field's path is its names separated by `/`, with `[]` for each item of a list, such as `overrides[]/type`; the paths of a body that is itself a list start with `[]/`.
+
+A fact an overlay set carries the evidence of the action that set it (`BodyFacts.RequiredEvidence`, `RequiredWhen.Evidence`, `FieldFacts.Evidence`): its probe's path, or its source. A fact without evidence is one only Cisco's spec states. `Operation.Check` reports how a body breaks the facts, each problem with that evidence; it sends nothing. The CLI refuses a write only for a problem with evidence, and `--skip-checks` sends it anyway, since many spec-only requirements are wrong. When a probe shows a spec requirement is false, record a fact that removes it.
 
 | Fact | On | Meaning | Go |
 |---|---|---|---|
-| `required: [...]` | schema | The fields a write needs. An update replaces the whole list, so a fact that adds a field repeats the spec's list with it. | `BodyFacts.Required` |
+| `required: [...]` | schema | The fields a write must hold, null included, as in JSON Schema; `nullable: false` says when null is refused. An update replaces the whole list, so a fact that adds a field repeats the spec's list with it. | `BodyFacts.Required` |
 | `readOnly: true` | schema property | Reads return the field; a write must not send it. | `FieldFacts.ReadOnly` |
 | `nullable: false` | schema property | A write must not send null; send the empty value or leave the field out. | `FieldFacts.NotNull` |
 | `x-webex-clear: "either" \| "never"` | schema property | How the value is removed: `either` null or `""` removes it; `never` means it cannot be removed, because Webex refuses both or answers success and keeps the value. | `FieldFacts.Clear` |
 | `x-webex-write-enum: [...]` | schema property | The values a write accepts, when fewer than the `enum` that reads return. | `FieldFacts.WriteEnum` |
-| `x-webex-required-when: [{"field", "in", "required"}]` | operation | Fields a write needs when another field has one of the values in `in`. | `BodyFacts.RequiredWhen` |
+| `pattern: "<regexp>"` | schema property | A regular expression (RE2, unanchored) a string value must match. | `FieldFacts.Pattern` |
+| `x-webex-immutable: true` | schema property | An update must not change the value a create gave; `Check` compares it with the prior read. | `FieldFacts.Immutable` |
+| `x-webex-required-when: {"<name>": {"field", "in", "required"}}` | operation | Fields a write needs when another field has one of the values in `in`; each rule is named, so each is its own action with its own evidence. A required field that is null, `""` or an empty list counts as missing. | `BodyFacts.RequiredWhen` |
 | `x-webex-put: "keep-omitted"` | PUT operation | A field the body leaves out keeps its value. | `Operation.Put` |
 
 Add a value or a new key only with a fact that needs it, tested live.

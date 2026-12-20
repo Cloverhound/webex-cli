@@ -157,7 +157,7 @@ func TestARouteListedWithDifferentRequestsTakesEveryListingsParameters(t *testin
 	}
 }
 
-func TestCallAndAllRedactAIAgentResponses(t *testing.T) {
+func TestCallAndAllReturnAIAgentAnswersAsWebexSendsThem(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		io.WriteString(w, `{"objects":[{"id":"a","bot_access_token":"secret"}],"meta":{"total_count":1}}`)
 	}))
@@ -166,11 +166,11 @@ func TestCallAndAllRedactAIAgentResponses(t *testing.T) {
 		Paging: &webexapi.Paging{Mode: webexapi.Offset, Start: "offset", Size: "limit", Items: "objects", TotalItems: "meta.total_count"}}
 	hosts := webexapi.Hosts{AIAgent: srv.URL}
 	resp, err := Call(context.Background(), &webexapi.Client{}, hosts, op, Args{})
-	if err != nil || strings.Contains(string(resp.Body), "secret") {
+	if err != nil || !strings.Contains(string(resp.Body), "secret") {
 		t.Fatalf("Call: %s, %v", resp.Body, err)
 	}
 	items, err := All(context.Background(), &webexapi.Client{}, hosts, op, Args{})
-	if err != nil || len(items) != 1 || strings.Contains(string(items[0]), "secret") {
+	if err != nil || len(items) != 1 || !strings.Contains(string(items[0]), "secret") {
 		t.Fatalf("All: %s, %v", items, err)
 	}
 }
@@ -282,7 +282,7 @@ func TestRequestFillsTheOperation(t *testing.T) {
 	}
 }
 
-func TestCallRedactsTheErrorsOfAIAgentOperations(t *testing.T) {
+func TestCallReturnsTheErrorsOfAIAgentOperationsAsWebexSendsThem(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("bot-access-token") != "token" {
 			t.Errorf("headers %v", r.Header)
@@ -296,7 +296,7 @@ func TestCallRedactsTheErrorsOfAIAgentOperations(t *testing.T) {
 	_, err := Call(context.Background(), &webexapi.Client{}, webexapi.Hosts{AIAgent: srv.URL}, op,
 		Args{Params: map[string]string{"bot-access-token": "token"}})
 	var apiErr *webexapi.APIError
-	if !errors.As(err, &apiErr) || apiErr.Status != 400 || strings.Contains(err.Error(), "secret") {
+	if !errors.As(err, &apiErr) || apiErr.Status != 400 || !strings.Contains(string(apiErr.Body), "secret") {
 		t.Fatalf("err %v", err)
 	}
 	if _, err := All(context.Background(), &webexapi.Client{}, testHosts, op, Args{}); err == nil {

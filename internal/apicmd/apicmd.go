@@ -107,6 +107,7 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		bools: map[string]*bool{}, slices: map[string]*[]string{},
 	}
 	var last, bodyRaw, bodyFile string
+	var skipChecks bool
 
 	c := &cobra.Command{
 		Use:     op.Command,
@@ -174,14 +175,28 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 					}
 					call.Body = body
 				}
+				if !skipChecks {
+					if err := refuseUntrue(op, call.Body); err != nil {
+						return err
+					}
+				}
 			}
 
 			api := client.API(op.Path, bodySummary)
 			ctx := context.Background()
+			// The SDK returns answers as Webex sends them; what the CLI prints
+			// leaves out credentials.
+			shown := func(body []byte) []byte { return body }
+			if op.Redact {
+				shown = aiagent.RedactSecrets
+			}
 			if op.Paging != nil && config.Paginate() {
 				items, err := webexops.All(ctx, api, config.Hosts(), op, call)
 				if err != nil {
-					return client.CLIError(err)
+					return client.CLIError(redactedError(op, err))
+				}
+				for i := range items {
+					items[i] = shown(items[i])
 				}
 				resp, err := json.Marshal(items)
 				if err != nil {
@@ -191,9 +206,9 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 			}
 			resp, err := webexops.Call(ctx, api, config.Hosts(), op, call)
 			if err != nil {
-				return client.CLIError(err)
+				return client.CLIError(redactedError(op, err))
 			}
-			return output.Print(resp.Body, resp.Status)
+			return output.Print(shown(resp.Body), resp.Status)
 		},
 	}
 
@@ -233,6 +248,10 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		}
 		flags.StringVar(&bodyRaw, "body", "", "Raw JSON body")
 		flags.StringVar(&bodyFile, "body-file", "", "Path to JSON body file")
+		if hasTestedFacts(op.BodyFacts) {
+			flags.BoolVar(&skipChecks, "skip-checks", false,
+				"Send the body even when it breaks a fact about this API that a live test confirmed")
+		}
 	}
 	if op.Upload != nil {
 		for _, part := range op.Upload.Parts {
@@ -252,6 +271,15 @@ func NewCommand(op *webexops.Operation) *cobra.Command {
 		flags.StringVar(&last, "last", "", "Time range shorthand (e.g. 1h, 30m, 24h). Sets --from automatically.")
 	}
 	return c
+}
+
+// redactedError is err with credentials removed from its text when the
+// operation's answers carry them.
+func redactedError(op *webexops.Operation, err error) error {
+	if op.Redact {
+		return aiagent.RedactError(err)
+	}
+	return err
 }
 
 // uploadForm is an upload's multipart form: each file part from the path its flag

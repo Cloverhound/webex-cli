@@ -6,7 +6,6 @@ A CLI for Webex Admin, Calling, Contact Center, Devices, Meetings, and Messaging
 
 - Go CLI at repo root (`main.go`, `cmd/`, `internal/`), built on the Go SDK in `sdk/`
 - `sdk/` — the Go SDK other programs import; see below
-- `config/` — configuration logic shared by programs above the SDK; empty so far (see its `doc.go`)
 - `pkg/` — deprecated forwarders to `sdk/`, so programs written against releases before v0.19.0 still build
 - `codegen/` — Python scripts that generate the operation table (`sdk/webexops`) from Cisco's Postman collections and OpenAPI specs
 - `cmd/admin/`, `cmd/calling/`, `cmd/cc/`, `cmd/device/`, `cmd/meetings/`, `cmd/messaging/` — each area's `commands.go` builds its commands from the operation table (`internal/apicmd`)
@@ -41,11 +40,11 @@ make golden
 
 ## Go SDK (`sdk/`)
 
-Other Go programs, such as Webex Admin Studio, import these to call Webex the way the CLI does. They hold no process-wide state and take a context on every call. `sdk/` and `config/` are directories of the CLI's module, with one version tag for everything; a program that imports them compiles none of the CLI's dependencies, which only appear in its `go.sum`. Their import paths would stay the same if they ever became modules of their own.
+Other Go programs, such as Webex Admin Studio, import these to call Webex the way the CLI does. They hold no process-wide state and take a context on every call. `sdk/` is a directory of the CLI's module, with one version tag for everything; a program that imports it compiles none of the CLI's dependencies, which only appear in its `go.sum`. Its import paths would stay the same if it ever became a module of its own.
 
 - `sdk/webexapi/` — HTTP transport (bearer token, never following a redirect, one refresh after a 401, 429 Retry-After within limits, `APIError`, `RedirectError` and `WrongRegionError`), the organization checks below, fail-closed list paging, `Hosts` for each data region and Contact Center data center and `FindCCRegion`, org ID conversion, multipart bodies
 - `sdk/webexops/` — the generated operation table: one exported `*Operation` per API call (route, host, parameters, body fields, paging, CLI names), with `Call` and `All`; `Request` and `List` refuse arguments the operation cannot send
-- `sdk/aiagent/` — AI Agent Studio: agent runtime token lookup, text preview conversations and credential redaction
+- `sdk/aiagent/` — AI Agent Studio: agent runtime token lookup, text preview conversations, and `RedactSecrets` for a caller that shows answers
 
 `pkg/webexapi`, `pkg/webexops` and `pkg/aiagent` are deprecated forwarders: type aliases, wrapper functions, and (generated) the same `*Operation` for each name. Add a name to them only when it is added to `sdk/`; they go away once Studio imports `sdk/`.
 
@@ -53,9 +52,9 @@ Each operation's Go name is built from its area, method and path (`CcGetOrganiza
 
 Codegen classifies every parameter whose name looks like an org ID (`ORG_ID_FORMS` in `codegen/generate_cli.py`): the org UUID or the base64 Webex org ID. It stops on one it cannot classify.
 
-The SDK returns what Webex answers and says what it means; it does not pace requests and never retries a 5xx. `webexapi.Client.Send` makes two organization checks (`sdk/webexapi/org.go`): a read whose URL names an organization fails with `WrongOrgError` when the answer names another, and a write that takes the organization only in its body gets `orgId` there. `APIError.MaybeGone` reports the answers Webex gives for an object that is gone. The routes and answers these use are facts in `codegen/overlays`, generated into `sdk/webexapi/zz_facts.go` so that every caller of `Send` gets them, and recorded on each `*Operation` too.
+The SDK returns what Webex answers and says what it means; it does not pace requests, never retries a 5xx, and removes nothing from answers or errors. An operation marked `Redact` returns the AI agent credentials its answers carry, and the CLI removes them from what it prints. An SDK function sends one request, unless it is plainly a multi-request thing such as `All` or `FindCCRegion`; reading or writing one object through several routes is work for the programs above the SDK. `webexapi.Client.Send` makes two organization checks (`sdk/webexapi/org.go`): a read whose URL names an organization fails with `WrongOrgError` when the answer names another, and a write that takes the organization only in its body gets `orgId` there. `APIError.MaybeGone` reports the answers Webex gives for an object that is gone. The routes and answers these use are facts in `codegen/overlays`, generated into `sdk/webexapi/zz_facts.go` so that every caller of `Send` gets them, and recorded on each `*Operation` too.
 
-Dependencies point one way. `sdk/` imports only the standard library and itself — never `internal/`, `cmd/`, cobra or the keyring; `config/` imports only `sdk/`, the standard library and itself; the CLI imports both. `sdk/imports_test.go` and `config/imports_test.go` enforce it, since Go would allow these imports within one module. A third-party dependency for `sdk/` or `config/` needs a decision and an entry in that test. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
+Dependencies point one way. `sdk/` imports only the standard library and itself — never `internal/`, `cmd/`, cobra or the keyring; the CLI imports it. `sdk/imports_test.go` enforces it, since Go would allow these imports within one module. A third-party dependency for `sdk/` needs a decision and an entry in that test. CLI concerns stay in `internal/`: flags, output, the config file, login, `--debug`, `--dry-run` and read-only mode, which `internal/client.API` attaches to a `webexapi.Client` as hooks.
 
 For command naming exceptions, edit `codegen/naming_overrides.py`; see
 `docs/command-migration.md` for naming and compatibility conventions, and
@@ -63,7 +62,7 @@ For command naming exceptions, edit `codegen/naming_overrides.py`; see
 overrides feed both generated commands and skill references. Use `custom_*.go`
 and the generator skip lists when the request itself needs handwritten handling.
 
-When a live call shows API behaviour that neither source describes or that one gets wrong, record it as a fact in `codegen/overlays/` (see its README): one OpenAPI Overlay per spec, one action per fact, each with `x-webex-evidence`. Test a fact live before adding it, with a probe script in `codegen/overlays/probes/` that writes only to `zz-probe-` objects and deletes them. A note for `--help` and the skill's Command Reference is the fact `x-webex-notes`; keep it to one command, since workflows that join commands go in the skill's handwritten guidance. A body's content type is a tested fact when there is one, else the type the spec documents. Codegen stops on a fact whose route is gone or that has no evidence.
+When a live call shows API behaviour that neither source describes or that one gets wrong, record it as a fact in `codegen/overlays/` (see its README): one OpenAPI Overlay per spec, one action per fact, each with `x-webex-evidence`. Test a fact live before adding it, with a probe script in `codegen/overlays/probes/` that writes only to `zz-probe-` objects and deletes them. A note for `--help` and the skill's Command Reference is the fact `x-webex-notes`; keep it to one command, since workflows that join commands go in the skill's handwritten guidance. A body's content type is a tested fact when there is one, else the type the spec documents. Codegen stops on a fact whose route is gone or that has no evidence. `Operation.Check` reports how a body breaks the facts about its fields; the CLI refuses a write only for a fact with evidence (`--skip-checks` sends it anyway), never for one only Cisco's spec states.
 
 No API key is required — collections are fetched from the Webex Public Workspace via Postman's public gateway (`codegen/download_collections.py`), and the OpenAPI specs from `public-spec/` of github.com/webex/webex-openapi-specs (`codegen/download_specs.py`) at one commit, recorded in `codegen/openapi/SOURCE.json`.
 

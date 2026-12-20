@@ -33,7 +33,7 @@ id=$(create zz-probe-queue '[]')
 created="$created $id"
 
 update() { # jq filter applied to the queue as read; prints the answer, fails as the update does
-  wx cc contact-service-queue update --id "$id" --body "$(wx cc contact-service-queue get --id "$id" | jq -c "$1")" 2>&1
+  wxs cc contact-service-queue update --id "$id" --body "$(wx cc contact-service-queue get --id "$id" | jq -c "$1")" 2>&1
 }
 
 status=0; out=$(update '.queueSkillRequirements = null') || status=$?

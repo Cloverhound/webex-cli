@@ -31856,6 +31856,12 @@
     "type": "string",
     "usage": "Update hunt group settings from this organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -54445,6 +54451,12 @@
     "hidden": true
    },
    {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
+   },
+   {
     "name": "version",
     "type": "int64",
     "default": "0"
@@ -54834,6 +54846,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    },
    {
     "name": "version",
@@ -61162,6 +61180,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -61930,6 +61954,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -64575,6 +64605,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -70078,6 +70114,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -70292,6 +70334,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -71273,6 +71321,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -71446,7 +71500,7 @@
    "update-id"
   ],
   "short": "Update specific Overrides resource by ID",
-  "long": "Update an existing Overrides resource by ID in a given organization.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"sxkm_0C01ap5 A\\rn78Jx5L0　80c9at jwBLB0 fXT_-O4vTG fioUyP4IWW0E0JZ\",\n    \"overrides\": [\n      {\n        \"name\": \"CwUeQ-MZJZI p3ds1\",\n        \"workingHours\": \"<boolean>\",\n        \"startDateTime\": \"<string>\",\n        \"endDateTime\": \"<string>\"\n      },\n      {\n        \"name\": \"znZDuCRJw9\\nwqJDTS-0VEE5\",\n        \"workingHours\": \"<boolean>\",\n        \"startDateTime\": \"<string>\",\n        \"endDateTime\": \"<string>\"\n      }\n    ],\n    \"timezone\": \"<string>\",\n    \"organizationId\": \"Ed8DBffbc134-A026DfCD-dcBe24FFe1eF\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"description\": \"<string>\",\n    \"latestOverride\": {\n      \"name\": \"Dmz fZ\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\",\n      \"frequency\": \"DontRepeat\",\n      \"recurrence\": {\n        \"interval\": \"<integer>\",\n        \"occurrenceInTheMonth\": \"FOURTH\",\n        \"daysOfWeek\": [\n          \"MON\",\n          \"THU\",\n          \"SAT\",\n          \"SUN\",\n          \"MON\",\n          \"TUE\",\n          \"THU\"\n        ],\n        \"specificDayOfMonth\": \"<integer>\",\n        \"specificMonth\": \"JUL\",\n        \"endDate\": \"9544-14-72\"\n      }\n    },\n    \"overridesCount\": \"<long>\",\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  }",
+  "long": "Update an existing Overrides resource by ID in a given organization.\n\nAn entry whose type is set must keep a type of WORKING_HOURS or NON_WORKING_HOURS: an update that leaves it out or sends UNSELECTED is refused with 400 \"type cannot be changed back to unselected state once set\".\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"name\": \"sxkm_0C01ap5 A\\rn78Jx5L0　80c9at jwBLB0 fXT_-O4vTG fioUyP4IWW0E0JZ\",\n    \"overrides\": [\n      {\n        \"name\": \"CwUeQ-MZJZI p3ds1\",\n        \"workingHours\": \"<boolean>\",\n        \"startDateTime\": \"<string>\",\n        \"endDateTime\": \"<string>\"\n      },\n      {\n        \"name\": \"znZDuCRJw9\\nwqJDTS-0VEE5\",\n        \"workingHours\": \"<boolean>\",\n        \"startDateTime\": \"<string>\",\n        \"endDateTime\": \"<string>\"\n      }\n    ],\n    \"timezone\": \"<string>\",\n    \"organizationId\": \"Ed8DBffbc134-A026DfCD-dcBe24FFe1eF\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"description\": \"<string>\",\n    \"latestOverride\": {\n      \"name\": \"Dmz fZ\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\",\n      \"frequency\": \"DontRepeat\",\n      \"recurrence\": {\n        \"interval\": \"<integer>\",\n        \"occurrenceInTheMonth\": \"FOURTH\",\n        \"daysOfWeek\": [\n          \"MON\",\n          \"THU\",\n          \"SAT\",\n          \"SUN\",\n          \"MON\",\n          \"TUE\",\n          \"THU\"\n        ],\n        \"specificDayOfMonth\": \"<integer>\",\n        \"specificMonth\": \"JUL\",\n        \"endDate\": \"9544-14-72\"\n      }\n    },\n    \"overridesCount\": \"<long>\",\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  }",
   "flags": [
    {
     "name": "body",
@@ -73197,6 +73251,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },
@@ -73445,6 +73505,12 @@
     "type": "string",
     "usage": "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization.",
     "hidden": true
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    }
   ]
  },

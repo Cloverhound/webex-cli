@@ -18,7 +18,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Cloverhound/webex-cli/sdk/aiagent"
 	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
@@ -194,6 +193,10 @@ type BodyFacts struct {
 	// list item is needed when that object or item is sent.
 	Required []string
 
+	// RequiredEvidence is how each Required field that a live test confirmed
+	// was found, by path; the others only Cisco's spec states.
+	RequiredEvidence map[string]string
+
 	// RequiredWhen are fields a write needs when another field has one of some
 	// values.
 	RequiredWhen []RequiredWhen
@@ -206,6 +209,10 @@ type RequiredWhen struct {
 	Field    string
 	In       []string
 	Required []string
+
+	// Evidence is how the rule was found: its probe script, or the change that
+	// measured it.
+	Evidence string
 }
 
 // FieldFacts are facts about one body field.
@@ -225,6 +232,16 @@ type FieldFacts struct {
 	// WriteEnum are the values a write accepts, when they are fewer than the
 	// values reads return.
 	WriteEnum []string
+
+	// Pattern is a regular expression a string value must match.
+	Pattern string
+
+	// Immutable means an update must not change the value a create gave.
+	Immutable bool
+
+	// Evidence is how each fact that a live test confirmed was found, by its
+	// rule; the facts without an entry only Cisco's spec states.
+	Evidence map[Rule]string
 }
 
 // Group is a set of operations published under one CLI command.
@@ -310,9 +327,9 @@ type Operation struct {
 	// caller how to build a body Webex accepts.
 	BodyFacts *BodyFacts
 
-	// Redact means responses carry AI agent credentials; see
-	// aiagent.RedactSecrets. Call redacts them from errors, and the caller from
-	// what it shows.
+	// Redact means answers carry AI agent credentials, which
+	// aiagent.RedactSecrets removes. Call and All return answers and errors as
+	// Webex sends them; a caller that shows them removes the credentials.
 	Redact bool
 
 	// Private means the API is AI Agent Studio's, which Cisco does not document or
@@ -455,9 +472,6 @@ func (op *Operation) list(hosts webexapi.Hosts, args Args) webexapi.List {
 	if l.ContentType == "" {
 		l.ContentType = op.ContentType
 	}
-	if op.Redact {
-		l.Redact = aiagent.RedactSecrets
-	}
 	return l
 }
 
@@ -472,17 +486,13 @@ func (op *Operation) takesOrgUUID(name string) bool {
 }
 
 // Call sends an operation. Arguments it cannot send are an error, and nothing is
-// sent; see Request. An operation marked Redact returns its body with AI agent
-// credentials removed; send op.Request with the client for the raw body.
+// sent; see Request.
 func Call(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Operation, args Args) (*webexapi.Response, error) {
 	r, err := op.Request(hosts, args)
 	if err != nil {
 		return nil, err
 	}
 	resp, err := c.Send(ctx, r)
-	if resp != nil && op.Redact {
-		resp.Body = aiagent.RedactSecrets(resp.Body)
-	}
 	return resp, named(op, err)
 }
 
@@ -495,8 +505,8 @@ func named(op *Operation, err error) error {
 	return err
 }
 
-// All reads every page of an operation's list and returns its items, checked
-// and redacted as Call's are.
+// All reads every page of an operation's list and returns its items, checked as
+// Call's are.
 func All(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Operation, args Args) ([]json.RawMessage, error) {
 	if op.Paging == nil {
 		return nil, fmt.Errorf("%s is not a list that can be read to its end", op.ID)
@@ -506,11 +516,6 @@ func All(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Oper
 		return nil, err
 	}
 	items, err := c.All(ctx, l, *op.Paging)
-	if op.Redact {
-		for i := range items {
-			items[i] = aiagent.RedactSecrets(items[i])
-		}
-	}
 	return items, named(op, err)
 }
 

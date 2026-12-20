@@ -40,23 +40,80 @@
     {
       "target": "$.paths['/organization/{orgid}/entry-point'].post",
       "description": "A chat, email or social entry point needs its Webex Connect asset and org type.",
-      "update": {"x-webex-required-when": [{"field": "channelType", "in": ["CHAT", "EMAIL", "SOCIAL_CHANNEL"], "required": ["assetId", "imiOrgType"]}]},
+      "update": {"x-webex-required-when": {"digital-asset": {"field": "channelType", "in": ["CHAT", "EMAIL", "SOCIAL_CHANNEL"], "required": ["assetId", "imiOrgType"]}}},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-entry-point-digital.sh",
                            "observed": "400 \"[assetId: should not be null or blank., imiOrgType: invalid value. Should have a valid value.]\" for each of the three channels"}
     },
     {
-      "target": "$.components.schemas.OverrideDTO.properties.type",
-      "description": "Reads can return UNSELECTED, but a write takes only WORKING_HOURS or NON_WORKING_HOURS.",
-      "update": {"x-webex-write-enum": ["WORKING_HOURS", "NON_WORKING_HOURS"]},
-      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
-                           "observed": "UNSELECTED: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
+      "target": "$.paths['/organization/{orgid}/entry-point'].post",
+      "description": "A social entry point needs its social channel type.",
+      "update": {"x-webex-required-when": {"social-channel-type": {"field": "channelType", "in": ["SOCIAL_CHANNEL"], "required": ["socialChannelType"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-entry-point-digital.sh",
+                           "observed": "400 \"[socialChannelType: invalid value. Should have a valid value.]\""}
     },
     {
-      "target": "$.components.schemas.OverrideDTO",
-      "description": "Each override needs its type on a write; the spec's list repeated with type added.",
-      "update": {"required": ["name", "workingHours", "type"]},
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue'].post",
+      "description": "A telephony queue needs a default music-in-queue file.",
+      "update": {"x-webex-required-when": {"telephony-music": {"field": "channelType", "in": ["TELEPHONY"], "required": ["defaultMusicInQueueMediaFileId"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-create.sh",
+                           "observed": "400 \"[defaultMusicInQueueMediaFileId: should not be null or blank.]\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue'].post",
+      "description": "A team-based queue, inbound or outbound, needs at least one call distribution group.",
+      "update": {"x-webex-required-when": {"team-groups": {"field": "queueRoutingType", "in": ["TEAM_BASED"], "required": ["callDistributionGroups"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-create.sh",
+                           "observed": "INBOUND and OUTBOUND: 400 \"[validCallDistributionGroupForQueue: Atleast one CallDistributionGroup is mandatory.]\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill'].post",
+      "description": "An enum skill needs at least one value.",
+      "update": {"x-webex-required-when": {"enum-values": {"field": "skillType", "in": ["ENUM"], "required": ["enumSkillValues"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "no enumSkillValues, or []: 400 \"Enum skill should have atleast one value\""}
+    },
+    {
+      "target": "$.components.schemas.SkillDTO.properties.name",
+      "description": "An update must not change a skill's name.",
+      "update": {"x-webex-immutable": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "PUT with another name: 400 \"name: should not be modified.\""}
+    },
+    {
+      "target": "$.components.schemas.AddressBookEntryDTO.properties.number",
+      "description": "An address book entry's number holds only digits, +, -, ( and ), as the spec's pattern says.",
+      "update": {"pattern": "^[0-9()+-]+$"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-address-book-number.sh",
+                           "observed": "\"+1 5550100\", \"abc\", \"\", \"5550100x\" and a tab: each 400 \"number: Phone number should not include spaces\"; \"+15550100\" and \"+1(555)555-0100\": 200"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/overrides'].post.requestBody.content['application/json'].schema['$ref']",
+      "description": "The create's body is the shared override set schema with the facts below about its entries; its latestOverride, the same entry schema, is ignored on a write.",
+      "remove": true,
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
-                           "observed": "no type: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
+                           "observed": "latestOverride with type UNSELECTED: 200, and latestOverride reads back null"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/overrides'].post.requestBody.content['application/json'].schema",
+      "description": "Each entry of a new override set needs its type.",
+      "update": {"allOf": [{"$ref": "#/components/schemas/OverridesDTO"},
+                           {"properties": {"overrides": {"type": "array", "items": {"required": ["type"]}}}}]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
+                           "observed": "create with no type: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/overrides'].post.requestBody.content['application/json'].schema.allOf[1].properties.overrides.items",
+      "description": "Reads can return UNSELECTED, but a create takes only WORKING_HOURS or NON_WORKING_HOURS.",
+      "update": {"properties": {"type": {"x-webex-write-enum": ["WORKING_HOURS", "NON_WORKING_HOURS"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
+                           "observed": "create with UNSELECTED: 400 \"overrides.type: type should be WORKING_HOURS or NON_WORKING_HOURS\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/overrides/{id}'].put",
+      "description": "An entry's type, once set, can't be cleared on an update.",
+      "update": {"x-webex-notes": "An entry whose type is set must keep a type of WORKING_HOURS or NON_WORKING_HOURS: an update that leaves it out or sends UNSELECTED is refused with 400 \"type cannot be changed back to unselected state once set\"."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-override-type.sh",
+                           "observed": "update with UNSELECTED or no type: 400 \"overrides.type: type cannot be changed back to unselected state once set\""}
     },
     {
       "target": "$.components.schemas.MultimediaProfileDTO",

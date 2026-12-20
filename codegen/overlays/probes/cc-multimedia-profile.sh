@@ -21,7 +21,7 @@ refused() { # label, output of a write that must be refused, its exit status
   esac
 }
 
-status=0; out=$(wx cc multimedia-profile create --body "{$base}" 2>&1) || status=$?
+status=0; out=$(wxs cc multimedia-profile create --body "{$base}" 2>&1) || status=$?
 if [ "$status" -eq 0 ]; then created="$created $(echo "$out" | jq -r '.id // empty')"; fi
 refused "create without manuallyAssignable" "$out" "$status"
 
@@ -31,5 +31,5 @@ created="$created $id"
 echo "ok: create with manuallyAssignable and without pauseAndResume"
 
 body=$(wx cc multimedia-profile get --id "$id" | jq -c 'del(.manuallyAssignable)')
-status=0; out=$(wx cc multimedia-profile update --id "$id" --body "$body" 2>&1) || status=$?
+status=0; out=$(wxs cc multimedia-profile update --id "$id" --body "$body" 2>&1) || status=$?
 refused "update without manuallyAssignable" "$out" "$status"

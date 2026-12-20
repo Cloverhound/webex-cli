@@ -630,7 +630,7 @@ def enrich(pm, oas):
         pm['body_fields'] += [dict(f) for f in oas['body_fields'] if f['name'].lower() not in ours]
     if pm.get('example_list') is None and oas.get('example_list') is not None:
         pm['example_list'] = oas['example_list']
-    for key in ('form', 'accept', 'content_type', 'facts', 'body_facts'):
+    for key in ('form', 'accept', 'content_type', 'facts', 'facts_evidence', 'body_facts'):
         if key in oas:
             pm[key] = oas[key]
 
@@ -659,8 +659,9 @@ def merge_openapi(name, folders, doc):
             if key in operations:
                 tag, oas = operations[key]
                 if oas.get('stub'):
-                    if 'facts' in oas:
-                        pm['facts'] = oas['facts']
+                    for fact_key in ('facts', 'facts_evidence'):
+                        if fact_key in oas:
+                            pm[fact_key] = oas[fact_key]
                     continue
                 enrich(pm, oas)
                 tags[key] = tag

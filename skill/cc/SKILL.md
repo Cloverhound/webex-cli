@@ -482,6 +482,8 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
+- `update`: An entry whose type is set must keep a type of WORKING_HOURS or NON_WORKING_HOURS: an update that leaves it out or sends UNSELECTED is refused with 400 "type cannot be changed back to unselected state once set".
+
 ### address-book
 
 | Command | Flags |

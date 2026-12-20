@@ -128,7 +128,6 @@ func (p *Preview) turn(ctx context.Context, c *Conversation, kind, message strin
 		URL:    strings.TrimSuffix(p.Runtime, "/") + previewPath,
 		Body:   body,
 		Header: header,
-		Redact: RedactSecrets,
 	})
 	if err != nil {
 		return Turn{}, err

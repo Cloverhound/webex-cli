@@ -95,7 +95,7 @@ func TestA429StopsAtItsRetryLimits(t *testing.T) {
 		t.Fatalf("err %v", err)
 	}
 	_, err = (&Client{MaxRetries: 5, MaxRetryWait: 15 * time.Second, Sleep: noSleep}).Send(context.Background(), Request{Method: "GET", URL: srv.URL})
-	if err == nil || !strings.Contains(err.Error(), "retry wait of 20s would exceed max-retry-timer of 15s") {
+	if err == nil || !strings.Contains(err.Error(), "retry wait of 20s would exceed the 15s allowed for retries") {
 		t.Fatalf("err %v", err)
 	}
 }
