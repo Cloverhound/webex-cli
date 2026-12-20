@@ -16,7 +16,7 @@ b=${3:?give another name that matches other agents}
 # output never matches a real list.
 names() {
   out=$(wx calling customer-assist get-available-agents --location-id "$loc" --name "$1") || { echo "FAIL: listing agents named $1" >&2; exit 1; }
-  printf '%s' "$out" | jq -ce '[.agents[].displayName] | sort' || { echo "FAIL: no agent list for $1" >&2; exit 1; }
+  printf '%s' "$out" | jq -ce '[.agents[].id] | sort' || { echo "FAIL: no agent list for $1" >&2; exit 1; }
 }
 expect() { # label, actual, expected
   [ "$2" = "$3" ] || fail "$1: got $2, want $3"

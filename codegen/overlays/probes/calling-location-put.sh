@@ -47,11 +47,11 @@ put() { wxs calling locations update --location-id "$loc" --body "$1" 2>&1; }
 edit() { printf '%s' "$base" | jq -c "$1"; }
 reset() { put "$base" >/dev/null; }
 field() { wx calling locations get --location-id "$loc" | jq -c ".$1"; }
-refused() { # label, body, text the answer must contain
+refused() { # label, body, text the 400 answer must contain
   status=0; out=$(put "$2") || status=$?
   case $status:$out in
     0:*) fail "$1 was accepted" ;;
-    *"$3"*) echo "ok: $1 is refused" ;;
+    *"API error 400:"*"$3"*) echo "ok: $1 is refused" ;;
     *) fail "$1: $out" ;;
   esac
 }
@@ -88,8 +88,8 @@ reset; put "$(edit '.address.address2 = null')" >/dev/null
 expect "with calling, address2 null removes it" "$(field 'address | has("address2")')" false
 reset
 for f in city state postalCode; do
-  refused "$f \"\" on a calling location" "$(edit ".address.$f = \"\"")" "400 Bad Request"
-  refused "$f null on a calling location" "$(edit ".address.$f = null")" "400 Bad Request"
+  refused "$f \"\" on a calling location" "$(edit ".address.$f = \"\"")" "PUT failed"
+  refused "$f null on a calling location" "$(edit ".address.$f = null")" "PUT failed"
 done
 
 tput() { wxs calling location-call update-webex-calling --location-id "$loc" --body "$1" 2>&1; }
@@ -98,7 +98,7 @@ trefused() { # label, body
   status=0; out=$(tput "$2") || status=$?
   case $status:$out in
     0:*) fail "$1 was accepted" ;;
-    *"Validation failure"*) echo "ok: $1 is refused" ;;
+    *"API error 400:"*"Validation failure"*) echo "ok: $1 is refused" ;;
     *) fail "$1: $out" ;;
   esac
 }
