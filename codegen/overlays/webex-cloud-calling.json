@@ -64,6 +64,13 @@
                            "observed": "\"\": 204, cleared; null: 204, cleared"}
     },
     {
+      "target": "$.paths['/telephony/config/cxEssentials/agents/availableAgents'].get",
+      "description": "The name filter matches only the first of several names.",
+      "update": {"x-webex-notes": "`--name` matches one name: given `A,B`, Webex matches only A."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-available-agents-name.sh",
+                           "observed": "name=A%2CB: only A's agents, and with B first only B's; in dev, name=A,B and name=A&name=B also gave only A's"}
+    },
+    {
       "target": "$.paths['/partner/reports'].get",
       "description": "Partner reports cover the partner's customers.",
       "update": {"x-webex-org-in-answer": "other-orgs"},
