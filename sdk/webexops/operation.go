@@ -18,7 +18,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Cloverhound/webex-cli/sdk/aiagent"
 	"github.com/Cloverhound/webex-cli/sdk/webexapi"
 )
 
@@ -328,9 +327,9 @@ type Operation struct {
 	// caller how to build a body Webex accepts.
 	BodyFacts *BodyFacts
 
-	// Redact means responses carry AI agent credentials; see
-	// aiagent.RedactSecrets. Call redacts them from errors, and the caller from
-	// what it shows.
+	// Redact means answers carry AI agent credentials, which
+	// aiagent.RedactSecrets removes. Call and All return answers and errors as
+	// Webex sends them; a caller that shows them removes the credentials.
 	Redact bool
 
 	// Private means the API is AI Agent Studio's, which Cisco does not document or
@@ -473,9 +472,6 @@ func (op *Operation) list(hosts webexapi.Hosts, args Args) webexapi.List {
 	if l.ContentType == "" {
 		l.ContentType = op.ContentType
 	}
-	if op.Redact {
-		l.Redact = aiagent.RedactSecrets
-	}
 	return l
 }
 
@@ -490,17 +486,13 @@ func (op *Operation) takesOrgUUID(name string) bool {
 }
 
 // Call sends an operation. Arguments it cannot send are an error, and nothing is
-// sent; see Request. An operation marked Redact returns its body with AI agent
-// credentials removed; send op.Request with the client for the raw body.
+// sent; see Request.
 func Call(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Operation, args Args) (*webexapi.Response, error) {
 	r, err := op.Request(hosts, args)
 	if err != nil {
 		return nil, err
 	}
 	resp, err := c.Send(ctx, r)
-	if resp != nil && op.Redact {
-		resp.Body = aiagent.RedactSecrets(resp.Body)
-	}
 	return resp, named(op, err)
 }
 
@@ -513,8 +505,8 @@ func named(op *Operation, err error) error {
 	return err
 }
 
-// All reads every page of an operation's list and returns its items, checked
-// and redacted as Call's are.
+// All reads every page of an operation's list and returns its items, checked as
+// Call's are.
 func All(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Operation, args Args) ([]json.RawMessage, error) {
 	if op.Paging == nil {
 		return nil, fmt.Errorf("%s is not a list that can be read to its end", op.ID)
@@ -524,11 +516,6 @@ func All(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Oper
 		return nil, err
 	}
 	items, err := c.All(ctx, l, *op.Paging)
-	if op.Redact {
-		for i := range items {
-			items[i] = aiagent.RedactSecrets(items[i])
-		}
-	}
 	return items, named(op, err)
 }
 

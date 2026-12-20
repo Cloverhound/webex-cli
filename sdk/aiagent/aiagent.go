@@ -1,7 +1,8 @@
 // Package aiagent supports Webex AI Agent Studio, whose private API Cisco does not
 // document or support. Its v1 calls select an agent by the agent's runtime token,
-// which BotToken looks up, and its responses carry credentials, which
-// RedactSecrets removes.
+// which BotToken looks up, and its responses carry credentials. Answers and errors
+// are returned as Webex sends them; a caller that shows them removes the
+// credentials with RedactSecrets.
 package aiagent
 
 import (
@@ -29,7 +30,6 @@ func BotToken(ctx context.Context, c *webexapi.Client, studio, orgUUID, agentID 
 	list := webexapi.List{
 		Method: "GET",
 		URL:    webexapi.FillPath(studio+agentsPath, map[string]string{"orgid": orgUUID}),
-		Redact: RedactSecrets,
 		Name:   agentsPath,
 	}
 	items, err := c.All(ctx, list, agentsPaging)
