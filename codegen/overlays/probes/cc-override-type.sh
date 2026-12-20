@@ -9,7 +9,7 @@ set -eu
 
 attempt() { # label, extra entry fields, expected: refused or created
   body='{"name":"zz-probe-overrides","timezone":"America/New_York","overrides":[{"name":"zzprobe","startDateTime":"2027-01-05T00:00","endDateTime":"2027-01-05T23:59","workingHours":true'$2'}]}'
-  status=0; out=$(wx cc overrides create --body "$body" 2>&1) || status=$?
+  status=0; out=$(wxs cc overrides create --body "$body" 2>&1) || status=$?
   if [ "$status" -eq 0 ]; then
     id=$(echo "$out" | jq -r '.id // empty')
     wx cc overrides delete --id "$id" >/dev/null 2>&1 || fail "could not delete override set $id"

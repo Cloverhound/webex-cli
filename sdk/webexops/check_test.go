@@ -129,19 +129,25 @@ func TestCheckRefusesABodyThatIsNotJSON(t *testing.T) {
 
 func TestGeneratedFactsCatchTheProbedMistakes(t *testing.T) {
 	cases := []struct {
-		op   *Operation
-		body string
-		path string
-		rule Rule
+		op          *Operation
+		body, prior string
+		path        string
+		rule        Rule
 	}{
-		{CcPostOrganizationByOrgidOverrides, `{"name":"o","timezone":"UTC","overrides":[{"name":"x","workingHours":true,"type":"UNSELECTED"}]}`,
+		{CcPostOrganizationByOrgidV2ContactServiceQueue, `{"name":"q","channelType":"TELEPHONY","queueRoutingType":"TEAM_BASED"}`, "",
+			"defaultMusicInQueueMediaFileId", RuleRequiredWhen},
+		{CcPostOrganizationByOrgidV2ContactServiceQueue, `{"name":"q","channelType":"TELEPHONY","queueRoutingType":"TEAM_BASED"}`, "",
+			"callDistributionGroups", RuleRequiredWhen},
+		{CcPutOrganizationByOrgidSkillById, `{"name":"new"}`, `{"name":"old"}`, "name", RuleImmutable},
+		{CcPostOrganizationByOrgidAddressBookByAddressBookIdEntry, `{"name":"n","number":"+1 5550100"}`, "", "number", RulePattern},
+		{CcPostOrganizationByOrgidOverrides, `{"name":"o","timezone":"UTC","overrides":[{"name":"x","workingHours":true,"type":"UNSELECTED"}]}`, "",
 			"overrides[0]/type", RuleWriteEnum},
-		{CcPostOrganizationByOrgidEntryPoint, `{"name":"e","channelType":"EMAIL","entryPointType":"INBOUND","active":true,"maximumActiveContacts":1,"serviceLevelThreshold":1}`,
+		{CcPostOrganizationByOrgidEntryPoint, `{"name":"e","channelType":"EMAIL","entryPointType":"INBOUND","active":true,"maximumActiveContacts":1,"serviceLevelThreshold":1}`, "",
 			"assetId", RuleRequiredWhen},
-		{CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId, `{"lastName":""}`, "lastName", RuleClearNever},
+		{CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId, `{"lastName":""}`, "", "lastName", RuleClearNever},
 	}
 	for _, tc := range cases {
-		p := find(check(t, tc.op, tc.body, ""), tc.path, tc.rule)
+		p := find(check(t, tc.op, tc.body, tc.prior), tc.path, tc.rule)
 		if p == nil || !p.Tested() {
 			t.Errorf("%s: no tested %s problem at %s", tc.op.ID, tc.rule, tc.path)
 		}

@@ -19,7 +19,7 @@ hg=$(wx calling hunt-group create --location-id "$loc" --body '{"name":"zz-probe
 [ -n "$hg" ] || fail "the hunt group was not created"
 trap 'wx calling hunt-group delete --location-id "$loc" --hunt-group-id "$hg" >/dev/null 2>&1 || echo "FAIL: could not delete hunt group $hg"' EXIT
 
-put() { wx calling hunt-group update --location-id "$loc" --hunt-group-id "$hg" --body "$1" 2>&1; }
+put() { wxs calling hunt-group update --location-id "$loc" --hunt-group-id "$hg" --body "$1" 2>&1; }
 field() { wx calling hunt-group get --location-id "$loc" --hunt-group-id "$hg" | jq -r ".$1 // \"(none)\""; }
 expect() { # label, actual, expected
   [ "$2" = "$3" ] || fail "$1: got $2, want $3"

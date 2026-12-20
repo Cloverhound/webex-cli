@@ -504,16 +504,16 @@ def body_facts_of(ep, facts):
     """An endpoint's body facts, with x-webex-required-when, or None when there
     are none."""
     found = ep.get('body_facts', {})
-    when = facts.get('x-webex-required-when', [])
+    when = [rule for name, rule in sorted(facts.get('x-webex-required-when', {}).items()) if name != overlays.EVIDENCE_OF]
     for field in found.get('fields', []):
         if field.get('clear') and field['clear'] not in CLEARS:
             raise SystemExit(f"{ep['method']} {ep['path']}: x-webex-clear {field['clear']!r} on {field['path']} "
                              f"is not one of {', '.join(CLEARS)}")
     if not (found.get('required') or found.get('fields') or when):
         return None
-    when_evidence = ep.get('facts_evidence', {}).get('x-webex-required-when', '')
     return {'required': found.get('required', []), 'requiredEvidence': found.get('requiredEvidence', {}),
-            'fields': found.get('fields', []), 'requiredWhen': [dict(w, evidence=when_evidence) for w in when]}
+            'fields': found.get('fields', []),
+            'requiredWhen': [dict(w, evidence=w.get(overlays.EVIDENCE_OF, {}).get('field', '')) for w in when]}
 
 
 def go_strings(values):

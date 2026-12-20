@@ -259,13 +259,16 @@ class BodyFactsTest(unittest.TestCase):
         ep = endpoint('PUT', '/things/{id}', command='update', has_body=True, body_fields=[], complex_body=True,
                       body_facts={'required': ['name'], 'fields': [{'path': 'name', 'clear': 'never'}]},
                       facts={'x-webex-put': 'keep-omitted',
-                             'x-webex-required-when': [{'field': 'kind', 'in': ['X'], 'required': ['ref']}]})
+                             'x-webex-required-when': {'kind-ref': {
+                                 'field': 'kind', 'in': ['X'], 'required': ['ref'],
+                                 overlays.EVIDENCE_OF: {'field': 'codegen/overlays/probes/x.sh'}}}})
         source, _, _ = generate_area_file('calling', 'Webex Cloud Calling', 'webex', True,
                                           [{'group': 'things', 'endpoints': [ep]}], paging_overrides={})
         self.assertIn('Put:', source)
         self.assertIn('PutKeepOmitted', source)
         self.assertIn('Required: []string{"name"}', source)
-        self.assertIn('{Field: "kind", In: []string{"X"}, Required: []string{"ref"}}', source)
+        self.assertIn('{Field: "kind", In: []string{"X"}, Required: []string{"ref"}, '
+                      'Evidence: "codegen/overlays/probes/x.sh"}', source)
         self.assertIn('{Path: "name", Clear: ClearNever}', source)
 
     def test_an_unknown_put_mode_or_clear_stops_codegen(self):

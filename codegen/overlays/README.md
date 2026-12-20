@@ -71,7 +71,7 @@ A fact an overlay set carries the evidence of the action that set it (`BodyFacts
 | `x-webex-write-enum: [...]` | schema property | The values a write accepts, when fewer than the `enum` that reads return. | `FieldFacts.WriteEnum` |
 | `pattern: "<regexp>"` | schema property | A regular expression (RE2, unanchored) a string value must match. | `FieldFacts.Pattern` |
 | `x-webex-immutable: true` | schema property | An update must not change the value a create gave; `Check` compares it with the prior read. | `FieldFacts.Immutable` |
-| `x-webex-required-when: [{"field", "in", "required"}]` | operation | Fields a write needs when another field has one of the values in `in`. | `BodyFacts.RequiredWhen` |
+| `x-webex-required-when: {"<name>": {"field", "in", "required"}}` | operation | Fields a write needs when another field has one of the values in `in`; each rule is named, so each is its own action with its own evidence. A required field that is null, `""` or an empty list counts as missing. | `BodyFacts.RequiredWhen` |
 | `x-webex-put: "keep-omitted"` | PUT operation | A field the body leaves out keeps its value. | `Operation.Put` |
 
 Add a value or a new key only with a fact that needs it, tested live.

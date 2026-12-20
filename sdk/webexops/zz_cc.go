@@ -1442,7 +1442,7 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntry = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "number", Pattern: "^[0-9()+-]+$"},
+			{Path: "number", Pattern: "^\\S+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
 			{Path: "createdTime", ReadOnly: true},
 			{Path: "lastUpdatedTime", ReadOnly: true},
 		},
@@ -1465,7 +1465,7 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntryBulk = &Operation{
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "items[]/item/number", Pattern: "^[0-9()+-]+$"},
+			{Path: "items[]/item/number", Pattern: "^\\S+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
 			{Path: "items[]/item/createdTime", ReadOnly: true},
 			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
 		},
@@ -1508,7 +1508,7 @@ var CcPutOrganizationByOrgidAddressBookByAddressBookIdEntryById = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "number", Pattern: "^[0-9()+-]+$"},
+			{Path: "number", Pattern: "^\\S+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
 			{Path: "createdTime", ReadOnly: true},
 			{Path: "lastUpdatedTime", ReadOnly: true},
 		},
@@ -2115,6 +2115,10 @@ var CcPostOrganizationByOrgidV2ContactServiceQueue = &Operation{
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"callDistributionGroups\": [\n    {\n      \"agentGroups\": [\n        {\n          \"teamId\": \"<string>\"\n        },\n        {\n          \"teamId\": \"<string>\"\n        }\n      ],\n      \"order\": \"<integer>\",\n      \"duration\": 0\n    },\n    {\n      \"agentGroups\": [\n        {\n          \"teamId\": \"<string>\"\n        },\n        {\n          \"teamId\": \"<string>\"\n        }\n      ],\n      \"order\": \"<integer>\",\n      \"duration\": 0\n    }\n  ],\n  \"channelType\": \"SOCIAL_CHANNEL\",\n  \"checkAgentAvailability\": \"<boolean>\",\n  \"maxActiveContacts\": \"<integer>\",\n  \"maxTimeInQueue\": \"<integer>\",\n  \"name\": \"  \",\n  \"queueRoutingType\": \"TEAM_BASED\",\n  \"queueType\": \"OUTBOUND\",\n  \"routingType\": \"LONGEST_AVAILABLE_AGENT\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"organizationId\": \"51d38AEBC77A03c755eA-a1616D2f4cA3\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"socialChannelType\": \"MESSAGEBIRD\",\n  \"defaultMusicInQueueMediaFileId\": \"<string>\",\n  \"timezone\": \"<string>\",\n  \"outdialCampaignEnabled\": \"<boolean>\",\n  \"monitoringPermitted\": \"<boolean>\",\n  \"parkingPermitted\": \"<boolean>\",\n  \"recordingPermitted\": \"<boolean>\",\n  \"recordingAllCallsPermitted\": \"<boolean>\",\n  \"pauseRecordingPermitted\": \"<boolean>\",\n  \"recordingPauseDuration\": \"<integer>\",\n  \"controlFlowScriptUrl\": \"<string>\",\n  \"ivrRequeueUrl\": \"<string>\",\n  \"overflowNumber\": \"\",\n  \"vendorId\": \" 0dJt\\u000bb\",\n  \"skillBasedRoutingType\": \"BEST_AVAILABLE_AGENT\",\n  \"queueSkillRequirements\": [\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"cf3b6b4c-e5fa-b4CA-0beD-E0D651CB0d3C\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\"\n    },\n    {\n      \"condition\": \"<string>\",\n      \"skillId\": \"<string>\",\n      \"skillValue\": \"<string>\",\n      \"organizationId\": \"f2DE701A-e2FeeC2c-bD2bD0bfdfF59ec6\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"skillName\": \"<string>\",\n      \"skillType\": \"<string>\"\n    }\n  ],\n  \"agents\": [\n    {\n      \"id\": \"<string>\",\n      \"ciUserId\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"ciUserId\": \"<string>\"\n    }\n  ],\n  \"xspVersion\": \"<string>\",\n  \"subscriptionId\": \"<string>\",\n  \"assistantSkill\": {\n    \"assistantSkillId\": \"<string>\"\n  },\n  \"systemDefault\": \"<boolean>\",\n  \"manuallyAssignable\": \"<boolean>\",\n  \"agentsLastUpdatedByUserName\": \"<string>\",\n  \"agentsLastUpdatedByUserEmailPrefix\": \"<string>\",\n  \"agentsLastUpdatedTime\": \"<long>\",\n  \"queueLevelSummariesInclusion\": \"<string>\",\n  \"queueLevelSentimentAnalysisInclusion\": \"<string>\",\n  \"queueLevelPredictedWaitTimeInclusion\": \"<string>\",\n  \"queueLevelAutoCsatInclusion\": \"<string>\",\n  \"queueLevelRealTimeTranscriptionsInclusion\": \"<string>\",\n  \"personalizedAIRouting\": {\n    \"aiRoutingMode\": \"NONE\",\n    \"aiRoutingKPIId\": \"<string>\"\n  },\n  \"pauseAndResume\": {\n    \"enabled\": \"<boolean>\",\n    \"pauseTimeout\": {\n      \"days\": \"<integer>\",\n      \"hours\": \"<integer>\",\n      \"minutes\": \"<integer>\"\n    }\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"active", "callDistributionGroups", "channelType", "checkAgentAvailability", "maxActiveContacts", "maxTimeInQueue", "name", "queueRoutingType", "queueType", "routingType", "serviceLevelThreshold", "queueSkillRequirements[]/condition", "queueSkillRequirements[]/skillId", "queueSkillRequirements[]/skillValue", "agents[]/id"},
+		RequiredWhen: []RequiredWhen{
+			{Field: "queueRoutingType", In: []string{"TEAM_BASED"}, Required: []string{"callDistributionGroups"}, Evidence: "codegen/overlays/probes/cc-queue-create.sh"},
+			{Field: "channelType", In: []string{"TELEPHONY"}, Required: []string{"defaultMusicInQueueMediaFileId"}, Evidence: "codegen/overlays/probes/cc-queue-create.sh"},
+		},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "businessHoursName", ReadOnly: true},
@@ -3292,6 +3296,7 @@ var CcPostOrganizationByOrgidEntryPoint = &Operation{
 		Required: []string{"active", "channelType", "entryPointType", "maximumActiveContacts", "name", "serviceLevelThreshold", "flowOverrideSettings[]/name", "flowOverrideSettings[]/type"},
 		RequiredWhen: []RequiredWhen{
 			{Field: "channelType", In: []string{"CHAT", "EMAIL", "SOCIAL_CHANNEL"}, Required: []string{"assetId", "imiOrgType"}, Evidence: "codegen/overlays/probes/cc-entry-point-digital.sh"},
+			{Field: "channelType", In: []string{"SOCIAL_CHANNEL"}, Required: []string{"socialChannelType"}, Evidence: "codegen/overlays/probes/cc-entry-point-digital.sh"},
 		},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
@@ -4243,9 +4248,12 @@ var CcPostOrganizationByOrgidSkill = &Operation{
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \" stw3j6\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"skillType\": \"enum\",\n  \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"enumSkillValues\": [\n    {\n      \"name\": \"DQ-\",\n      \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    },\n    {\n      \"name\": \"᠎dGO O\",\n      \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    }\n  ],\n  \"dynamicSkill\": \"<boolean>\",\n  \"systemDefault\": \"<boolean>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"active", "name", "serviceLevelThreshold", "skillType", "enumSkillValues[]/name"},
+		RequiredWhen: []RequiredWhen{
+			{Field: "skillType", In: []string{"ENUM"}, Required: []string{"enumSkillValues"}, Evidence: "codegen/overlays/probes/cc-skill.sh"},
+		},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$"},
+			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},
 			{Path: "enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},
@@ -4266,7 +4274,7 @@ var CcPostOrganizationByOrgidSkillBulk = &Operation{
 		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/skillType", "items[]/item/enumSkillValues[]/name"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$"},
+			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},
 			{Path: "items[]/item/enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},
@@ -4328,7 +4336,7 @@ var CcPutOrganizationByOrgidSkillById = &Operation{
 		Required: []string{"active", "name", "serviceLevelThreshold", "skillType", "enumSkillValues[]/name"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$"},
+			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},
 			{Path: "enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},

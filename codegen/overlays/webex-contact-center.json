@@ -40,9 +40,51 @@
     {
       "target": "$.paths['/organization/{orgid}/entry-point'].post",
       "description": "A chat, email or social entry point needs its Webex Connect asset and org type.",
-      "update": {"x-webex-required-when": [{"field": "channelType", "in": ["CHAT", "EMAIL", "SOCIAL_CHANNEL"], "required": ["assetId", "imiOrgType"]}]},
+      "update": {"x-webex-required-when": {"digital-asset": {"field": "channelType", "in": ["CHAT", "EMAIL", "SOCIAL_CHANNEL"], "required": ["assetId", "imiOrgType"]}}},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-entry-point-digital.sh",
                            "observed": "400 \"[assetId: should not be null or blank., imiOrgType: invalid value. Should have a valid value.]\" for each of the three channels"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/entry-point'].post",
+      "description": "A social entry point needs its social channel type.",
+      "update": {"x-webex-required-when": {"social-channel-type": {"field": "channelType", "in": ["SOCIAL_CHANNEL"], "required": ["socialChannelType"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-entry-point-digital.sh",
+                           "observed": "400 \"[socialChannelType: invalid value. Should have a valid value.]\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue'].post",
+      "description": "A telephony queue needs a default music-in-queue file.",
+      "update": {"x-webex-required-when": {"telephony-music": {"field": "channelType", "in": ["TELEPHONY"], "required": ["defaultMusicInQueueMediaFileId"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-create.sh",
+                           "observed": "400 \"[defaultMusicInQueueMediaFileId: should not be null or blank.]\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/v2/contact-service-queue'].post",
+      "description": "A team-based queue, inbound or outbound, needs at least one call distribution group.",
+      "update": {"x-webex-required-when": {"team-groups": {"field": "queueRoutingType", "in": ["TEAM_BASED"], "required": ["callDistributionGroups"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-queue-create.sh",
+                           "observed": "INBOUND and OUTBOUND: 400 \"[validCallDistributionGroupForQueue: Atleast one CallDistributionGroup is mandatory.]\""}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill'].post",
+      "description": "An enum skill needs at least one value.",
+      "update": {"x-webex-required-when": {"enum-values": {"field": "skillType", "in": ["ENUM"], "required": ["enumSkillValues"]}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "no enumSkillValues, or []: 400 \"Enum skill should have atleast one value\""}
+    },
+    {
+      "target": "$.components.schemas.SkillDTO.properties.name",
+      "description": "An update must not change a skill's name.",
+      "update": {"x-webex-immutable": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "PUT with another name: 400 \"name: should not be modified.\""}
+    },
+    {
+      "target": "$.components.schemas.AddressBookEntryDTO.properties.number",
+      "description": "An address book entry's number must not contain spaces.",
+      "update": {"pattern": "^\\S+$"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-address-book-number.sh",
+                           "observed": "\"+1 5550100\": 400 \"number: Phone number should not include spaces\"; \"+15550100\": 200"}
     },
     {
       "target": "$.components.schemas.OverrideDTO.properties.type",

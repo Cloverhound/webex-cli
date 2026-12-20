@@ -219,7 +219,8 @@
   "command": "cc address-book bulk-save-entry",
   "variant": "all-flags",
   "args": [
-   "--address-book-id=s-address-book-id"
+   "--address-book-id=s-address-book-id",
+   "--skip-checks=true"
   ],
   "requests": [
    {
@@ -337,6 +338,7 @@
    "--name=s-name",
    "--number=s-number",
    "--organization-id=s-organization-id",
+   "--skip-checks=true",
    "--version=7"
   ],
   "requests": [
@@ -828,6 +830,7 @@
    "--name=s-name",
    "--number=s-number",
    "--organization-id=s-organization-id",
+   "--skip-checks=true",
    "--version=7"
   ],
   "requests": [
@@ -10314,7 +10317,9 @@
  {
   "command": "cc contact-service-queue create",
   "variant": "all-flags",
-  "args": null,
+  "args": [
+   "--skip-checks=true"
+  ],
   "requests": [
    {
     "method": "POST",
@@ -25208,7 +25213,9 @@
  {
   "command": "cc skill bulk-save",
   "variant": "all-flags",
-  "args": null,
+  "args": [
+   "--skip-checks=true"
+  ],
   "requests": [
    {
     "method": "POST",
@@ -25257,7 +25264,9 @@
  {
   "command": "cc skill create",
   "variant": "all-flags",
-  "args": null,
+  "args": [
+   "--skip-checks=true"
+  ],
   "requests": [
    {
     "method": "POST",
@@ -25585,7 +25594,8 @@
   "command": "cc skill update",
   "variant": "all-flags",
   "args": [
-   "--id=s-id"
+   "--id=s-id",
+   "--skip-checks=true"
   ],
   "requests": [
    {
