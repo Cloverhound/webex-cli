@@ -253,7 +253,10 @@ def body_facts(doc, schema):
                         ('x-webex-clear', 'clear', prop.get('x-webex-clear', target.get('x-webex-clear'))),
                         ('x-webex-write-enum', 'writeEnum', prop.get('x-webex-write-enum', target.get('x-webex-write-enum'))),
                         ('pattern', 'pattern', prop.get('pattern', target.get('pattern'))),
-                        ('x-webex-immutable', 'immutable', prop.get('x-webex-immutable', target.get('x-webex-immutable')) or None)):
+                        # An item of a list cannot be matched with its prior read,
+                        # so a field in one can't be checked as unchanged.
+                        ('x-webex-immutable', 'immutable',
+                         None if '[]' in prefix else prop.get('x-webex-immutable', target.get('x-webex-immutable')) or None)):
                     if value is None:
                         continue
                     facts[out] = value

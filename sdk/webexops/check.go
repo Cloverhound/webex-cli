@@ -17,9 +17,13 @@ const (
 	RuleReadOnly     Rule = "read-only"
 	RuleNotNull      Rule = "not-null"
 	RuleClearNever   Rule = "clear-never"
-	RuleWriteEnum    Rule = "write-enum"
-	RulePattern      Rule = "pattern"
-	RuleImmutable    Rule = "immutable"
+
+	// RuleClearEither keys the evidence that null or "" clears a field; no body
+	// breaks it.
+	RuleClearEither Rule = "clear-either"
+	RuleWriteEnum   Rule = "write-enum"
+	RulePattern     Rule = "pattern"
+	RuleImmutable   Rule = "immutable"
 )
 
 // Problem is a way a body breaks a fact about its operation.
@@ -114,7 +118,7 @@ func (op *Operation) Check(body, prior []byte) ([]Problem, error) {
 			}
 			s, isString := v.(string)
 			switch {
-			case f.ReadOnly && v != nil:
+			case f.ReadOnly:
 				add(shown, RuleReadOnly, f.Evidence[RuleReadOnly], "%s is read-only: Webex sets it, so leave it out of the body.", shown)
 			case f.NotNull && v == nil:
 				add(shown, RuleNotNull, f.Evidence[RuleNotNull], "%s must not be null: send an empty value, such as [], or leave it out.", shown)
@@ -122,8 +126,9 @@ func (op *Operation) Check(body, prior []byte) ([]Problem, error) {
 				add(shown, RuleClearNever, f.Evidence[RuleClearNever],
 					`%s can't be cleared: Webex refuses "" and null for it, or keeps its value. Leave it out, or give a value.`, shown)
 			}
-			if isString && len(f.WriteEnum) > 0 && !contains(f.WriteEnum, s) {
-				add(shown, RuleWriteEnum, f.Evidence[RuleWriteEnum], "%s is %q; a write takes only %s.", shown, s, oneOf(f.WriteEnum))
+			// A null is a missing value, which Required reports.
+			if v != nil && len(f.WriteEnum) > 0 && !(isString && contains(f.WriteEnum, s)) {
+				add(shown, RuleWriteEnum, f.Evidence[RuleWriteEnum], "%s is %s; a write takes only %s.", shown, jsonText(v), oneOf(f.WriteEnum))
 			}
 			if isString && f.Pattern != "" {
 				if re, err := regexp.Compile(f.Pattern); err == nil && !re.MatchString(s) {

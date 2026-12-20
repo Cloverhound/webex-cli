@@ -10646,10 +10646,10 @@ var CallingPutTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId = &Ope
 		Required: []string{"alternateNumbers[]/phoneNumber", "callPolicies/policy", "callPolicies/noAnswer", "callPolicies/noAnswer/nextAgentEnabled", "callPolicies/noAnswer/nextAgentRings", "callPolicies/noAnswer/forwardEnabled", "callPolicies/noAnswer/numberOfRings", "callPolicies/noAnswer/destinationVoicemailEnabled", "agents[]/id"},
 		Fields: []FieldFacts{
 			{Path: "name", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
-			{Path: "extension", Clear: ClearEither, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
+			{Path: "extension", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
 			{Path: "firstName", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
 			{Path: "lastName", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
-			{Path: "dialByName", Clear: ClearEither, Evidence: map[Rule]string{RuleClearNever: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
+			{Path: "dialByName", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "codegen/overlays/probes/calling-hunt-group-put.sh"}},
 		},
 	},
 }

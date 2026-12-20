@@ -213,6 +213,14 @@ class BodyFactsTest(unittest.TestCase):
                        'evidence': {'pattern': 'PR #1', 'immutable': 'PR #1'}}, facts['fields'])
         self.assertIn({'path': 'name', 'clear': 'never'}, facts['fields'])
 
+    def test_an_immutable_field_inside_a_list_gives_no_fact(self):
+        doc = {'components': {'schemas': {'Skill': {'type': 'object', 'properties': {
+            'name': {'type': 'string', 'x-webex-immutable': True}}}}}}
+        schema = {'type': 'object', 'properties': {
+            'skill': {'$ref': '#/components/schemas/Skill'},
+            'items': {'type': 'array', 'items': {'$ref': '#/components/schemas/Skill'}}}}
+        self.assertEqual(openapi_spec.body_facts(doc, schema)['fields'], [{'path': 'skill/name', 'immutable': True}])
+
     def test_a_body_given_as_a_query_parameter_has_its_facts(self):
         op = {'x-webex-body-in-query': 'teamDTO', 'responses': {}, 'parameters': [
             {'name': 'teamDTO', 'in': 'query', 'schema': {'type': 'object', 'required': ['name'],
@@ -270,6 +278,27 @@ class BodyFactsTest(unittest.TestCase):
         self.assertIn('{Field: "kind", In: []string{"X"}, Required: []string{"ref"}, '
                       'Evidence: "codegen/overlays/probes/x.sh"}', source)
         self.assertIn('{Path: "name", Clear: ClearNever}', source)
+
+    def test_a_bulk_request_counts_no_fact_as_tested(self):
+        facts = {'required': ['items[]/item/manuallyAssignable'],
+                 'requiredEvidence': {'items[]/item/manuallyAssignable': 'codegen/overlays/probes/x.sh'},
+                 'fields': [{'path': 'items[]/item/type', 'writeEnum': ['A'], 'evidence': {'writeEnum': 'codegen/overlays/probes/x.sh'}}]}
+        ep = endpoint('POST', '/organization/{orgid}/skill/bulk', command='bulk-save', has_body=True, body_fields=[],
+                      complex_body=True, body_facts=facts)
+        source, _, _ = generate_area_file('cc', 'Webex Contact Center', 'cc', False,
+                                          [{'group': 'skill', 'endpoints': [ep]}], paging_overrides={})
+        self.assertIn('Required: []string{"items[]/item/manuallyAssignable"}', source)
+        self.assertNotIn('Evidence', source)
+
+    def test_clear_evidence_is_filed_under_the_clear_it_confirmed(self):
+        ep = endpoint('PUT', '/things/{id}', command='update', has_body=True, body_fields=[], complex_body=True,
+                      body_facts={'required': [], 'fields': [
+                          {'path': 'a', 'clear': 'either', 'evidence': {'clear': 'p'}},
+                          {'path': 'b', 'clear': 'never', 'evidence': {'clear': 'p'}}]})
+        source, _, _ = generate_area_file('calling', 'Webex Cloud Calling', 'webex', True,
+                                          [{'group': 'things', 'endpoints': [ep]}], paging_overrides={})
+        self.assertIn('{Path: "a", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "p"}}', source)
+        self.assertIn('{Path: "b", Clear: ClearNever, Evidence: map[Rule]string{RuleClearNever: "p"}}', source)
 
     def test_an_unknown_put_mode_or_clear_stops_codegen(self):
         for extra in ({'facts': {'x-webex-put': 'merge-ish'}},

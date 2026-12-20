@@ -219,8 +219,7 @@
   "command": "cc address-book bulk-save-entry",
   "variant": "all-flags",
   "args": [
-   "--address-book-id=s-address-book-id",
-   "--skip-checks=true"
+   "--address-book-id=s-address-book-id"
   ],
   "requests": [
    {
@@ -21469,9 +21468,7 @@
  {
   "command": "cc multimedia-profile bulk-save",
   "variant": "all-flags",
-  "args": [
-   "--skip-checks=true"
-  ],
+  "args": null,
   "requests": [
    {
     "method": "POST",
@@ -23007,9 +23004,7 @@
  {
   "command": "cc overrides bulk-save",
   "variant": "all-flags",
-  "args": [
-   "--skip-checks=true"
-  ],
+  "args": null,
   "requests": [
    {
     "method": "POST",
@@ -23323,8 +23318,7 @@
   "command": "cc overrides update",
   "variant": "all-flags",
   "args": [
-   "--id=s-id",
-   "--skip-checks=true"
+   "--id=s-id"
   ],
   "requests": [
    {
@@ -25213,9 +25207,7 @@
  {
   "command": "cc skill bulk-save",
   "variant": "all-flags",
-  "args": [
-   "--skip-checks=true"
-  ],
+  "args": null,
   "requests": [
    {
     "method": "POST",

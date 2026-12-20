@@ -1235,17 +1235,16 @@ var CcPostOrganizationByOrgidOverrides = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"name\": \"sxkm_0C01ap5 A\\rn78Jx5L0　80c9at jwBLB0 fXT_-O4vTG fioUyP4IWW0E0JZ\",\n  \"overrides\": [\n    {\n      \"name\": \"CwUeQ-MZJZI p3ds1\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    },\n    {\n      \"name\": \"znZDuCRJw9\\nwqJDTS-0VEE5\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"organizationId\": \"Ed8DBffbc134-A026DfCD-dcBe24FFe1eF\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"latestOverride\": {\n    \"name\": \"Dmz fZ\",\n    \"workingHours\": \"<boolean>\",\n    \"startDateTime\": \"<string>\",\n    \"endDateTime\": \"<string>\",\n    \"frequency\": \"DontRepeat\",\n    \"recurrence\": {\n      \"interval\": \"<integer>\",\n      \"occurrenceInTheMonth\": \"FOURTH\",\n      \"daysOfWeek\": [\n        \"MON\",\n        \"THU\",\n        \"SAT\",\n        \"SUN\",\n        \"MON\",\n        \"TUE\",\n        \"THU\"\n      ],\n      \"specificDayOfMonth\": \"<integer>\",\n      \"specificMonth\": \"JUL\",\n      \"endDate\": \"9544-14-72\"\n    }\n  },\n  \"overridesCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 	BodyFacts: &BodyFacts{
-		Required:         []string{"name", "overrides", "timezone", "overrides[]/name", "overrides[]/workingHours", "overrides[]/type", "overrides[]/recurrence/interval", "latestOverride/name", "latestOverride/workingHours", "latestOverride/type", "latestOverride/recurrence/interval"},
-		RequiredEvidence: map[string]string{"latestOverride/type": "codegen/overlays/probes/cc-override-type.sh", "overrides[]/type": "codegen/overlays/probes/cc-override-type.sh"},
+		Required:         []string{"name", "overrides", "timezone", "overrides[]/name", "overrides[]/workingHours", "overrides[]/recurrence/interval", "latestOverride/name", "latestOverride/workingHours", "latestOverride/recurrence/interval", "overrides[]/type"},
+		RequiredEvidence: map[string]string{"overrides[]/type": "codegen/overlays/probes/cc-override-type.sh"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
 			{Path: "overrides[]/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
-			{Path: "overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 			{Path: "overrides[]/recurrence/endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
 			{Path: "latestOverride/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
-			{Path: "latestOverride/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 			{Path: "latestOverride/recurrence/endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
+			{Path: "overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 		},
 	},
 }
@@ -1261,16 +1260,13 @@ var CcPostOrganizationByOrgidOverridesBulk = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"Gb_x3i 9MFmxAG6ezR oFgyizqjA -w\\n0vdT9UvT Y AqJT\",\n        \"overrides\": [\n          {\n            \"name\": \"rQE 340gjK97pL eaS BjF9BGV70uoZY4ZBZU 2K8\\u000br64zEslWEAOdlo0\\nQr8E\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          },\n          {\n            \"name\": \"2aUQApwWUHitWqZ-Ip-XENUT3a yGctBM6DF\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          }\n        ],\n        \"timezone\": \"<string>\",\n        \"organizationId\": \"9C9FB5dcF815-E2D9E77f4Ec64F61c342\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"latestOverride\": {\n          \"name\": \"3AnaJTxlSA H2ALzaVLmUm4fcVB1DDe-P\",\n          \"workingHours\": \"<boolean>\",\n          \"startDateTime\": \"<string>\",\n          \"endDateTime\": \"<string>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"name\": \"oBi\\rwuuEFXo34 K3 hxdAL3NaOlWouAUoXZ3 UWV1fI3ZUC\",\n        \"overrides\": [\n          {\n            \"name\": \"h1IHOp5LLa\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          },\n          {\n            \"name\": \"ZMNEjpwosuS1KADMkiFpSp\",\n            \"workingHours\": \"<boolean>\",\n            \"startDateTime\": \"<string>\",\n            \"endDateTime\": \"<string>\"\n          }\n        ],\n        \"timezone\": \"<string>\",\n        \"organizationId\": \"A5aAfbCd-3E6f-ADE6D6Dd7c304efe10b0\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"latestOverride\": {\n          \"name\": \"o1EM3uJAnIj_iG7nE\",\n          \"workingHours\": \"<boolean>\",\n          \"startDateTime\": \"<string>\",\n          \"endDateTime\": \"<string>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required:         []string{"items[]/item/name", "items[]/item/overrides", "items[]/item/timezone", "items[]/item/overrides[]/name", "items[]/item/overrides[]/workingHours", "items[]/item/overrides[]/type", "items[]/item/overrides[]/recurrence/interval", "items[]/item/latestOverride/name", "items[]/item/latestOverride/workingHours", "items[]/item/latestOverride/type", "items[]/item/latestOverride/recurrence/interval"},
-		RequiredEvidence: map[string]string{"items[]/item/latestOverride/type": "codegen/overlays/probes/cc-override-type.sh", "items[]/item/overrides[]/type": "codegen/overlays/probes/cc-override-type.sh"},
+		Required: []string{"items[]/item/name", "items[]/item/overrides", "items[]/item/timezone", "items[]/item/overrides[]/name", "items[]/item/overrides[]/workingHours", "items[]/item/overrides[]/recurrence/interval", "items[]/item/latestOverride/name", "items[]/item/latestOverride/workingHours", "items[]/item/latestOverride/recurrence/interval"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
 			{Path: "items[]/item/overrides[]/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
-			{Path: "items[]/item/overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 			{Path: "items[]/item/overrides[]/recurrence/endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
 			{Path: "items[]/item/latestOverride/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
-			{Path: "items[]/item/latestOverride/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 			{Path: "items[]/item/latestOverride/recurrence/endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
 		},
 	},
@@ -1309,6 +1305,7 @@ var CcPutOrganizationByOrgidOverridesById = &Operation{
 	Aliases:     []string{"update-id"},
 	Summary:     "Update specific Overrides resource by ID",
 	Description: "Update an existing Overrides resource by ID in a given organization.",
+	Notes:       "An entry whose type is set must keep a type of WORKING_HOURS or NON_WORKING_HOURS: an update that leaves it out or sends UNSELECTED is refused with 400 \"type cannot be changed back to unselected state once set\".",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/overrides/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -1316,16 +1313,13 @@ var CcPutOrganizationByOrgidOverridesById = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"name\": \"sxkm_0C01ap5 A\\rn78Jx5L0　80c9at jwBLB0 fXT_-O4vTG fioUyP4IWW0E0JZ\",\n  \"overrides\": [\n    {\n      \"name\": \"CwUeQ-MZJZI p3ds1\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    },\n    {\n      \"name\": \"znZDuCRJw9\\nwqJDTS-0VEE5\",\n      \"workingHours\": \"<boolean>\",\n      \"startDateTime\": \"<string>\",\n      \"endDateTime\": \"<string>\"\n    }\n  ],\n  \"timezone\": \"<string>\",\n  \"organizationId\": \"Ed8DBffbc134-A026DfCD-dcBe24FFe1eF\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"latestOverride\": {\n    \"name\": \"Dmz fZ\",\n    \"workingHours\": \"<boolean>\",\n    \"startDateTime\": \"<string>\",\n    \"endDateTime\": \"<string>\",\n    \"frequency\": \"DontRepeat\",\n    \"recurrence\": {\n      \"interval\": \"<integer>\",\n      \"occurrenceInTheMonth\": \"FOURTH\",\n      \"daysOfWeek\": [\n        \"MON\",\n        \"THU\",\n        \"SAT\",\n        \"SUN\",\n        \"MON\",\n        \"TUE\",\n        \"THU\"\n      ],\n      \"specificDayOfMonth\": \"<integer>\",\n      \"specificMonth\": \"JUL\",\n      \"endDate\": \"9544-14-72\"\n    }\n  },\n  \"overridesCount\": \"<long>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 	BodyFacts: &BodyFacts{
-		Required:         []string{"name", "overrides", "timezone", "overrides[]/name", "overrides[]/workingHours", "overrides[]/type", "overrides[]/recurrence/interval", "latestOverride/name", "latestOverride/workingHours", "latestOverride/type", "latestOverride/recurrence/interval"},
-		RequiredEvidence: map[string]string{"latestOverride/type": "codegen/overlays/probes/cc-override-type.sh", "overrides[]/type": "codegen/overlays/probes/cc-override-type.sh"},
+		Required: []string{"name", "overrides", "timezone", "overrides[]/name", "overrides[]/workingHours", "overrides[]/recurrence/interval", "latestOverride/name", "latestOverride/workingHours", "latestOverride/recurrence/interval"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
 			{Path: "overrides[]/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
-			{Path: "overrides[]/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 			{Path: "overrides[]/recurrence/endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
 			{Path: "latestOverride/name", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
-			{Path: "latestOverride/type", WriteEnum: []string{"WORKING_HOURS", "NON_WORKING_HOURS"}, Evidence: map[Rule]string{RuleWriteEnum: "codegen/overlays/probes/cc-override-type.sh"}},
 			{Path: "latestOverride/recurrence/endDate", Pattern: "^\\d{4}-\\d{2}-\\d{2}$"},
 		},
 	},
@@ -1465,7 +1459,7 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntryBulk = &Operation{
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "items[]/item/number", Pattern: "^\\S+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
+			{Path: "items[]/item/number", Pattern: "^\\S+$"},
 			{Path: "items[]/item/createdTime", ReadOnly: true},
 			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
 		},
@@ -3667,8 +3661,7 @@ var CcPostOrganizationByOrgidMultimediaProfileBulk = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"blendingMode\": \"<string>\",\n        \"blendingModeEnabled\": \"<boolean>\",\n        \"chat\": \"<integer>\",\n        \"email\": \"<integer>\",\n        \"name\": \"Kauo\\u000b K6\ufeff\",\n        \"social\": \"<integer>\",\n        \"telephony\": \"<integer>\",\n        \"organizationId\": \"bBcb9D2c2193-8bbffA17-ad7Bab75B1Ee\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"manuallyAssignable\": {\n          \"chat\": \"<integer>\",\n          \"email\": \"<integer>\",\n          \"social\": \"<integer>\",\n          \"telephony\": \"<integer>\",\n          \"organizationId\": \"d8CfF916-5FADc8f1-afDB7cafeE55f265\",\n          \"id\": \"<string>\",\n          \"version\": \"<integer>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"blendingMode\": \"<string>\",\n        \"blendingModeEnabled\": \"<boolean>\",\n        \"chat\": \"<integer>\",\n        \"email\": \"<integer>\",\n        \"name\": \"F\",\n        \"social\": \"<integer>\",\n        \"telephony\": \"<integer>\",\n        \"organizationId\": \"89A429C904A6da9Fa3f87e2a1e2ADD8F\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"systemDefault\": \"<boolean>\",\n        \"manuallyAssignable\": {\n          \"chat\": \"<integer>\",\n          \"email\": \"<integer>\",\n          \"social\": \"<integer>\",\n          \"telephony\": \"<integer>\",\n          \"organizationId\": \"4E2576Dd37A4-9F7ecbEB-5202FF9D7DFB\",\n          \"id\": \"<string>\",\n          \"version\": \"<integer>\"\n        }\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required:         []string{"items[]/item/active", "items[]/item/blendingMode", "items[]/item/blendingModeEnabled", "items[]/item/chat", "items[]/item/email", "items[]/item/name", "items[]/item/social", "items[]/item/telephony", "items[]/item/manuallyAssignable", "items[]/item/manuallyAssignable/chat", "items[]/item/manuallyAssignable/email", "items[]/item/manuallyAssignable/social", "items[]/item/manuallyAssignable/telephony", "items[]/item/pauseAndResume/email", "items[]/item/pauseAndResume/social"},
-		RequiredEvidence: map[string]string{"items[]/item/manuallyAssignable": "codegen/overlays/probes/cc-multimedia-profile.sh"},
+		Required: []string{"items[]/item/active", "items[]/item/blendingMode", "items[]/item/blendingModeEnabled", "items[]/item/chat", "items[]/item/email", "items[]/item/name", "items[]/item/social", "items[]/item/telephony", "items[]/item/manuallyAssignable", "items[]/item/manuallyAssignable/chat", "items[]/item/manuallyAssignable/email", "items[]/item/manuallyAssignable/social", "items[]/item/manuallyAssignable/telephony", "items[]/item/pauseAndResume/email", "items[]/item/pauseAndResume/social"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
@@ -4274,7 +4267,7 @@ var CcPostOrganizationByOrgidSkillBulk = &Operation{
 		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/skillType", "items[]/item/enumSkillValues[]/name"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},
+			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$"},
 			{Path: "items[]/item/enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},

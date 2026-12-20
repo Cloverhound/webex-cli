@@ -511,9 +511,19 @@ def body_facts_of(ep, facts):
                              f"is not one of {', '.join(CLEARS)}")
     if not (found.get('required') or found.get('fields') or when):
         return None
-    return {'required': found.get('required', []), 'requiredEvidence': found.get('requiredEvidence', {}),
-            'fields': found.get('fields', []),
-            'requiredWhen': [dict(w, evidence=w.get(overlays.EVIDENCE_OF, {}).get('field', '')) for w in when]}
+    facts = {'required': found.get('required', []), 'requiredEvidence': found.get('requiredEvidence', {}),
+             'fields': found.get('fields', []),
+             'requiredWhen': [dict(w, evidence=w.get(overlays.EVIDENCE_OF, {}).get('field', '')) for w in when]}
+    if BULK_PATH.search(ep['path']):
+        # No probe has sent a bulk request, whose items can also be deletes that
+        # carry only an ID, so its facts stay those of the spec.
+        facts['requiredEvidence'] = {}
+        facts['fields'] = [{k: v for k, v in f.items() if k != 'evidence'} for f in facts['fields']]
+        facts['requiredWhen'] = [dict(w, evidence='') for w in facts['requiredWhen']]
+    return facts
+
+
+BULK_PATH = re.compile(r'/bulk$')
 
 
 def go_strings(values):
@@ -524,9 +534,11 @@ def go_string_map(values):
     return 'map[string]string{' + ', '.join(f'{go_string(k)}: {go_string(v)}' for k, v in sorted(values.items())) + '}'
 
 
-# The Go names of the facts a field's evidence is keyed by.
-FIELD_FACT_RULES = {'readOnly': 'RuleReadOnly', 'notNull': 'RuleNotNull', 'clear': 'RuleClearNever',
+# The Go names of the facts a field's evidence is keyed by; a clear is keyed by
+# the clear it confirmed.
+FIELD_FACT_RULES = {'readOnly': 'RuleReadOnly', 'notNull': 'RuleNotNull',
                     'writeEnum': 'RuleWriteEnum', 'pattern': 'RulePattern', 'immutable': 'RuleImmutable'}
+CLEAR_RULES = {'never': 'RuleClearNever', 'either': 'RuleClearEither'}
 
 
 def body_facts_literal(facts):
@@ -560,8 +572,9 @@ def body_facts_literal(facts):
             if f.get('immutable'):
                 parts.append('Immutable: true')
             if f.get('evidence'):
+                rules = dict(FIELD_FACT_RULES, clear=CLEAR_RULES.get(f.get('clear'), ''))
                 parts.append('Evidence: map[Rule]string{' + ', '.join(
-                    f'{FIELD_FACT_RULES[k]}: {go_string(v)}' for k, v in sorted(f['evidence'].items())) + '}')
+                    f'{rules[k]}: {go_string(v)}' for k, v in sorted(f['evidence'].items())) + '}')
             lines.append('\t\t\t{' + ', '.join(parts) + '},')
         lines.append('\t\t},')
     return lines + ['\t},']

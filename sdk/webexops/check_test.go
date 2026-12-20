@@ -89,6 +89,22 @@ func TestEachRuleIsReportedWithItsPathEvidenceAndAdvice(t *testing.T) {
 	}
 }
 
+func TestAValueThatIsNotTextBreaksAWriteEnum(t *testing.T) {
+	problems := check(t, checked, `{"name":"n","settings":{"level":1},"overrides":[{"type":false},{"type":null}]}`, "")
+	if find(problems, "overrides[0]/type", RuleWriteEnum) == nil {
+		t.Errorf("false passed the write enum: %v", problems)
+	}
+	if find(problems, "overrides[1]/type", RuleWriteEnum) != nil {
+		t.Errorf("null was reported as a write enum problem: %v", problems)
+	}
+}
+
+func TestAReadOnlyFieldSentAsNullIsReported(t *testing.T) {
+	if find(check(t, checked, `{"id":null}`, ""), "id", RuleReadOnly) == nil {
+		t.Fatal("a read-only field sent as null was not reported")
+	}
+}
+
 func TestOnlyTestedRequirementsAreCheckedOnPartialWrites(t *testing.T) {
 	for _, op := range []*Operation{
 		{ID: "Patch", Method: "PATCH", BodyFacts: checked.BodyFacts},
