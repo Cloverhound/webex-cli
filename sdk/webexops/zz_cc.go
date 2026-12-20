@@ -1436,7 +1436,7 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntry = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "number", Pattern: "^\\S+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
+			{Path: "number", Pattern: "^[0-9()+-]+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
 			{Path: "createdTime", ReadOnly: true},
 			{Path: "lastUpdatedTime", ReadOnly: true},
 		},
@@ -1459,7 +1459,7 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntryBulk = &Operation{
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "items[]/item/number", Pattern: "^\\S+$"},
+			{Path: "items[]/item/number", Pattern: "^[0-9()+-]+$"},
 			{Path: "items[]/item/createdTime", ReadOnly: true},
 			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
 		},
@@ -1502,7 +1502,7 @@ var CcPutOrganizationByOrgidAddressBookByAddressBookIdEntryById = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
-			{Path: "number", Pattern: "^\\S+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
+			{Path: "number", Pattern: "^[0-9()+-]+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
 			{Path: "createdTime", ReadOnly: true},
 			{Path: "lastUpdatedTime", ReadOnly: true},
 		},

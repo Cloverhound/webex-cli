@@ -81,10 +81,10 @@
     },
     {
       "target": "$.components.schemas.AddressBookEntryDTO.properties.number",
-      "description": "An address book entry's number must not contain spaces.",
-      "update": {"pattern": "^\\S+$"},
+      "description": "An address book entry's number holds only digits, +, -, ( and ), as the spec's pattern says.",
+      "update": {"pattern": "^[0-9()+-]+$"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/cc-address-book-number.sh",
-                           "observed": "\"+1 5550100\": 400 \"number: Phone number should not include spaces\"; \"+15550100\": 200"}
+                           "observed": "\"+1 5550100\", \"abc\", \"\", \"5550100x\" and a tab: each 400 \"number: Phone number should not include spaces\"; \"+15550100\" and \"+1(555)555-0100\": 200"}
     },
     {
       "target": "$.paths['/organization/{orgid}/overrides'].post.requestBody.content['application/json'].schema['$ref']",

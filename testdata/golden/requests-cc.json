@@ -21535,16 +21535,8 @@
   "command": "cc multimedia-profile create",
   "variant": "required",
   "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/multimedia-profile",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - manuallyAssignable is required. (tested: codegen/overlays/probes/cc-multimedia-profile.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "cc multimedia-profile create",
@@ -21821,16 +21813,8 @@
   "args": [
    "--id=s-id"
   ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/multimedia-profile/s-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - manuallyAssignable is required. (tested: codegen/overlays/probes/cc-multimedia-profile.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "cc multimedia-profile update",

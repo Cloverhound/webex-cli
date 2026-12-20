@@ -99,6 +99,24 @@ func TestAValueThatIsNotTextBreaksAWriteEnum(t *testing.T) {
 	}
 }
 
+func TestAnEmptyOrNullBodyIsCheckedAsAnEmptyObject(t *testing.T) {
+	op := &Operation{ID: "Thing", Method: "POST", BodyFacts: &BodyFacts{
+		Required: []string{"settings"}, RequiredEvidence: map[string]string{"settings": probe}}}
+	for _, body := range []string{"", "null", "  "} {
+		problems, err := op.Check([]byte(body), nil)
+		if err != nil || find(problems, "settings", RuleRequired) == nil {
+			t.Errorf("body %q: %v, %v", body, problems, err)
+		}
+	}
+}
+
+func TestARequiredFieldSentAsNullIsPresent(t *testing.T) {
+	op := &Operation{ID: "Thing", Method: "PUT", BodyFacts: &BodyFacts{Required: []string{"endpointId"}}}
+	if problems := check(t, op, `{"endpointId":null}`, ""); len(problems) != 0 {
+		t.Fatalf("a required field sent as null was reported: %v", problems)
+	}
+}
+
 func TestAReadOnlyFieldSentAsNullIsReported(t *testing.T) {
 	if find(check(t, checked, `{"id":null}`, ""), "id", RuleReadOnly) == nil {
 		t.Fatal("a read-only field sent as null was not reported")

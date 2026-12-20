@@ -64,7 +64,7 @@ A fact an overlay set carries the evidence of the action that set it (`BodyFacts
 
 | Fact | On | Meaning | Go |
 |---|---|---|---|
-| `required: [...]` | schema | The fields a write needs. An update replaces the whole list, so a fact that adds a field repeats the spec's list with it. | `BodyFacts.Required` |
+| `required: [...]` | schema | The fields a write must hold, null included, as in JSON Schema; `nullable: false` says when null is refused. An update replaces the whole list, so a fact that adds a field repeats the spec's list with it. | `BodyFacts.Required` |
 | `readOnly: true` | schema property | Reads return the field; a write must not send it. | `FieldFacts.ReadOnly` |
 | `nullable: false` | schema property | A write must not send null; send the empty value or leave the field out. | `FieldFacts.NotNull` |
 | `x-webex-clear: "either" \| "never"` | schema property | How the value is removed: `either` null or `""` removes it; `never` means it cannot be removed, because Webex refuses both or answers success and keeps the value. | `FieldFacts.Clear` |

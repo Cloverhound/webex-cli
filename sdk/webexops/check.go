@@ -1,6 +1,7 @@
 package webexops
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"reflect"
@@ -56,17 +57,24 @@ func (p Problem) String() string {
 // nothing. prior is the object as last read, for rules that compare a write with
 // it, such as a value that cannot change; nil leaves those rules out.
 //
-// A field only Cisco's spec requires is not checked on a PATCH, or on a PUT that
-// keeps the fields it leaves out, since those bodies are partial; a required
-// field a live test confirmed is checked on every write.
+// A required field is one the body must hold, null included, as in JSON Schema;
+// NotNull says when null is refused. A field only Cisco's spec requires is not
+// checked on a PATCH, or on a PUT that keeps the fields it leaves out, since
+// those bodies are partial; a required field a live test confirmed is checked on
+// every write. An empty or null body is checked as an empty object.
 func (op *Operation) Check(body, prior []byte) ([]Problem, error) {
 	facts := op.BodyFacts
-	if facts == nil || len(body) == 0 {
+	if facts == nil {
 		return nil, nil
 	}
 	var doc any
-	if err := json.Unmarshal(body, &doc); err != nil {
-		return nil, fmt.Errorf("%s: the body is not JSON: %w", op.ID, err)
+	if len(bytes.TrimSpace(body)) > 0 {
+		if err := json.Unmarshal(body, &doc); err != nil {
+			return nil, fmt.Errorf("%s: the body is not JSON: %w", op.ID, err)
+		}
+	}
+	if doc == nil {
+		doc = map[string]any{}
 	}
 	var before any
 	if prior != nil {
@@ -90,7 +98,7 @@ func (op *Operation) Check(body, prior []byte) ([]Problem, error) {
 			hint = " Give " + oneOf(f.WriteEnum) + "."
 		}
 		visit(doc, path, func(shown string, parent map[string]any, name string) {
-			if v, ok := parent[name]; !ok || v == nil {
+			if _, ok := parent[name]; !ok {
 				add(shown, RuleRequired, evidence, "%s is required.%s", shown, hint)
 			}
 		})
