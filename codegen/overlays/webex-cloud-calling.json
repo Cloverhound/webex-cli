@@ -122,7 +122,7 @@
     {
       "target": "$.paths['/telephony/config/cxEssentials/agents/availableAgents'].get",
       "description": "The name filter matches only the first of several names.",
-      "update": {"x-webex-notes": "`--name` matches one name: given `A,B`, Webex matches only A."},
+      "update": {"x-webex-notes": "`--name` matches one name: given `A,B`, Webex matches only A, though the flag's description says it takes several."},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": ["dev", "partner"], "probe": "probes/calling-available-agents-name.sh",
                            "observed": "name=A%2CB: only A's agents, and with B first only B's; in dev, name=A,B and name=A&name=B also gave only A's"}
     },

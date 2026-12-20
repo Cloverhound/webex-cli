@@ -24414,7 +24414,7 @@
   "path": "webex calling customer-assist get-available-agents",
   "use": "get-available-agents",
   "short": "Get Available Agents",
-  "long": "List eligible people who can be assigned as Customer Assist agents.\n\nReturns people with a Webex Calling Professional license across all locations visible to the caller's authorization. Workspaces and virtual lines are not included.\n\nCalls from call queues are routed to assigned agents based on configuration. An agent can be assigned to one or more call queues and can be managed by supervisors.\n\nRetrieving this list requires a full, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.\n\n`--name` matches one name: given `A,B`, Webex matches only A.",
+  "long": "List eligible people who can be assigned as Customer Assist agents.\n\nReturns people with a Webex Calling Professional license across all locations visible to the caller's authorization. Workspaces and virtual lines are not included.\n\nCalls from call queues are routed to assigned agents based on configuration. An agent can be assigned to one or more call queues and can be managed by supervisors.\n\nRetrieving this list requires a full, read-only or location administrator auth token with a scope of `spark-admin:telephony_config_read`.\n\n`--name` matches one name: given `A,B`, Webex matches only A, though the flag's description says it takes several.",
   "flags": [
    {
     "name": "has-cx-essentials",

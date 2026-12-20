@@ -99,10 +99,12 @@ set_all='{"externalCallerIdName":"zzprobe Ext","outsideDialDigit":"9","callingLi
 tput "$set_all" >/dev/null
 tput '{"announcementLanguage":"en_us"}' >/dev/null
 expect "a telephony PUT keeps the fields it leaves out" "$(tfield externalCallerIdName)" '"zzprobe Ext"'
+expect "outsideDialDigit is kept too" "$(tfield outsideDialDigit)" '"9"'
 trefused 'externalCallerIdName ""' '{"externalCallerIdName":""}'
 tput '{"externalCallerIdName":null}' >/dev/null
 expect "externalCallerIdName null keeps it" "$(tfield externalCallerIdName)" '"zzprobe Ext"'
 trefused 'outsideDialDigit ""' '{"outsideDialDigit":""}'
+expect 'outsideDialDigit "" left it' "$(tfield outsideDialDigit)" '"9"'
 tput '{"outsideDialDigit":null}' >/dev/null
 expect "outsideDialDigit null clears it" "$(tfield outsideDialDigit)" null
 tput '{"callingLineId":{"name":""}}' >/dev/null
