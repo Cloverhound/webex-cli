@@ -80,6 +80,27 @@
                            "observed": "PUT with another name: 400 \"name: should not be modified.\""}
     },
     {
+      "target": "$.components.schemas.SkillDTO",
+      "description": "A skill write doesn't need serviceLevelThreshold; the spec's list repeated without it.",
+      "update": {"required": ["active", "name", "skillType"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-20", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "create and PUT without it: 200, and it reads back 0"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/skill/{id}'].put",
+      "description": "An update without serviceLevelThreshold resets it.",
+      "update": {"x-webex-notes": "An update that leaves out `serviceLevelThreshold`, or sends null, sets it to 0."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-20", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "PUT without it, or with null, after it was 30: 200, and it reads back 0"}
+    },
+    {
+      "target": "$.components.schemas.DialledNumberEntryPointDTO",
+      "description": "A dial number mapping needs entryPointId but not entryPointName, which reads leave out; the spec's list without entryPointName.",
+      "update": {"required": ["entryPointId"]},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-20", "org": ["dev", "partner"], "probe": "probes/cc-dial-number-entry-point.sh",
+                           "observed": "create and PUT without entryPointName: 200; without entryPointId: 400 \"entryPointId: should not be null or blank.\""}
+    },
+    {
       "target": "$.components.schemas.AddressBookEntryDTO.properties.number",
       "description": "An address book entry's number holds only digits, +, -, ( and ), as the spec's pattern says.",
       "update": {"pattern": "^[0-9()+-]+$"},

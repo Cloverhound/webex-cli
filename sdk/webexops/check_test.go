@@ -193,3 +193,20 @@ func TestGeneratedFactsCatchTheProbedMistakes(t *testing.T) {
 		}
 	}
 }
+
+func TestGeneratedFactsDropWhatWebexDoesNotRequire(t *testing.T) {
+	cases := []struct {
+		op         *Operation
+		body, path string
+	}{
+		{CcPostOrganizationByOrgidSkill, `{"name":"s","active":true,"skillType":"TEXT"}`, "serviceLevelThreshold"},
+		{CcPutOrganizationByOrgidSkillById, `{"name":"s","active":true,"skillType":"TEXT"}`, "serviceLevelThreshold"},
+		{CcPostOrganizationByOrgidDialNumber, `{"entryPointId":"e","extension":"1"}`, "entryPointName"},
+		{CcPutOrganizationByOrgidDialNumberById, `{"entryPointId":"e","extension":"1"}`, "entryPointName"},
+	}
+	for _, tc := range cases {
+		if p := find(check(t, tc.op, tc.body, ""), tc.path, RuleRequired); p != nil {
+			t.Errorf("%s: %s reported as required", tc.op.ID, tc.path)
+		}
+	}
+}
