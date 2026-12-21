@@ -2201,7 +2201,7 @@ var CcPostOrganizationByOrgidContactServiceQueueDeleteReference = &Operation{
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID for which to delete the Contact Service Queue references."},
 	},
-	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
+	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\"\n  }\n}"},
 }
 
 // CcPostOrganizationByOrgidContactServiceQueueFetchManuallyAssignableQueues is "List manually assignable Contact Service Queues": POST /organization/{orgid}/contact-service-queue/fetch-manually-assignable-queues.
@@ -5973,7 +5973,7 @@ var CcPostV2Tasks = &Operation{
 	Summary:     "Create Task",
 	Description: "Creates a new contact center task using the v2 task contract. The request body must include a `channelProperties.channelType` discriminator to select the task variant — `workItem` for structured form tasks, `customMessaging` for conversational messaging tasks, or `telephony` for voice tasks.\n\nOn success, returns a `202` response containing the task ID, which can be used to track the task lifecycle.\n\nFor partner-initiated inbound tasks (`workItem`, `customMessaging`), use an access token from a Service App authorized for the customer organization. The token must include the `cjp:task_write` OAuth scope. When an authenticated agent initiates an outdial (`telephony`) task, ensure the `cjp:task_write` scope is included in the agent's access token.",
 	Method:      "POST", Host: HostCC, Path: "/v2/tasks",
-	Body: &Body{Example: "{\n  \"origin\": {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\"\n  },\n  \"destination\": {\n    \"id\": \"<string>\",\n    \"type\": \"<string>\"\n  },\n  \"channelType\": \"workItem\",\n  \"channel\": \"<string>\",\n  \"channelParams\": {\n    \"type\": \"work-item-form\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"text\": \"<string>\",\n      \"timestamp\": \"<long>\"\n    }\n  },\n  \"flowSettings\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\",\n    \"key_2\": \"<string>\",\n    \"key_3\": \"<string>\"\n  },\n  \"globalVariables\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
+	Body: &Body{Example: "{\n  \"origin\": {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\"\n  },\n  \"destination\": {\n    \"id\": \"<string>\",\n    \"type\": \"<string>\"\n  },\n  \"channelType\": \"workItem\",\n  \"channel\": \"<string>\",\n  \"channelParams\": {\n    \"type\": \"work-item-form\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"workItemData\": {\n        \"key_0\": \"<string>\",\n        \"key_1\": \"<string>\",\n        \"key_2\": \"<string>\",\n        \"key_3\": \"<string>\",\n        \"key_4\": \"<string>\",\n        \"key_5\": \"<string>\",\n        \"key_6\": \"<string>\",\n        \"key_7\": \"<string>\",\n        \"key_8\": \"<string>\",\n        \"key_9\": \"<string>\",\n        \"key_10\": \"<string>\",\n        \"key_11\": \"<string>\",\n        \"key_12\": \"<string>\",\n        \"key_13\": \"<string>\",\n        \"key_14\": \"<string>\",\n        \"key_15\": \"<string>\",\n        \"key_16\": \"<string>\",\n        \"key_17\": \"<string>\",\n        \"key_18\": \"<string>\",\n        \"key_19\": \"<string>\"\n      },\n      \"timestamp\": \"<long>\"\n    }\n  },\n  \"flowSettings\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\",\n    \"key_2\": \"<string>\"\n  },\n  \"globalVariables\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\",\n    \"key_2\": \"<string>\",\n    \"key_3\": \"<string>\"\n  }\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"destination", "channelProperties"},
 	},
@@ -6298,7 +6298,7 @@ var CcPostV2TasksByTaskIdMessages = &Operation{
 	Params: []Param{
 		{Name: "taskId", In: InPath, Flag: "task-id", Required: true, Usage: "UUID of the existing task to which the message will be appended."},
 	},
-	Body: &Body{Example: "{\n  \"mediaType\": \"customMessaging\",\n  \"channelParams\": {\n    \"type\": \"text\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"workItemData\": {\n        \"key_0\": \"<string>\",\n        \"key_1\": \"<string>\",\n        \"key_2\": \"<string>\",\n        \"key_3\": \"<string>\",\n        \"key_4\": \"<string>\",\n        \"key_5\": \"<string>\",\n        \"key_6\": \"<string>\",\n        \"key_7\": \"<string>\",\n        \"key_8\": \"<string>\",\n        \"key_9\": \"<string>\",\n        \"key_10\": \"<string>\",\n        \"key_11\": \"<string>\",\n        \"key_12\": \"<string>\",\n        \"key_13\": \"<string>\",\n        \"key_14\": \"<string>\",\n        \"key_15\": \"<string>\",\n        \"key_16\": \"<string>\",\n        \"key_17\": \"<string>\",\n        \"key_18\": \"<string>\",\n        \"key_19\": \"<string>\",\n        \"key_20\": \"<string>\",\n        \"key_21\": \"<string>\",\n        \"key_22\": \"<string>\",\n        \"key_23\": \"<string>\",\n        \"key_24\": \"<string>\",\n        \"key_25\": \"<string>\",\n        \"key_26\": \"<string>\",\n        \"key_27\": \"<string>\",\n        \"key_28\": \"<string>\",\n        \"key_29\": \"<string>\"\n      },\n      \"timestamp\": \"<long>\"\n    }\n  }\n}"},
+	Body: &Body{Example: "{\n  \"mediaType\": \"customMessaging\",\n  \"channelParams\": {\n    \"type\": \"text\",\n    \"message\": {\n      \"aliasId\": \"<string>\",\n      \"attachments\": [\n        {\n          \"fileName\": \"<string>\",\n          \"mimeType\": \"<string>\",\n          \"fileUrl\": \"<string>\"\n        },\n        {\n          \"fileName\": \"<string>\",\n          \"mimeType\": \"<string>\",\n          \"fileUrl\": \"<string>\"\n        }\n      ],\n      \"timestamp\": \"<long>\",\n      \"text\": \"<string>\"\n    }\n  }\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"channelProperties"},
 	},
@@ -7064,7 +7064,6 @@ var CcPostByOrgIdProjectByProjectIdFlowsByFlowIdPublish = &Operation{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "projectId", In: InPath, Value: "5e5c9ad6d61f870d6d778c1b"},
 		{Name: "flowId", In: InPath, Flag: "flow-id", Required: true, Usage: "ID of the flow/subflow to publish."},
-		{Name: "skipValidation", In: InQuery, Flag: "skip-validation", Usage: "If true, the flow's pre-publish validation is skipped. Use with care."},
 		{Name: "flowType", In: InQuery, Flag: "flow-type", Usage: "Either of 'FLOW' or 'SUBFLOW'."},
 		{Name: "TrackingId", In: InHeader, Flag: "tracking-id", Usage: "ID for tracking."},
 	},
@@ -7498,7 +7497,7 @@ var CcPostOrganizationByOrgidAgentPersonalGreetingDeleteReference = &Operation{
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true},
 	},
-	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
+	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\"\n  }\n}"},
 }
 
 // CcGetOrganizationByOrgidV2AgentPersonalGreetingById is "Get specific Greeting File by ID": GET /organization/{orgid}/v2/agent-personal-greeting/{id}.
@@ -7606,7 +7605,7 @@ var ccPatchAdminV1ApiPersonWorkspaceIdByWorkspaceIdPersonIdByPersonId_2 = &Opera
 		{Name: "workspaceId", In: InPath, Flag: "workspace-id", Required: true, Usage: "Workspace ID"},
 		{Name: "personId", In: InPath, Flag: "person-id", Required: true, Usage: "Person ID"},
 	},
-	Body:        &Body{Example: "[\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
+	Body:        &Body{Example: "[\n  {\n    \"op\": \"add\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  },\n  {\n    \"op\": \"replace\",\n    \"path\": \"<string>\",\n    \"value\": \"<string>\"\n  }\n]"},
 	ContentType: "application/json-patch+json",
 	BodyFacts: &BodyFacts{
 		Required: []string{"[]/op", "[]/path"},
@@ -8451,6 +8450,7 @@ var CcPostGeneratedSummariesSearch = &Operation{
 	Method:      "POST", Host: HostCC, Path: "/generated-summaries/search",
 	Body: &Body{Fields: []BodyField{
 		{Name: "orgId", Flag: "org-id", Type: "string"},
+		{Name: "interactionId", Flag: "interaction-id", Type: "string"},
 		{Name: "searchType", Flag: "search-type", Type: "string"},
 	}},
 	BodyFacts: &BodyFacts{
@@ -8556,7 +8556,7 @@ var CcPostV1ByOrgIdFunctions = &Operation{
 	Params: []Param{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"language\": \"js\",\n  \"selectedRuntime\": \"<string>\",\n  \"timeoutInSec\": \"<integer>\",\n  \"sourceCode\": \"<string>\",\n  \"inputs\": [\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"boolean\",\n      \"value\": \"\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"string\",\n      \"value\": \"\",\n      \"key_0\": false,\n      \"key_1\": false\n    }\n  ],\n  \"outputs\": \"<string>\"\n}"},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"language\": \"js\",\n  \"selectedRuntime\": \"<string>\",\n  \"timeoutInSec\": \"<integer>\",\n  \"sourceCode\": \"<string>\",\n  \"inputs\": [\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"boolean\",\n      \"value\": \"\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"string\",\n      \"value\": \"\",\n      \"key_0\": false,\n      \"key_1\": false\n    }\n  ],\n  \"outputs\": \"<string>\",\n  \"key_0\": 8556.736330179525\n}"},
 }
 
 // CcGetV1ByOrgIdFunctionsById is "Get a Custom Function": GET /v1/{orgId}/functions/{id}.
@@ -8584,7 +8584,7 @@ var CcPutV1ByOrgIdFunctionsById = &Operation{
 		{Name: "orgId", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID."},
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Custom function ID."},
 	},
-	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"language\": \"js\",\n  \"selectedRuntime\": \"<string>\",\n  \"timeoutInSec\": \"<integer>\",\n  \"sourceCode\": \"<string>\",\n  \"inputs\": [\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"boolean\",\n      \"value\": \"\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"string\",\n      \"value\": \"\",\n      \"key_0\": false,\n      \"key_1\": false\n    }\n  ],\n  \"outputs\": \"<string>\"\n}"},
+	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"description\": \"<string>\",\n  \"language\": \"js\",\n  \"selectedRuntime\": \"<string>\",\n  \"timeoutInSec\": \"<integer>\",\n  \"sourceCode\": \"<string>\",\n  \"inputs\": [\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"boolean\",\n      \"value\": \"\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"dataType\": \"string\",\n      \"value\": \"\",\n      \"key_0\": false,\n      \"key_1\": false\n    }\n  ],\n  \"outputs\": \"<string>\",\n  \"key_0\": 8556.736330179525\n}"},
 }
 
 // CcDeleteV1ByOrgIdFunctionsById is "Delete a Custom Function": DELETE /v1/{orgId}/functions/{id}.
@@ -8912,7 +8912,7 @@ var CcPostOrganizationByOrgidChannel = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
 	Upload: &Upload{Parts: []Part{
-		{Name: "logoFileInfo", Kind: PartJSON, Required: true, Usage: "The channel as JSON, sent as the form part logoFileInfo", Example: "{\n  \"channelType\": \"CUSTOM_MESSAGING\",\n  \"logoType\": \"MOMENTUM\",\n  \"name\": \"B\\f\\f ᠎\",\n  \"organizationId\": \"719Ba941CDCE-D3fE-13bb-14CFEAc97b31\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"logoIconName\": \"<string>\",\n  \"numberOfAsset\": \"<long>\",\n  \"messagingPolicy\": {\n    \"allowFileAttachments\": \"<boolean>\",\n    \"maxMessageCharacters\": \"<integer>\",\n    \"maxNumberOfAttachments\": \"<integer>\",\n    \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n    \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n    \"allowedFileTypes\": {\n      \"key_0\": [\n        \"dotx\",\n        \"rtf\"\n      ],\n      \"key_1\": [\n        \"webp\",\n        \"ppam\"\n      ]\n    }\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
+		{Name: "logoFileInfo", Kind: PartJSON, Required: true, Usage: "The channel as JSON, sent as the form part logoFileInfo", Example: "{\n  \"channelType\": \"CUSTOM_MESSAGING\",\n  \"logoType\": \"MOMENTUM\",\n  \"name\": \"B\\f\\f ᠎\",\n  \"organizationId\": \"719Ba941CDCE-D3fE-13bb-14CFEAc97b31\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"logoIconName\": \"<string>\",\n  \"numberOfAsset\": \"<long>\",\n  \"messagingPolicy\": {\n    \"allowFileAttachments\": \"<boolean>\",\n    \"maxMessageCharacters\": \"<integer>\",\n    \"maxNumberOfAttachments\": \"<integer>\",\n    \"maxTotalAttachmentSizeMegabytes\": \"<integer>\",\n    \"maxSingleAttachmentSizeMegabytes\": \"<integer>\",\n    \"allowedFileTypes\": {\n      \"key_0\": [\n        \"dotx\",\n        \"rtf\"\n      ],\n      \"key_1\": [\n        \"gif\",\n        \"mp3\"\n      ],\n      \"key_2\": [\n        \"dotm\",\n        \"shtml\"\n      ],\n      \"key_3\": [\n        \"ppthtml\",\n        \"mht\"\n      ]\n    }\n  },\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 		{Name: "logoFile", Kind: PartFile, Flag: "logo-file", Usage: "Path to the logo, a 20x20 pixel image, for a channel whose logoType is LOGO_URL"},
 	}},
 }
@@ -9157,7 +9157,7 @@ var CcPostOrganizationByOrgidCallMonitoringDeleteReference = &Operation{
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 	},
-	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\"\n  }\n}"},
+	Body: &Body{Example: "{\n  \"references\": {\n    \"key_0\": \"<string>\",\n    \"key_1\": \"<string>\"\n  }\n}"},
 }
 
 // CcGetOrganizationByOrgidCallMonitoringById is "Get specific Call Monitoring by ID": GET /organization/{orgid}/call-monitoring/{id}.

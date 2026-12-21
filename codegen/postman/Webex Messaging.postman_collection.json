@@ -48544,6 +48544,11 @@
         }
       ],
       "name": "Hybrid Data Security"
+    },
+    {
+      "description": "Batch retrieval of current presence for Webex people.",
+      "item": [],
+      "name": "Presence"
     }
   ],
   "variable": [
