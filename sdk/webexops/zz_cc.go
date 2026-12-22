@@ -2943,7 +2943,8 @@ var CcPostOrganizationByOrgidDialNumber = &Operation{
 		{Name: "dialledNumberDigits", Flag: "dialled-number-digits", Type: "string"},
 	}},
 	BodyFacts: &BodyFacts{
-		Required: []string{"entryPointId"},
+		Required:         []string{"entryPointId"},
+		RequiredEvidence: map[string]string{"entryPointId": "codegen/overlays/probes/cc-dial-number-entry-point.sh"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "dialledNumber", Pattern: "^\\+{0,1}\\d+[\\d.\\-]*$"},
@@ -3054,7 +3055,8 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 		{Name: "dialledNumberDigits", Flag: "dialled-number-digits", Type: "string"},
 	}},
 	BodyFacts: &BodyFacts{
-		Required: []string{"entryPointId"},
+		Required:         []string{"entryPointId"},
+		RequiredEvidence: map[string]string{"entryPointId": "codegen/overlays/probes/cc-dial-number-entry-point.sh"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "dialledNumber", Pattern: "^\\+{0,1}\\d+[\\d.\\-]*$"},

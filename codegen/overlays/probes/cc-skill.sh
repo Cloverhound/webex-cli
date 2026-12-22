@@ -1,7 +1,8 @@
 #!/bin/sh
 # A Contact Center enum skill needs at least one enumSkillValues entry, and an
 # update must not change a skill's name. serviceLevelThreshold, which the spec
-# lists as required, is not: a write without it, or with null, sets it to 0.
+# lists as required, is not: a write without it, or an update with null, sets
+# it to 0.
 # Creates a zz-probe text skill and deletes it on exit; an enum skill created
 # by mistake is deleted at once.
 #

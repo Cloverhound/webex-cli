@@ -1,7 +1,7 @@
 #!/bin/sh
 # A Contact Center dial number mapping needs entryPointId, on create and on a
 # full update, but not entryPointName, which the spec also lists as required and
-# reads leave out. Creates a zz-probe telephony entry point mapped to a free
+# a read by ID leaves out. Creates a zz-probe telephony entry point mapped to a free
 # extension, and deletes both on exit.
 #
 # Usage: WEBEX_PROBE_USER=<admin email> WEBEX_PROBE_ORG=<org UUID> \
@@ -39,7 +39,7 @@ refused() { # label, status, output
   esac
 }
 
-status=0; out=$(wx cc dial-number create-dialed-mapping --body "$(echo "$mapping" | jq -c 'del(.entryPointId)')" 2>&1) || status=$?
+status=0; out=$(wxs cc dial-number create-dialed-mapping --body "$(echo "$mapping" | jq -c 'del(.entryPointId)')" 2>&1) || status=$?
 [ "$status" -ne 0 ] || dn=$(echo "$out" | jq -r '.id // empty')
 refused "a create without entryPointId" "$status" "$out"
 
@@ -55,5 +55,5 @@ echo "ok: the read has no entryPointName"
 wx cc dial-number update-dialed-mapping-id --id "$dn" --body "$read" >/dev/null || fail "an update without entryPointName failed"
 echo "ok: an update without entryPointName accepted"
 
-status=0; out=$(wx cc dial-number update-dialed-mapping-id --id "$dn" --body "$(echo "$read" | jq -c 'del(.entryPointId)')" 2>&1) || status=$?
+status=0; out=$(wxs cc dial-number update-dialed-mapping-id --id "$dn" --body "$(echo "$read" | jq -c 'del(.entryPointId)')" 2>&1) || status=$?
 refused "an update without entryPointId" "$status" "$out"

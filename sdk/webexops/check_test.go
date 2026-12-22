@@ -185,6 +185,8 @@ func TestGeneratedFactsCatchTheProbedMistakes(t *testing.T) {
 		{DevicePutLocationsByLocationId, `{"name":"l","address":{"city":"x"}}`, "", "address/country", RuleRequired},
 		{CallingPutTelephonyConfigLocationsByLocationId, `{"outsideDialDigit":""}`, "", "outsideDialDigit", RuleClearNull},
 		{CallingPutTelephonyConfigLocationsByLocationId, `{"externalCallerIdName":null}`, "", "externalCallerIdName", RuleClearNever},
+		{CcPostOrganizationByOrgidDialNumber, `{"extension":"1"}`, "", "entryPointId", RuleRequired},
+		{CcPutOrganizationByOrgidDialNumberById, `{"extension":"1"}`, "", "entryPointId", RuleRequired},
 	}
 	for _, tc := range cases {
 		p := find(check(t, tc.op, tc.body, tc.prior), tc.path, tc.rule)
