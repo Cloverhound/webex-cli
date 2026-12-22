@@ -2943,7 +2943,8 @@ var CcPostOrganizationByOrgidDialNumber = &Operation{
 		{Name: "dialledNumberDigits", Flag: "dialled-number-digits", Type: "string"},
 	}},
 	BodyFacts: &BodyFacts{
-		Required: []string{"entryPointId", "entryPointName"},
+		Required:         []string{"entryPointId"},
+		RequiredEvidence: map[string]string{"entryPointId": "codegen/overlays/probes/cc-dial-number-entry-point.sh"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "dialledNumber", Pattern: "^\\+{0,1}\\d+[\\d.\\-]*$"},
@@ -2976,7 +2977,7 @@ var CcPostOrganizationByOrgidDialNumberBulk = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"dialledNumber\": \"15472.4-.16\",\n        \"entryPointId\": \"<string>\",\n        \"entryPointName\": \"<string>\",\n        \"organizationId\": \"AfCBF38edcbd-028c473F3bFb29B92cDD\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"routePointId\": \"<string>\",\n        \"defaultAni\": \"<boolean>\",\n        \"location\": \"<string>\",\n        \"regionId\": \"<string>\"\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"dialledNumber\": \"3536923289097-910768\",\n        \"entryPointId\": \"<string>\",\n        \"entryPointName\": \"<string>\",\n        \"organizationId\": \"04CfA51fF92E-992C-c2EF-7747F20a57b2\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"routePointId\": \"<string>\",\n        \"defaultAni\": \"<boolean>\",\n        \"location\": \"<string>\",\n        \"regionId\": \"<string>\"\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"items[]/item/entryPointId", "items[]/item/entryPointName"},
+		Required: []string{"items[]/item/entryPointId"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/dialledNumber", Pattern: "^\\+{0,1}\\d+[\\d.\\-]*$"},
@@ -3054,7 +3055,8 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 		{Name: "dialledNumberDigits", Flag: "dialled-number-digits", Type: "string"},
 	}},
 	BodyFacts: &BodyFacts{
-		Required: []string{"entryPointId", "entryPointName"},
+		Required:         []string{"entryPointId"},
+		RequiredEvidence: map[string]string{"entryPointId": "codegen/overlays/probes/cc-dial-number-entry-point.sh"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "dialledNumber", Pattern: "^\\+{0,1}\\d+[\\d.\\-]*$"},
@@ -4239,7 +4241,7 @@ var CcPostOrganizationByOrgidSkill = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \" stw3j6\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"skillType\": \"enum\",\n  \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"enumSkillValues\": [\n    {\n      \"name\": \"DQ-\",\n      \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    },\n    {\n      \"name\": \"᠎dGO O\",\n      \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    }\n  ],\n  \"dynamicSkill\": \"<boolean>\",\n  \"systemDefault\": \"<boolean>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"active", "name", "serviceLevelThreshold", "skillType", "enumSkillValues[]/name"},
+		Required: []string{"active", "name", "skillType", "enumSkillValues[]/name"},
 		RequiredWhen: []RequiredWhen{
 			{Field: "skillType", In: []string{"ENUM"}, Required: []string{"enumSkillValues"}, Evidence: "codegen/overlays/probes/cc-skill.sh"},
 		},
@@ -4263,7 +4265,7 @@ var CcPostOrganizationByOrgidSkillBulk = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"items\": [\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"skillType\": \"Proficiency\",\n        \"organizationId\": \"eC7c3FDe-1aA2-80B8EEEAf5c7DaD9CECe\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"enumSkillValues\": [\n          {\n            \"name\": \"  e\",\n            \"organizationId\": \"FcF4B233EF6c4CB9bfC1-ce13cDaaAEB2\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          },\n          {\n            \"name\": \"\ufeffWX᠎Gje1 \",\n            \"organizationId\": \"15abcd4e7104b341-4eD7D18ffa78a0da\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    },\n    {\n      \"itemIdentifier\": \"<integer>\",\n      \"item\": {\n        \"active\": \"<boolean>\",\n        \"name\": \"5wj 8\",\n        \"serviceLevelThreshold\": \"<integer>\",\n        \"skillType\": \"enum\",\n        \"organizationId\": \"2872405c-4da35a5f9b4595d2a36dDbf6\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"enumSkillValues\": [\n          {\n            \"name\": \"\ufeffYU\",\n            \"organizationId\": \"97C85ABe-dB22b09A6A533C0FaD07F6e7\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          },\n          {\n            \"name\": \"p5\",\n            \"organizationId\": \"1Ab291E0791D0e1e4a76A4Dc25636757\",\n            \"id\": \"<string>\",\n            \"version\": \"<integer>\",\n            \"description\": \"<string>\",\n            \"skillId\": \"<string>\"\n          }\n        ]\n      },\n      \"requestAction\": \"<string>\"\n    }\n  ]\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/skillType", "items[]/item/enumSkillValues[]/name"},
+		Required: []string{"items[]/item/active", "items[]/item/name", "items[]/item/skillType", "items[]/item/enumSkillValues[]/name"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$"},
@@ -4318,6 +4320,7 @@ var CcPutOrganizationByOrgidSkillById = &Operation{
 	Aliases:     []string{"update-id"},
 	Summary:     "Update specific Skill by ID",
 	Description: "Update an existing Skill by ID in a given organization.",
+	Notes:       "An update that leaves out `serviceLevelThreshold`, or sends null, sets it to 0.",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/skill/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -4325,7 +4328,7 @@ var CcPutOrganizationByOrgidSkillById = &Operation{
 	},
 	Body: &Body{Example: "{\n  \"active\": \"<boolean>\",\n  \"name\": \" stw3j6\",\n  \"serviceLevelThreshold\": \"<integer>\",\n  \"skillType\": \"enum\",\n  \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n  \"id\": \"<string>\",\n  \"version\": \"<integer>\",\n  \"description\": \"<string>\",\n  \"enumSkillValues\": [\n    {\n      \"name\": \"DQ-\",\n      \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    },\n    {\n      \"name\": \"᠎dGO O\",\n      \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n      \"id\": \"<string>\",\n      \"version\": \"<integer>\",\n      \"description\": \"<string>\",\n      \"skillId\": \"<string>\"\n    }\n  ],\n  \"dynamicSkill\": \"<boolean>\",\n  \"systemDefault\": \"<boolean>\",\n  \"createdTime\": \"<long>\",\n  \"lastUpdatedTime\": \"<long>\"\n}"},
 	BodyFacts: &BodyFacts{
-		Required: []string{"active", "name", "serviceLevelThreshold", "skillType", "enumSkillValues[]/name"},
+		Required: []string{"active", "name", "skillType", "enumSkillValues[]/name"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},

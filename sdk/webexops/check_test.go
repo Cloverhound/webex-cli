@@ -185,11 +185,30 @@ func TestGeneratedFactsCatchTheProbedMistakes(t *testing.T) {
 		{DevicePutLocationsByLocationId, `{"name":"l","address":{"city":"x"}}`, "", "address/country", RuleRequired},
 		{CallingPutTelephonyConfigLocationsByLocationId, `{"outsideDialDigit":""}`, "", "outsideDialDigit", RuleClearNull},
 		{CallingPutTelephonyConfigLocationsByLocationId, `{"externalCallerIdName":null}`, "", "externalCallerIdName", RuleClearNever},
+		{CcPostOrganizationByOrgidDialNumber, `{"extension":"1"}`, "", "entryPointId", RuleRequired},
+		{CcPutOrganizationByOrgidDialNumberById, `{"extension":"1"}`, "", "entryPointId", RuleRequired},
 	}
 	for _, tc := range cases {
 		p := find(check(t, tc.op, tc.body, tc.prior), tc.path, tc.rule)
 		if p == nil || !p.Tested() {
 			t.Errorf("%s: no tested %s problem at %s", tc.op.ID, tc.rule, tc.path)
+		}
+	}
+}
+
+func TestGeneratedFactsDropWhatWebexDoesNotRequire(t *testing.T) {
+	cases := []struct {
+		op         *Operation
+		body, path string
+	}{
+		{CcPostOrganizationByOrgidSkill, `{"name":"s","active":true,"skillType":"TEXT"}`, "serviceLevelThreshold"},
+		{CcPutOrganizationByOrgidSkillById, `{"name":"s","active":true,"skillType":"TEXT"}`, "serviceLevelThreshold"},
+		{CcPostOrganizationByOrgidDialNumber, `{"entryPointId":"e","extension":"1"}`, "entryPointName"},
+		{CcPutOrganizationByOrgidDialNumberById, `{"entryPointId":"e","extension":"1"}`, "entryPointName"},
+	}
+	for _, tc := range cases {
+		if p := find(check(t, tc.op, tc.body, ""), tc.path, RuleRequired); p != nil {
+			t.Errorf("%s: %s reported as required", tc.op.ID, tc.path)
 		}
 	}
 }

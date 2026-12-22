@@ -12968,6 +12968,7 @@
    "--region-id=s-region-id",
    "--route-point-id=s-route-point-id",
    "--routing-prefix=s-routing-prefix",
+   "--skip-checks=true",
    "--version=7"
   ],
   "requests": [
@@ -12987,16 +12988,8 @@
   "command": "cc dial-number create-dialed-mapping",
   "variant": "required",
   "args": null,
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/dial-number",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token"
-    }
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - entryPointId is required. (tested: codegen/overlays/probes/cc-dial-number-entry-point.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "cc dial-number create-dialed-mapping",
@@ -13004,18 +12997,8 @@
   "args": [
    "--body={\"golden\":true}"
   ],
-  "requests": [
-   {
-    "method": "POST",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/dial-number",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - entryPointId is required. (tested: codegen/overlays/probes/cc-dial-number-entry-point.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "cc dial-number delete-all-dialed-mapping",
@@ -13324,6 +13307,7 @@
    "--region-id=s-region-id",
    "--route-point-id=s-route-point-id",
    "--routing-prefix=s-routing-prefix",
+   "--skip-checks=true",
    "--version=7"
   ],
   "requests": [
@@ -13345,18 +13329,8 @@
   "args": [
    "--id=s-id"
   ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/dial-number/s-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"id\":\"s-id\"}"
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - entryPointId is required. (tested: codegen/overlays/probes/cc-dial-number-entry-point.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "cc dial-number update-dialed-mapping-id",
@@ -13365,18 +13339,8 @@
    "--id=s-id",
    "--body={\"golden\":true}"
   ],
-  "requests": [
-   {
-    "method": "PUT",
-    "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/dial-number/s-id",
-    "headers": {
-     "Accept": "application/json",
-     "Authorization": "Bearer golden-token",
-     "Content-Type": "application/json"
-    },
-    "body": "{\"golden\":true}"
-   }
-  ]
+  "requests": [],
+  "error": "not sent: the body breaks what Webex is known to do with this request:\n  - entryPointId is required. (tested: codegen/overlays/probes/cc-dial-number-entry-point.sh)\nFix the body, or send it anyway with --skip-checks."
  },
  {
   "command": "cc dial-plan bulk-export",

@@ -720,6 +720,8 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 | `update` (aliases: `update-id`) | `--id` *(required)*, `--body` *(example in `--help`)*, `--body-file` |
 | `delete` (aliases: `delete-id`) | `--id` *(required)* |
 
+- `update`: An update that leaves out `serviceLevelThreshold`, or sends null, sets it to 0.
+
 ### skill-profile
 
 | Command | Flags |

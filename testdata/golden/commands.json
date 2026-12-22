@@ -63704,6 +63704,12 @@
     "type": "string"
    },
    {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
+   },
+   {
     "name": "version",
     "type": "int64",
     "default": "0"
@@ -63992,6 +63998,12 @@
    {
     "name": "routing-prefix",
     "type": "string"
+   },
+   {
+    "name": "skip-checks",
+    "type": "bool",
+    "default": "false",
+    "usage": "Send the body even when it breaks a fact about this API that a live test confirmed"
    },
    {
     "name": "version",
@@ -73450,7 +73462,7 @@
    "update-id"
   ],
   "short": "Update specific Skill by ID",
-  "long": "Update an existing Skill by ID in a given organization.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"active\": \"<boolean>\",\n    \"name\": \" stw3j6\",\n    \"serviceLevelThreshold\": \"<integer>\",\n    \"skillType\": \"enum\",\n    \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"description\": \"<string>\",\n    \"enumSkillValues\": [\n      {\n        \"name\": \"DQ-\",\n        \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"skillId\": \"<string>\"\n      },\n      {\n        \"name\": \"᠎dGO O\",\n        \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"skillId\": \"<string>\"\n      }\n    ],\n    \"dynamicSkill\": \"<boolean>\",\n    \"systemDefault\": \"<boolean>\",\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  }",
+  "long": "Update an existing Skill by ID in a given organization.\n\nAn update that leaves out `serviceLevelThreshold`, or sends null, sets it to 0.\n\nExample request body, sent with --body or --body-file (a value in angle brackets, such as <string>, gives a field's type; other values are samples):\n\n  {\n    \"active\": \"<boolean>\",\n    \"name\": \" stw3j6\",\n    \"serviceLevelThreshold\": \"<integer>\",\n    \"skillType\": \"enum\",\n    \"organizationId\": \"B37D27Ac7a5f-F92b-5108d847a1C5a8D1\",\n    \"id\": \"<string>\",\n    \"version\": \"<integer>\",\n    \"description\": \"<string>\",\n    \"enumSkillValues\": [\n      {\n        \"name\": \"DQ-\",\n        \"organizationId\": \"Cb9a109bedBd-46ED-6374Aa37dE73Cc1e\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"skillId\": \"<string>\"\n      },\n      {\n        \"name\": \"᠎dGO O\",\n        \"organizationId\": \"D11E24edE4b8-32C81e0B-788CD2Ba3461\",\n        \"id\": \"<string>\",\n        \"version\": \"<integer>\",\n        \"description\": \"<string>\",\n        \"skillId\": \"<string>\"\n      }\n    ],\n    \"dynamicSkill\": \"<boolean>\",\n    \"systemDefault\": \"<boolean>\",\n    \"createdTime\": \"<long>\",\n    \"lastUpdatedTime\": \"<long>\"\n  }",
   "flags": [
    {
     "name": "body",
