@@ -39,6 +39,11 @@ var orgFieldRoutes = []orgFieldRoute{
 	{route{"GET", []string{"identity", "scim", "*", "v2", "Users", "*"}}, []string{"urn:scim:schemas:extension:cisco:webexidentity:2.0:User/meta/organizationId"}},
 }
 
+// refusedRoutes are writes whose successful answers list the items Webex refused.
+var refusedRoutes = []refusedRoute{
+	{route{"PUT", []string{"telephony", "config", "premisePstn", "dialPlans", "*", "dialPatterns"}}, "dialPatternStatus", "dialPattern", "message"},
+}
+
 // knownErrors are the answers Webex is known to give for an object that is gone, and for
 // a route that does not exist.
 var knownErrors = []knownError{

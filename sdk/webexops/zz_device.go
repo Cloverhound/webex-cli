@@ -1548,6 +1548,9 @@ var DevicePutLocationsByLocationId = &Operation{
 		Required:         []string{"name", "address/country"},
 		RequiredEvidence: map[string]string{"address/country": "codegen/overlays/probes/calling-location-put.sh", "name": "codegen/overlays/probes/calling-location-put.sh"},
 		Fields: []FieldFacts{
+			{Path: "timeZone", Omitted: OmittedKeeps, Evidence: map[Rule]string{RuleOmitted: "codegen/overlays/probes/calling-location-put.sh"}},
+			{Path: "preferredLanguage", Omitted: OmittedClears, Evidence: map[Rule]string{RuleOmitted: "codegen/overlays/probes/calling-location-put.sh"}},
+			{Path: "address", Omitted: OmittedKeeps, Whole: true, Evidence: map[Rule]string{RuleOmitted: "codegen/overlays/probes/calling-location-put.sh", RuleWhole: "codegen/overlays/probes/calling-location-put.sh"}},
 			{Path: "address/address2", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "codegen/overlays/probes/calling-location-put.sh"}},
 		},
 	},
@@ -1563,6 +1566,7 @@ var DeviceDeleteLocationsByLocationId = &Operation{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "A unique identifier for the location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Specify the organization for the location to be deleted."},
 	},
+	NeedsFirst: &NeedsFirst{Op: CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation, Same: map[string]string{"path:locationId": "body:locationId"}, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // DeviceGetLocationsByLocationIdFloors is "List Location Floors": GET /locations/{locationId}/floors.

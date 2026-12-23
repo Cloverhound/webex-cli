@@ -30537,7 +30537,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/work-type/s-id",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/hal+json, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -30554,7 +30554,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/work-type/s-id",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/hal+json, application/json",
      "Authorization": "Bearer golden-token"
     }
    }
@@ -30572,7 +30572,7 @@
     "method": "GET",
     "url": "https://api.wxcc-us1.cisco.com/organization/6ab1d2c4-0000-4000-8000-00000000c1d0/work-type/s-id",
     "headers": {
-     "Accept": "application/json",
+     "Accept": "application/hal+json, application/json",
      "Authorization": "Bearer golden-token"
     }
    }

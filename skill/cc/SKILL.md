@@ -614,6 +614,8 @@ webex cc address-book delete-entry-id --address-book-id <id> --id <entryId>
 | `delete-all-dialed-mapping` | — |
 | `delete-dialed-mapping-id` | `--id` *(required)* |
 
+- `update-dialed-mapping-id`: Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one, until the mapping is deleted: delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.
+
 ### dial-plan
 
 | Command | Flags |

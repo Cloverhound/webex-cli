@@ -212,3 +212,34 @@ func TestGeneratedFactsDropWhatWebexDoesNotRequire(t *testing.T) {
 		}
 	}
 }
+
+// A full update sends back what a read gave, the fields Webex sets included.
+func TestGeneratedFactsLetAnUpdateSendBackWhatWebexSets(t *testing.T) {
+	read := `{"name":"n","active":true,"defaultCode":false,"workTypeCode":"IDLE_CODE","workTypeId":"w","createdTime":1,"lastUpdatedTime":2}`
+	for _, op := range []*Operation{CcPutOrganizationByOrgidAuxiliaryCodeById, CcPutOrganizationByOrgidAddressBookByAddressBookIdEntryById} {
+		for _, path := range []string{"createdTime", "lastUpdatedTime"} {
+			if p := find(check(t, op, read, ""), path, RuleReadOnly); p != nil {
+				t.Errorf("%s: %s reported: %s", op.ID, path, p)
+			}
+			if f := op.BodyFacts.field(path); f == nil || f.Computed != ComputedAlways || f.Evidence[RuleComputed] == "" {
+				t.Errorf("%s: %s is not a tested computed field: %+v", op.ID, path, f)
+			}
+		}
+	}
+	if f := CcPostOrganizationByOrgidSkill.BodyFacts.field("serviceLevelThreshold"); f == nil || f.Computed != ComputedDefault {
+		t.Errorf("skill serviceLevelThreshold: %+v", f)
+	}
+}
+
+func TestOnlyFactsABodyCanBreakAreChecked(t *testing.T) {
+	for _, r := range []Rule{RuleRequired, RuleReadOnly, RuleNotNull, RuleClearNever, RuleClearNull, RuleWriteEnum, RulePattern, RuleImmutable} {
+		if !r.Checked() {
+			t.Errorf("%s is not checked", r)
+		}
+	}
+	for _, r := range []Rule{RuleClearEither, RuleWriteOnly, RuleComputed, RuleRef, RuleReadAs, RuleOmitted, RuleWhole} {
+		if r.Checked() {
+			t.Errorf("%s is checked", r)
+		}
+	}
+}

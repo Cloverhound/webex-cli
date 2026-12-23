@@ -2947,7 +2947,8 @@ var CallingPutTelephonyConfigPremisePstnDialPlansByDialPlanIdDialPatterns = &Ope
 		{Name: "dialPlanId", In: InPath, Flag: "dial-plan-id", Required: true, Usage: "ID of the dial plan being modified."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization to which dial plan belongs."},
 	},
-	Body: &Body{Example: "{\n  \"dialPatterns\": [\n    {\n      \"dialPattern\": \"<string>\",\n      \"action\": \"ADD\"\n    },\n    {\n      \"dialPattern\": \"<string>\",\n      \"action\": \"ADD\"\n    }\n  ],\n  \"deleteAllDialPatterns\": \"<boolean>\"\n}"},
+	Body:    &Body{Example: "{\n  \"dialPatterns\": [\n    {\n      \"dialPattern\": \"<string>\",\n      \"action\": \"ADD\"\n    },\n    {\n      \"dialPattern\": \"<string>\",\n      \"action\": \"ADD\"\n    }\n  ],\n  \"deleteAllDialPatterns\": \"<boolean>\"\n}"},
+	Refused: &Refused{List: "dialPatternStatus", Name: "dialPattern", Message: "message", Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingPostTelephonyConfigPremisePstnActionsValidateDialPatternsInvoke is "Validate a Dial Pattern": POST /telephony/config/premisePstn/actions/validateDialPatterns/invoke.
@@ -3002,6 +3003,9 @@ var CallingPostTelephonyConfigPremisePstnDialPlans = &Operation{
 	}},
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "routeId", "routeType"},
+		Fields: []FieldFacts{
+			{Path: "routeId", Ref: &Ref{By: "routeType", Lists: map[string]*Operation{"ROUTE_GROUP": CallingGetTelephonyConfigPremisePstnRouteGroups, "TRUNK": CallingGetTelephonyConfigPremisePstnTrunks}}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/calling-location-objects.sh"}},
+		},
 	},
 }
 
@@ -3110,6 +3114,10 @@ var CallingPostTelephonyConfigPremisePstnTrunks = &Operation{
 	}},
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "locationId", "password", "trunkType"},
+		Fields: []FieldFacts{
+			{Path: "locationId", Ref: &Ref{List: CallingGetLocations}, ReadAs: "location/id", Evidence: map[Rule]string{RuleReadAs: "codegen/overlays/probes/calling-location-objects.sh", RuleRef: "codegen/overlays/probes/calling-location-objects.sh"}},
+			{Path: "password", WriteOnly: true, Evidence: map[Rule]string{RuleWriteOnly: "codegen/overlays/probes/calling-location-objects.sh"}},
+		},
 	},
 }
 
@@ -4081,6 +4089,7 @@ var CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation = &Operation{
 	ID: "CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation", Area: "calling", Group: "location-call", Command: "disable-webex-calling",
 	Summary:     "Disable a Location for Webex Calling",
 	Description: "Disable a Location for Webex Calling.\n\nInitiating a disable calling location job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nThe API returns a jobId that can be used with other job-related APIs to track the status and progress of the disable operation.",
+	Notes:       "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. Delete dial plans that route to its trunks first.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/locations/deleteCallingLocation",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID for disabling the location for Webex Calling."},
@@ -4093,6 +4102,7 @@ var CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation = &Operation{
 	BodyFacts: &BodyFacts{
 		Required: []string{"locationId"},
 	},
+	Job: &Job{Status: CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobId, Errors: CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobIdErrors, ID: "id", State: "latestExecutionStatus", Done: []string{"COMPLETED"}, Failed: []string{"FAILED"}, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingGetTelephonyConfigJobsLocationsDeleteCallingLocation is "Get a List of Disable Calling Location Jobs": GET /telephony/config/jobs/locations/deleteCallingLocation.
@@ -9117,7 +9127,8 @@ var CallingGetTelephonyConfigQueues = &Operation{
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Returns only the list of call queues with Customer Assist license when `true`, otherwise returns the list of Customer Experience Basic call queues."},
 		{Name: "digitalInboxEnabled", In: InQuery, Flag: "digital-inbox-enabled", Usage: "Returns only the list of call queues with digital inbox enabled when `true`, or disabled when `false`. This query parameter is only valid when `hasCxEssentials` is `true`."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "queues", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "queues", OmitEmpty: true},
+	ListItems: &ListItems{Partial: CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueId, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdQueues is "Create a Call Queue with Customer Assist": POST /telephony/config/locations/{locationId}/queues.
@@ -10592,7 +10603,8 @@ var CallingGetTelephonyConfigHuntGroups = &Operation{
 		{Name: "name", In: InQuery, Flag: "name", Usage: "Only return hunt groups with the matching name."},
 		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Only return hunt groups with the matching primary phone number or extension."},
 	},
-	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "huntGroups", OmitEmpty: true},
+	Paging:    &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "huntGroups", OmitEmpty: true},
+	ListItems: &ListItems{Partial: CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdHuntGroups is "Create a Hunt Group": POST /telephony/config/locations/{locationId}/huntGroups.
@@ -12216,6 +12228,9 @@ var CallingPostTelephonyConfigLocationsByLocationIdVoicemailGroups = &Operation{
 	Body: &Body{Example: "{\n  \"name\": \"<string>\",\n  \"extension\": \"<number>\",\n  \"passcode\": \"<number>\",\n  \"languageCode\": \"<string>\",\n  \"messageStorage\": {\n    \"storageType\": \"INTERNAL\",\n    \"externalEmail\": \"<string>\"\n  },\n  \"notifications\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"faxMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"phoneNumber\": \"<string>\",\n    \"extension\": \"<number>\"\n  },\n  \"transferToNumber\": {\n    \"enabled\": \"<boolean>\",\n    \"destination\": \"<string>\"\n  },\n  \"emailCopyOfMessage\": {\n    \"enabled\": \"<boolean>\",\n    \"emailId\": \"<string>\"\n  },\n  \"phoneNumber\": \"<string>\",\n  \"firstName\": \"<string>\",\n  \"lastName\": \"<string>\",\n  \"directLineCallerIdName\": {\n    \"selection\": \"CUSTOM_NAME\",\n    \"customName\": \"<string>\"\n  },\n  \"dialByName\": \"<string>\"\n}"},
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "extension", "passcode", "languageCode", "messageStorage", "notifications", "faxMessage", "transferToNumber", "emailCopyOfMessage", "messageStorage/storageType", "notifications/enabled", "faxMessage/enabled", "transferToNumber/enabled", "emailCopyOfMessage/enabled"},
+		Fields: []FieldFacts{
+			{Path: "passcode", WriteOnly: true, Evidence: map[Rule]string{RuleWriteOnly: "codegen/overlays/probes/calling-location-objects.sh"}},
+		},
 	},
 }
 
@@ -12328,6 +12343,9 @@ var CallingPutLocationsByLocationId = &Operation{
 		Required:         []string{"name", "address/country"},
 		RequiredEvidence: map[string]string{"address/country": "codegen/overlays/probes/calling-location-put.sh", "name": "codegen/overlays/probes/calling-location-put.sh"},
 		Fields: []FieldFacts{
+			{Path: "timeZone", Omitted: OmittedKeeps, Evidence: map[Rule]string{RuleOmitted: "codegen/overlays/probes/calling-location-put.sh"}},
+			{Path: "preferredLanguage", Omitted: OmittedClears, Evidence: map[Rule]string{RuleOmitted: "codegen/overlays/probes/calling-location-put.sh"}},
+			{Path: "address", Omitted: OmittedKeeps, Whole: true, Evidence: map[Rule]string{RuleOmitted: "codegen/overlays/probes/calling-location-put.sh", RuleWhole: "codegen/overlays/probes/calling-location-put.sh"}},
 			{Path: "address/address2", Clear: ClearEither, Evidence: map[Rule]string{RuleClearEither: "codegen/overlays/probes/calling-location-put.sh"}},
 		},
 	},
@@ -12416,6 +12434,7 @@ var CallingDeleteLocationsByLocationId = &Operation{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "A unique identifier for the location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Specify the organization for the location to be deleted."},
 	},
+	NeedsFirst: &NeedsFirst{Op: CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation, Same: map[string]string{"path:locationId": "body:locationId"}, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdNumbers is "Add Phone Numbers to a location": POST /telephony/config/locations/{locationId}/numbers.

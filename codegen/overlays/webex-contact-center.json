@@ -251,6 +251,76 @@
       "description": "Contact Center refuses a resource by ID that is gone: \"... does not allow access to resource (cc_user) with id: [...]\".",
       "update": {"x-webex-errors": {"no-access-to-resource": {"status": 403, "contains": "does not allow access to resource", "means": "gone"}}},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.components.schemas.AgentGroupDTO.properties.teamId",
+      "description": "A queue's call distribution group names teams.",
+      "update": {"x-webex-ref": "GET /organization/{orgid}/v2/team"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-references.sh",
+                           "observed": "every teamId of the team-based queues read, 15 in dev and 18 in partner, is a team list ID"}
+    },
+    {
+      "target": "$.components.schemas.EntryPointDTO.properties.flowId",
+      "description": "An entry point's flowId names a flow.",
+      "update": {"x-webex-ref": "GET /{orgId}/project/{projectId}/flows"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-references.sh",
+                           "observed": "every entry point flowId, 26 in dev and 13 in partner, is a flow list ID"}
+    },
+    {
+      "target": "$.components.schemas.DialledNumberEntryPointDTO.properties.entryPointId",
+      "description": "A dial number's entryPointId names an entry point.",
+      "update": {"x-webex-ref": "GET /organization/{orgid}/v2/entry-point"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-references.sh",
+                           "observed": "every dial number entryPointId, 117 in dev and 8 in partner, is an entry point list ID"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/work-type/{id}'].get",
+      "description": "A work type read needs Accept to name application/hal+json.",
+      "update": {"x-webex-accept": "application/hal+json, application/json"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-work-type-read.sh",
+                           "observed": "Accept application/json alone: 406 \"Not Acceptable\"; application/hal+json, both, or */*: 200"}
+    },
+    {
+      "target": "$.components.schemas.AuxiliaryCodeDTO.properties.createdTime",
+      "description": "Webex sets an auxiliary code's createdTime, and an update that sends it changed keeps Webex's.",
+      "update": {"x-webex-computed": "always"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
+                           "observed": "PUT of the read with createdTime changed: 200, and it reads back Webex's createdTime"}
+    },
+    {
+      "target": "$.components.schemas.AuxiliaryCodeDTO.properties.lastUpdatedTime",
+      "description": "Webex sets an auxiliary code's lastUpdatedTime, and ignores the one an update sends.",
+      "update": {"x-webex-computed": "always"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
+                           "observed": "PUT of the read with lastUpdatedTime changed: 200, and it reads back Webex's own"}
+    },
+    {
+      "target": "$.components.schemas.AddressBookEntryDTO.properties.createdTime",
+      "description": "Webex sets an address book entry's createdTime, and an update that sends it changed keeps Webex's.",
+      "update": {"x-webex-computed": "always"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
+                           "observed": "PUT of the read with createdTime changed: 200, and it reads back Webex's createdTime"}
+    },
+    {
+      "target": "$.components.schemas.AddressBookEntryDTO.properties.lastUpdatedTime",
+      "description": "Webex sets an address book entry's lastUpdatedTime, and ignores the one an update sends.",
+      "update": {"x-webex-computed": "always"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
+                           "observed": "PUT of the read with lastUpdatedTime changed: 200, and it reads back Webex's own"}
+    },
+    {
+      "target": "$.components.schemas.SkillDTO.properties.serviceLevelThreshold",
+      "description": "Webex sets a skill's serviceLevelThreshold to 0 when a write leaves it out, and keeps one that is sent.",
+      "update": {"x-webex-computed": "default"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-22", "org": ["dev", "partner"], "probe": "probes/cc-skill.sh",
+                           "observed": "create without it: 201, and it reads back 0; PUT with 30: it reads back 30"}
+    },
+    {
+      "target": "$.paths['/organization/{orgid}/dial-number/{id}'].put",
+      "description": "A dial number's extension changed in place stays the old one in Webex Calling.",
+      "update": {"x-webex-notes": "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one, until the mapping is deleted: delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-dial-number-change.sh",
+                           "observed": "PUT of the read with a new extension: 400 \"ESN should either be left blank or should be equal to routingPrefix + extension\"; without esn: 200, and for 30 s Webex Calling lists the old extension and not the new one; after the delete, neither. Run twice in each organization"}
     }
   ]
 }

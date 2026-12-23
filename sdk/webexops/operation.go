@@ -209,13 +209,50 @@ type BodyFacts struct {
 
 // RequiredWhen says the Required fields are needed when Field is one of In.
 type RequiredWhen struct {
-	Field    string
-	In       []string
-	Required []string
+	Field    string   `json:"field"`
+	In       []string `json:"in"`
+	Required []string `json:"required"`
 
 	// Evidence is how the rule was found: its probe script, or the change that
 	// measured it.
-	Evidence string
+	Evidence string `json:"evidence,omitempty"`
+}
+
+// Computed says how Webex sets a field's value, following Terraform's names.
+type Computed string
+
+const (
+	// ComputedAlways means Webex sets the value and ignores what a write sends,
+	// as Terraform's Computed. A write may send it back unchanged or not at all.
+	ComputedAlways Computed = "always"
+
+	// ComputedDefault means Webex fills the value when a write leaves the field
+	// out, and keeps a value that is sent, as Terraform's Optional and Computed.
+	ComputedDefault Computed = "default"
+)
+
+// Omitted is what a write does to a field its body leaves out.
+type Omitted string
+
+const (
+	// OmittedClears means leaving the field out removes its value.
+	OmittedClears Omitted = "clears"
+
+	// OmittedKeeps means leaving the field out keeps its value.
+	OmittedKeeps Omitted = "keeps"
+)
+
+// Ref says which objects a field's value names, by the list operation that
+// returns them: the value is the ID of one of the list's items.
+type Ref struct {
+	// List is the operation that lists the objects, when one list holds them
+	// all.
+	List *Operation
+
+	// By is the field, in the same object, whose value chooses the list when the
+	// field names one of several kinds of object; Lists gives each value's list.
+	By    string
+	Lists map[string]*Operation
 }
 
 // FieldFacts are facts about one body field.
@@ -224,6 +261,28 @@ type FieldFacts struct {
 
 	// ReadOnly means reads return the field and a write must not send it.
 	ReadOnly bool
+
+	// WriteOnly means a write takes the field and reads never return it, such as
+	// a password. Terraform calls it a write-only argument.
+	WriteOnly bool
+
+	// Computed is how Webex sets the value, when it does.
+	Computed Computed
+
+	// Ref is which objects the value names, when it is an ID.
+	Ref *Ref
+
+	// ReadAs is where reads give the value, when they give it under another
+	// path: names separated by /, as in location/id.
+	ReadAs string
+
+	// Omitted is what an update does with the field when its body leaves it
+	// out, when that has been tested.
+	Omitted Omitted
+
+	// Whole means an object sent in the field replaces the whole object: a
+	// field it leaves out is removed.
+	Whole bool
 
 	// NotNull means a write must not send null: send the empty value, or leave
 	// the field out.
@@ -245,6 +304,66 @@ type FieldFacts struct {
 	// Evidence is how each fact that a live test confirmed was found, by its
 	// rule; the facts without an entry only Cisco's spec states.
 	Evidence map[Rule]string
+}
+
+// AnswerFacts are facts about the fields of an operation's JSON answer. A field's
+// path is given as in BodyFacts.
+type AnswerFacts struct {
+	Fields []FieldFacts
+}
+
+// ListItems is what a list operation's items leave out.
+type ListItems struct {
+	// Partial is the item read that gives the whole object: the list's items
+	// lack some of its fields.
+	Partial *Operation
+
+	// Evidence is how the fact was found: its probe script, or the change that
+	// measured it.
+	Evidence string
+}
+
+// Job is how to follow the job a POST starts. Polling, and how long to wait,
+// are the caller's.
+type Job struct {
+	// Status reads the job's state, and Errors what went wrong in it. Each takes
+	// the job's ID as its one path parameter.
+	Status, Errors *Operation
+
+	// ID is the field of the POST's answer that holds the job's ID, and State
+	// the field of the Status answer to watch.
+	ID, State string
+
+	// Done and Failed are the final values of State.
+	Done, Failed []string
+
+	Evidence string
+}
+
+// NeedsFirst is an operation that must succeed first, and how the two name the
+// same object.
+type NeedsFirst struct {
+	Op *Operation
+
+	// Same maps where this operation names the object to where Op does: each side
+	// is path:<name>, query:<name> or body:<path>, as in
+	// {"path:locationId": "body:locationId"}.
+	Same map[string]string
+
+	Evidence string
+}
+
+// Refused is where a successful answer lists the items Webex refused, such as
+// dial patterns, while it applied the others. Each is a field path with names
+// separated by /.
+type Refused struct {
+	// List is the answer's list of refused items. Name is the field of an item
+	// that names it, and Message the one that says why it was refused.
+	List    string `json:"list"`
+	Name    string `json:"name"`
+	Message string `json:"message"`
+
+	Evidence string `json:"evidence,omitempty"`
 }
 
 // Group is a set of operations published under one CLI command.
@@ -329,6 +448,26 @@ type Operation struct {
 	// fields; nil when they say nothing. Nothing here acts on them: they tell a
 	// caller how to build a body Webex accepts.
 	BodyFacts *BodyFacts
+
+	// AnswerFacts are the references in the fields of the JSON answer, by the
+	// answer's paths; nil when there are none.
+	AnswerFacts *AnswerFacts
+
+	// ListItems says what the list's items leave out; nil when that has not been
+	// tested.
+	ListItems *ListItems
+
+	// Job says how to follow the job a POST starts; nil when it starts none.
+	Job *Job
+
+	// NeedsFirst is an operation that must succeed on the same object before
+	// this one is accepted; nil when there is none. Nothing here runs it.
+	NeedsFirst *NeedsFirst
+
+	// Refused says where a successful answer lists the items Webex refused,
+	// having applied the others; nil when it lists none. webexapi.Client.Send
+	// returns a *webexapi.RefusedError when that list is not empty.
+	Refused *Refused
 
 	// Redact means answers carry AI agent credentials, which
 	// aiagent.RedactSecrets removes. Call and All return answers and errors as
@@ -499,11 +638,16 @@ func Call(ctx context.Context, c *webexapi.Client, hosts webexapi.Hosts, op *Ope
 	return resp, named(op, err)
 }
 
-// named gives a *webexapi.WrongOrgError the operation's ID.
+// named gives a *webexapi.WrongOrgError or *webexapi.RefusedError the operation's
+// ID.
 func named(op *Operation, err error) error {
 	var wrongOrg *webexapi.WrongOrgError
 	if errors.As(err, &wrongOrg) {
 		wrongOrg.Operation = op.ID
+	}
+	var refused *webexapi.RefusedError
+	if errors.As(err, &refused) {
+		refused.Operation = op.ID
 	}
 	return err
 }

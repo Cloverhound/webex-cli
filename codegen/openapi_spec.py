@@ -247,8 +247,22 @@ def body_facts(doc, schema):
                     continue
                 target = resolve(doc, prop)
                 facts, found = {}, {}
+                computed = prop.get('x-webex-computed', target.get('x-webex-computed'))
+                read_only = bool(prop.get('readOnly') or target.get('readOnly')) or None
+                if computed and read_only:
+                    # A tested computed fact says Webex takes the field in a write,
+                    # which the spec's readOnly denies.
+                    if evidence(prop, target, 'readOnly'):
+                        raise SystemExit(f'{prefix}{name} has a tested readOnly and x-webex-computed; drop one')
+                    read_only = None
                 for key, out, value in (
-                        ('readOnly', 'readOnly', bool(prop.get('readOnly') or target.get('readOnly')) or None),
+                        ('readOnly', 'readOnly', read_only),
+                        ('writeOnly', 'writeOnly', bool(prop.get('writeOnly') or target.get('writeOnly')) or None),
+                        ('x-webex-computed', 'computed', computed),
+                        ('x-webex-ref', 'ref', prop.get('x-webex-ref', target.get('x-webex-ref'))),
+                        ('x-webex-read-as', 'readAs', prop.get('x-webex-read-as', target.get('x-webex-read-as'))),
+                        ('x-webex-omitted', 'omitted', prop.get('x-webex-omitted', target.get('x-webex-omitted'))),
+                        ('x-webex-whole', 'whole', prop.get('x-webex-whole', target.get('x-webex-whole')) or None),
                         ('nullable', 'notNull', prop.get('nullable', target.get('nullable')) is False or None),
                         ('x-webex-clear', 'clear', prop.get('x-webex-clear', target.get('x-webex-clear'))),
                         ('x-webex-write-enum', 'writeEnum', prop.get('x-webex-write-enum', target.get('x-webex-write-enum'))),
@@ -432,7 +446,32 @@ def endpoint(doc, path, method, op, path_item):
     facts = body_facts(doc, schema)
     if facts['required'] or facts['fields']:
         ep['body_facts'] = facts
+    answer = answer_facts(doc, op)
+    if answer:
+        ep['answer_facts'] = answer
     return ep
+
+
+def answer_schema(doc, op):
+    """The JSON schema of the first successful answer, or None. Contact Center
+    documents its JSON answers as */*."""
+    for code, response in sorted(op.get('responses', {}).items()):
+        if code.startswith('2'):
+            content = resolve(doc, response).get('content', {})
+            return next((m.get('schema') for t, m in content.items()
+                         if (is_json(t) or t == '*/*') and m.get('schema')), None)
+    return None
+
+
+def answer_facts(doc, op):
+    """The references in the fields of an operation's JSON answer, as body_facts
+    gives them, or []."""
+    schema = answer_schema(doc, op)
+    if schema is None:
+        return []
+    return [{k: v for k, v in dict(f, evidence={r: e for r, e in f.get('evidence', {}).items() if r == 'ref'}).items()
+             if k in ('path', 'ref') or (k == 'evidence' and v)}
+            for f in body_facts(doc, schema)['fields'] if f.get('ref')]
 
 
 def operations(doc):
