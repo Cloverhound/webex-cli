@@ -21,11 +21,16 @@ region=${2:?give a telephony region ID}
 old=${3:?give an extension no one has}
 new=${4:?give another extension no one has}
 
-held() { # prints how many numbers Webex Calling lists with the extension
-  wx calling numbers get-phone-org --extension "$1" | jq -e '.phoneNumbers | length' || fail "could not look up extension $1"
+# held sets n to how many numbers Webex Calling lists with the extension. It runs
+# in the probe's own shell, so a failed lookup fails the probe rather than reading
+# as none.
+held() {
+  n=$(wx calling numbers get-phone-org --extension "$1" | jq -e '.phoneNumbers | length') || fail "could not look up extension $1"
+  case $n in ''|*[!0-9]*) fail "the lookup of extension $1 gave $n" ;; esac
 }
 for ext in "$old" "$new"; do
-  [ "$(held "$ext")" = 0 ] || fail "extension $ext is taken"
+  held "$ext"
+  [ "$n" = 0 ] || fail "extension $ext is taken"
 done
 
 ep=$(wx cc entry-point create --body '{"name":"zz-probe-ep-dn-change","channelType":"TELEPHONY","entryPointType":"INBOUND","active":true,"maximumActiveContacts":10,"serviceLevelThreshold":30}' | jq -r '.id // empty')
@@ -46,8 +51,9 @@ dn=$(wx cc dial-number create-dialed-mapping --body "$(jq -nc --arg ep "$ep" --a
 [ -n "$dn" ] || fail "the mapping was not created"
 becomes() { # extension, count, [tries]: waits 5 seconds a try, 6 tries by default, for Webex Calling to list it that many times
   i=0
-  while [ "$(held "$1")" != "$2" ] && [ $i -lt "${3:-6}" ]; do sleep 5; i=$((i + 1)); done
-  [ "$(held "$1")" = "$2" ]
+  held "$1"
+  while [ "$n" != "$2" ] && [ $i -lt "${3:-6}" ]; do sleep 5; i=$((i + 1)); held "$1"; done
+  [ "$n" = "$2" ]
 }
 becomes "$old" 1 || fail "the mapping's extension $old is not held"
 echo "ok: the mapping holds extension $old"
@@ -66,7 +72,8 @@ wx cc dial-number update-dialed-mapping-id --id "$dn" --body "$(printf '%s' "$re
 echo "ok: the update without esn changes the extension"
 if becomes "$new" 1 60; then fail "Webex Calling lists the new extension $new"; fi
 echo "ok: Webex Calling doesn't list the new extension $new after 5 minutes"
-[ "$(held "$old")" = 1 ] || fail "the old extension $old was released"
+held "$old"
+[ "$n" = 1 ] || fail "the old extension $old was released"
 echo "ok: Webex Calling still lists the old extension $old"
 
 wx cc dial-number delete-dialed-mapping-id --id "$dn" >/dev/null || fail "the mapping delete was refused"

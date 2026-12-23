@@ -243,7 +243,8 @@ const (
 )
 
 // Ref says which objects a field's value names, by the list operation that
-// returns them: the value is the ID of one of the list's items.
+// returns them: the value is the ID of one of the list's items, or for a list
+// of IDs, each ID is.
 type Ref struct {
 	// List is the operation that lists the objects, when one list holds them
 	// all.
@@ -349,6 +350,10 @@ type NeedsFirst struct {
 	// is path:<name>, query:<name> or body:<path>, as in
 	// {"path:locationId": "body:locationId"}.
 	Same map[string]string
+
+	// When says, in words, which objects need Op first, such as "the location
+	// has Webex Calling"; the others don't.
+	When string
 
 	Evidence string
 }

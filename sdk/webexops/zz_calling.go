@@ -12434,7 +12434,7 @@ var CallingDeleteLocationsByLocationId = &Operation{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "A unique identifier for the location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Specify the organization for the location to be deleted."},
 	},
-	NeedsFirst: &NeedsFirst{Op: CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation, Same: map[string]string{"path:locationId": "body:locationId"}, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
+	NeedsFirst: &NeedsFirst{Op: CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation, Same: map[string]string{"path:locationId": "body:locationId"}, When: "the location has Webex Calling", Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdNumbers is "Add Phone Numbers to a location": POST /telephony/config/locations/{locationId}/numbers.

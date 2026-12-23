@@ -65,7 +65,7 @@ A fact names an operation by its route, `"GET /organization/{orgid}/v2/team"`, i
 |---|---|---|---|
 | `x-webex-list-items: {"partial": "<item GET>"}` | list GET | The list's items lack fields that the item read gives. | `ListItems` |
 | `x-webex-job: {"status", "errors", "id", "state", "done", "failed"}` | POST | The POST starts a job: `id` is the answer's field with its ID, `status` the read of its state and `errors` of what went wrong, each taking the ID as its path parameter, `state` the field to watch, and `done` and `failed` its final values. | `Job` |
-| `x-webex-needs-first: {"op", "same"}` | operation | `op` must succeed first. `same` maps where this operation names the object to where `op` does, each side `path:<name>`, `query:<name>` or `body:<path>`. | `NeedsFirst` |
+| `x-webex-needs-first: {"op", "same", "when"}` | operation | `op` must succeed first. `same` maps where this operation names the object to where `op` does, each side `path:<name>`, `query:<name>` or `body:<path>`. `when`, if given, says in words which objects need it, such as "the location has Webex Calling"; the others don't. | `NeedsFirst` |
 
 ## Facts about bodies
 
@@ -91,7 +91,7 @@ These facts say how Webex treats a field, and no body breaks them, so `Check` re
 |---|---|---|---|
 | `writeOnly: true` | schema property | A write takes the field and reads never return it, such as a password: Terraform's write-only argument. | `FieldFacts.WriteOnly` |
 | `x-webex-computed: "always" \| "default"` | schema property | Webex sets the value. `always`: it ignores what a write sends, as Terraform's Computed, so a write may send back what a read gave, and the spec's `readOnly` is dropped. `default`: it fills the value when a write leaves the field out and keeps one that is sent, as Optional and Computed; the field must not be in `required`. | `FieldFacts.Computed` |
-| `x-webex-ref: "<list route>"` | schema property | The value is the ID of an item the list returns. On a list of IDs, the fact goes on `items`. | `FieldFacts.Ref` |
+| `x-webex-ref: "<list route>"` | schema property | The value is the ID of an item the list returns. On a list of IDs, the fact goes on the list's property and holds for each ID in it. | `FieldFacts.Ref` |
 | `x-webex-ref: {"by": "<field>", "lists": {"<value>": "<list route>"}}` | schema property | The value names an item of the list that the value of `by`, in the same object, chooses. | `FieldFacts.Ref` |
 | `x-webex-read-as: "<path>"` | schema property | Reads give the value under another path, such as `location/id`. | `FieldFacts.ReadAs` |
 | `x-webex-omitted: "clears" \| "keeps"` | schema property | What an update does with the field when its body leaves it out. Set per field: one PUT can do both. | `FieldFacts.Omitted` |

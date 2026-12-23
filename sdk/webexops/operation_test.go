@@ -240,7 +240,8 @@ func TestGeneratedFactsNameTheOperationsTheyMean(t *testing.T) {
 		t.Errorf("disable-Calling job: %+v", job)
 	}
 	for _, del := range []*Operation{CallingDeleteLocationsByLocationId, DeviceDeleteLocationsByLocationId} {
-		if n := del.NeedsFirst; n == nil || n.Op != CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation || n.Same["path:locationId"] != "body:locationId" {
+		if n := del.NeedsFirst; n == nil || n.Op != CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation ||
+			n.Same["path:locationId"] != "body:locationId" || n.When != "the location has Webex Calling" {
 			t.Errorf("%s: %+v", del.ID, n)
 		}
 	}

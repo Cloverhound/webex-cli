@@ -15,7 +15,7 @@
 #   trunk, its errors saying "Trunk(s) in use in the location", and leaves the
 #   trunk. With no such dial plan it runs to COMPLETED, removes the location's
 #   trunk, hunt group, call queue and voicemail group, and then the delete is
-#   accepted.
+#   accepted. A location that never had Calling is deleted at once.
 #
 # Creates a zz-probe location with Webex Calling and the objects above, and on
 # exit deletes what is left.
@@ -165,8 +165,8 @@ echo "ok: the failed job leaves the trunk"
 wx calling call-routing delete-dial-plan --dial-plan-id "$p" >/dev/null
 plans=
 set -- $(disable)
-calling=no
 expect "the disable-Calling job" "$1" COMPLETED
+calling=no
 gone() { # label, command...
   label=$1; shift
   out=$(wx "$@" 2>&1) && fail "$label is still there: $out"
@@ -183,3 +183,9 @@ expect "every earlier job ended COMPLETED or FAILED" "$unfinished" '[]'
 wx calling locations delete --location-id "$loc" >/dev/null || fail "the location delete after the job was refused"
 loc=
 echo "ok: the location delete after the job is accepted"
+
+loc=$(wx calling locations create --body "$(printf '%s' "$create" | jq -c '.name = "zz-probe-loc-plain"')" | jq -r '.id // empty')
+[ -n "$loc" ] || fail "the location without Calling was not created"
+wx calling locations delete --location-id "$loc" >/dev/null || fail "the delete of a location that never had Calling was refused"
+loc=
+echo "ok: a location that never had Calling is deleted at once"

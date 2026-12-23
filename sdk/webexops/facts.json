@@ -1047,6 +1047,7 @@
     "same": {
      "path:locationId": "body:locationId"
     },
+    "when": "the location has Webex Calling",
     "evidence": "codegen/overlays/probes/calling-location-objects.sh"
    }
   },
@@ -16145,6 +16146,7 @@
     "same": {
      "path:locationId": "body:locationId"
     },
+    "when": "the location has Webex Calling",
     "evidence": "codegen/overlays/probes/calling-location-objects.sh"
    }
   },

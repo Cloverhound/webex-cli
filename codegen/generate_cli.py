@@ -573,10 +573,12 @@ def job_of(ep, facts, spec_file):
     if value is None:
         return None
     where = f"{ep['method']} {ep['path']}"
+    states = lambda v: isinstance(v, list) and v and all(isinstance(s, str) and s for s in v)
     if ep['method'] != 'POST' or not isinstance(value, dict) or set(value) - JOB_KEYS or \
-            not all(value.get(k) for k in ('status', 'id', 'state', 'done')):
-        raise SystemExit(f'{where}: x-webex-job goes on a POST and needs status, id, state and done; '
-                         f'it takes only {", ".join(sorted(JOB_KEYS))}')
+            not all(isinstance(value.get(k), str) and value[k] for k in ('status', 'id', 'state')) or \
+            not states(value.get('done')) or ('failed' in value and not states(value['failed'])):
+        raise SystemExit(f'{where}: x-webex-job goes on a POST and needs status, id and state, and done as a list '
+                         f'of states; it takes only {", ".join(sorted(JOB_KEYS))}')
     job = dict(value, status=op_ref(spec_file, value['status'], where), evidence=fact_evidence(ep, 'x-webex-job'))
     if value.get('errors'):
         job['errors'] = op_ref(spec_file, value['errors'], where)
@@ -592,11 +594,12 @@ def needs_first_of(ep, facts, spec_file):
         return None
     where = f"{ep['method']} {ep['path']}"
     same = value.get('same') if isinstance(value, dict) else None
-    if set(value or {}) != {'op', 'same'} or not isinstance(same, dict) or not same or \
-            not all(SAME_SIDE.fullmatch(s) for pair in same.items() for s in pair):
-        raise SystemExit(f'{where}: x-webex-needs-first must be {{"op": route, "same": {{side: side}}}}, '
-                         'each side path:<name>, query:<name> or body:<path>')
-    return {'op': op_ref(spec_file, value['op'], where), 'same': same,
+    if not {'op', 'same'} <= set(value or {}) <= {'op', 'same', 'when'} or not isinstance(same, dict) or not same or \
+            not all(SAME_SIDE.fullmatch(s) for pair in same.items() for s in pair) or \
+            not isinstance(value.get('when', ''), str):
+        raise SystemExit(f'{where}: x-webex-needs-first must be {{"op": route, "same": {{side: side}}, "when": text}}, '
+                         'each side path:<name>, query:<name> or body:<path>, and when optional')
+    return {'op': op_ref(spec_file, value['op'], where), 'same': same, 'when': value.get('when', ''),
             'evidence': fact_evidence(ep, 'x-webex-needs-first')}
 
 
@@ -762,7 +765,8 @@ def operation_facts_literal(op):
         lines.append('\tJob: &Job{' + ', '.join(fields) + evidence(job) + '},')
     if op['needsFirst']:
         n = op['needsFirst']
-        lines.append(f"\tNeedsFirst: &NeedsFirst{{Op: {n['op']}, Same: {go_string_map(n['same'])}{evidence(n)}}},")
+        when = f", When: {go_string(n['when'])}" if n['when'] else ''
+        lines.append(f"\tNeedsFirst: &NeedsFirst{{Op: {n['op']}, Same: {go_string_map(n['same'])}{when}{evidence(n)}}},")
     if op['refused']:
         r = op['refused']
         lines.append(f"\tRefused: &Refused{{List: {go_string(r['list'])}, Name: {go_string(r['name'])}, "

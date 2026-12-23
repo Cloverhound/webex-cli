@@ -285,28 +285,28 @@
       "description": "Webex sets an auxiliary code's createdTime, and an update that sends it changed keeps Webex's.",
       "update": {"x-webex-computed": "always"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
-                           "observed": "PUT of the read with createdTime changed: 200, and it reads back Webex's createdTime"}
+                           "observed": "create with createdTime 1: accepted, and it reads back Webex's own; PUT of the read with it changed: 200, and it reads back Webex's createdTime"}
     },
     {
       "target": "$.components.schemas.AuxiliaryCodeDTO.properties.lastUpdatedTime",
       "description": "Webex sets an auxiliary code's lastUpdatedTime, and ignores the one an update sends.",
       "update": {"x-webex-computed": "always"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
-                           "observed": "PUT of the read with lastUpdatedTime changed: 200, and it reads back Webex's own"}
+                           "observed": "create with lastUpdatedTime 1: accepted, and it reads back Webex's own; PUT of the read with it changed: 200, and it reads back Webex's own"}
     },
     {
       "target": "$.components.schemas.AddressBookEntryDTO.properties.createdTime",
       "description": "Webex sets an address book entry's createdTime, and an update that sends it changed keeps Webex's.",
       "update": {"x-webex-computed": "always"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
-                           "observed": "PUT of the read with createdTime changed: 200, and it reads back Webex's createdTime"}
+                           "observed": "create with createdTime 1: accepted, and it reads back Webex's own; PUT of the read with it changed: 200, and it reads back Webex's createdTime"}
     },
     {
       "target": "$.components.schemas.AddressBookEntryDTO.properties.lastUpdatedTime",
       "description": "Webex sets an address book entry's lastUpdatedTime, and ignores the one an update sends.",
       "update": {"x-webex-computed": "always"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-computed-times.sh",
-                           "observed": "PUT of the read with lastUpdatedTime changed: 200, and it reads back Webex's own"}
+                           "observed": "create with lastUpdatedTime 1: accepted, and it reads back Webex's own; PUT of the read with it changed: 200, and it reads back Webex's own"}
     },
     {
       "target": "$.components.schemas.SkillDTO.properties.serviceLevelThreshold",

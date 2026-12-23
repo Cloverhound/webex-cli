@@ -85,6 +85,7 @@ type jobJSON struct {
 type needsFirstJSON struct {
 	Op       string            `json:"op"`
 	Same     map[string]string `json:"same"`
+	When     string            `json:"when,omitempty"`
 	Evidence string            `json:"evidence,omitempty"`
 }
 
@@ -123,7 +124,7 @@ func factsOf(op *Operation) operationFacts {
 		}
 	}
 	if n := op.NeedsFirst; n != nil {
-		f.NeedsFirst = &needsFirstJSON{Op: n.Op.ID, Same: n.Same, Evidence: n.Evidence}
+		f.NeedsFirst = &needsFirstJSON{Op: n.Op.ID, Same: n.Same, When: n.When, Evidence: n.Evidence}
 	}
 	return f
 }

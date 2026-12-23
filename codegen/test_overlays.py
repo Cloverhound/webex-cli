@@ -351,12 +351,24 @@ class FactsNamingOperationsTest(unittest.TestCase):
         self.assertIn('Job: &Job{Status: CallingGetJobsByJobId, ID: "id", State: "status", Done: []string{"DONE"}, '
                       'Failed: []string{"FAILED"}, Evidence: "p"}', source)
         self.assertIn('Refused: &Refused{List: "status", Name: "pattern", Message: "message"}', source)
+        deleted = resolve_op_refs(self.area(
+            endpoint('POST', '/sites/jobs', command='start-disable'),
+            endpoint('DELETE', '/sites/{siteId}', command='delete', facts={'x-webex-needs-first': {
+                'op': 'POST /sites/jobs', 'same': {'path:siteId': 'body:siteId'}, 'when': 'the site has calling'}})))
+        self.assertIn('NeedsFirst: &NeedsFirst{Op: CallingPostSitesJobs, Same: map[string]string{"path:siteId": "body:siteId"}, '
+                      'When: "the site has calling"}', deleted)
         self.assertIn('{route{"PUT", []string{"plans", "*", "patterns"}}, "status", "pattern", "message"}',
                       generate_facts_file({}))
 
     def test_a_fact_of_the_wrong_shape_stops_codegen(self):
         for ep in (endpoint('GET', '/things', facts={'x-webex-list-items': {'partial': 'GET'}}),
                    endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'GET /jobs/{id}', 'id': 'id', 'done': ['X']}}),
+                   endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'GET /jobs/{id}', 'id': 'id', 'state': 's',
+                                                                    'done': 'COMPLETED'}}),
+                   endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'GET /jobs/{id}', 'id': 'id', 'state': 's',
+                                                                    'done': ['COMPLETED'], 'failed': 'FAILED'}}),
+                   endpoint('DELETE', '/things/{id}', facts={'x-webex-needs-first': {
+                       'op': 'POST /x', 'same': {'path:id': 'body:id'}, 'when': ['calling']}}),
                    endpoint('DELETE', '/things/{id}', facts={'x-webex-needs-first': {'op': 'POST /x', 'same': {'id': 'body:id'}}}),
                    endpoint('GET', '/things', facts={'x-webex-refused': {'list': 'a', 'name': 'b', 'message': 'c'}}),
                    endpoint('PUT', '/things/{id}', has_body=True, body_fields=[], complex_body=True,
