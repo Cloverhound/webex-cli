@@ -3054,7 +3054,7 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 	ID: "CcPutOrganizationByOrgidDialNumberById", Area: "cc", Group: "dial-number", Command: "update-dialed-mapping-id",
 	Summary:     "Update specific Dialed Number Mapping by ID",
 	Description: "Update an existing Dialed Number Mapping by ID in a given organization.",
-	Notes:       "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one, until the mapping is deleted: delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
+	Notes:       "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one; deleting the mapping releases the old extension. Delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/dial-number/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},

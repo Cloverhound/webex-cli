@@ -4089,7 +4089,7 @@ var CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation = &Operation{
 	ID: "CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation", Area: "calling", Group: "location-call", Command: "disable-webex-calling",
 	Summary:     "Disable a Location for Webex Calling",
 	Description: "Disable a Location for Webex Calling.\n\nInitiating a disable calling location job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nThe API returns a jobId that can be used with other job-related APIs to track the status and progress of the disable operation.",
-	Notes:       "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. Delete dial plans that route to its trunks first.",
+	Notes:       "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. It ends `FAILED`, with the error \"Trunk(s) in use in the location\", while a dial plan routes to one of its trunks: delete those dial plans first.",
 	Method:      "POST", Host: HostWebex, Path: "/telephony/config/jobs/locations/deleteCallingLocation",
 	Params: []Param{
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Organization ID for disabling the location for Webex Calling."},

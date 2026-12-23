@@ -1,12 +1,12 @@
 #!/bin/sh
 # A Contact Center dial number mapping whose extension is changed in place leaves
-# Webex Calling with the old extension: it still lists the old one as Contact
-# Center's, and never lists the new one, until the mapping is deleted, which
-# releases the old one. The update must leave out esn, or give the new extension
-# as esn: the esn it read back is refused.
+# Webex Calling with the old extension: 5 minutes later it still lists the old one
+# as Contact Center's, and not the new one. Deleting the mapping releases the old
+# one. The update must leave out esn, or give the new extension as esn: the esn it
+# read back is refused.
 #
-# Webex Calling lists an extension a few seconds after the write, so each check
-# waits up to 30 seconds.
+# Webex Calling lists an extension a few seconds after the write, so the other
+# checks wait up to 30 seconds.
 #
 # Creates a zz-probe telephony entry point mapped to one free extension, changes
 # the mapping to another, and deletes both on exit.
@@ -44,9 +44,9 @@ trap cleanup EXIT
 dn=$(wx cc dial-number create-dialed-mapping --body "$(jq -nc --arg ep "$ep" --arg ext "$old" --arg loc "$loc" --arg region "$region" \
   '{entryPointId: $ep, extension: $ext, location: $loc, regionId: $region}')" | jq -r '.id // empty')
 [ -n "$dn" ] || fail "the mapping was not created"
-becomes() { # extension, count: waits up to 30 seconds for Webex Calling to list it that many times
+becomes() { # extension, count, [tries]: waits 5 seconds a try, 6 tries by default, for Webex Calling to list it that many times
   i=0
-  while [ "$(held "$1")" != "$2" ] && [ $i -lt 6 ]; do sleep 5; i=$((i + 1)); done
+  while [ "$(held "$1")" != "$2" ] && [ $i -lt "${3:-6}" ]; do sleep 5; i=$((i + 1)); done
   [ "$(held "$1")" = "$2" ]
 }
 becomes "$old" 1 || fail "the mapping's extension $old is not held"
@@ -64,8 +64,8 @@ wx cc dial-number update-dialed-mapping-id --id "$dn" --body "$(printf '%s' "$re
   fail "the update without esn was refused"
 [ "$(wx cc dial-number get-dialed-mapping-id --id "$dn" | jq -r .extension)" = "$new" ] || fail "the update did not change the extension"
 echo "ok: the update without esn changes the extension"
-if becomes "$new" 1; then fail "Webex Calling lists the new extension $new"; fi
-echo "ok: Webex Calling doesn't list the new extension $new"
+if becomes "$new" 1 60; then fail "Webex Calling lists the new extension $new"; fi
+echo "ok: Webex Calling doesn't list the new extension $new after 5 minutes"
 [ "$(held "$old")" = 1 ] || fail "the old extension $old was released"
 echo "ok: Webex Calling still lists the old extension $old"
 

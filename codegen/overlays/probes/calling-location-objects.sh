@@ -11,8 +11,11 @@
 # - The hunt group and call queue lists leave out agents and callPolicies, which
 #   the item reads give. A voicemail group read never returns passcode.
 # - A location with Calling can't be deleted: 409 "Location is being referenced".
-#   The disable-Calling job runs to COMPLETED, removes the location's trunk, hunt
-#   group, call queue and voicemail group, and then the delete is accepted.
+#   The disable-Calling job ends FAILED while a dial plan routes to the location's
+#   trunk, its errors saying "Trunk(s) in use in the location", and leaves the
+#   trunk. With no such dial plan it runs to COMPLETED, removes the location's
+#   trunk, hunt group, call queue and voicemail group, and then the delete is
+#   accepted.
 #
 # Creates a zz-probe location with Webex Calling and the objects above, and on
 # exit deletes what is left.
@@ -26,7 +29,7 @@ create='{"name":"'$name'","timeZone":"America/Los_Angeles","preferredLanguage":"
 loc=$(wx calling locations create --body "$create" | jq -r '.id // empty')
 [ -n "$loc" ] || fail "the location was not created"
 calling=no trunk= group= plans= hg= cq= vm=
-disable() { # prints the job's final status
+disable() { # prints the job's final status and its ID
   job=$(wx calling location-call disable-webex-calling --location-id "$loc" --location-name "$name" --force-delete | jq -r '.id // empty')
   i=0 status=
   while [ -n "$job" ] && [ $i -lt 30 ]; do
@@ -34,7 +37,7 @@ disable() { # prints the job's final status
     case $status in COMPLETED|FAILED) break ;; esac
     sleep 10; i=$((i + 1))
   done
-  echo "${status:-no job}"
+  echo "${status:-no-job} $job"
 }
 cleanup() {
   for p in $plans; do
@@ -43,7 +46,7 @@ cleanup() {
   [ -z "$group" ] || wx calling call-routing delete-route-group-org --route-group-id "$group" >/dev/null 2>&1 || echo "FAIL: could not delete route group $group"
   if [ $calling = yes ]; then
     status=$(disable 2>&1) || true
-    [ "$status" = COMPLETED ] || echo "FAIL: disabling Calling on location $loc ended $status"
+    [ "${status%% *}" = COMPLETED ] || echo "FAIL: disabling Calling on location $loc ended $status"
   fi
   [ -z "$loc" ] || wx calling locations delete --location-id "$loc" >/dev/null 2>&1 || echo "FAIL: could not delete location $loc"
 }
@@ -145,13 +148,25 @@ expect "a voicemail group read has no passcode" \
 out=$(wx calling locations delete --location-id "$loc" 2>&1) && { loc=; fail "the location was deleted with Calling on"; }
 refused "deleting a location with Calling" 409 "Location is being referenced"
 
-for x in $plans; do wx calling call-routing delete-dial-plan --dial-plan-id "$x" >/dev/null; done
-plans=
+wx calling call-routing delete-dial-plan --dial-plan-id "$g" >/dev/null
+plans=$p
 wx calling call-routing delete-route-group-org --route-group-id "$group" >/dev/null
 group=
-status=$(disable)
+set -- $(disable)
+expect "the disable-Calling job while a dial plan routes to the trunk" "$1" FAILED
+errors=$(wx calling location-call get-errors-disable-calling-job --job-id "$2" | jq -r '[.items[].error.message[].description] | join("; ")')
+case $errors in
+  *"Trunk(s) in use in the location"*) echo "ok: its errors say the trunk is in use" ;;
+  *) fail "the failed job's errors: $errors" ;;
+esac
+wx calling call-routing get-trunk --trunk-id "$trunk" >/dev/null || fail "the failed job removed the trunk"
+echo "ok: the failed job leaves the trunk"
+
+wx calling call-routing delete-dial-plan --dial-plan-id "$p" >/dev/null
+plans=
+set -- $(disable)
 calling=no
-expect "the disable-Calling job" "$status" COMPLETED
+expect "the disable-Calling job" "$1" COMPLETED
 gone() { # label, command...
   label=$1; shift
   out=$(wx "$@" 2>&1) && fail "$label is still there: $out"

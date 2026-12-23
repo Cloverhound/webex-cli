@@ -318,9 +318,9 @@
     {
       "target": "$.paths['/organization/{orgid}/dial-number/{id}'].put",
       "description": "A dial number's extension changed in place stays the old one in Webex Calling.",
-      "update": {"x-webex-notes": "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one, until the mapping is deleted: delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`."},
+      "update": {"x-webex-notes": "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one; deleting the mapping releases the old extension. Delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`."},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-dial-number-change.sh",
-                           "observed": "PUT of the read with a new extension: 400 \"ESN should either be left blank or should be equal to routingPrefix + extension\"; without esn: 200, and for 30 s Webex Calling lists the old extension and not the new one; after the delete, neither. Run twice in each organization"}
+                           "observed": "PUT of the read with a new extension: 400 \"ESN should either be left blank or should be equal to routingPrefix + extension\"; without esn: 200, and 5 minutes later Webex Calling still lists the old extension and not the new one; after the delete, neither. Run three times in each organization"}
     }
   ]
 }

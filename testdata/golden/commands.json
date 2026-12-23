@@ -32197,7 +32197,7 @@
   "path": "webex calling location-call disable-webex-calling",
   "use": "disable-webex-calling",
   "short": "Disable a Location for Webex Calling",
-  "long": "Disable a Location for Webex Calling.\n\nInitiating a disable calling location job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nThe API returns a jobId that can be used with other job-related APIs to track the status and progress of the disable operation.\n\nThe job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. Delete dial plans that route to its trunks first.",
+  "long": "Disable a Location for Webex Calling.\n\nInitiating a disable calling location job requires a full administrator auth token with a scope of `spark-admin:telephony_config_write`.\n\nThe API returns a jobId that can be used with other job-related APIs to track the status and progress of the disable operation.\n\nThe job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. It ends `FAILED`, with the error \"Trunk(s) in use in the location\", while a dial plan routes to one of its trunks: delete those dial plans first.",
   "flags": [
    {
     "name": "body",
@@ -63909,7 +63909,7 @@
   "path": "webex cc dial-number update-dialed-mapping-id",
   "use": "update-dialed-mapping-id",
   "short": "Update specific Dialed Number Mapping by ID",
-  "long": "Update an existing Dialed Number Mapping by ID in a given organization.\n\nChanging `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one, until the mapping is deleted: delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
+  "long": "Update an existing Dialed Number Mapping by ID in a given organization.\n\nChanging `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one; deleting the mapping releases the old extension. Delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
   "flags": [
    {
     "name": "body",

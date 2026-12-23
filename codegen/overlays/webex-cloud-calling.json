@@ -238,14 +238,14 @@
                                  "errors": "GET /telephony/config/jobs/locations/deleteCallingLocation/{jobId}/errors",
                                  "id": "id", "state": "latestExecutionStatus", "done": ["COMPLETED"], "failed": ["FAILED"]}},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
-                           "observed": "202 with the job's id; its status read reached latestExecutionStatus COMPLETED; the organizations' earlier jobs all ended COMPLETED, or FAILED (partner)"}
+                           "observed": "202 with the job's id; its status read reached latestExecutionStatus COMPLETED, or FAILED while a dial plan routed to the location's trunk, with the reason in its errors read"}
     },
     {
       "target": "$.paths['/telephony/config/jobs/locations/deleteCallingLocation'].post",
       "description": "What disabling Calling removes.",
-      "update": {"x-webex-notes": "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. Delete dial plans that route to its trunks first."},
+      "update": {"x-webex-notes": "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. It ends `FAILED`, with the error \"Trunk(s) in use in the location\", while a dial plan routes to one of its trunks: delete those dial plans first."},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
-                           "observed": "after the job, reads of the location's trunk, hunt group, call queue and voicemail group: 404"}
+                           "observed": "with a dial plan routing to the trunk: FAILED, its errors 409 \"Trunk(s) in use in the location. Count: 1\", the trunk kept; without: COMPLETED, and reads of the location's trunk, hunt group, call queue and voicemail group: 404"}
     },
     {
       "target": "$.paths['/locations/{locationId}'].delete",

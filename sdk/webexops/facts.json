@@ -5700,7 +5700,7 @@
    "method": "POST",
    "host": "webex",
    "path": "/telephony/config/jobs/locations/deleteCallingLocation",
-   "notes": "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. Delete dial plans that route to its trunks first.",
+   "notes": "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. It ends `FAILED`, with the error \"Trunk(s) in use in the location\", while a dial plan routes to one of its trunks: delete those dial plans first.",
    "bodyFacts": {
     "required": [
      "locationId"
@@ -15168,7 +15168,7 @@
    "method": "PUT",
    "host": "cc",
    "path": "/organization/{orgid}/dial-number/{id}",
-   "notes": "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one, until the mapping is deleted: delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
+   "notes": "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one; deleting the mapping releases the old extension. Delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
    "bodyFacts": {
     "required": [
      "entryPointId"
