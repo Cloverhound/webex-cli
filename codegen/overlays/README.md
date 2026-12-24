@@ -59,7 +59,7 @@ A probe sources `probes/common.sh` and runs the CLI through its `wx`, which name
 
 ## Facts that name other operations
 
-A fact names an operation by its route, `"GET /organization/{orgid}/v2/team"`, in the fact's own spec, or with the spec file first for one in another spec: `"webex-cloud-calling.json GET /locations"`. Codegen gives the `*Operation` it is exported as, and stops when the route is not exported. Nothing acts on these facts: they tell a program what to send, and in what order.
+A fact names an operation by its route, `"GET /organization/{orgid}/v2/team"`, in the fact's own spec, or with the spec file first for one in another spec: `"webex-cloud-calling.json GET /locations"`. Codegen gives the `*Operation` it is exported as, and stops when the route is not exported, or is not a GET where the fact names a read: a list, an item read, or a job's status or errors. Nothing acts on these facts: they tell a program what to send, and in what order.
 
 | Fact | On | Meaning | `Operation` field |
 |---|---|---|---|

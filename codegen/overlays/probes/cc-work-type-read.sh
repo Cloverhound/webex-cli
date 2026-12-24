@@ -1,7 +1,7 @@
 #!/bin/sh
-# A Contact Center work type read by ID needs Accept to name application/hal+json:
-# with application/json alone, Webex answers 406 "Not Acceptable". The CLI sends
-# the Accept the fact gives, so its get returns the work type.
+# A Contact Center work type read by ID needs Accept to name application/hal+json.
+# The CLI sends the Accept the fact gives: this checks that it does, and that its
+# get returns the work type.
 #
 # Creates a zz-probe work type and deletes it on exit.
 #

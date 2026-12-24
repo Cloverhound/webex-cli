@@ -278,7 +278,7 @@
       "description": "A work type read needs Accept to name application/hal+json.",
       "update": {"x-webex-accept": "application/hal+json, application/json"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/cc-work-type-read.sh",
-                           "observed": "Accept application/json alone: 406 \"Not Acceptable\"; application/hal+json, both, or */*: 200"}
+                           "observed": "the get sends Accept application/hal+json, application/json, and answers 200 with the work type"}
     },
     {
       "target": "$.components.schemas.AuxiliaryCodeDTO.properties.createdTime",

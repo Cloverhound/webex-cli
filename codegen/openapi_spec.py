@@ -247,6 +247,12 @@ def body_facts(doc, schema):
                     continue
                 target = resolve(doc, prop)
                 facts, found = {}, {}
+                for key, ok in (('x-webex-whole', lambda v: v is True), ('x-webex-immutable', lambda v: v is True),
+                                ('x-webex-read-as', lambda v: isinstance(v, str) and v)):
+                    value = prop.get(key, target.get(key))
+                    if value is not None and not ok(value):
+                        raise SystemExit(f'{prefix}{name}: {key} {value!r} must be ' +
+                                         ('a path' if key == 'x-webex-read-as' else 'true'))
                 computed = prop.get('x-webex-computed', target.get('x-webex-computed'))
                 read_only = bool(prop.get('readOnly') or target.get('readOnly')) or None
                 if computed and read_only:
@@ -453,13 +459,16 @@ def endpoint(doc, path, method, op, path_item):
 
 
 def answer_schema(doc, op):
-    """The JSON schema of the first successful answer, or None. Contact Center
-    documents its JSON answers as */*."""
+    """The JSON schema of the first successful answer that has one, or None: a
+    route can answer 204 with no body or 207 with one. Contact Center documents
+    its JSON answers as */*."""
     for code, response in sorted(op.get('responses', {}).items()):
         if code.startswith('2'):
             content = resolve(doc, response).get('content', {})
-            return next((m.get('schema') for t, m in content.items()
-                         if (is_json(t) or t == '*/*') and m.get('schema')), None)
+            schema = next((m.get('schema') for t, m in content.items()
+                           if (is_json(t) or t == '*/*') and m.get('schema')), None)
+            if schema is not None:
+                return schema
     return None
 
 

@@ -500,15 +500,18 @@ EXPORTED = {}
 OP_REF = re.compile(r'@@op:([^@|]+)\|([^@]*)@@')
 
 
-def op_ref(spec_file, route, where):
+def op_ref(spec_file, route, where, method=None):
     """A placeholder for the Go name of the operation a fact names, which
     resolve_op_refs replaces once every area is generated. route is
-    "METHOD /path" in the fact's own spec, or "<spec file> METHOD /path"."""
+    "METHOD /path" in the fact's own spec, or "<spec file> METHOD /path";
+    method, when given, is the only method it may have."""
     parts = route.split() if isinstance(route, str) else []
     if len(parts) == 3:
         spec_file, parts = parts[0], parts[1:]
     if len(parts) != 2 or parts[0] not in ('GET', 'POST', 'PUT', 'PATCH', 'DELETE') or not parts[1].startswith('/'):
         raise SystemExit(f'{where}: {route!r} must be "METHOD /path", or a spec file and that')
+    if method and parts[0] != method:
+        raise SystemExit(f'{where}: {route!r} must be a {method}, since the fact says it reads')
     return f'@@op:{spec_file} {route_key(*parts)}|{where}@@'
 
 
@@ -546,9 +549,9 @@ def with_refs(facts, spec_file, where):
         ref = plain(f.get('ref'))
         at = f"{where} {f['path']}"
         if isinstance(ref, str):
-            f = dict(f, ref={'list': op_ref(spec_file, ref, at)})
+            f = dict(f, ref={'list': op_ref(spec_file, ref, at, 'GET')})
         elif isinstance(ref, dict) and set(ref) == {'by', 'lists'} and ref['lists']:
-            f = dict(f, ref={'by': ref['by'], 'lists': {v: op_ref(spec_file, r, at) for v, r in ref['lists'].items()}})
+            f = dict(f, ref={'by': ref['by'], 'lists': {v: op_ref(spec_file, r, at, 'GET') for v, r in ref['lists'].items()}})
         elif ref is not None:
             raise SystemExit(f'{at}: x-webex-ref must be a route, or {{"by": field, "lists": {{value: route}}}}')
         fields.append(f)
@@ -562,7 +565,8 @@ def list_items_of(ep, facts, spec_file):
     where = f"{ep['method']} {ep['path']}"
     if ep['method'] != 'GET' or not isinstance(value, dict) or set(value) != {'partial'}:
         raise SystemExit(f'{where}: x-webex-list-items goes on a GET and must be {{"partial": route}}')
-    return {'partial': op_ref(spec_file, value['partial'], where), 'evidence': fact_evidence(ep, 'x-webex-list-items')}
+    return {'partial': op_ref(spec_file, value['partial'], where, 'GET'),
+            'evidence': fact_evidence(ep, 'x-webex-list-items')}
 
 
 JOB_KEYS = {'status', 'errors', 'id', 'state', 'done', 'failed'}
@@ -579,9 +583,9 @@ def job_of(ep, facts, spec_file):
             not states(value.get('done')) or ('failed' in value and not states(value['failed'])):
         raise SystemExit(f'{where}: x-webex-job goes on a POST and needs status, id and state, and done as a list '
                          f'of states; it takes only {", ".join(sorted(JOB_KEYS))}')
-    job = dict(value, status=op_ref(spec_file, value['status'], where), evidence=fact_evidence(ep, 'x-webex-job'))
+    job = dict(value, status=op_ref(spec_file, value['status'], where, 'GET'), evidence=fact_evidence(ep, 'x-webex-job'))
     if value.get('errors'):
-        job['errors'] = op_ref(spec_file, value['errors'], where)
+        job['errors'] = op_ref(spec_file, value['errors'], where, 'GET')
     return job
 
 
@@ -640,7 +644,7 @@ def body_facts_of(ep, facts):
     for field in found.get('fields', []):
         for key, out, values in (('x-webex-clear', 'clear', CLEARS), ('x-webex-computed', 'computed', COMPUTED),
                                  ('x-webex-omitted', 'omitted', OMITTED)):
-            if field.get(out) and field[out] not in values:
+            if out in field and field[out] not in values:
                 raise SystemExit(f"{ep['method']} {ep['path']}: {key} {field[out]!r} on {field['path']} "
                                  f"is not one of {', '.join(values)}")
         if field.get('computed') and field['path'] in found.get('required', []):
@@ -697,8 +701,6 @@ def field_facts_literal(f):
         parts.append('WriteOnly: true')
     if f.get('computed'):
         parts.append(f'Computed: {COMPUTED[f["computed"]]}')
-    if f.get('ref'):
-        parts.append(f'Ref: {ref_literal(f["ref"])}')
     if f.get('readAs'):
         parts.append(f'ReadAs: {go_string(f["readAs"])}')
     if f.get('notNull'):
@@ -744,16 +746,32 @@ def body_facts_literal(facts):
 
 
 def operation_facts_literal(op):
-    """The lines of an operation literal for its answer facts and the facts that
-    name other operations."""
+    """The lines of an operation literal for its answer facts and refusals; the
+    facts that name operations are operation_pointer_facts."""
     lines = []
     if op['answerFacts']:
         lines.append('\tAnswerFacts: &AnswerFacts{Fields: []FieldFacts{')
         lines.extend(f'\t\t{field_facts_literal(f)},' for f in op['answerFacts']['fields'])
         lines.append('\t}},')
+    if op['refused']:
+        r = op['refused']
+        evidence = f', Evidence: {go_string(r["evidence"])}' if r['evidence'] else ''
+        lines.append(f"\tRefused: &Refused{{List: {go_string(r['list'])}, Name: {go_string(r['name'])}, "
+                     f"Message: {go_string(r['message'])}{evidence}}},")
+    return lines
+
+
+def operation_pointer_facts(name, op):
+    """The statements that set the facts of the operation called name that name
+    other operations."""
+    lines = []
+    for facts, kind in ((op['bodyFacts'], 'BodyFacts'), (op['answerFacts'], 'AnswerFacts')):
+        for i, f in enumerate(facts['fields'] if facts else []):
+            if f.get('ref'):
+                lines.append(f'\t{name}.{kind}.Fields[{i}].Ref = {ref_literal(f["ref"])}')
     evidence = lambda fact: f', Evidence: {go_string(fact["evidence"])}' if fact['evidence'] else ''
     if op['listItems']:
-        lines.append(f"\tListItems: &ListItems{{Partial: {op['listItems']['partial']}{evidence(op['listItems'])}}},")
+        lines.append(f"\t{name}.ListItems = &ListItems{{Partial: {op['listItems']['partial']}{evidence(op['listItems'])}}}")
     if op['job']:
         job = op['job']
         fields = [f"Status: {job['status']}"]
@@ -762,15 +780,11 @@ def operation_facts_literal(op):
         fields += [f"ID: {go_string(job['id'])}", f"State: {go_string(job['state'])}", f"Done: {go_strings(job['done'])}"]
         if job.get('failed'):
             fields.append(f"Failed: {go_strings(job['failed'])}")
-        lines.append('\tJob: &Job{' + ', '.join(fields) + evidence(job) + '},')
+        lines.append(f'\t{name}.Job = &Job{{' + ', '.join(fields) + evidence(job) + '}')
     if op['needsFirst']:
         n = op['needsFirst']
         when = f", When: {go_string(n['when'])}" if n['when'] else ''
-        lines.append(f"\tNeedsFirst: &NeedsFirst{{Op: {n['op']}, Same: {go_string_map(n['same'])}{when}{evidence(n)}}},")
-    if op['refused']:
-        r = op['refused']
-        lines.append(f"\tRefused: &Refused{{List: {go_string(r['list'])}, Name: {go_string(r['name'])}, "
-                     f"Message: {go_string(r['message'])}{evidence(r)}}},")
+        lines.append(f"\t{name}.NeedsFirst = &NeedsFirst{{Op: {n['op']}, Same: {go_string_map(n['same'])}{when}{evidence(n)}}}")
     return lines
 
 
@@ -1087,7 +1101,7 @@ def generate_area_file(area, collection_name, host, is_calling, groups, paging_o
                 kept.append((group, ep))
 
     op_ids, combined = operation_ids(area, [ep for _, ep in kept], names)
-    decls, ops = [], []
+    decls, ops, pointers = [], [], []
     for (group, ep), op_id in zip(kept, op_ids):
         host_of = resolve_base_url(collection_name, ep['path'], host)
         op = operation(ep, collection_name, host_of, is_calling, paging_overrides)
@@ -1098,6 +1112,7 @@ def generate_area_file(area, collection_name, host, is_calling, groups, paging_o
             EXPORTED[(SPEC_FILES.get(collection_name, ''), route_key(op['method'], op['path']))] = op_id
         decls.append('')
         decls.extend(operation_literal(op_id, area, group, op))
+        pointers.extend(operation_pointer_facts(op_id, op))
     for name, listings in combined.items():
         op = combine_operations([ops[i] for i in listings])
         if op is None:
@@ -1110,6 +1125,11 @@ def generate_area_file(area, collection_name, host, is_calling, groups, paging_o
         literal.insert(1, '// It has the parameters of every listing of the route, and is not a CLI command.')
         decls.append('')
         decls.extend(literal)
+        pointers.extend(operation_pointer_facts(name, op))
+    if pointers:
+        decls += ['', "// Go refuses an operation's initializer that names the operation itself, or one",
+                  '// that names it, so the facts that name operations are set once they all exist.',
+                  'func init() {', *pointers, '}']
 
     lines = ['// Code generated by codegen/generate_cli.py; DO NOT EDIT.', '',
              'package webexops', '', 'import "github.com/Cloverhound/webex-cli/sdk/webexapi"', '',

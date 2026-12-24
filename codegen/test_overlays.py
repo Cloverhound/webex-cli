@@ -320,13 +320,24 @@ class FactsNamingOperationsTest(unittest.TestCase):
         source = self.area(
             endpoint('GET', '/things', command='list', facts={'x-webex-list-items': {'partial': 'GET /things/{thingId}'}}),
             endpoint('GET', '/things/{id}', command='get'))
-        self.assertIn('ListItems: &ListItems{Partial: CallingGetThingsById}', resolve_op_refs(source))
+        self.assertIn('CallingGetThings.ListItems = &ListItems{Partial: CallingGetThingsById}', resolve_op_refs(source))
 
     def test_a_route_in_another_spec_is_named_with_its_file(self):
         self.area(endpoint('GET', '/sites', command='list'), area='admin', collection='Webex Admin')
         source = self.area(endpoint('PUT', '/things/{id}', command='update', has_body=True, body_fields=[], complex_body=True,
                                     body_facts={'required': [], 'fields': [{'path': 'siteId', 'ref': 'webex-admin.json GET /sites'}]}))
-        self.assertIn('{Path: "siteId", Ref: &Ref{List: AdminGetSites}}', resolve_op_refs(source))
+        source = resolve_op_refs(source)
+        self.assertIn('{Path: "siteId"}', source)
+        self.assertIn('CallingPutThingsById.BodyFacts.Fields[0].Ref = &Ref{List: AdminGetSites}', source)
+
+    def test_a_list_can_name_itself(self):
+        # Go refuses an initializer that names its own variable, so the facts
+        # naming operations are set once every operation exists.
+        source = resolve_op_refs(self.area(endpoint('GET', '/messages', command='list', answer_facts=[
+            {'path': 'items[]/parentId', 'ref': 'GET /messages'}])))
+        self.assertIn('{Path: "items[]/parentId"}', source)
+        self.assertIn('func init() {\n\tCallingGetMessages.AnswerFacts.Fields[0].Ref = &Ref{List: CallingGetMessages}\n}',
+                      source)
 
     def test_a_route_that_is_not_exported_stops_codegen(self):
         source = self.area(endpoint('DELETE', '/gadgets/{id}', command='delete',
@@ -346,22 +357,33 @@ class FactsNamingOperationsTest(unittest.TestCase):
                          'by': 'routeType', 'lists': {'TRUNK': 'GET /trunks', 'GROUP': 'GET /groups'}}}]}),
             endpoint('PUT', '/plans/{id}/patterns', command='change', facts={'x-webex-refused': {
                 'list': 'status', 'name': 'pattern', 'message': 'message'}})))
-        self.assertIn('Ref: &Ref{By: "routeType", Lists: map[string]*Operation{"GROUP": CallingGetGroups, "TRUNK": CallingGetTrunks}}, '
-                      'Evidence: map[Rule]string{RuleRef: "p"}', source)
-        self.assertIn('Job: &Job{Status: CallingGetJobsByJobId, ID: "id", State: "status", Done: []string{"DONE"}, '
+        self.assertIn('{Path: "routeId", Evidence: map[Rule]string{RuleRef: "p"}}', source)
+        self.assertIn('CallingPostPlans.BodyFacts.Fields[0].Ref = &Ref{By: "routeType", Lists: map[string]*Operation{'
+                      '"GROUP": CallingGetGroups, "TRUNK": CallingGetTrunks}}', source)
+        self.assertIn('CallingPostJobs.Job = &Job{Status: CallingGetJobsByJobId, ID: "id", State: "status", Done: []string{"DONE"}, '
                       'Failed: []string{"FAILED"}, Evidence: "p"}', source)
         self.assertIn('Refused: &Refused{List: "status", Name: "pattern", Message: "message"}', source)
         deleted = resolve_op_refs(self.area(
             endpoint('POST', '/sites/jobs', command='start-disable'),
             endpoint('DELETE', '/sites/{siteId}', command='delete', facts={'x-webex-needs-first': {
                 'op': 'POST /sites/jobs', 'same': {'path:siteId': 'body:siteId'}, 'when': 'the site has calling'}})))
-        self.assertIn('NeedsFirst: &NeedsFirst{Op: CallingPostSitesJobs, Same: map[string]string{"path:siteId": "body:siteId"}, '
-                      'When: "the site has calling"}', deleted)
+        self.assertIn('CallingDeleteSitesBySiteId.NeedsFirst = &NeedsFirst{Op: CallingPostSitesJobs, '
+                      'Same: map[string]string{"path:siteId": "body:siteId"}, When: "the site has calling"}', deleted)
         self.assertIn('{route{"PUT", []string{"plans", "*", "patterns"}}, "status", "pattern", "message"}',
                       generate_facts_file({}))
 
     def test_a_fact_of_the_wrong_shape_stops_codegen(self):
         for ep in (endpoint('GET', '/things', facts={'x-webex-list-items': {'partial': 'GET'}}),
+                   # The item, status and error reads a fact promises are reads.
+                   endpoint('GET', '/things', facts={'x-webex-list-items': {'partial': 'DELETE /things/{id}'}}),
+                   endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'POST /jobs/{id}', 'id': 'id', 'state': 's',
+                                                                    'done': ['COMPLETED']}}),
+                   endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'GET /jobs/{id}', 'errors': 'DELETE /jobs/{id}',
+                                                                    'id': 'id', 'state': 's', 'done': ['COMPLETED']}}),
+                   endpoint('PUT', '/things/{id}', has_body=True, body_fields=[], complex_body=True,
+                            body_facts={'required': [], 'fields': [{'path': 'a', 'computed': ''}]}),
+                   endpoint('PUT', '/things/{id}', has_body=True, body_fields=[], complex_body=True,
+                            body_facts={'required': [], 'fields': [{'path': 'a', 'omitted': ''}]}),
                    endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'GET /jobs/{id}', 'id': 'id', 'done': ['X']}}),
                    endpoint('POST', '/jobs', facts={'x-webex-job': {'status': 'GET /jobs/{id}', 'id': 'id', 'state': 's',
                                                                     'done': 'COMPLETED'}}),
@@ -420,6 +442,22 @@ class FieldFactsTest(unittest.TestCase):
             'data': {'type': 'array', 'items': {'$ref': '#/components/schemas/Code'}}}}}}}}}
         self.assertEqual(openapi_spec.endpoint(doc, '/codes', 'get', op, {})['answer_facts'],
                          [{'path': 'data[]/teamId', 'ref': 'GET /teams', 'evidence': {'ref': 'PR #1'}}])
+
+    def test_the_first_answer_with_a_json_schema_gives_the_answer_facts(self):
+        doc = copy.deepcopy(self.DOC)
+        overlays.apply(doc, {'actions': [action('$.components.schemas.Code.properties.teamId', {'x-webex-ref': 'GET /teams'})]})
+        op = {'responses': {'204': {'description': 'done'}, '207': {'content': {'application/json': {'schema': {
+            '$ref': '#/components/schemas/Code'}}}}}}
+        self.assertEqual(openapi_spec.endpoint(doc, '/codes', 'post', op, {})['answer_facts'],
+                         [{'path': 'teamId', 'ref': 'GET /teams', 'evidence': {'ref': 'PR #1'}}])
+
+    def test_a_fact_value_of_the_wrong_type_stops_codegen(self):
+        for fact in ({'x-webex-whole': 'false'}, {'x-webex-immutable': 'no'}, {'x-webex-read-as': ''},
+                     {'x-webex-read-as': ['team', 'id']}):
+            doc = copy.deepcopy(self.DOC)
+            overlays.apply(doc, {'actions': [action('$.components.schemas.Code.properties.teamId', fact)]})
+            with self.assertRaises(SystemExit, msg=fact):
+                openapi_spec.body_facts(doc, {'$ref': '#/components/schemas/Code'})
 
 
 class UntestedContentTypeTest(unittest.TestCase):

@@ -21,12 +21,18 @@ region=${2:?give a telephony region ID}
 old=${3:?give an extension no one has}
 new=${4:?give another extension no one has}
 
-# held sets n to how many numbers Webex Calling lists with the extension. It runs
-# in the probe's own shell, so a failed lookup fails the probe rather than reading
-# as none.
+# held sets n to how many numbers Webex Calling lists with the extension, and found
+# to the list. It runs in the probe's own shell, so a failed lookup fails the probe
+# rather than reading as none.
 held() {
-  n=$(wx calling numbers get-phone-org --extension "$1" | jq -e '.phoneNumbers | length') || fail "could not look up extension $1"
+  found=$(wx calling numbers get-phone-org --extension "$1") || fail "could not look up extension $1"
+  n=$(printf '%s' "$found" | jq -e '.phoneNumbers | length') || fail "the lookup of extension $1 gave no list"
   case $n in ''|*[!0-9]*) fail "the lookup of extension $1 gave $n" ;; esac
+}
+# Webex Calling names the owner of an extension a mapping holds "Contact Center".
+contact_center() { # extension
+  [ "$(printf '%s' "$found" | jq -r '.phoneNumbers[0].owner.firstName')" = "Contact Center" ] ||
+    fail "extension $1 is not Contact Center's: $(printf '%s' "$found" | jq -c '.phoneNumbers[0].owner')"
 }
 for ext in "$old" "$new"; do
   held "$ext"
@@ -56,7 +62,8 @@ becomes() { # extension, count, [tries]: waits 5 seconds a try, 6 tries by defau
   [ "$n" = "$2" ]
 }
 becomes "$old" 1 || fail "the mapping's extension $old is not held"
-echo "ok: the mapping holds extension $old"
+contact_center "$old"
+echo "ok: the mapping holds extension $old for Contact Center"
 
 read=$(wx cc dial-number get-dialed-mapping-id --id "$dn")
 status=0
@@ -74,9 +81,12 @@ if becomes "$new" 1 60; then fail "Webex Calling lists the new extension $new"; 
 echo "ok: Webex Calling doesn't list the new extension $new after 5 minutes"
 held "$old"
 [ "$n" = 1 ] || fail "the old extension $old was released"
-echo "ok: Webex Calling still lists the old extension $old"
+contact_center "$old"
+echo "ok: Webex Calling still lists the old extension $old as Contact Center's"
 
 wx cc dial-number delete-dialed-mapping-id --id "$dn" >/dev/null || fail "the mapping delete was refused"
 dn=''
 becomes "$old" 0 || fail "extension $old is still held after the delete"
-echo "ok: the delete releases extension $old"
+held "$new"
+[ "$n" = 0 ] || fail "extension $new is held after the delete"
+echo "ok: after the delete, Webex Calling lists neither extension"

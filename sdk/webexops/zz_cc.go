@@ -2116,13 +2116,13 @@ var CcPostOrganizationByOrgidV2ContactServiceQueue = &Operation{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "businessHoursName", ReadOnly: true},
 			{Path: "queueSkillRequirements[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "callDistributionGroups[]/agentGroups[]/teamId", Ref: &Ref{List: CcGetOrganizationByOrgidV2Team}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+			{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 		},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Ref: &Ref{List: CcGetOrganizationByOrgidV2Team}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -2159,7 +2159,7 @@ var CcPatchOrganizationByOrgidContactServiceQueueBulk = &Operation{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/businessHoursName", ReadOnly: true},
 			{Path: "items[]/item/queueSkillRequirements[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "items[]/item/callDistributionGroups[]/agentGroups[]/teamId", Ref: &Ref{List: CcGetOrganizationByOrgidV2Team}},
+			{Path: "items[]/item/callDistributionGroups[]/agentGroups[]/teamId"},
 			{Path: "items[]/item/assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "items[]/item/personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 		},
@@ -2251,7 +2251,7 @@ var CcGetOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Ref: &Ref{List: CcGetOrganizationByOrgidV2Team}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -2273,14 +2273,14 @@ var CcPutOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "businessHoursName", ReadOnly: true},
 			{Path: "queueSkillRequirements[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "callDistributionGroups[]/agentGroups[]/teamId", Ref: &Ref{List: CcGetOrganizationByOrgidV2Team}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+			{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 			{Path: "queueSkillRequirements", NotNull: true, Evidence: map[Rule]string{RuleNotNull: "codegen/overlays/probes/cc-queue-skill-requirements.sh"}},
 		},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Ref: &Ref{List: CcGetOrganizationByOrgidV2Team}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -2926,7 +2926,7 @@ var CcGetOrganizationByOrgidV3DialNumber = &Operation{
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "data[]/entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "data[]/entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -2966,11 +2966,11 @@ var CcPostOrganizationByOrgidDialNumber = &Operation{
 			{Path: "extension", Pattern: "^\\d{2,10}$"},
 			{Path: "routingPrefix", Pattern: "^\\d{2,7}$"},
 			{Path: "esn", Pattern: "^\\d{2,17}$"},
-			{Path: "entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+			{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3003,7 +3003,7 @@ var CcPostOrganizationByOrgidDialNumberBulk = &Operation{
 			{Path: "items[]/item/extension", Pattern: "^\\d{2,10}$"},
 			{Path: "items[]/item/routingPrefix", Pattern: "^\\d{2,7}$"},
 			{Path: "items[]/item/esn", Pattern: "^\\d{2,17}$"},
-			{Path: "items[]/item/entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}},
+			{Path: "items[]/item/entryPointId"},
 		},
 	},
 }
@@ -3045,7 +3045,7 @@ var CcGetOrganizationByOrgidDialNumberById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Dialed Number Mapping."},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3087,11 +3087,11 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 			{Path: "extension", Pattern: "^\\d{2,10}$"},
 			{Path: "routingPrefix", Pattern: "^\\d{2,7}$"},
 			{Path: "esn", Pattern: "^\\d{2,17}$"},
-			{Path: "entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+			{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "entryPointId", Ref: &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3304,7 +3304,7 @@ var CcGetOrganizationByOrgidV2EntryPoint = &Operation{
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "data[]/flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "data[]/flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3326,11 +3326,11 @@ var CcPostOrganizationByOrgidEntryPoint = &Operation{
 		},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+			{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3348,7 +3348,7 @@ var CcPostOrganizationByOrgidEntryPointBulk = &Operation{
 		Required: []string{"items[]/item/active", "items[]/item/channelType", "items[]/item/entryPointType", "items[]/item/maximumActiveContacts", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/flowOverrideSettings[]/name", "items[]/item/flowOverrideSettings[]/type"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "items[]/item/flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}},
+			{Path: "items[]/item/flowId"},
 		},
 	},
 }
@@ -3393,7 +3393,7 @@ var CcGetOrganizationByOrgidEntryPointById = &Operation{
 		{Name: "includeNames", In: InQuery, Flag: "include-names", Usage: "Specifiy whether to include flow override settings reference variable names."},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3413,11 +3413,11 @@ var CcPutOrganizationByOrgidEntryPointById = &Operation{
 		Required: []string{"active", "channelType", "entryPointType", "maximumActiveContacts", "name", "serviceLevelThreshold", "flowOverrideSettings[]/name", "flowOverrideSettings[]/type"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
-			{Path: "flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+			{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -3464,7 +3464,7 @@ var CcPatchOrganizationByOrgidEntryPointById = &Operation{
 		{Name: "valueType", Flag: "value-type", Type: "string"},
 	}},
 	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
-		{Path: "flowId", Ref: &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -9930,4 +9930,30 @@ var CcPostAdminV1ApiWorkspace = &Operation{
 	BodyFacts: &BodyFacts{
 		Required: []string{"description", "name"},
 	},
+}
+
+// Go refuses an operation's initializer that names the operation itself, or one
+// that names it, so the facts that name operations are set once they all exist.
+func init() {
+	CcPostOrganizationByOrgidV2ContactServiceQueue.BodyFacts.Fields[3].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPostOrganizationByOrgidV2ContactServiceQueue.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPatchOrganizationByOrgidContactServiceQueueBulk.BodyFacts.Fields[3].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcGetOrganizationByOrgidV2ContactServiceQueueById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPutOrganizationByOrgidV2ContactServiceQueueById.BodyFacts.Fields[3].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPutOrganizationByOrgidV2ContactServiceQueueById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcGetOrganizationByOrgidV3DialNumber.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPostOrganizationByOrgidDialNumber.BodyFacts.Fields[5].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPostOrganizationByOrgidDialNumber.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPostOrganizationByOrgidDialNumberBulk.BodyFacts.Fields[5].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcGetOrganizationByOrgidDialNumberById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPutOrganizationByOrgidDialNumberById.BodyFacts.Fields[5].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPutOrganizationByOrgidDialNumberById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcGetOrganizationByOrgidV2EntryPoint.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPostOrganizationByOrgidEntryPoint.BodyFacts.Fields[1].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPostOrganizationByOrgidEntryPoint.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPostOrganizationByOrgidEntryPointBulk.BodyFacts.Fields[1].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcGetOrganizationByOrgidEntryPointById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPutOrganizationByOrgidEntryPointById.BodyFacts.Fields[1].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPutOrganizationByOrgidEntryPointById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPatchOrganizationByOrgidEntryPointById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
 }

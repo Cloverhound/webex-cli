@@ -130,12 +130,13 @@ cq=$(wx calling call-queue create-customer-assist --location-id "$loc" --body '{
   "queueSettings":{"queueSize":10}}' | jq -r '.id // empty')
 [ -n "$cq" ] || fail "the call queue was not created"
 partial() { # label, list item, item read
+  [ -n "$2" ] || fail "the $1 is not in its list"
   expect "the $1 list item has no agents or callPolicies" "$(printf '%s' "$2" | jq -c '[has("agents"), has("callPolicies")]')" '[false,false]'
   expect "the $1 read has agents and callPolicies" "$(printf '%s' "$3" | jq -c '[has("agents"), has("callPolicies")]')" '[true,true]'
 }
-partial "hunt group" "$(wx calling hunt-group list --location-id "$loc" | jq -c '.huntGroups[0]')" \
+partial "hunt group" "$(wx calling hunt-group list --location-id "$loc" | jq -c --arg id "$hg" '.huntGroups[] | select(.id == $id)')" \
   "$(wx calling hunt-group get --location-id "$loc" --hunt-group-id "$hg")"
-partial "call queue" "$(wx calling call-queue list-customer-assist --location-id "$loc" | jq -c '.queues[0]')" \
+partial "call queue" "$(wx calling call-queue list-customer-assist --location-id "$loc" | jq -c --arg id "$cq" '.queues[] | select(.id == $id)')" \
   "$(wx calling call-queue get-customer-assist --location-id "$loc" --queue-id "$cq")"
 
 vm=$(wx calling location-voicemail create-group --location-id "$loc" --body '{"name":"zz-probe-vm","extension":"7103",

@@ -3004,7 +3004,7 @@ var CallingPostTelephonyConfigPremisePstnDialPlans = &Operation{
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "routeId", "routeType"},
 		Fields: []FieldFacts{
-			{Path: "routeId", Ref: &Ref{By: "routeType", Lists: map[string]*Operation{"ROUTE_GROUP": CallingGetTelephonyConfigPremisePstnRouteGroups, "TRUNK": CallingGetTelephonyConfigPremisePstnTrunks}}, Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/calling-location-objects.sh"}},
+			{Path: "routeId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/calling-location-objects.sh"}},
 		},
 	},
 }
@@ -3115,7 +3115,7 @@ var CallingPostTelephonyConfigPremisePstnTrunks = &Operation{
 	BodyFacts: &BodyFacts{
 		Required: []string{"name", "locationId", "password", "trunkType"},
 		Fields: []FieldFacts{
-			{Path: "locationId", Ref: &Ref{List: CallingGetLocations}, ReadAs: "location/id", Evidence: map[Rule]string{RuleReadAs: "codegen/overlays/probes/calling-location-objects.sh", RuleRef: "codegen/overlays/probes/calling-location-objects.sh"}},
+			{Path: "locationId", ReadAs: "location/id", Evidence: map[Rule]string{RuleReadAs: "codegen/overlays/probes/calling-location-objects.sh", RuleRef: "codegen/overlays/probes/calling-location-objects.sh"}},
 			{Path: "password", WriteOnly: true, Evidence: map[Rule]string{RuleWriteOnly: "codegen/overlays/probes/calling-location-objects.sh"}},
 		},
 	},
@@ -4102,7 +4102,6 @@ var CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation = &Operation{
 	BodyFacts: &BodyFacts{
 		Required: []string{"locationId"},
 	},
-	Job: &Job{Status: CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobId, Errors: CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobIdErrors, ID: "id", State: "latestExecutionStatus", Done: []string{"COMPLETED"}, Failed: []string{"FAILED"}, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingGetTelephonyConfigJobsLocationsDeleteCallingLocation is "Get a List of Disable Calling Location Jobs": GET /telephony/config/jobs/locations/deleteCallingLocation.
@@ -9127,8 +9126,7 @@ var CallingGetTelephonyConfigQueues = &Operation{
 		{Name: "hasCxEssentials", In: InQuery, Flag: "has-cx-essentials", Usage: "Returns only the list of call queues with Customer Assist license when `true`, otherwise returns the list of Customer Experience Basic call queues."},
 		{Name: "digitalInboxEnabled", In: InQuery, Flag: "digital-inbox-enabled", Usage: "Returns only the list of call queues with digital inbox enabled when `true`, or disabled when `false`. This query parameter is only valid when `hasCxEssentials` is `true`."},
 	},
-	Paging:    &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "queues", OmitEmpty: true},
-	ListItems: &ListItems{Partial: CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueId, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "queues", OmitEmpty: true},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdQueues is "Create a Call Queue with Customer Assist": POST /telephony/config/locations/{locationId}/queues.
@@ -10603,8 +10601,7 @@ var CallingGetTelephonyConfigHuntGroups = &Operation{
 		{Name: "name", In: InQuery, Flag: "name", Usage: "Only return hunt groups with the matching name."},
 		{Name: "phoneNumber", In: InQuery, Flag: "phone-number", Usage: "Only return hunt groups with the matching primary phone number or extension."},
 	},
-	Paging:    &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "huntGroups", OmitEmpty: true},
-	ListItems: &ListItems{Partial: CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId, Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
+	Paging: &webexapi.Paging{Mode: webexapi.Link, Start: "start", Size: "max", Items: "huntGroups", OmitEmpty: true},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdHuntGroups is "Create a Hunt Group": POST /telephony/config/locations/{locationId}/huntGroups.
@@ -12434,7 +12431,6 @@ var CallingDeleteLocationsByLocationId = &Operation{
 		{Name: "locationId", In: InPath, Flag: "location-id", Required: true, Usage: "A unique identifier for the location."},
 		{Name: "orgId", In: InQuery, Flag: "org-id", Usage: "Specify the organization for the location to be deleted."},
 	},
-	NeedsFirst: &NeedsFirst{Op: CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation, Same: map[string]string{"path:locationId": "body:locationId"}, When: "the location has Webex Calling", Evidence: "codegen/overlays/probes/calling-location-objects.sh"},
 }
 
 // CallingPostTelephonyConfigLocationsByLocationIdNumbers is "Add Phone Numbers to a location": POST /telephony/config/locations/{locationId}/numbers.
@@ -20261,4 +20257,15 @@ var CallingDeleteTelephonyWebhookInterestRegistrations = &Operation{
 	Summary:     "Delete Webhook Interest Registration",
 	Description: "Deletes the webhook interest registration associated with the authenticated user and the client derived from the access token. The client identifier is not supplied by the caller.\n\nRegistrations are managed for a specific user and client, but registered interests apply to all applicable webhooks in the organization.\n\nThis API is reserved for administrators and requires the `spark-admin:calls_read` scope.",
 	Method:      "DELETE", Host: HostWebex, Path: "/telephony/webhookInterestRegistrations",
+}
+
+// Go refuses an operation's initializer that names the operation itself, or one
+// that names it, so the facts that name operations are set once they all exist.
+func init() {
+	CallingPostTelephonyConfigPremisePstnDialPlans.BodyFacts.Fields[0].Ref = &Ref{By: "routeType", Lists: map[string]*Operation{"ROUTE_GROUP": CallingGetTelephonyConfigPremisePstnRouteGroups, "TRUNK": CallingGetTelephonyConfigPremisePstnTrunks}}
+	CallingPostTelephonyConfigPremisePstnTrunks.BodyFacts.Fields[0].Ref = &Ref{List: CallingGetLocations}
+	CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation.Job = &Job{Status: CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobId, Errors: CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobIdErrors, ID: "id", State: "latestExecutionStatus", Done: []string{"COMPLETED"}, Failed: []string{"FAILED"}, Evidence: "codegen/overlays/probes/calling-location-objects.sh"}
+	CallingGetTelephonyConfigQueues.ListItems = &ListItems{Partial: CallingGetTelephonyConfigLocationsByLocationIdQueuesByQueueId, Evidence: "codegen/overlays/probes/calling-location-objects.sh"}
+	CallingGetTelephonyConfigHuntGroups.ListItems = &ListItems{Partial: CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId, Evidence: "codegen/overlays/probes/calling-location-objects.sh"}
+	CallingDeleteLocationsByLocationId.NeedsFirst = &NeedsFirst{Op: CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation, Same: map[string]string{"path:locationId": "body:locationId"}, When: "the location has Webex Calling", Evidence: "codegen/overlays/probes/calling-location-objects.sh"}
 }
