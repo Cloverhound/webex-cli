@@ -48,6 +48,43 @@
       "description": "Webex answers \"Unsupported Content-Type header\" to a JSON body.",
       "update": {"x-webex-content-type": "application/json-patch+json"},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #50"}
+    },
+    {
+      "target": "$.paths['/locations/{locationId}'].delete",
+      "description": "A location with Webex Calling can't be deleted until Calling is disabled.",
+      "update": {"x-webex-needs-first": {"op": "webex-cloud-calling.json POST /telephony/config/jobs/locations/deleteCallingLocation",
+                                         "same": {"path:locationId": "body:locationId"},
+                                         "when": "the location has Webex Calling"}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "delete with Calling: 409 \"Location is being referenced, cannot be deleted\"; after the disable job: 204; a location that never had Calling: 204"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.preferredLanguage",
+      "description": "A location PUT that leaves out preferredLanguage clears it.",
+      "update": {"x-webex-omitted": "clears"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT with only name after a create with it: it reads back null"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.timeZone",
+      "description": "A location PUT that leaves out timeZone keeps it.",
+      "update": {"x-webex-omitted": "keeps"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT with only name after a create with it: it reads back unchanged"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.address",
+      "description": "A location PUT that leaves out address keeps it.",
+      "update": {"x-webex-omitted": "keeps"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT with only name: the address reads back unchanged"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.address",
+      "description": "A location PUT's address replaces the whole address.",
+      "update": {"x-webex-whole": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "an address without address2, or without postalCode, reads back without it"}
     }
   ]
 }

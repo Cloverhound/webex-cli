@@ -26,7 +26,25 @@ const (
 	RuleWriteEnum   Rule = "write-enum"
 	RulePattern     Rule = "pattern"
 	RuleImmutable   Rule = "immutable"
+
+	// These key the evidence of facts that say how Webex treats a field; no body
+	// breaks them.
+	RuleWriteOnly Rule = "write-only"
+	RuleComputed  Rule = "computed"
+	RuleRef       Rule = "ref"
+	RuleReadAs    Rule = "read-as"
+	RuleOmitted   Rule = "omitted"
+	RuleWhole     Rule = "whole"
 )
+
+// Checked reports whether Check reports bodies that break a fact of this rule.
+func (r Rule) Checked() bool {
+	switch r {
+	case RuleClearEither, RuleWriteOnly, RuleComputed, RuleRef, RuleReadAs, RuleOmitted, RuleWhole:
+		return false
+	}
+	return true
+}
 
 // Problem is a way a body breaks a fact about its operation.
 type Problem struct {

@@ -192,6 +192,61 @@ func TestCallAndAllNameTheOperationOfAReadForAnotherOrg(t *testing.T) {
 	}
 }
 
+func TestCallNamesTheOperationOfAnAnswerListingRefusedItems(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusPartialContent)
+		io.WriteString(w, `{"dialPatternStatus":[{"dialPattern":"+1abc","message":"invalid"}]}`)
+	}))
+	defer srv.Close()
+	op := CallingPutTelephonyConfigPremisePstnDialPlansByDialPlanIdDialPatterns
+	args := Args{Params: map[string]string{"dialPlanId": "d"}, Body: []byte(`{}`)}
+	resp, err := Call(context.Background(), &webexapi.Client{}, webexapi.Hosts{Webex: srv.URL + "/v1"}, op, args)
+	var refused *webexapi.RefusedError
+	if !errors.As(err, &refused) || refused.Operation != op.ID || len(refused.Refused) != 1 || resp == nil {
+		t.Errorf("Call: %v, %v", resp, err)
+	}
+}
+
+// The facts that name another operation point at the one the probe used.
+func TestGeneratedFactsNameTheOperationsTheyMean(t *testing.T) {
+	field := func(op *Operation, facts []FieldFacts, path string) FieldFacts {
+		t.Helper()
+		for _, f := range facts {
+			if f.Path == path {
+				return f
+			}
+		}
+		t.Fatalf("%s has no facts for %s", op.ID, path)
+		return FieldFacts{}
+	}
+	trunk := field(CallingPostTelephonyConfigPremisePstnTrunks, CallingPostTelephonyConfigPremisePstnTrunks.BodyFacts.Fields, "locationId")
+	if trunk.Ref == nil || trunk.Ref.List != CallingGetLocations || trunk.ReadAs != "location/id" || trunk.Evidence[RuleRef] == "" {
+		t.Errorf("trunk locationId: %+v", trunk)
+	}
+	plan := field(CallingPostTelephonyConfigPremisePstnDialPlans, CallingPostTelephonyConfigPremisePstnDialPlans.BodyFacts.Fields, "routeId")
+	if plan.Ref == nil || plan.Ref.By != "routeType" || plan.Ref.Lists["TRUNK"] != CallingGetTelephonyConfigPremisePstnTrunks ||
+		plan.Ref.Lists["ROUTE_GROUP"] != CallingGetTelephonyConfigPremisePstnRouteGroups {
+		t.Errorf("dial plan routeId: %+v", plan.Ref)
+	}
+	queue := CcGetOrganizationByOrgidV2ContactServiceQueueById
+	if f := field(queue, queue.AnswerFacts.Fields, "callDistributionGroups[]/agentGroups[]/teamId"); f.Ref == nil || f.Ref.List != CcGetOrganizationByOrgidV2Team {
+		t.Errorf("queue read teamId: %+v", f)
+	}
+	if l := CallingGetTelephonyConfigHuntGroups.ListItems; l == nil || l.Partial != CallingGetTelephonyConfigLocationsByLocationIdHuntGroupsByHuntGroupId || l.Evidence == "" {
+		t.Errorf("hunt group list: %+v", l)
+	}
+	job := CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation.Job
+	if job == nil || job.Status != CallingGetTelephonyConfigJobsLocationsDeleteCallingLocationByJobId || job.State != "latestExecutionStatus" {
+		t.Errorf("disable-Calling job: %+v", job)
+	}
+	for _, del := range []*Operation{CallingDeleteLocationsByLocationId, DeviceDeleteLocationsByLocationId} {
+		if n := del.NeedsFirst; n == nil || n.Op != CallingPostTelephonyConfigJobsLocationsDeleteCallingLocation ||
+			n.Same["path:locationId"] != "body:locationId" || n.When != "the location has Webex Calling" {
+			t.Errorf("%s: %+v", del.ID, n)
+		}
+	}
+}
+
 func TestRequestCarriesTheOrg(t *testing.T) {
 	r, err := AdminPostPeople.Request(testHosts, Args{Org: testUUID})
 	if err != nil || r.Org != testUUID {

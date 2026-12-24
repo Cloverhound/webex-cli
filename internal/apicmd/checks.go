@@ -44,8 +44,10 @@ func hasTestedFacts(f *webexops.BodyFacts) bool {
 		}
 	}
 	for _, field := range f.Fields {
-		if len(field.Evidence) > 0 {
-			return true
+		for rule := range field.Evidence {
+			if rule.Checked() {
+				return true
+			}
 		}
 	}
 	return false

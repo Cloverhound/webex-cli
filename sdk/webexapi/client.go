@@ -106,6 +106,10 @@ type Response struct {
 // meta object's, or those of the objects in its top-level arrays. Routes whose
 // answers rightly name other organizations, such as /partner/..., are not
 // checked.
+//
+// A write whose answer is known to list the items Webex refused while it applied
+// the others, such as a dial pattern change, returns the Response with a
+// *RefusedError when that list is not empty.
 func (c *Client) Send(ctx context.Context, r Request) (*Response, error) {
 	u, parseErr := url.Parse(r.URL)
 	if parseErr == nil {
@@ -114,6 +118,9 @@ func (c *Client) Send(ctx context.Context, r Request) (*Response, error) {
 	resp, err := c.send(ctx, r)
 	if err == nil && parseErr == nil {
 		err = checkOrg(r.Method, u, resp.Body)
+	}
+	if err == nil && parseErr == nil {
+		err = checkRefused(r.Method, u, resp.Status, resp.Body)
 	}
 	return resp, err
 }

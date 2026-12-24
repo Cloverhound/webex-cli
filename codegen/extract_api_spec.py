@@ -630,7 +630,7 @@ def enrich(pm, oas):
         pm['body_fields'] += [dict(f) for f in oas['body_fields'] if f['name'].lower() not in ours]
     if pm.get('example_list') is None and oas.get('example_list') is not None:
         pm['example_list'] = oas['example_list']
-    for key in ('form', 'accept', 'content_type', 'facts', 'facts_evidence', 'body_facts'):
+    for key in ('form', 'accept', 'content_type', 'facts', 'facts_evidence', 'body_facts', 'answer_facts'):
         if key in oas:
             pm[key] = oas[key]
 

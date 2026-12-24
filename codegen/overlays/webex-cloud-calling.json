@@ -173,6 +173,116 @@
       "description": "A 400 that says an object was not found.",
       "update": {"x-webex-errors": {"bad-request-not-found": {"status": 400, "contains": "not found", "means": "gone"}}},
       "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-18", "source": "PR #49"}
+    },
+    {
+      "target": "$.components.schemas.TrunkPost.properties.locationId",
+      "description": "A trunk's locationId names a location.",
+      "update": {"x-webex-ref": "GET /locations"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "create naming no location: 404 \"Group not found with this external ID\"; naming the probe's location: 201"}
+    },
+    {
+      "target": "$.components.schemas.TrunkPost.properties.locationId",
+      "description": "A trunk read gives its locationId as location.id.",
+      "update": {"x-webex-read-as": "location/id"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "the read has location.id, the ID created with, and no locationId"}
+    },
+    {
+      "target": "$.components.schemas.TrunkPost.properties.password",
+      "description": "A trunk read never returns its password.",
+      "update": {"writeOnly": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "the read after a create with a password has no password"}
+    },
+    {
+      "target": "$.components.schemas.DialPlanPost.properties.routeId",
+      "description": "A dial plan's routeId names a trunk or a route group, as routeType says.",
+      "update": {"x-webex-ref": {"by": "routeType", "lists": {"TRUNK": "GET /telephony/config/premisePstn/trunks",
+                                                              "ROUTE_GROUP": "GET /telephony/config/premisePstn/routeGroups"}}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "TRUNK naming a route group, and ROUTE_GROUP naming a trunk: 404 \"... not found\"; each naming its own kind: 201"}
+    },
+    {
+      "target": "$.paths['/telephony/config/premisePstn/dialPlans/{dialPlanId}/dialPatterns'].put",
+      "description": "A dial pattern change applies the patterns Webex takes, and answers 206 listing the ones it refused.",
+      "update": {"x-webex-refused": {"list": "dialPatternStatus", "name": "dialPattern", "message": "message"}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "adding a valid and an invalid pattern: 206, dialPatternStatus listing only the invalid one (patternStatus INVALID, message \"[Error 27334] Invalid format for premises dial pattern\"); the valid one was added"}
+    },
+    {
+      "target": "$.paths['/telephony/config/huntGroups'].get",
+      "description": "Hunt group list items leave out agents and callPolicies.",
+      "update": {"x-webex-list-items": {"partial": "GET /telephony/config/locations/{locationId}/huntGroups/{huntGroupId}"}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "the list item has no agents or callPolicies; the item read has both"}
+    },
+    {
+      "target": "$.paths['/telephony/config/queues'].get",
+      "description": "Call queue list items leave out agents and callPolicies.",
+      "update": {"x-webex-list-items": {"partial": "GET /telephony/config/locations/{locationId}/queues/{queueId}"}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "the list item has no agents or callPolicies; the item read has both"}
+    },
+    {
+      "target": "$.components.schemas.PostLocationVoicemailGroupObject.properties.passcode",
+      "description": "A voicemail group read never returns its passcode.",
+      "update": {"writeOnly": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "the read after a create with a passcode has no passcode"}
+    },
+    {
+      "target": "$.paths['/telephony/config/jobs/locations/deleteCallingLocation'].post",
+      "description": "How to follow the disable-Calling job.",
+      "update": {"x-webex-job": {"status": "GET /telephony/config/jobs/locations/deleteCallingLocation/{jobId}",
+                                 "errors": "GET /telephony/config/jobs/locations/deleteCallingLocation/{jobId}/errors",
+                                 "id": "id", "state": "latestExecutionStatus", "done": ["COMPLETED"], "failed": ["FAILED"]}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "202 with the job's id; its status read reached latestExecutionStatus COMPLETED, or FAILED while a dial plan routed to the location's trunk, with the reason in its errors read"}
+    },
+    {
+      "target": "$.paths['/telephony/config/jobs/locations/deleteCallingLocation'].post",
+      "description": "What disabling Calling removes.",
+      "update": {"x-webex-notes": "The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. It ends `FAILED`, with the error \"Trunk(s) in use in the location\", while a dial plan routes to one of its trunks: delete those dial plans first."},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "with a dial plan routing to the trunk: FAILED, its errors 409 \"Trunk(s) in use in the location. Count: 1\", the trunk kept; without: COMPLETED, and reads of the location's trunk, hunt group, call queue and voicemail group: 404"}
+    },
+    {
+      "target": "$.paths['/locations/{locationId}'].delete",
+      "description": "A location with Webex Calling can't be deleted until Calling is disabled.",
+      "update": {"x-webex-needs-first": {"op": "POST /telephony/config/jobs/locations/deleteCallingLocation",
+                                         "same": {"path:locationId": "body:locationId"},
+                                         "when": "the location has Webex Calling"}},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-23", "org": ["dev", "partner"], "probe": "probes/calling-location-objects.sh",
+                           "observed": "delete with Calling: 409 \"Location is being referenced, cannot be deleted\"; after the disable job: 204; a location that never had Calling: 204"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.preferredLanguage",
+      "description": "A location PUT that leaves out preferredLanguage clears it.",
+      "update": {"x-webex-omitted": "clears"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT with only name after a create with it: it reads back null"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.timeZone",
+      "description": "A location PUT that leaves out timeZone keeps it.",
+      "update": {"x-webex-omitted": "keeps"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT with only name after a create with it: it reads back unchanged"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.address",
+      "description": "A location PUT that leaves out address keeps it.",
+      "update": {"x-webex-omitted": "keeps"},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "PUT with only name: the address reads back unchanged"}
+    },
+    {
+      "target": "$.components.schemas.PutCommonLocationObject.properties.address",
+      "description": "A location PUT's address replaces the whole address.",
+      "update": {"x-webex-whole": true},
+      "x-webex-evidence": {"kind": "live-probe", "date": "2026-12-19", "org": "dev", "probe": "probes/calling-location-put.sh",
+                           "observed": "an address without address2, or without postalCode, reads back without it"}
     }
   ]
 }

@@ -55,6 +55,17 @@ A probe sources `probes/common.sh` and runs the CLI through its `wx`, which name
 | `x-webex-errors: {"<name>": {...}}` | `$` | An answer Webex gives for an object that is gone (`"means": "gone"`) or for a route that does not exist (`"means": "no-route"`), by `status` and the text its body `contains` or `startsWith`, case ignored. `APIError.MaybeGone` reads them. | — |
 | `x-webex-body-in-query: "<parameter>"` | operation | The spec gives the JSON body as this object-typed query parameter. Codegen stops on an object-typed query parameter no fact names. | — |
 | `x-webex-notes: "<text>"` | operation | What a caller needs to know that the sources leave out, in one paragraph, for `--help` and the skill's Command Reference. | `Notes` |
+| `x-webex-refused: {"list", "name", "message"}` | write operation | A successful answer lists the items Webex refused while it applied the others, such as dial patterns: `list` is the answer's list, `name` and `message` the fields of each item that name it and say why. `Send` returns a `*webexapi.RefusedError` with the answer when the list is not empty. | `Refused` |
+
+## Facts that name other operations
+
+A fact names an operation by its route, `"GET /organization/{orgid}/v2/team"`, in the fact's own spec, or with the spec file first for one in another spec: `"webex-cloud-calling.json GET /locations"`. Codegen gives the `*Operation` it is exported as, and stops when the route is not exported, or is not a GET where the fact names a read: a list, an item read, or a job's status or errors. Nothing acts on these facts: they tell a program what to send, and in what order.
+
+| Fact | On | Meaning | `Operation` field |
+|---|---|---|---|
+| `x-webex-list-items: {"partial": "<item GET>"}` | list GET | The list's items lack fields that the item read gives. | `ListItems` |
+| `x-webex-job: {"status", "errors", "id", "state", "done", "failed"}` | POST | The POST starts a job: `id` is the answer's field with its ID, `status` the read of its state and `errors` of what went wrong, each taking the ID as its path parameter, `state` the field to watch, and `done` and `failed` its final values. | `Job` |
+| `x-webex-needs-first: {"op", "same", "when"}` | operation | `op` must succeed first. `same` maps where this operation names the object to where `op` does, each side `path:<name>`, `query:<name>` or `body:<path>`. `when`, if given, says in words which objects need it, such as "the location has Webex Calling"; the others don't. | `NeedsFirst` |
 
 ## Facts about bodies
 
@@ -73,5 +84,23 @@ A fact an overlay set carries the evidence of the action that set it (`BodyFacts
 | `x-webex-immutable: true` | schema property | An update must not change the value a create gave; `Check` compares it with the prior read. | `FieldFacts.Immutable` |
 | `x-webex-required-when: {"<name>": {"field", "in", "required"}}` | operation | Fields a write needs when another field has one of the values in `in`; each rule is named, so each is its own action with its own evidence. A required field that is null, `""` or an empty list counts as missing. | `BodyFacts.RequiredWhen` |
 | `x-webex-put: "keep-omitted"` | PUT operation | A field the body leaves out keeps its value. | `Operation.Put` |
+
+These facts say how Webex treats a field, and no body breaks them, so `Check` reports none of them and they give a command no `--skip-checks`. The names follow Terraform's where it has one.
+
+| Fact | On | Meaning | Go |
+|---|---|---|---|
+| `writeOnly: true` | schema property | A write takes the field and reads never return it, such as a password: Terraform's write-only argument. | `FieldFacts.WriteOnly` |
+| `x-webex-computed: "always" \| "default"` | schema property | Webex sets the value. `always`: it ignores what a write sends, as Terraform's Computed, so a write may send back what a read gave, and the spec's `readOnly` is dropped. `default`: it fills the value when a write leaves the field out and keeps one that is sent, as Optional and Computed; the field must not be in `required`. | `FieldFacts.Computed` |
+| `x-webex-ref: "<list route>"` | schema property | The value is the ID of an item the list returns. On a list of IDs, the fact goes on the list's property and holds for each ID in it. | `FieldFacts.Ref` |
+| `x-webex-ref: {"by": "<field>", "lists": {"<value>": "<list route>"}}` | schema property | The value names an item of the list that the value of `by`, in the same object, chooses. | `FieldFacts.Ref` |
+| `x-webex-read-as: "<path>"` | schema property | Reads give the value under another path, such as `location/id`. | `FieldFacts.ReadAs` |
+| `x-webex-omitted: "clears" \| "keeps"` | schema property | What an update does with the field when its body leaves it out. Set per field: one PUT can do both. | `FieldFacts.Omitted` |
+| `x-webex-whole: true` | schema property | An object sent in the field replaces the whole object, so a field it leaves out is removed. | `FieldFacts.Whole` |
+
+`Operation.AnswerFacts` holds the references in each operation's JSON answer schema, by the answer's paths, since a program finds references in what it reads too.
+
+## Other languages
+
+`sdk/webexops/facts.json` holds every exported operation's method, host, path and facts, with their evidence, keyed by its Go name; a fact that names an operation gives its Go name. `make codegen` writes it from the operation table, and `go test ./sdk/webexops` fails when it is not current. A program in another language reads it at a release tag, from `https://raw.githubusercontent.com/Cloverhound/webex-cli/<tag>/sdk/webexops/facts.json`. Its `version` changes only when a key is renamed or removed, or changes meaning.
 
 Add a value or a new key only with a fact that needs it, tested live.

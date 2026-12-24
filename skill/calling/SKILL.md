@@ -472,6 +472,8 @@ webex calling metrics get-call-quality-stats --help
 | `update-captions-settings` | `--location-id` *(required)*, `--org-id`, `--location-closed-captions-enabled`, `--location-transcripts-enabled`, `--use-org-settings-enabled`, `--body`, `--body-file` |
 | `delete-receptionist-contact-directory` | `--location-id` *(required)*, `--directory-id` *(required)*, `--org-id` |
 
+- `disable-webex-calling`: The job deletes the location's Webex Calling objects, such as its trunks, hunt groups, call queues and voicemail groups. It ends `FAILED`, with the error "Trunk(s) in use in the location", while a dial plan routes to one of its trunks: delete those dial plans first.
+
 ### call-settings-for-me
 
 | Command | Flags |

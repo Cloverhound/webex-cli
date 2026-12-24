@@ -1436,8 +1436,8 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntry = &Operation{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 			{Path: "number", Pattern: "^[0-9()+-]+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
-			{Path: "createdTime", ReadOnly: true},
-			{Path: "lastUpdatedTime", ReadOnly: true},
+			{Path: "createdTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
+			{Path: "lastUpdatedTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
 		},
 	},
 }
@@ -1459,8 +1459,8 @@ var CcPostOrganizationByOrgidAddressBookByAddressBookIdEntryBulk = &Operation{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 			{Path: "items[]/item/number", Pattern: "^[0-9()+-]+$"},
-			{Path: "items[]/item/createdTime", ReadOnly: true},
-			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+			{Path: "items[]/item/createdTime", Computed: ComputedAlways},
+			{Path: "items[]/item/lastUpdatedTime", Computed: ComputedAlways},
 		},
 	},
 }
@@ -1502,8 +1502,8 @@ var CcPutOrganizationByOrgidAddressBookByAddressBookIdEntryById = &Operation{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 			{Path: "number", Pattern: "^[0-9()+-]+$", Evidence: map[Rule]string{RulePattern: "codegen/overlays/probes/cc-address-book-number.sh"}},
-			{Path: "createdTime", ReadOnly: true},
-			{Path: "lastUpdatedTime", ReadOnly: true},
+			{Path: "createdTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
+			{Path: "lastUpdatedTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
 		},
 	},
 }
@@ -1779,8 +1779,8 @@ var CcPostOrganizationByOrgidAuxiliaryCode = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._)\\/(\\-\\s]*$"},
-			{Path: "createdTime", ReadOnly: true},
-			{Path: "lastUpdatedTime", ReadOnly: true},
+			{Path: "createdTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
+			{Path: "lastUpdatedTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
 		},
 	},
 }
@@ -1800,8 +1800,8 @@ var CcPostOrganizationByOrgidAuxiliaryCodeBulk = &Operation{
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._)\\/(\\-\\s]*$"},
-			{Path: "items[]/item/createdTime", ReadOnly: true},
-			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+			{Path: "items[]/item/createdTime", Computed: ComputedAlways},
+			{Path: "items[]/item/lastUpdatedTime", Computed: ComputedAlways},
 		},
 	},
 }
@@ -1821,8 +1821,8 @@ var CcPatchOrganizationByOrgidAuxiliaryCodeBulk = &Operation{
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9._)\\/(\\-\\s]*$"},
-			{Path: "items[]/item/createdTime", ReadOnly: true},
-			{Path: "items[]/item/lastUpdatedTime", ReadOnly: true},
+			{Path: "items[]/item/createdTime", Computed: ComputedAlways},
+			{Path: "items[]/item/lastUpdatedTime", Computed: ComputedAlways},
 		},
 	},
 }
@@ -1896,8 +1896,8 @@ var CcPutOrganizationByOrgidAuxiliaryCodeById = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9._)\\/(\\-\\s]*$"},
-			{Path: "createdTime", ReadOnly: true},
-			{Path: "lastUpdatedTime", ReadOnly: true},
+			{Path: "createdTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
+			{Path: "lastUpdatedTime", Computed: ComputedAlways, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-computed-times.sh"}},
 		},
 	},
 }
@@ -2116,10 +2116,14 @@ var CcPostOrganizationByOrgidV2ContactServiceQueue = &Operation{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "businessHoursName", ReadOnly: true},
 			{Path: "queueSkillRequirements[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
+			{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 		},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPostOrganizationByOrgidContactServiceQueueV2Bulk is "Bulk save Contact Service Queues": POST /organization/{orgid}/contact-service-queue/v2/bulk.
@@ -2155,6 +2159,7 @@ var CcPatchOrganizationByOrgidContactServiceQueueBulk = &Operation{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/businessHoursName", ReadOnly: true},
 			{Path: "items[]/item/queueSkillRequirements[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
+			{Path: "items[]/item/callDistributionGroups[]/agentGroups[]/teamId"},
 			{Path: "items[]/item/assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "items[]/item/personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 		},
@@ -2245,6 +2250,9 @@ var CcGetOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 		{Name: "agentsUpdatedInfo", In: InQuery, Flag: "agents-updated-info", Usage: "If `true`, returns the user details who has last updated the agents list in an agent based queue."},
 		{Name: "includeBusinessHoursName", In: InQuery, Flag: "include-business-hours-name", Usage: "If includeBusinessHoursName is set to true, the API will return businessHoursName in the response when it is requested in attributes, and filtering, searching, and sorting on businessHoursName will also be enabled where applicable."},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPutOrganizationByOrgidV2ContactServiceQueueById is "Update specific Contact Service Queue by ID": PUT /organization/{orgid}/v2/contact-service-queue/{id}.
@@ -2265,11 +2273,15 @@ var CcPutOrganizationByOrgidV2ContactServiceQueueById = &Operation{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "businessHoursName", ReadOnly: true},
 			{Path: "queueSkillRequirements[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
+			{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 			{Path: "assistantSkill/assistantSkillUpdatedTime", ReadOnly: true},
 			{Path: "personalizedAIRouting/evaluationModeStartTime", ReadOnly: true},
 			{Path: "queueSkillRequirements", NotNull: true, Evidence: map[Rule]string{RuleNotNull: "codegen/overlays/probes/cc-queue-skill-requirements.sh"}},
 		},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "callDistributionGroups[]/agentGroups[]/teamId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcDeleteOrganizationByOrgidContactServiceQueueById is "Delete specific Contact Service Queue by ID": DELETE /organization/{orgid}/contact-service-queue/{id}.
@@ -2913,6 +2925,9 @@ var CcGetOrganizationByOrgidV3DialNumber = &Operation{
 		{Name: "includeEntryPointName", In: InQuery, Flag: "include-entry-point-name", Usage: "If includeEntryPointName is set to true and entryPointName is in the attributes, the API will return entryPointName in the Get All response, and filtering, searching, and sorting on entryPointName will also be enabled."},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "data[]/entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPostOrganizationByOrgidDialNumber is "Create a new Dialed Number Mapping": POST /organization/{orgid}/dial-number.
@@ -2951,8 +2966,12 @@ var CcPostOrganizationByOrgidDialNumber = &Operation{
 			{Path: "extension", Pattern: "^\\d{2,10}$"},
 			{Path: "routingPrefix", Pattern: "^\\d{2,7}$"},
 			{Path: "esn", Pattern: "^\\d{2,17}$"},
+			{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcDeleteOrganizationByOrgidDialNumber is "Delete all Dialed Number Mapping(s)": DELETE /organization/{orgid}/dial-number.
@@ -2984,6 +3003,7 @@ var CcPostOrganizationByOrgidDialNumberBulk = &Operation{
 			{Path: "items[]/item/extension", Pattern: "^\\d{2,10}$"},
 			{Path: "items[]/item/routingPrefix", Pattern: "^\\d{2,7}$"},
 			{Path: "items[]/item/esn", Pattern: "^\\d{2,17}$"},
+			{Path: "items[]/item/entryPointId"},
 		},
 	},
 }
@@ -3024,6 +3044,9 @@ var CcGetOrganizationByOrgidDialNumberById = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Dialed Number Mapping."},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPutOrganizationByOrgidDialNumberById is "Update specific Dialed Number Mapping by ID": PUT /organization/{orgid}/dial-number/{id}.
@@ -3031,6 +3054,7 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 	ID: "CcPutOrganizationByOrgidDialNumberById", Area: "cc", Group: "dial-number", Command: "update-dialed-mapping-id",
 	Summary:     "Update specific Dialed Number Mapping by ID",
 	Description: "Update an existing Dialed Number Mapping by ID in a given organization.",
+	Notes:       "Changing `extension` in place leaves Webex Calling with the old extension, still Contact Center's, and without the new one; deleting the mapping releases the old extension. Delete the mapping and create it again instead. An update must leave out `esn`, or give the routing prefix and the new extension as `esn`.",
 	Method:      "PUT", Host: HostCC, Path: "/organization/{orgid}/dial-number/{id}",
 	Params: []Param{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
@@ -3063,8 +3087,12 @@ var CcPutOrganizationByOrgidDialNumberById = &Operation{
 			{Path: "extension", Pattern: "^\\d{2,10}$"},
 			{Path: "routingPrefix", Pattern: "^\\d{2,7}$"},
 			{Path: "esn", Pattern: "^\\d{2,17}$"},
+			{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "entryPointId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcDeleteOrganizationByOrgidDialNumberById is "Delete specific Dialed Number Mapping by ID": DELETE /organization/{orgid}/dial-number/{id}.
@@ -3275,6 +3303,9 @@ var CcGetOrganizationByOrgidV2EntryPoint = &Operation{
 		{Name: "includeCustomChannelImageInfo", In: InQuery, Flag: "include-custom-channel-image-info", Usage: "If set to true, the response includes channelType, logoType, logoIconName, and url from the linked channel for each entry point"},
 	},
 	Paging: &webexapi.Paging{Mode: webexapi.Pages, Page: "page", Size: "pageSize", Items: "data", TotalPages: "meta.totalPages"},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "data[]/flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPostOrganizationByOrgidEntryPoint is "Create a new Entry Point": POST /organization/{orgid}/entry-point.
@@ -3295,8 +3326,12 @@ var CcPostOrganizationByOrgidEntryPoint = &Operation{
 		},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
+			{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPostOrganizationByOrgidEntryPointBulk is "Bulk save Entry Point(s)": POST /organization/{orgid}/entry-point/bulk.
@@ -3313,6 +3348,7 @@ var CcPostOrganizationByOrgidEntryPointBulk = &Operation{
 		Required: []string{"items[]/item/active", "items[]/item/channelType", "items[]/item/entryPointType", "items[]/item/maximumActiveContacts", "items[]/item/name", "items[]/item/serviceLevelThreshold", "items[]/item/flowOverrideSettings[]/name", "items[]/item/flowOverrideSettings[]/type"},
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
+			{Path: "items[]/item/flowId"},
 		},
 	},
 }
@@ -3356,6 +3392,9 @@ var CcGetOrganizationByOrgidEntryPointById = &Operation{
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "Resource ID of the Entry Point."},
 		{Name: "includeNames", In: InQuery, Flag: "include-names", Usage: "Specifiy whether to include flow override settings reference variable names."},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcPutOrganizationByOrgidEntryPointById is "Update specific Entry Point by ID": PUT /organization/{orgid}/entry-point/{id}.
@@ -3374,8 +3413,12 @@ var CcPutOrganizationByOrgidEntryPointById = &Operation{
 		Required: []string{"active", "channelType", "entryPointType", "maximumActiveContacts", "name", "serviceLevelThreshold", "flowOverrideSettings[]/name", "flowOverrideSettings[]/type"},
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
+			{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 		},
 	},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
+	}},
 }
 
 // CcDeleteOrganizationByOrgidEntryPointById is "Delete specific Entry Point by ID": DELETE /organization/{orgid}/entry-point/{id}.
@@ -3419,6 +3462,9 @@ var CcPatchOrganizationByOrgidEntryPointById = &Operation{
 	},
 	Body: &Body{Fields: []BodyField{
 		{Name: "valueType", Flag: "value-type", Type: "string"},
+	}},
+	AnswerFacts: &AnswerFacts{Fields: []FieldFacts{
+		{Path: "flowId", Evidence: map[Rule]string{RuleRef: "codegen/overlays/probes/cc-references.sh"}},
 	}},
 }
 
@@ -4248,6 +4294,7 @@ var CcPostOrganizationByOrgidSkill = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},
+			{Path: "serviceLevelThreshold", Computed: ComputedDefault, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-skill.sh"}},
 			{Path: "enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},
@@ -4269,6 +4316,7 @@ var CcPostOrganizationByOrgidSkillBulk = &Operation{
 		Fields: []FieldFacts{
 			{Path: "items[]/item/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$"},
+			{Path: "items[]/item/serviceLevelThreshold", Computed: ComputedDefault},
 			{Path: "items[]/item/enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "items[]/item/enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},
@@ -4332,6 +4380,7 @@ var CcPutOrganizationByOrgidSkillById = &Operation{
 		Fields: []FieldFacts{
 			{Path: "organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "name", Pattern: "^[a-zA-Z0-9,@_.\\-\\s]*$", Immutable: true, Evidence: map[Rule]string{RuleImmutable: "codegen/overlays/probes/cc-skill.sh"}},
+			{Path: "serviceLevelThreshold", Computed: ComputedDefault, Evidence: map[Rule]string{RuleComputed: "codegen/overlays/probes/cc-skill.sh"}},
 			{Path: "enumSkillValues[]/organizationId", Pattern: "^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$"},
 			{Path: "enumSkillValues[]/name", Pattern: "^[a-zA-Z0-9._\\-\\s]*$"},
 		},
@@ -5257,6 +5306,7 @@ var CcGetOrganizationByOrgidWorkTypeById = &Operation{
 		{Name: "orgid", In: InPath, Flag: "orgid", Required: true, OrgUUID: true, Usage: "Organization ID to be used for this operation. The specified security token must have permission to interact with the organization."},
 		{Name: "id", In: InPath, Flag: "id", Required: true, Usage: "ID of the work_type."},
 	},
+	Accept: "application/hal+json, application/json",
 }
 
 // CcPutOrganizationByOrgidWorkTypeById is "Update specific Work Type by ID": PUT /organization/{orgid}/work-type/{id}.
@@ -8770,6 +8820,7 @@ var CcPostOrganizationByOrgidAsset = &Operation{
 			{Path: "dataSchema[]/id", ReadOnly: true},
 			{Path: "dataSchema[]/fieldKey", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
 			{Path: "dataSchema[]/displayName", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
+			{Path: "webhookConfig/webhookSecret", WriteOnly: true},
 		},
 	},
 }
@@ -8794,6 +8845,7 @@ var CcPostOrganizationByOrgidAssetBulk = &Operation{
 			{Path: "items[]/item/dataSchema[]/id", ReadOnly: true},
 			{Path: "items[]/item/dataSchema[]/fieldKey", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
 			{Path: "items[]/item/dataSchema[]/displayName", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
+			{Path: "items[]/item/webhookConfig/webhookSecret", WriteOnly: true},
 		},
 	},
 }
@@ -8834,6 +8886,7 @@ var CcPutOrganizationByOrgidAssetById = &Operation{
 			{Path: "dataSchema[]/id", ReadOnly: true},
 			{Path: "dataSchema[]/fieldKey", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
 			{Path: "dataSchema[]/displayName", Pattern: "^[a-zA-Z0-9_-]+(\\s?[a-zA-Z0-9_-]+)*$"},
+			{Path: "webhookConfig/webhookSecret", WriteOnly: true},
 		},
 	},
 }
@@ -9877,4 +9930,30 @@ var CcPostAdminV1ApiWorkspace = &Operation{
 	BodyFacts: &BodyFacts{
 		Required: []string{"description", "name"},
 	},
+}
+
+// Go refuses an operation's initializer that names the operation itself, or one
+// that names it, so the facts that name operations are set once they all exist.
+func init() {
+	CcPostOrganizationByOrgidV2ContactServiceQueue.BodyFacts.Fields[3].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPostOrganizationByOrgidV2ContactServiceQueue.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPatchOrganizationByOrgidContactServiceQueueBulk.BodyFacts.Fields[3].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcGetOrganizationByOrgidV2ContactServiceQueueById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPutOrganizationByOrgidV2ContactServiceQueueById.BodyFacts.Fields[3].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcPutOrganizationByOrgidV2ContactServiceQueueById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2Team}
+	CcGetOrganizationByOrgidV3DialNumber.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPostOrganizationByOrgidDialNumber.BodyFacts.Fields[5].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPostOrganizationByOrgidDialNumber.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPostOrganizationByOrgidDialNumberBulk.BodyFacts.Fields[5].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcGetOrganizationByOrgidDialNumberById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPutOrganizationByOrgidDialNumberById.BodyFacts.Fields[5].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcPutOrganizationByOrgidDialNumberById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetOrganizationByOrgidV2EntryPoint}
+	CcGetOrganizationByOrgidV2EntryPoint.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPostOrganizationByOrgidEntryPoint.BodyFacts.Fields[1].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPostOrganizationByOrgidEntryPoint.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPostOrganizationByOrgidEntryPointBulk.BodyFacts.Fields[1].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcGetOrganizationByOrgidEntryPointById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPutOrganizationByOrgidEntryPointById.BodyFacts.Fields[1].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPutOrganizationByOrgidEntryPointById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
+	CcPatchOrganizationByOrgidEntryPointById.AnswerFacts.Fields[0].Ref = &Ref{List: CcGetByOrgIdProjectByProjectIdFlows}
 }
